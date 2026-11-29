@@ -305,6 +305,12 @@ class VisualSpace {
     page.graphics.drawPath(path, pen: pen);
   }
 
+  double _computeTotalAngle(double elementRotationDegrees) {
+    final rot = (rotationDegrees ~/ 90) % 4;
+    final basePageAngle = rot == 1 ? 270.0 : (rot == 2 ? 180.0 : (rot == 3 ? 90.0 : 0.0));
+    return (basePageAngle + elementRotationDegrees) % 360.0;
+  }
+
   /// Draws a vector signature placed at [visualBounds].
   ///
   /// [normalizedStrokes] are polylines with coordinates normalized to [0..1] x [0..1].
@@ -313,57 +319,122 @@ class VisualSpace {
     required Rect visualBounds,
     required double strokeWidth,
     required Color color,
+    double rotationDegrees = 0.0,
   }) {
+    final syncCenter = toSyncPoint(visualBounds.center);
+    final totalAngle = _computeTotalAngle(rotationDegrees);
+
+    page.graphics.save();
+    page.graphics.translateTransform(syncCenter.dx, syncCenter.dy);
+    if (totalAngle != 0.0) {
+      page.graphics.rotateTransform(totalAngle);
+    }
+
+    final localLeft = -visualBounds.width / 2;
+    final localTop = -visualBounds.height / 2;
+    final sfColor = sf.PdfColor(
+      (color.r * 255.0).round(),
+      (color.g * 255.0).round(),
+      (color.b * 255.0).round(),
+    );
+
     for (final stroke in normalizedStrokes) {
       if (stroke.isEmpty) continue;
-      final visualStrokePoints = stroke.map((p) {
-        return Offset(
-          visualBounds.left + p.dx * visualBounds.width,
-          visualBounds.top + p.dy * visualBounds.height,
+      if (stroke.length == 1) {
+        final pt = Offset(
+          localLeft + stroke.first.dx * visualBounds.width,
+          localTop + stroke.first.dy * visualBounds.height,
         );
-      }).toList();
-
-      drawStroke(
-        points: visualStrokePoints,
-        strokeWidth: strokeWidth,
-        color: color,
-        isDot: stroke.length == 1,
-      );
+        final r = math.max(strokeWidth / 2, 1.0);
+        page.graphics.drawEllipse(
+          Rect.fromCircle(center: pt, radius: r),
+          brush: sf.PdfSolidBrush(sfColor),
+        );
+      } else {
+        final path = sf.PdfPath();
+        for (var i = 0; i < stroke.length - 1; i++) {
+          final p1 = Offset(
+            localLeft + stroke[i].dx * visualBounds.width,
+            localTop + stroke[i].dy * visualBounds.height,
+          );
+          final p2 = Offset(
+            localLeft + stroke[i + 1].dx * visualBounds.width,
+            localTop + stroke[i + 1].dy * visualBounds.height,
+          );
+          path.addLine(p1, p2);
+        }
+        final pen = sf.PdfPen(sfColor, width: strokeWidth)
+          ..lineCap = sf.PdfLineCap.round
+          ..lineJoin = sf.PdfLineJoin.round;
+        page.graphics.drawPath(path, pen: pen);
+      }
     }
+    page.graphics.restore();
   }
 
-  /// Draws an image (PNG raster) placed at [visualBounds].
+  /// Draws an image (PNG raster) placed at [visualBounds] with optional [rotationDegrees].
   void drawImage({
     required Uint8List pngBytes,
     required Rect visualBounds,
+    double rotationDegrees = 0.0,
   }) {
-    final syncTopLeft = toSyncPoint(visualBounds.topLeft);
+    final syncCenter = toSyncPoint(visualBounds.center);
+    final totalAngle = _computeTotalAngle(rotationDegrees);
     final bitmap = sf.PdfBitmap(pngBytes);
-    final rot = (rotationDegrees ~/ 90) % 4;
-
-    if (rot == 0) {
-      final syncRect = toSyncRect(visualBounds);
-      page.graphics.drawImage(bitmap, syncRect);
-      return;
-    }
 
     page.graphics.save();
-    page.graphics.translateTransform(syncTopLeft.dx, syncTopLeft.dy);
-    switch (rot) {
-      case 1:
-        page.graphics.rotateTransform(270);
-        break;
-      case 2:
-        page.graphics.rotateTransform(180);
-        break;
-      case 3:
-        page.graphics.rotateTransform(90);
-        break;
+    page.graphics.translateTransform(syncCenter.dx, syncCenter.dy);
+    if (totalAngle != 0.0) {
+      page.graphics.rotateTransform(totalAngle);
     }
     page.graphics.drawImage(
       bitmap,
-      Rect.fromLTWH(0, 0, visualBounds.width, visualBounds.height),
+      Rect.fromLTWH(
+        -visualBounds.width / 2,
+        -visualBounds.height / 2,
+        visualBounds.width,
+        visualBounds.height,
+      ),
     );
+    page.graphics.restore();
+  }
+
+  /// Draws a multi-line Latin text box with font, color, alignment, and optional rotation.
+  void drawTextBox({
+    required Rect bounds,
+    required List<Offset> lineOffsets,
+    required List<String> lineTexts,
+    required sf.PdfFont font,
+    required sf.PdfBrush brush,
+    required double fontSize,
+    double rotationDegrees = 0.0,
+  }) {
+    final syncCenter = toSyncPoint(bounds.center);
+    final totalAngle = _computeTotalAngle(rotationDegrees);
+
+    page.graphics.save();
+    page.graphics.translateTransform(syncCenter.dx, syncCenter.dy);
+    if (totalAngle != 0.0) {
+      page.graphics.rotateTransform(totalAngle);
+    }
+
+    final localLeft = -bounds.width / 2;
+    final localTop = -bounds.height / 2;
+    final lineHeight = fontSize * 1.25;
+    double currentY = localTop;
+
+    for (var i = 0; i < lineTexts.length; i++) {
+      final text = lineTexts[i];
+      final dx = i < lineOffsets.length ? lineOffsets[i].dx : 0.0;
+      page.graphics.drawString(
+        text,
+        font,
+        bounds: Rect.fromLTWH(localLeft + dx, currentY, 0, 0),
+        brush: brush,
+      );
+      currentY += lineHeight;
+    }
+
     page.graphics.restore();
   }
 

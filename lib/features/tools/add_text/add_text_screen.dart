@@ -18,6 +18,7 @@ import '../../../shared/widgets/reader/reader_bottom_row.dart';
 import '../widgets/editor_session.dart';
 import '../widgets/pdf_editor_shell.dart';
 import '../widgets/tool_file_picker_screen.dart';
+import '../widgets/tool_help_sheet.dart';
 import '../widgets/tool_progress_dialog.dart';
 import 'widgets/text_box_overlay.dart';
 import 'widgets/text_style_sheet.dart';
@@ -234,8 +235,8 @@ class _AddTextScreenState extends ConsumerState<AddTextScreen> {
       return;
     }
 
-    final boxWidth = pageSize.width * 0.6;
-    final boxHeight = _sessionFontSize * 2.0;
+    final boxWidth = (pageSize.width * 0.38).clamp(140.0, 220.0);
+    final boxHeight = (_sessionFontSize * 3.5).clamp(52.0, 100.0);
     final clampedLeft = tapPoint.dx.clamp(0.0, pageSize.width - boxWidth);
     final clampedTop = tapPoint.dy.clamp(0.0, pageSize.height - boxHeight);
 
@@ -328,6 +329,16 @@ class _AddTextScreenState extends ConsumerState<AddTextScreen> {
 
   void _updateBoxBounds(PdfTextBox box, Rect newBounds) {
     final updated = box.copyWith(bounds: newBounds);
+    setState(() {
+      _session = _session.push(
+        _textBoxes.map((b) => b.id == box.id ? updated : b).toList(),
+      );
+      _selectedBoxId = updated.id;
+    });
+  }
+
+  void _updateBoxRotation(PdfTextBox box, double newAngle) {
+    final updated = box.copyWith(rotationDegrees: newAngle);
     setState(() {
       _session = _session.push(
         _textBoxes.map((b) => b.id == box.id ? updated : b).toList(),
@@ -509,6 +520,7 @@ class _AddTextScreenState extends ConsumerState<AddTextScreen> {
       documentInfo: _documentInfo,
       changesCount: _textBoxes.length,
       onBack: () => context.pop(),
+      onHelp: () => ToolHelpSheet.show(context, type: ToolHelpType.addText),
       bottomBar: SafeArea(
         top: false,
         child: Padding(
@@ -650,14 +662,16 @@ class _AddTextScreenState extends ConsumerState<AddTextScreen> {
 
         Expanded(
           child: widget.viewerBuilder != null
-              ? widget.viewerBuilder!(context, _buildPageOverlays)
+              ? widget.viewerBuilder!(context, (pageIdx, pageSize) => _buildPageOverlays(pageIdx, pageSize, 1.0))
               : PdfViewer.file(
                   _filePath!,
                   params: PdfViewerParams(
                     pageOverlaysBuilder: (context, pageRect, page) {
+                      final scale = page.width > 0 ? pageRect.width / page.width : 1.0;
                       return _buildPageOverlays(
                         page.pageNumber - 1,
                         Size(page.width, page.height),
+                        scale,
                       );
                     },
                   ),
@@ -667,62 +681,79 @@ class _AddTextScreenState extends ConsumerState<AddTextScreen> {
     );
   }
 
-  List<Widget> _buildPageOverlays(int pageIdx, Size pageSize) {
+  List<Widget> _buildPageOverlays(int pageIdx, Size pageSize, [double scale = 1.0]) {
     final pageBoxes = _textBoxes.where((b) => b.pageIndex == pageIdx).toList();
 
     return [
-      // Full-page tap detector for placement mode and tapping outside
       Positioned.fill(
-        child: GestureDetector(
-          key: _isPlacementMode
-              ? Key('add_text_page_tap_$pageIdx')
-              : Key('add_text_page_dismiss_tap_$pageIdx'),
-          behavior: HitTestBehavior.opaque,
-          onTapUp: (details) {
-            _handlePageTap(
-              details.localPosition,
-              pageIdx,
-              pageSize,
-            );
-          },
+        child: Transform.scale(
+          scale: scale,
+          alignment: Alignment.topLeft,
+          child: SizedBox(
+            width: pageSize.width,
+            height: pageSize.height,
+            child: Stack(
+              clipBehavior: Clip.none,
+              children: [
+                // Full-page tap detector for placement mode and tapping outside
+                Positioned.fill(
+                  child: GestureDetector(
+                    key: _isPlacementMode
+                        ? Key('add_text_page_tap_$pageIdx')
+                        : Key('add_text_page_dismiss_tap_$pageIdx'),
+                    behavior: HitTestBehavior.opaque,
+                    onTapUp: (details) {
+                      _handlePageTap(
+                        details.localPosition,
+                        pageIdx,
+                        pageSize,
+                      );
+                    },
+                  ),
+                ),
+
+                // Placed text box overlays
+                for (final box in pageBoxes)
+                  TextBoxOverlay(
+                    key: Key('text_box_overlay_${box.id}'),
+                    box: box,
+                    isSelected: box.id == _selectedBoxId,
+                    isEditing: box.id == _editingBoxId,
+                    pageSize: pageSize,
+                    scale: scale,
+                    onTap: () {
+                      setState(() {
+                        _selectedBoxId = box.id;
+                        _editingBoxId = box.id;
+                      });
+                    },
+                    onMoved: (newBounds) => _updateBoxBounds(box, newBounds),
+                    onResized: (newBounds) => _updateBoxBounds(box, newBounds),
+                    onRotated: (newAngle) => _updateBoxRotation(box, newAngle),
+                    onTextChanged: (newText) {
+                      final updated = box.copyWith(text: newText);
+                      setState(() {
+                        _session = _session.updateCurrent(
+                          _textBoxes
+                              .map((b) => b.id == box.id ? updated : b)
+                              .toList(),
+                        );
+                        _selectedBoxId = updated.id;
+                      });
+                    },
+                    onEditingComplete: () => _commitBoxEdit(box),
+                    onDeleted: () {
+                      setState(() {
+                        _selectedBoxId = box.id;
+                      });
+                      _deleteSelectedBox();
+                    },
+                  ),
+              ],
+            ),
+          ),
         ),
       ),
-
-      // Placed text box overlays
-      for (final box in pageBoxes)
-        TextBoxOverlay(
-          key: Key('text_box_overlay_${box.id}'),
-          box: box,
-          isSelected: box.id == _selectedBoxId,
-          isEditing: box.id == _editingBoxId,
-          pageSize: pageSize,
-          onTap: () {
-            setState(() {
-              _selectedBoxId = box.id;
-              _editingBoxId = box.id;
-            });
-          },
-          onMoved: (newBounds) => _updateBoxBounds(box, newBounds),
-          onResized: (newBounds) => _updateBoxBounds(box, newBounds),
-          onTextChanged: (newText) {
-            final updated = box.copyWith(text: newText);
-            setState(() {
-              _session = _session.updateCurrent(
-                _textBoxes
-                    .map((b) => b.id == box.id ? updated : b)
-                    .toList(),
-              );
-              _selectedBoxId = updated.id;
-            });
-          },
-          onEditingComplete: () => _commitBoxEdit(box),
-          onDeleted: () {
-            setState(() {
-              _selectedBoxId = box.id;
-            });
-            _deleteSelectedBox();
-          },
-        ),
     ];
   }
 }

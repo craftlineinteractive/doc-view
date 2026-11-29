@@ -16,6 +16,7 @@ import '../../../shared/widgets/reader/reader_bottom_row.dart';
 import '../widgets/editor_session.dart';
 import '../widgets/pdf_editor_shell.dart';
 import '../widgets/tool_file_picker_screen.dart';
+import '../widgets/tool_help_sheet.dart';
 import '../widgets/tool_progress_dialog.dart';
 import 'widgets/placed_signature_box.dart';
 import 'widgets/signatures_sheet.dart';
@@ -173,6 +174,30 @@ class _SignScreenState extends ConsumerState<SignScreen> {
     _recordSnapshot([..._signatures, placed]);
   }
 
+  void _duplicateSignature(PlacedSignature sig) {
+    if (_signatures.length >= PlacedSignature.maxSignaturesPerDocument) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(context.l10n.signMaxPlacedReached)),
+      );
+      return;
+    }
+
+    final pageSize = _getPageSize(sig.pageIndex);
+    final offsetBounds = Rect.fromLTWH(
+      (sig.bounds.left + 20).clamp(0.0, (pageSize.width - sig.bounds.width).clamp(0.0, double.infinity)),
+      (sig.bounds.top + 20).clamp(0.0, (pageSize.height - sig.bounds.height).clamp(0.0, double.infinity)),
+      sig.bounds.width,
+      sig.bounds.height,
+    );
+    final newSig = sig.copyWith(
+      id: '${DateTime.now().microsecondsSinceEpoch}',
+      bounds: offsetBounds,
+      timestampMs: DateTime.now().millisecondsSinceEpoch,
+    );
+    _selectedSignatureId = newSig.id;
+    _recordSnapshot([..._signatures, newSig]);
+  }
+
   Future<void> _confirmClearAll() async {
     if (_signatures.isEmpty) return;
 
@@ -313,6 +338,7 @@ class _SignScreenState extends ConsumerState<SignScreen> {
       documentInfo: _documentInfo,
       changesCount: _signatures.length,
       onBack: () => context.pop(),
+      onHelp: () => ToolHelpSheet.show(context, type: ToolHelpType.sign),
       bottomBar: SafeArea(
         top: false,
         child: Padding(
@@ -375,47 +401,72 @@ class _SignScreenState extends ConsumerState<SignScreen> {
           final pageIdx = page.pageNumber - 1;
           final pageSignatures = _signatures.where((s) => s.pageIndex == pageIdx).toList();
           final pageSize = Size(page.width, page.height);
+          final scale = page.width > 0 ? pageRect.width / page.width : 1.0;
 
           return [
-            for (final sig in pageSignatures)
-              PlacedSignatureBox(
-                key: Key('placed_sig_box_${sig.id}'),
-                signature: sig,
-                isSelected: sig.id == _selectedSignatureId,
-                pageSize: pageSize,
-                onTap: () {
-                  setState(() {
-                    _selectedSignatureId = sig.id;
-                    _currentPageIndex = pageIdx;
-                  });
-                },
-                onMoved: (newRect) {
-                  final updated = _signatures.map((s) {
-                    if (s.id == sig.id) return s.copyWith(bounds: newRect);
-                    return s;
-                  }).toList();
-                  _recordSnapshot(updated);
-                },
-                onResized: (newRect) {
-                  final updated = _signatures.map((s) {
-                    if (s.id == sig.id) return s.copyWith(bounds: newRect);
-                    return s;
-                  }).toList();
-                  _recordSnapshot(updated);
-                },
-                onDeleted: () {
-                  setState(() {
-                    _selectedSignatureId = null;
-                  });
-                  final updated = _signatures.where((s) => s.id != sig.id).toList();
-                  _recordSnapshot(updated);
-                },
-                onApplied: () {
-                  setState(() {
-                    _selectedSignatureId = null;
-                  });
-                },
+            Positioned.fill(
+              child: Transform.scale(
+                scale: scale,
+                alignment: Alignment.topLeft,
+                child: SizedBox(
+                  width: pageSize.width,
+                  height: pageSize.height,
+                  child: Stack(
+                    clipBehavior: Clip.none,
+                    children: [
+                      for (final sig in pageSignatures)
+                        PlacedSignatureBox(
+                          key: Key('placed_sig_box_${sig.id}'),
+                          signature: sig,
+                          isSelected: sig.id == _selectedSignatureId,
+                          pageSize: pageSize,
+                          scale: scale,
+                          onTap: () {
+                            setState(() {
+                              _selectedSignatureId = sig.id;
+                              _currentPageIndex = pageIdx;
+                            });
+                          },
+                          onMoved: (newRect) {
+                            final updated = _signatures.map((s) {
+                              if (s.id == sig.id) return s.copyWith(bounds: newRect);
+                              return s;
+                            }).toList();
+                            _recordSnapshot(updated);
+                          },
+                          onResized: (newRect) {
+                            final updated = _signatures.map((s) {
+                              if (s.id == sig.id) return s.copyWith(bounds: newRect);
+                              return s;
+                            }).toList();
+                            _recordSnapshot(updated);
+                          },
+                          onRotated: (newAngle) {
+                            final updated = _signatures.map((s) {
+                              if (s.id == sig.id) return s.copyWith(rotationDegrees: newAngle);
+                              return s;
+                            }).toList();
+                            _recordSnapshot(updated);
+                          },
+                          onDuplicate: () => _duplicateSignature(sig),
+                          onDeleted: () {
+                            setState(() {
+                              _selectedSignatureId = null;
+                            });
+                            final updated = _signatures.where((s) => s.id != sig.id).toList();
+                            _recordSnapshot(updated);
+                          },
+                          onApplied: () {
+                            setState(() {
+                              _selectedSignatureId = null;
+                            });
+                          },
+                        ),
+                    ],
+                  ),
+                ),
               ),
+            ),
           ];
         },
       ),

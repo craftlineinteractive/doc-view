@@ -10,6 +10,7 @@ class PlacedSignature {
     this.normalizedStrokes = const [],
     this.colorValue = 0xFF000000,
     this.strokeWidth = 2.0,
+    this.rotationDegrees = 0.0,
     required this.timestampMs,
   });
 
@@ -37,6 +38,9 @@ class PlacedSignature {
   /// Stroke width in points.
   final double strokeWidth;
 
+  /// Rotation angle in degrees (clockwise).
+  final double rotationDegrees;
+
   /// Creation timestamp in milliseconds since epoch.
   final int timestampMs;
 
@@ -48,6 +52,7 @@ class PlacedSignature {
     List<List<Offset>>? normalizedStrokes,
     int? colorValue,
     double? strokeWidth,
+    double? rotationDegrees,
     int? timestampMs,
   }) {
     return PlacedSignature(
@@ -58,6 +63,7 @@ class PlacedSignature {
       normalizedStrokes: normalizedStrokes ?? this.normalizedStrokes,
       colorValue: colorValue ?? this.colorValue,
       strokeWidth: strokeWidth ?? this.strokeWidth,
+      rotationDegrees: rotationDegrees ?? this.rotationDegrees,
       timestampMs: timestampMs ?? this.timestampMs,
     );
   }
@@ -73,6 +79,7 @@ class PlacedSignature {
           .toList(),
       'color_value': colorValue,
       'stroke_width': strokeWidth,
+      'rotation_degrees': rotationDegrees,
       'timestamp_ms': timestampMs,
     };
   }
@@ -110,6 +117,7 @@ class PlacedSignature {
       normalizedStrokes: strokes,
       colorValue: (map['color_value'] as num?)?.toInt() ?? 0xFF000000,
       strokeWidth: (map['stroke_width'] as num?)?.toDouble() ?? 2.0,
+      rotationDegrees: (map['rotation_degrees'] as num?)?.toDouble() ?? 0.0,
       timestampMs: (map['timestamp_ms'] as num).toInt(),
     );
   }

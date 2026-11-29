@@ -535,6 +535,7 @@ Future<String> _runSaveAnnotations(_SaveAnnotationsParams params) async {
             visualBounds: sig.bounds,
             strokeWidth: sig.strokeWidth,
             color: Color(sig.colorValue),
+            rotationDegrees: sig.rotationDegrees,
           );
         }
 
@@ -544,6 +545,7 @@ Future<String> _runSaveAnnotations(_SaveAnnotationsParams params) async {
             space.drawImage(
               pngBytes: box.pngBytes!,
               visualBounds: box.bounds,
+              rotationDegrees: box.rotationDegrees,
             );
           } else {
             // Latin vector text
@@ -572,20 +574,15 @@ Future<String> _runSaveAnnotations(_SaveAnnotationsParams params) async {
               ),
             );
 
-            // Draw line by line using computed layout
-            double currentY = box.bounds.top;
-            final lineHeight = box.fontSize * 1.25;
-
-            for (final line in box.lines) {
-              final lineDx = box.bounds.left + line.dx;
-              space.drawTextLine(
-                text: line.text,
-                font: standardFont,
-                brush: brush,
-                visualPosition: Offset(lineDx, currentY),
-              );
-              currentY += lineHeight;
-            }
+            space.drawTextBox(
+              bounds: box.bounds,
+              lineOffsets: box.lines.map((l) => Offset(l.dx, 0)).toList(),
+              lineTexts: box.lines.map((l) => l.text).toList(),
+              font: standardFont,
+              brush: brush,
+              fontSize: box.fontSize,
+              rotationDegrees: box.rotationDegrees,
+            );
           }
         }
       },

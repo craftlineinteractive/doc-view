@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../../../../core/extensions/l10n_extension.dart';
@@ -5,10 +7,10 @@ import '../../../../core/theme/doc_view_tokens.dart';
 import '../../../../data/models/pdf_text_box.dart';
 import '../../../../data/services/pdf/text_layout_engine.dart';
 
-/// Interactive draggable, resizable text box widget overlaid on a PDF page.
+/// Interactive draggable, resizable, and rotatable text box widget overlaid on a PDF page.
 ///
-/// Supports inline editing, horizontal side handles, vertical auto-expansion,
-/// and >= 48dp accessible touch targets.
+/// Supports inline editing, dedicated move handle, rotation handle with live degree display,
+/// horizontal side handles, vertical auto-expansion, and >= 48dp accessible touch targets.
 class TextBoxOverlay extends StatefulWidget {
   const TextBoxOverlay({
     required this.box,
@@ -20,19 +22,23 @@ class TextBoxOverlay extends StatefulWidget {
     required this.onTextChanged,
     required this.onDeleted,
     required this.onEditingComplete,
+    this.onRotated,
     this.isEditing = false,
+    this.scale = 1.0,
     super.key,
   });
 
   final PdfTextBox box;
   final bool isSelected;
   final Size pageSize;
+  final double scale;
   final VoidCallback onTap;
   final ValueChanged<Rect> onMoved;
   final ValueChanged<Rect> onResized;
   final ValueChanged<String> onTextChanged;
   final VoidCallback onDeleted;
   final VoidCallback onEditingComplete;
+  final ValueChanged<double>? onRotated;
   final bool isEditing;
 
   static const double minWidth = 60.0;
@@ -85,8 +91,9 @@ class _TextBoxOverlayState extends State<TextBoxOverlay> {
   }
 
   void _handlePanUpdate(DragUpdateDetails details) {
-    var newLeft = widget.box.bounds.left + details.delta.dx;
-    var newTop = widget.box.bounds.top + details.delta.dy;
+    final effectiveScale = widget.scale > 0 ? widget.scale : 1.0;
+    var newLeft = widget.box.bounds.left + (details.delta.dx / effectiveScale);
+    var newTop = widget.box.bounds.top + (details.delta.dy / effectiveScale);
 
     newLeft = newLeft.clamp(0.0, (widget.pageSize.width - widget.box.bounds.width).clamp(0.0, double.infinity));
     newTop = newTop.clamp(0.0, (widget.pageSize.height - widget.box.bounds.height).clamp(0.0, double.infinity));
@@ -102,7 +109,9 @@ class _TextBoxOverlayState extends State<TextBoxOverlay> {
 
   void _handleSideResize(DragUpdateDetails details, {required bool isRight}) {
     final maxWidth = widget.pageSize.width;
-    var newWidth = widget.box.bounds.width + (isRight ? details.delta.dx : -details.delta.dx);
+    final effectiveScale = widget.scale > 0 ? widget.scale : 1.0;
+    final deltaX = details.delta.dx / effectiveScale;
+    var newWidth = widget.box.bounds.width + (isRight ? deltaX : -deltaX);
     newWidth = newWidth.clamp(TextBoxOverlay.minWidth, maxWidth);
 
     var newLeft = isRight ? widget.box.bounds.left : widget.box.bounds.right - newWidth;
@@ -121,6 +130,45 @@ class _TextBoxOverlayState extends State<TextBoxOverlay> {
     final newHeight = layout.totalHeight.clamp(widget.box.fontSize * 1.5, widget.pageSize.height);
     final newRect = Rect.fromLTWH(newLeft, widget.box.bounds.top, newWidth, newHeight);
     widget.onResized(newRect);
+  }
+
+  void _handleRotateUpdate(DragUpdateDetails details) {
+    if (widget.onRotated == null) return;
+    final renderBox = context.findRenderObject() as RenderBox?;
+    if (renderBox != null) {
+      final boxCenterGlobal = renderBox.localToGlobal(
+        Offset(widget.box.bounds.width / 2, widget.box.bounds.height / 2),
+      );
+      final touchGlobal = details.globalPosition;
+      final dx = touchGlobal.dx - boxCenterGlobal.dx;
+      final dy = touchGlobal.dy - boxCenterGlobal.dy;
+
+      // Top vector (0, -1) corresponds to 0 degrees
+      var deg = (math.atan2(dy, dx) * 180.0 / math.pi) + 90.0;
+      if (deg < 0) deg += 360.0;
+      deg = deg % 360.0;
+
+      // Snap to 0, 45, 90, 135, 180, 225, 270, 315 if within threshold
+      if (deg < 4 || deg > 356) {
+        deg = 0.0;
+      } else if ((deg - 90).abs() < 4) {
+        deg = 90.0;
+      } else if ((deg - 180).abs() < 4) {
+        deg = 180.0;
+      } else if ((deg - 270).abs() < 4) {
+        deg = 270.0;
+      } else if ((deg - 45).abs() < 3) {
+        deg = 45.0;
+      } else if ((deg - 135).abs() < 3) {
+        deg = 135.0;
+      } else if ((deg - 225).abs() < 3) {
+        deg = 225.0;
+      } else if ((deg - 315).abs() < 3) {
+        deg = 315.0;
+      }
+
+      widget.onRotated!(deg);
+    }
   }
 
   @override
@@ -143,177 +191,286 @@ class _TextBoxOverlayState extends State<TextBoxOverlay> {
       width: bounds.width,
       height: bounds.height,
       child: RepaintBoundary(
-        child: Stack(
-          clipBehavior: Clip.none,
-          children: [
-          // Body & drag gesture area
-          GestureDetector(
-            onTap: widget.onTap,
-            onPanUpdate: widget.isSelected ? _handlePanUpdate : null,
-            child: Container(
-              width: bounds.width,
-              height: bounds.height,
-              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
-              decoration: BoxDecoration(
-                color: widget.isSelected
-                    ? tokens.primaryBlue.withValues(alpha: 0.08)
-                    : Colors.transparent,
-                border: Border.all(
-                  color: widget.isSelected ? tokens.primaryBlue : Colors.transparent,
-                  width: widget.isSelected ? 1.5 : 0.0,
-                  strokeAlign: BorderSide.strokeAlignOutside,
+        child: Transform.rotate(
+          angle: widget.box.rotationDegrees * math.pi / 180.0,
+          alignment: Alignment.center,
+          child: Stack(
+            clipBehavior: Clip.none,
+            children: [
+              // Body & drag gesture area
+              GestureDetector(
+                onTap: widget.onTap,
+                onPanUpdate: widget.isSelected ? _handlePanUpdate : null,
+                child: Container(
+                  width: bounds.width,
+                  height: bounds.height,
+                  padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+                  decoration: BoxDecoration(
+                    color: widget.isSelected
+                        ? tokens.primaryBlue.withValues(alpha: 0.08)
+                        : Colors.transparent,
+                    border: Border.all(
+                      color: widget.isSelected ? tokens.primaryBlue : Colors.transparent,
+                      width: widget.isSelected ? 1.5 : 0.0,
+                      strokeAlign: BorderSide.strokeAlignOutside,
+                    ),
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                  child: widget.isEditing
+                      ? TextField(
+                          controller: _textController,
+                          focusNode: _focusNode,
+                          style: textStyle,
+                          textAlign: widget.box.alignment,
+                          maxLines: null,
+                          keyboardType: TextInputType.multiline,
+                          maxLength: PdfTextBox.maxCharactersPerBox,
+                          buildCounter: (_, {required currentLength, required isFocused, maxLength}) => null,
+                          decoration: InputDecoration(
+                            border: InputBorder.none,
+                            isDense: true,
+                            contentPadding: EdgeInsets.zero,
+                            hintText: context.l10n.addTextPlaceholder,
+                            hintStyle: textStyle.copyWith(
+                              color: tokens.textSecondary.withValues(alpha: 0.5),
+                            ),
+                          ),
+                          onChanged: (val) {
+                            widget.onTextChanged(val);
+                          },
+                          textInputAction: TextInputAction.done,
+                          onSubmitted: (_) {
+                            _focusNode.unfocus();
+                            widget.onEditingComplete();
+                          },
+                          onEditingComplete: () {
+                            _focusNode.unfocus();
+                            widget.onEditingComplete();
+                          },
+                          onTapOutside: (_) {
+                            _focusNode.unfocus();
+                            widget.onEditingComplete();
+                          },
+                        )
+                      : Text(
+                          widget.box.text.isEmpty
+                              ? context.l10n.addTextPlaceholder
+                              : widget.box.text,
+                          style: widget.box.text.isEmpty
+                              ? textStyle.copyWith(
+                                  color: tokens.textSecondary.withValues(alpha: 0.5),
+                                )
+                              : textStyle,
+                          textAlign: widget.box.alignment,
+                        ),
                 ),
-                borderRadius: BorderRadius.circular(4),
               ),
-              child: widget.isEditing
-                  ? TextField(
-                      controller: _textController,
-                      focusNode: _focusNode,
-                      style: textStyle,
-                      textAlign: widget.box.alignment,
-                      maxLines: null,
-                      keyboardType: TextInputType.multiline,
-                      maxLength: PdfTextBox.maxCharactersPerBox,
-                      buildCounter: (_, {required currentLength, required isFocused, maxLength}) => null,
-                      decoration: InputDecoration(
-                        border: InputBorder.none,
-                        isDense: true,
-                        contentPadding: EdgeInsets.zero,
-                        hintText: context.l10n.addTextPlaceholder,
-                        hintStyle: textStyle.copyWith(
-                          color: tokens.textSecondary.withValues(alpha: 0.5),
+
+              if (widget.isSelected && !widget.isEditing) ...[
+                // Dedicated Move icon handle (top-left, >= 48dp hit area)
+                Positioned(
+                  left: -24,
+                  top: -24,
+                  child: GestureDetector(
+                    key: const Key('text_box_move_handle'),
+                    behavior: HitTestBehavior.opaque,
+                    onPanUpdate: _handlePanUpdate,
+                    child: Container(
+                      width: TextBoxOverlay.touchTarget,
+                      height: TextBoxOverlay.touchTarget,
+                      alignment: Alignment.center,
+                      child: Container(
+                        width: 24,
+                        height: 24,
+                        decoration: BoxDecoration(
+                          color: tokens.primaryBlue,
+                          shape: BoxShape.circle,
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withValues(alpha: 0.25),
+                              blurRadius: 4,
+                            ),
+                          ],
+                        ),
+                        child: const Icon(
+                          Icons.open_with,
+                          size: 15,
+                          color: Colors.white,
                         ),
                       ),
-                      onChanged: (val) {
-                        widget.onTextChanged(val);
-                      },
-                      textInputAction: TextInputAction.done,
-                      onSubmitted: (_) {
-                        _focusNode.unfocus();
-                        widget.onEditingComplete();
-                      },
-                      onEditingComplete: () {
-                        _focusNode.unfocus();
-                        widget.onEditingComplete();
-                      },
-                      onTapOutside: (_) {
-                        _focusNode.unfocus();
-                        widget.onEditingComplete();
-                      },
-                    )
-                  : Text(
-                      widget.box.text.isEmpty
-                          ? context.l10n.addTextPlaceholder
-                          : widget.box.text,
-                      style: widget.box.text.isEmpty
-                          ? textStyle.copyWith(
-                              color: tokens.textSecondary.withValues(alpha: 0.5),
-                            )
-                          : textStyle,
-                      textAlign: widget.box.alignment,
                     ),
-            ),
+                  ),
+                ),
+
+                // Delete button (top-right, >= 48dp hit area)
+                Positioned(
+                  right: -24,
+                  top: -24,
+                  child: GestureDetector(
+                    key: const Key('text_box_delete_handle'),
+                    behavior: HitTestBehavior.opaque,
+                    onTap: widget.onDeleted,
+                    child: Container(
+                      width: TextBoxOverlay.touchTarget,
+                      height: TextBoxOverlay.touchTarget,
+                      alignment: Alignment.center,
+                      child: Container(
+                        width: 24,
+                        height: 24,
+                        decoration: BoxDecoration(
+                          color: Theme.of(context).colorScheme.error,
+                          shape: BoxShape.circle,
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withValues(alpha: 0.25),
+                              blurRadius: 4,
+                            ),
+                          ],
+                        ),
+                        child: const Icon(
+                          Icons.close,
+                          size: 16,
+                          color: Colors.white,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+
+                // Rotate stem line
+                Positioned(
+                  top: -16,
+                  left: bounds.width / 2 - 0.75,
+                  width: 1.5,
+                  height: 16,
+                  child: Container(color: tokens.primaryBlue),
+                ),
+
+                // Rotate button handle (top-center, >= 48dp hit area)
+                Positioned(
+                  top: -40,
+                  left: bounds.width / 2 - 24,
+                  child: GestureDetector(
+                    key: const Key('text_box_rotate_handle'),
+                    behavior: HitTestBehavior.opaque,
+                    onPanUpdate: _handleRotateUpdate,
+                    child: Container(
+                      width: TextBoxOverlay.touchTarget,
+                      height: TextBoxOverlay.touchTarget,
+                      alignment: Alignment.center,
+                      child: Container(
+                        width: 26,
+                        height: 26,
+                        decoration: BoxDecoration(
+                          color: tokens.surface,
+                          shape: BoxShape.circle,
+                          border: Border.all(color: tokens.primaryBlue, width: 2),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withValues(alpha: 0.2),
+                              blurRadius: 4,
+                            ),
+                          ],
+                        ),
+                        child: Icon(
+                          Icons.rotate_right,
+                          size: 16,
+                          color: tokens.primaryBlue,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+
+                // Live degree pill badge above rotate button
+                Positioned(
+                  top: -64,
+                  left: bounds.width / 2 - 36,
+                  width: 72,
+                  child: Center(
+                    child: Container(
+                      key: const Key('text_box_degree_badge'),
+                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                      decoration: BoxDecoration(
+                        color: tokens.textPrimary.withValues(alpha: 0.85),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Text(
+                        '${widget.box.rotationDegrees.round()}°',
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 11,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+
+                // Left side resize handle (hit area >= 48dp)
+                Positioned(
+                  left: -24,
+                  top: bounds.height / 2 - 24,
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onPanUpdate: (d) => _handleSideResize(d, isRight: false),
+                    child: Container(
+                      width: TextBoxOverlay.touchTarget,
+                      height: TextBoxOverlay.touchTarget,
+                      alignment: Alignment.center,
+                      child: Container(
+                        width: 8,
+                        height: 24,
+                        decoration: BoxDecoration(
+                          color: tokens.primaryBlue,
+                          borderRadius: BorderRadius.circular(4),
+                          border: Border.all(color: Colors.white, width: 1.5),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withValues(alpha: 0.2),
+                              blurRadius: 3,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+
+                // Right side resize handle (hit area >= 48dp)
+                Positioned(
+                  right: -24,
+                  top: bounds.height / 2 - 24,
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onPanUpdate: (d) => _handleSideResize(d, isRight: true),
+                    child: Container(
+                      width: TextBoxOverlay.touchTarget,
+                      height: TextBoxOverlay.touchTarget,
+                      alignment: Alignment.center,
+                      child: Container(
+                        width: 8,
+                        height: 24,
+                        decoration: BoxDecoration(
+                          color: tokens.primaryBlue,
+                          borderRadius: BorderRadius.circular(4),
+                          border: Border.all(color: Colors.white, width: 1.5),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withValues(alpha: 0.2),
+                              blurRadius: 3,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ],
           ),
-
-          // Delete button (top-right, >= 48dp hit area)
-          if (widget.isSelected && !widget.isEditing)
-            Positioned(
-              right: -24,
-              top: -24,
-              child: GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onTap: widget.onDeleted,
-                child: Container(
-                  width: TextBoxOverlay.touchTarget,
-                  height: TextBoxOverlay.touchTarget,
-                  alignment: Alignment.center,
-                  child: Container(
-                    width: 24,
-                    height: 24,
-                    decoration: BoxDecoration(
-                      color: Theme.of(context).colorScheme.error,
-                      shape: BoxShape.circle,
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.25),
-                          blurRadius: 4,
-                        ),
-                      ],
-                    ),
-                    child: const Icon(
-                      Icons.close,
-                      size: 16,
-                      color: Colors.white,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-
-          // Left side resize handle (hit area >= 48dp)
-          if (widget.isSelected && !widget.isEditing)
-            Positioned(
-              left: -24,
-              top: bounds.height / 2 - 24,
-              child: GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onPanUpdate: (d) => _handleSideResize(d, isRight: false),
-                child: Container(
-                  width: TextBoxOverlay.touchTarget,
-                  height: TextBoxOverlay.touchTarget,
-                  alignment: Alignment.center,
-                  child: Container(
-                    width: 8,
-                    height: 24,
-                    decoration: BoxDecoration(
-                      color: tokens.primaryBlue,
-                      borderRadius: BorderRadius.circular(4),
-                      border: Border.all(color: Colors.white, width: 1.5),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.2),
-                          blurRadius: 3,
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ),
-
-          // Right side resize handle (hit area >= 48dp)
-          if (widget.isSelected && !widget.isEditing)
-            Positioned(
-              right: -24,
-              top: bounds.height / 2 - 24,
-              child: GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onPanUpdate: (d) => _handleSideResize(d, isRight: true),
-                child: Container(
-                  width: TextBoxOverlay.touchTarget,
-                  height: TextBoxOverlay.touchTarget,
-                  alignment: Alignment.center,
-                  child: Container(
-                    width: 8,
-                    height: 24,
-                    decoration: BoxDecoration(
-                      color: tokens.primaryBlue,
-                      borderRadius: BorderRadius.circular(4),
-                      border: Border.all(color: Colors.white, width: 1.5),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.2),
-                          blurRadius: 3,
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ),
-        ],
+        ),
       ),
-    ),
-  );
+    );
   }
 }

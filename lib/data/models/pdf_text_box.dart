@@ -57,6 +57,7 @@ class PdfTextBox {
     this.lines = const <PdfTextLine>[],
     this.isRaster = false,
     this.pngBytes,
+    this.rotationDegrees = 0.0,
   });
 
   factory PdfTextBox.fromMap(Map<String, dynamic> map) {
@@ -85,6 +86,7 @@ class PdfTextBox {
       pngBytes: map['pngBytes'] != null
           ? Uint8List.fromList((map['pngBytes'] as List<dynamic>).cast<int>())
           : null,
+      rotationDegrees: (map['rotationDegrees'] as num?)?.toDouble() ?? 0.0,
     );
   }
 
@@ -109,6 +111,7 @@ class PdfTextBox {
   final List<PdfTextLine> lines;
   final bool isRaster;
   final Uint8List? pngBytes;
+  final double rotationDegrees;
 
   PdfTextBox copyWith({
     String? id,
@@ -123,6 +126,7 @@ class PdfTextBox {
     List<PdfTextLine>? lines,
     bool? isRaster,
     Uint8List? pngBytes,
+    double? rotationDegrees,
   }) {
     return PdfTextBox(
       id: id ?? this.id,
@@ -137,6 +141,7 @@ class PdfTextBox {
       lines: lines ?? this.lines,
       isRaster: isRaster ?? this.isRaster,
       pngBytes: pngBytes ?? this.pngBytes,
+      rotationDegrees: rotationDegrees ?? this.rotationDegrees,
     );
   }
 
@@ -154,6 +159,7 @@ class PdfTextBox {
       'lines': lines.map((l) => l.toMap()).toList(),
       'isRaster': isRaster,
       'pngBytes': pngBytes?.toList(),
+      'rotationDegrees': rotationDegrees,
     };
   }
 }
