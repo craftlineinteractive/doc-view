@@ -15,6 +15,7 @@ import '../../../core/utils/app_log.dart';
 import '../../../core/utils/file_ingest_helper.dart';
 import '../../../data/models/pdf_markup.dart';
 import '../../../data/services/pdf/pdf_annotation_service.dart';
+import '../../../data/services/pdf/precision_quad_builder.dart';
 import '../../providers/providers.dart';
 import '../widgets/pdf_editor_shell.dart';
 import '../widgets/tool_file_picker_screen.dart';
@@ -115,45 +116,6 @@ class _AnnotateScreenState extends ConsumerState<AnnotateScreen> {
     }
   }
 
-  List<Rect> _extractVisualLineRects({
-    required PdfPageText pageText,
-    required int startIndex,
-    required int endIndex,
-    required PdfPage page,
-  }) {
-    if (startIndex > endIndex || pageText.charRects.isEmpty) return const [];
-    final clampedStart = math.max(0, startIndex);
-    final clampedEnd = math.min(pageText.charRects.length - 1, endIndex);
-
-    final lineRects = <Rect>[];
-    Rect? currentLine;
-
-    for (var i = clampedStart; i <= clampedEnd; i++) {
-      final pdfRect = pageText.charRects[i];
-      if (pdfRect.isEmpty) continue;
-      final r = pdfRect.toRect(page: page);
-
-      if (currentLine == null) {
-        currentLine = r;
-      } else {
-        final sameLine = (r.top - currentLine.top).abs() < (currentLine.height * 0.5) &&
-            (r.bottom - currentLine.bottom).abs() < (currentLine.height * 0.5);
-        if (sameLine) {
-          currentLine = currentLine.expandToInclude(r);
-        } else {
-          lineRects.add(currentLine);
-          currentLine = r;
-        }
-      }
-    }
-
-    if (currentLine != null) {
-      lineRects.add(currentLine);
-    }
-
-    return lineRects;
-  }
-
   Future<void> _applyMarkupFromSelection({
     required PdfViewerContextMenuBuilderParams params,
     required TextMarkupType type,
@@ -171,7 +133,7 @@ class _AnnotateScreenState extends ConsumerState<AnnotateScreen> {
     if (doc == null || pageIndex < 0 || pageIndex >= doc.pages.length) return;
     final page = doc.pages[pageIndex];
 
-    final lineRects = _extractVisualLineRects(
+    final lineRects = PrecisionQuadBuilder.buildLineRects(
       pageText: startPoint.text,
       startIndex: startPoint.index,
       endIndex: endPoint.index,
@@ -457,6 +419,11 @@ class _AnnotateScreenState extends ConsumerState<AnnotateScreen> {
                     ),
                   ),
                 ),
+                IconButton(
+                  icon: Icon(Icons.help_outline, size: 20, color: tokens.textSecondary),
+                  tooltip: context.l10n.editorActionHelp,
+                  onPressed: () => ToolHelpSheet.show(context, type: ToolHelpType.annotate),
+                ),
               ],
             ),
           ),
@@ -478,6 +445,11 @@ class _AnnotateScreenState extends ConsumerState<AnnotateScreen> {
                     ),
                   ),
                 ),
+                IconButton(
+                  icon: Icon(Icons.help_outline, size: 20, color: tokens.textSecondary),
+                  tooltip: context.l10n.editorActionHelp,
+                  onPressed: () => ToolHelpSheet.show(context, type: ToolHelpType.annotate),
+                ),
               ],
             ),
           ),
@@ -498,6 +470,11 @@ class _AnnotateScreenState extends ConsumerState<AnnotateScreen> {
                       color: tokens.textPrimary,
                     ),
                   ),
+                ),
+                IconButton(
+                  icon: Icon(Icons.help_outline, size: 20, color: tokens.textSecondary),
+                  tooltip: context.l10n.editorActionHelp,
+                  onPressed: () => ToolHelpSheet.show(context, type: ToolHelpType.annotate),
                 ),
               ],
             ),
@@ -539,6 +516,7 @@ class _AnnotateScreenState extends ConsumerState<AnnotateScreen> {
                   : (context, params) {
                       return Center(
                         child: SelectionMenu(
+                          activeTool: session.activeTool,
                           onCopy: () => _copySelectedText(params),
                           onHighlight: () => _applyMarkupFromSelection(
                             params: params,

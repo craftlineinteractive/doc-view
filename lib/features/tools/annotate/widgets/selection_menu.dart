@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import '../../../../core/extensions/l10n_extension.dart';
 import '../../../../core/theme/doc_view_tokens.dart';
 
+import '../annotate_session_notifier.dart';
+
 /// Floating context menu displayed over selected PDF text offering markup and copy actions.
 class SelectionMenu extends StatelessWidget {
   const SelectionMenu({
@@ -11,6 +13,7 @@ class SelectionMenu extends StatelessWidget {
     required this.onUnderline,
     required this.onStrikethrough,
     required this.onCopy,
+    this.activeTool,
     super.key,
   });
 
@@ -18,6 +21,7 @@ class SelectionMenu extends StatelessWidget {
   final VoidCallback onUnderline;
   final VoidCallback onStrikethrough;
   final VoidCallback onCopy;
+  final AnnotateActiveTool? activeTool;
 
   @override
   Widget build(BuildContext context) {
@@ -62,18 +66,21 @@ class SelectionMenu extends StatelessWidget {
                   key: const Key('selection_action_highlight'),
                   icon: Icons.border_color_outlined,
                   tooltip: l10n.annotateToolbarHighlight,
+                  isActive: activeTool == AnnotateActiveTool.highlight,
                   onPressed: onHighlight,
                 ),
                 _SelectionButton(
                   key: const Key('selection_action_underline'),
                   icon: Icons.format_underlined_outlined,
                   tooltip: l10n.annotateToolbarUnderline,
+                  isActive: activeTool == AnnotateActiveTool.underline,
                   onPressed: onUnderline,
                 ),
                 _SelectionButton(
                   key: const Key('selection_action_strikethrough'),
                   icon: Icons.format_strikethrough_outlined,
                   tooltip: l10n.annotateToolbarStrikethrough,
+                  isActive: activeTool == AnnotateActiveTool.strikethrough,
                   onPressed: onStrikethrough,
                 ),
               ],
@@ -99,12 +106,14 @@ class _SelectionButton extends StatelessWidget {
     required this.icon,
     required this.tooltip,
     required this.onPressed,
+    this.isActive = false,
     super.key,
   });
 
   final IconData icon;
   final String tooltip;
   final VoidCallback onPressed;
+  final bool isActive;
 
   @override
   Widget build(BuildContext context) {
@@ -115,17 +124,26 @@ class _SelectionButton extends StatelessWidget {
       label: tooltip,
       child: Tooltip(
         message: tooltip,
-        child: InkWell(
-          onTap: onPressed,
-          borderRadius: BorderRadius.circular(20),
-          child: SizedBox(
-            width: 44,
-            height: 44,
+        child: Container(
+          width: 44,
+          height: 44,
+          margin: const EdgeInsets.symmetric(horizontal: 1),
+          decoration: BoxDecoration(
+            color: isActive ? tokens.primaryBlue.withValues(alpha: 0.16) : Colors.transparent,
+            borderRadius: BorderRadius.circular(22),
+            border: Border.all(
+              color: isActive ? tokens.primaryBlue : Colors.transparent,
+              width: 1.5,
+            ),
+          ),
+          child: InkWell(
+            onTap: onPressed,
+            borderRadius: BorderRadius.circular(22),
             child: Center(
               child: Icon(
                 icon,
                 size: 20,
-                color: tokens.textPrimary,
+                color: isActive ? tokens.primaryBlue : tokens.textPrimary,
               ),
             ),
           ),
