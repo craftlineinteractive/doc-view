@@ -26,7 +26,10 @@ class DocumentScannerFacade {
         );
         return result?.images;
       } on CunningDocumentScannerException catch (e) {
-        if (e.code == 'permission_denied') {
+        if (e.code == 'permission_denied' ||
+            (e.code?.toLowerCase().contains('cancel') ?? false) ||
+            e.message.toLowerCase().contains('cancel') ||
+            e.message.toLowerCase().contains('user canceled')) {
           return null;
         }
         rethrow;
