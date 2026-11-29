@@ -3334,4 +3334,98 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get faqAnswer10 =>
       'تُبقي الإعلانات تطبيق Doc View مجانيًا، بينما يزيلها اشتراك Premium. تُقدّم الإعلانات عبر Google AdMob ولا تطلع أبدًا على مستنداتك.';
+
+  @override
+  String get editorActionHelp => 'Help & guide';
+
+  @override
+  String get toolHelpTitle => 'How to use this tool';
+
+  @override
+  String get toolHelpGotIt => 'Got it';
+
+  @override
+  String get toolHelpAnnotateTitle => 'Annotate PDF Guide';
+
+  @override
+  String get toolHelpAnnotateMarkupTitle =>
+      'Highlight, Underline & Strikethrough';
+
+  @override
+  String get toolHelpAnnotateMarkupDesc =>
+      'Press and hold or drag across any text in the document. A menu appears to apply Underline, Highlight, or Strikethrough. Note: Requires selectable text in the PDF.';
+
+  @override
+  String get toolHelpAnnotatePenTitle => 'Pen & Drawing Tool';
+
+  @override
+  String get toolHelpAnnotatePenDesc =>
+      'Draw freehand anywhere on the page. Ideal for signatures, handwriting notes, or annotating scanned image documents.';
+
+  @override
+  String get toolHelpAnnotateColorsTitle => 'Colors & Eraser';
+
+  @override
+  String get toolHelpAnnotateColorsDesc =>
+      'Pick colors from the bottom bar. Open pen settings to change stroke thickness or switch to eraser mode.';
+
+  @override
+  String get annotateGuidanceUnderline =>
+      'Underline mode: Long-press or drag across any text on the page to underline it. (For scanned documents, use Pen.)';
+
+  @override
+  String get annotateGuidanceHighlight =>
+      'Highlight mode: Long-press or drag across any text on the page to highlight it. (For scanned documents, use Pen.)';
+
+  @override
+  String get annotateGuidanceStrikethrough =>
+      'Strikethrough mode: Long-press or drag across any text on the page to strikethrough it. (For scanned documents, use Pen.)';
+
+  @override
+  String get toolHelpAddTextTitle => 'Add Text Guide';
+
+  @override
+  String get toolHelpAddTextPlaceTitle => 'Place & Edit Text';
+
+  @override
+  String get toolHelpAddTextPlaceDesc =>
+      'Tap \'Add\' in the bottom bar, then tap anywhere on the page to place a text box. Tap inside the box to edit text.';
+
+  @override
+  String get toolHelpAddTextMoveRotateTitle => 'Move & Rotate';
+
+  @override
+  String get toolHelpAddTextMoveRotateDesc =>
+      'Drag the box or the top-left move handle (✢) to position text. Drag the top rotate handle (↻) to rotate to any angle with live degree display.';
+
+  @override
+  String get toolHelpAddTextStyleTitle => 'Style & Resize';
+
+  @override
+  String get toolHelpAddTextStyleDesc =>
+      'Tap \'Style\' to change font size, color, bold, italic, and alignment. Drag the left and right handles to adjust width.';
+
+  @override
+  String get toolHelpSignTitle => 'Sign PDF Guide';
+
+  @override
+  String get toolHelpSignCreateTitle => 'Add Signature';
+
+  @override
+  String get toolHelpSignCreateDesc =>
+      'Tap \'Add signature\' in the bottom bar to draw or choose a saved signature, then place it on any page.';
+
+  @override
+  String get toolHelpSignMoveRotateTitle => 'Move, Rotate & Scale';
+
+  @override
+  String get toolHelpSignMoveRotateDesc =>
+      'Drag the signature or its move handle (✢) to position it. Use the top handle (↻) to rotate or the +90° button. Drag any of the 4 corners to scale.';
+
+  @override
+  String get toolHelpSignSaveTitle => 'Duplicate & Save';
+
+  @override
+  String get toolHelpSignSaveDesc =>
+      'Use the copy icon to duplicate a signature. Tap \'Save\' when finished to apply your signatures permanently.';
 }

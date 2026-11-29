@@ -3342,6 +3342,100 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get faqAnswer10 =>
       'Ads keep Doc View free. Premium removes them. Ads are served by Google AdMob and never see your documents.';
+
+  @override
+  String get editorActionHelp => 'Help & guide';
+
+  @override
+  String get toolHelpTitle => 'How to use this tool';
+
+  @override
+  String get toolHelpGotIt => 'Got it';
+
+  @override
+  String get toolHelpAnnotateTitle => 'Annotate PDF Guide';
+
+  @override
+  String get toolHelpAnnotateMarkupTitle =>
+      'Highlight, Underline & Strikethrough';
+
+  @override
+  String get toolHelpAnnotateMarkupDesc =>
+      'Press and hold or drag across any text in the document. A menu appears to apply Underline, Highlight, or Strikethrough. Note: Requires selectable text in the PDF.';
+
+  @override
+  String get toolHelpAnnotatePenTitle => 'Pen & Drawing Tool';
+
+  @override
+  String get toolHelpAnnotatePenDesc =>
+      'Draw freehand anywhere on the page. Ideal for signatures, handwriting notes, or annotating scanned image documents.';
+
+  @override
+  String get toolHelpAnnotateColorsTitle => 'Colors & Eraser';
+
+  @override
+  String get toolHelpAnnotateColorsDesc =>
+      'Pick colors from the bottom bar. Open pen settings to change stroke thickness or switch to eraser mode.';
+
+  @override
+  String get annotateGuidanceUnderline =>
+      'Underline mode: Long-press or drag across any text on the page to underline it. (For scanned documents, use Pen.)';
+
+  @override
+  String get annotateGuidanceHighlight =>
+      'Highlight mode: Long-press or drag across any text on the page to highlight it. (For scanned documents, use Pen.)';
+
+  @override
+  String get annotateGuidanceStrikethrough =>
+      'Strikethrough mode: Long-press or drag across any text on the page to strikethrough it. (For scanned documents, use Pen.)';
+
+  @override
+  String get toolHelpAddTextTitle => 'Add Text Guide';
+
+  @override
+  String get toolHelpAddTextPlaceTitle => 'Place & Edit Text';
+
+  @override
+  String get toolHelpAddTextPlaceDesc =>
+      'Tap \'Add\' in the bottom bar, then tap anywhere on the page to place a text box. Tap inside the box to edit text.';
+
+  @override
+  String get toolHelpAddTextMoveRotateTitle => 'Move & Rotate';
+
+  @override
+  String get toolHelpAddTextMoveRotateDesc =>
+      'Drag the box or the top-left move handle (✢) to position text. Drag the top rotate handle (↻) to rotate to any angle with live degree display.';
+
+  @override
+  String get toolHelpAddTextStyleTitle => 'Style & Resize';
+
+  @override
+  String get toolHelpAddTextStyleDesc =>
+      'Tap \'Style\' to change font size, color, bold, italic, and alignment. Drag the left and right handles to adjust width.';
+
+  @override
+  String get toolHelpSignTitle => 'Sign PDF Guide';
+
+  @override
+  String get toolHelpSignCreateTitle => 'Add Signature';
+
+  @override
+  String get toolHelpSignCreateDesc =>
+      'Tap \'Add signature\' in the bottom bar to draw or choose a saved signature, then place it on any page.';
+
+  @override
+  String get toolHelpSignMoveRotateTitle => 'Move, Rotate & Scale';
+
+  @override
+  String get toolHelpSignMoveRotateDesc =>
+      'Drag the signature or its move handle (✢) to position it. Use the top handle (↻) to rotate or the +90° button. Drag any of the 4 corners to scale.';
+
+  @override
+  String get toolHelpSignSaveTitle => 'Duplicate & Save';
+
+  @override
+  String get toolHelpSignSaveDesc =>
+      'Use the copy icon to duplicate a signature. Tap \'Save\' when finished to apply your signatures permanently.';
 }
 
 /// The translations for English (`en_XA`).
@@ -3535,7 +3629,7 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
 
   @override
   String get onboardingOfflineGuarantee =>
-      '[Ŷôûř ƒîłéš šţàý ôñ ýôûř đéṽîçé ẋẋẋẋẋẋẋẋ]';
+      '[Ýôûř ƒîłéš šţàý ôñ ýôûř đéṽîçé ẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String get toolImageToPdf => '[Îɱàĝé ţô ÞÐƑ ẋẋẋẋẋ]';
@@ -3574,11 +3668,11 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
 
   @override
   String get permissionReassuranceOfflineTitle =>
-      '[Ƒîłéš àřé ñéṽéř ûþłôàđéđ ẋẋẋẋẋẋ]';
+      '[Ƒîłéš àřé ñéṽéř ûþłôàđéđ ẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String get permissionReassuranceOfflineDesc =>
-      '[Ŷôûř đôçûɱéñţš àřé þřôçéššéđ łôçàłłý ôñ ýôûř đéṽîçé. ẋẋẋẋẋẋẋẋ]';
+      '[Ýôûř đôçûɱéñţš àřé þřôçéššéđ łôçàłłý ôñ ýôûř đéṽîçé. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String get permissionReassuranceNoUploadsTitle => '[Ñô ûþłôàđš ẋẋẋẋ]';
@@ -4290,95 +4384,97 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
       '[Ýôûř đôçûɱéñţš ñéṽéř łéàṽé ýôûř đéṽîçé. Ðôç Ṽîéŵ ôþéñš, çôñṽéřţš àñđ šţôřéš ƒîłéš łôçàłłý. Ťĥé àþþ šĥôŵš àđš šéřṽéđ ƀý Ĝôôĝłé ÅđṀôƀ, ŵĥîçĥ çàñ ûšé łîɱîţéđ đéṽîçé đàţà àš đéšçřîƀéđ îñ ôûř Þřîṽàçý Þôłîçý. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
-  String get faqQuestion7 => '[Ŵĥý đîđ ÞÐƑ ţô Ŵôřđ çĥàñĝé ɱý łàýôûţ? ẋẋẋẋẋẋ]';
+  String get faqQuestion7 =>
+      '[Ŵĥý đîđ ÞÐƑ ţô Ŵôřđ çĥàñĝé ɱý łàýôûţ? ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String get faqAnswer7 =>
-      '[Ðôç Ṽîéŵ çôñṽéřţš ţĥé ţéẋţ ôñłý, ôñ ýôûř đéṽîçé. Ťàƀłéš, îɱàĝéš, çôłôřš àñđ łàýôûţ àřé ñôţ ƙéþţ. Šçàññéđ ÞÐƑš çàñ\'ţ ƀé çôñṽéřţéđ ƀéçàûšé ţĥéřé îš ñô ţéẋţ ţô řéàđ. ẋẋẋẋẋẋẋẋẋẋ]';
+      '[Ðôç Ṽîéŵ çôñṽéřţš ţĥé ţéẋţ ôñłý, ôñ ýôûř đéṽîçé. Ťàƀłéš, îɱàĝéš, çôłôřš àñđ łàýôûţ àřé ñôţ ƙéþţ. Šçàññéđ ÞÐƑš çàñ\'ţ ƀé çôñṽéřţéđ ƀéçàûšé ţĥéřé îš ñô ţéẋţ ţô řéàđ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
-  String get toolPdfToWord => '[ÞÐƑ ţô Ŵôřđ ẋẋẋẋ]';
+  String get toolPdfToWord => '[ÞÐƑ ţô Ŵôřđ ẋẋẋẋẋ]';
 
   @override
   String get toolPdfToWordSub =>
-      '[Çôñṽéřţ ÞÐƑ ţô éđîţàƀłé Ŵôřđ đôçûɱéñţ ẋẋẋẋẋẋẋẋẋẋ]';
+      '[Çôñṽéřţ ÞÐƑ ţô éđîţàƀłé Ŵôřđ đôçûɱéñţ ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
-  String get pdfToWordScreenTitle => '[ÞÐƑ ţô Ŵôřđ ẋẋẋẋ]';
+  String get pdfToWordScreenTitle => '[ÞÐƑ ţô Ŵôřđ ẋẋẋẋẋ]';
 
   @override
   String get pdfToWordBannerText =>
-      '[Ôñłý ţéẋţ îš çôñṽéřţéđ. Ťàƀłéš, îɱàĝéš, çôłôřš àñđ łàýôûţ àřé ñôţ ƙéþţ. ẋẋẋẋẋẋ]';
+      '[Öñłý ţéẋţ îš çôñṽéřţéđ. Ťàƀłéš, îɱàĝéš, çôłôřš àñđ łàýôûţ àřé ñôţ ƙéþţ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String get pdfToWordPageBreaks =>
-      '[Îñšéřţ þàĝé ƀřéàķš ƀéţŵééñ ÞÐƑ þàĝéš ẋẋẋẋẋẋẋẋẋẋ]';
+      '[Îñšéřţ þàĝé ƀřéàƙš ƀéţŵééñ ÞÐƑ þàĝéš ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String get pdfToWordPageBreaksSubtitle =>
-      '[Þřéšéřṽéš đôçûɱéñţ šţřûçţûřé àçřôšš þàĝéš ẋẋẋẋẋẋẋẋẋẋ]';
+      '[Þřéšéřṽéš đôçûɱéñţ šţřûçţûřé àçřôšš þàĝéš ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String get pdfToWordSelectPdf => '[Šéłéçţ ÞÐƑ ẋẋẋẋ]';
 
   @override
-  String get pdfToWordChangeFile => '[Çĥàñĝé ƒîłé ẋẋẋẋ]';
+  String get pdfToWordChangeFile => '[Çĥàñĝé ƒîłé ẋẋẋẋẋ]';
 
   @override
-  String get pdfToWordConvertAction => '[Çôñṽéřţ ţô Ŵôřđ ẋẋẋẋẋ]';
+  String get pdfToWordConvertAction => '[Çôñṽéřţ ţô Ŵôřđ ẋẋẋẋẋẋ]';
 
   @override
-  String get pdfToWordConverting => '[Çôñṽéřţîñĝ ţô Ŵôřđ... ẋẋẋẋẋẋ]';
+  String get pdfToWordConverting => '[Çôñṽéřţîñĝ ţô Ŵôřđ... ẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String pdfToWordConvertingProgress(int current, int total) {
-    return '[Çôñṽéřţîñĝ þàĝé $current ôƒ $total... ẋẋẋẋẋẋ]';
+    return '[Çôñṽéřţîñĝ þàĝé $current ôƒ $total... ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
   }
 
   @override
-  String get pdfToWordSuccess => '[Çôñṽéřţéđ ţô Ŵôřđ šûççéššƒûłłý ẋẋẋẋẋẋẋẋ]';
+  String get pdfToWordSuccess =>
+      '[Çôñṽéřţéđ ţô Ŵôřđ šûççéššƒûłłý ẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
-  String get pdfToWordOpenInViewer => '[Ôþéñ îñ Ðôç Ṽîéŵ ẋẋẋẋẋ]';
+  String get pdfToWordOpenInViewer => '[Öþéñ îñ Ðôç Ṽîéŵ ẋẋẋẋẋẋẋ]';
 
   @override
-  String get pdfToWordOpenWith => '[Ôþéñ ŵîţĥ... ẋẋẋẋ]';
+  String get pdfToWordOpenWith => '[Öþéñ ŵîţĥ... ẋẋẋẋẋ]';
 
   @override
-  String get pdfToWordShare => '[Šĥàřé ẋẋẋ]';
+  String get pdfToWordShare => '[Šĥàřé ẋẋ]';
 
   @override
-  String get pdfToWordNoTextTitle => '[Ñô ţéẋţ ƒôûñđ ẋẋẋẋ]';
+  String get pdfToWordNoTextTitle => '[Ñô ţéẋţ ƒôûñđ ẋẋẋẋẋẋ]';
 
   @override
   String get pdfToWordNoTextMessage =>
-      '[Ñô ţéẋţ ƒôûñđ îñ ţĥîš ÞÐƑ. Šçàññéđ đôçûɱéñţš çàñ\'ţ ƀé çôñṽéřţéđ. ẋẋẋẋẋẋ]';
+      '[Ñô ţéẋţ ƒôûñđ îñ ţĥîš ÞÐƑ. Šçàññéđ đôçûɱéñţš çàñ\'ţ ƀé çôñṽéřţéđ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String get pdfToWordLargeFileWarning =>
-      '[Łàřĝé đôçûɱéñţ: çôñṽéřšîôñ ɱàý ţàķé šéṽéřàł ɱîñûţéš. ẋẋẋẋẋẋ]';
+      '[Łàřĝé đôçûɱéñţ: çôñṽéřšîôñ ɱàý ţàƙé šéṽéřàł ɱîñûţéš. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
-  String get pdfToWordInvalidFileName => '[Îñṽàłîđ ƒîłé ñàɱé ẋẋẋ]';
+  String get pdfToWordInvalidFileName => '[Îñṽàłîđ ƒîłé ñàɱé ẋẋẋẋẋẋẋ]';
 
   @override
-  String get pdfToWordActionCancel => '[Çàñçéł ẋẋ]';
+  String get pdfToWordActionCancel => '[Çàñçéł ẋẋẋ]';
 
   @override
   String get pdfToWordEncryptedError =>
-      '[Ťĥé šéłéçţéđ ÞÐƑ îš þàššŵôřđ-þřôţéçţéđ. Þłéàšé ûñłôçķ îţ ţô çôñṽéřţ. ẋẋẋẋẋẋẋẋẋẋ]';
+      '[Ťĥé šéłéçţéđ ÞÐƑ îš þàššŵôřđ-þřôţéçţéđ. Þłéàšé ûñłôçƙ îţ ţô çôñṽéřţ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String get pdfToWordPageLimitError =>
-      '[Ðôçûɱéñţ éẋçééđš ţĥé 1,000 þàĝéš łîɱîţ. ẋẋẋẋẋẋẋẋ]';
+      '[Ðôçûɱéñţ éẋçééđš ţĥé 1,000 þàĝéš łîɱîţ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String get pdfToWordTextLimitError =>
-      '[Ðôçûɱéñţ éẋçééđš ţĥé 20 ṀƁ ţéẋţ łîɱîţ. ẋẋẋẋẋẋẋ]';
+      '[Ðôçûɱéñţ éẋçééđš ţĥé 20 ṀƁ ţéẋţ łîɱîţ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String get pdfToWordGeneralError =>
-      '[Ƒàîłéđ ţô çôñṽéřţ ÞÐƑ ţô Ŵôřđ. Þłéàšé ţřý àñôţĥéř ƒîłé. ẋẋẋẋẋẋẋẋ]';
+      '[Ƒàîłéđ ţô çôñṽéřţ ÞÐƑ ţô Ŵôřđ. Þłéàšé ţřý àñôţĥéř ƒîłé. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String get pdfGotoPageTitle => '[Ĝô ţô þàĝé ẋẋẋẋ]';
@@ -6109,676 +6205,786 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
 
   @override
   String trashRestoredToFallbackSuccess(String location) {
-    return '[Řéšţôřéđ ţô $location (ôřîĝîñàł ƒôłđéř ñôţ ƒôûñđ) ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+    return '[Řéšţôřéđ ţô $location (ôřîĝîñàł ƒôłđéř ñôţ ƒôûñđ) ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
   }
 
   @override
   String get trashDialogCopyFailedTitle =>
-      '[Çôûłđ ñôţ ɱôṽé ţô Řéçýçłé ƀîñ ẋẋẋẋẋẋẋẋẋẋẋ]';
+      '[Çôûłđ ñôţ ɱôṽé ţô Řéçýçłé ƀîñ ẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String trashDialogCopyFailedBody(String fileName) {
-    return '[Çôûłđ ñôţ ɱôṽé \"$fileName\" ţô ţĥé Řéçýçłé ƀîñ. Ðô ýôû ŵàñţ ţô đéłéţé îţ þéřɱàñéñţłý? Ťĥîš çàññôţ ƀé ûñđôñé. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+    return '[Çôûłđ ñôţ ɱôṽé \"$fileName\" ţô ţĥé Řéçýçłé ƀîñ. Ðô ýôû ŵàñţ ţô đéłéţé îţ þéřɱàñéñţłý? Ťĥîš çàññôţ ƀé ûñđôñé. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
   }
 
   @override
-  String get trashDialogEmptyProgress => '[Éɱþţýîñĝ Řéçýçłé ƀîñ... ẋẋẋẋẋẋẋ]';
+  String get trashDialogEmptyProgress => '[Éɱþţýîñĝ Řéçýçłé ƀîñ... ẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String get trashDialogMoveProgress =>
-      '[Môṽîñĝ ƒîłéš ţô Řéçýçłé ƀîñ... ẋẋẋẋẋ]';
+      '[Ṁôṽîñĝ ƒîłéš ţô Řéçýçłé ƀîñ... ẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String get trashDialogNotEnoughSpaceTitle =>
-      '[Ñôţ éñôûĝĥ šţôřàĝé šþàçé ẋẋẋẋẋẋ]';
+      '[Ñôţ éñôûĝĥ šţôřàĝé šþàçé ẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String get trashDialogNotEnoughSpaceBody =>
-      '[Ťĥéřé îš ñôţ éñôûĝĥ šţôřàĝé šþàçé ţô ɱôṽé ţô ţĥé Řéçýçłé ƀîñ. Ƒřéé ûþ šþàçé ƀý éɱþţýîñĝ ţĥé ƀîñ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+      '[Ťĥéřé îš ñôţ éñôûĝĥ šţôřàĝé šþàçé ţô ɱôṽé ţô ţĥé Řéçýçłé ƀîñ. Ƒřéé ûþ šþàçé ƀý éɱþţýîñĝ ţĥé ƀîñ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
-  String get trashActionFreeUpSpace => '[Ƒřéé ûþ šþàçé ẋẋẋẋẋ]';
+  String get trashActionFreeUpSpace => '[Ƒřéé ûþ šþàçé ẋẋẋẋẋẋ]';
 
   @override
   String get trashDialogDeleteForeverProgress =>
-      '[Ðéłéţîñĝ ƒîłéš ƒôřéṽéř... ẋẋẋẋẋẋẋ]';
+      '[Ðéłéţîñĝ ƒîłéš ƒôřéṽéř... ẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String get galleryDebugAgeTrash =>
-      '[Âĝé àłł ţřàšĥ îţéɱš ƀý 29 đàýš ẋẋẋẋẋẋẋẋẋ]';
+      '[Åĝé àłł ţřàšĥ îţéɱš ƀý 29 đàýš ẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
-  String get galleryDebugSlowCopy => '[Şłôŵ ţřàšĥ çôþý (ţéšţîñĝ) ẋẋẋẋẋ]';
+  String get galleryDebugSlowCopy => '[Šłôŵ ţřàšĥ çôþý (ţéšţîñĝ) ẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String get galleryDebugSlowCopySubtitle =>
-      '[Ţĥřôţţłéš çôþý łôôþ ţô ~20 MƁ/š ƒôř ƙîłł ţéšţîñĝ ẋẋẋẋẋẋẋẋẋẋ]';
+      '[Ťĥřôţţłéš çôþý łôôþ ţô ~20 ṀƁ/š ƒôř ƙîłł ţéšţîñĝ ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
-  String get galleryDebugSlowSave => '[Şłôŵ édîţôř šàṽé (ţéšţîñĝ) ẋẋẋẋẋ]';
+  String get galleryDebugSlowSave => '[Šłôŵ éđîţôř šàṽé (ţéšţîñĝ) ẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String get galleryDebugSlowSaveSubtitle =>
-      '[Ţĥřôţţłéš šàṽé łôôþ ţô ~8š ƒôř ƙîłł ţéšţîñĝ ẋẋẋẋẋẋẋẋẋẋ]';
+      '[Ťĥřôţţłéš šàṽé łôôþ ţô ~8š ƒôř ƙîłł ţéšţîñĝ ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String get galleryDebugSaveAnnotate =>
-      '[Šávé šámplé 100p (Áññótáté téšt) !!! !]';
+      '[Šàṽé šàɱþłé 100þ (Åññôţàţé ţéšţ) ẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
-  String get galleryDebugSaveSign => '[Šávé šámplé 100p (Šígñ téšt) !!! ]';
+  String get galleryDebugSaveSign =>
+      '[Šàṽé šàɱþłé 100þ (Šîĝñ ţéšţ) ẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
-  String get galleryDebugSaveText => '[Šávé šámplé 100p (Ádd téxt téšt) !!! !]';
+  String get galleryDebugSaveText =>
+      '[Šàṽé šàɱþłé 100þ (Åđđ ţéẋţ ţéšţ) ẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
-  String get galleryDebugMove190Mb => '[Môṽé 190MƁ ţéšţ ƒîłé ţô ţřàšĥ ẋẋẋẋẋẋẋ]';
+  String get galleryDebugMove190Mb =>
+      '[Ṁôṽé 190ṀƁ ţéšţ ƒîłé ţô ţřàšĥ ẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
-  String get galleryDebugRestoreLastTrash => '[Řéšţôřé łàšţ ţřàšĥ îţéɱ ẋẋẋẋẋẋ]';
+  String get galleryDebugRestoreLastTrash =>
+      '[Řéšţôřé łàšţ ţřàšĥ îţéɱ ẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
-  String get galleryDebugEmptyTrash => '[Éɱþţý Řéçýçłé ƀîñ ẋẋẋẋẋ]';
+  String get galleryDebugEmptyTrash => '[Éɱþţý Řéçýçłé ƀîñ ẋẋẋẋẋẋẋ]';
 
   @override
   String galleryDebugAgeTrashSuccess(num count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count îţéɱš',
-      one: '1 îţéɱ',
+      other: '[$count îţéɱš ẋẋẋẋẋẋ]',
+      one: '[1 îţéɱ ẋẋẋ]',
     );
-    return '[Âĝéđ $_temp0 ƀý 29 đàýš ẋẋẋẋẋẋẋẋẋ]';
+    return '[Åĝéđ  ẋẋ]$_temp0[ ƀý 29 đàýš ẋẋẋẋẋ]';
   }
 
   @override
   String get annotateErrorPasswordProtected =>
-      '[Ťĥîš PÐF îš þàššŵôřđ-þřôţéçţéđ. ẋẋẋẋẋẋ]';
+      '[Ťĥîš ÞÐƑ îš þàššŵôřđ-þřôţéçţéđ. ẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String get annotateErrorCorrupt =>
-      '[Ťĥîš PÐF îš çôřřûþţéđ ôř çàññôţ ƀé řéàđ. ẋẋẋẋẋẋẋ]';
+      '[Ťĥîš ÞÐƑ îš çôřřûþţéđ ôř çàññôţ ƀé řéàđ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String get annotateSignedReplaceBlocked =>
-      '[Řéþłàçîñĝ ţĥé ôřîĝîñàł šîĝñéđ PÐF îš ñôţ þéřɱîţţéđ. Płéàšé šàṽé àš à ñéŵ ƒîłé. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+      '[Řéþłàçîñĝ ţĥé ôřîĝîñàł šîĝñéđ ÞÐƑ îš ñôţ þéřɱîţţéđ. Þłéàšé šàṽé àš à ñéŵ ƒîłé. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String annotateErrorSaveFailed(String details) {
-    return '[Fàîłéđ ţô šàṽé àññôţàţîôñš: $details ẋẋẋẋẋẋẋẋẋ]';
+    return '[Ƒàîłéđ ţô šàṽé àññôţàţîôñš: $details ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
   }
 
   @override
   String get annotateErrorScannedPdf =>
-      '[Ťĥîš đôçûɱéñţ àþþéàřš ţô ƀé šçàññéđ ôř çôñţàîñš ñô šéłéçţàƀłé ţéẋţ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+      '[Ťĥîš đôçûɱéñţ àþþéàřš ţô ƀé šçàññéđ ôř çôñţàîñš ñô šéłéçţàƀłé ţéẋţ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String get annotateSignedBanner =>
-      '[Ðîĝîţàłłý šîĝñéđ PÐF: Šàṽîñĝ ŵîłł çřéàţé à ñéŵ çôþý ţô þřéšéřṽé ţĥé šîĝñàţûřé. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+      '[Ðîĝîţàłłý šîĝñéđ ÞÐƑ: Šàṽîñĝ ŵîłł çřéàţé à ñéŵ çôþý ţô þřéšéřṽé ţĥé šîĝñàţûřé. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
-  String get annotateActionSaveNew => '[Šàṽé àš ñéŵ ƒîłé ẋẋẋẋẋ]';
+  String get annotateActionSaveNew => '[Šàṽé àš ñéŵ ƒîłé ẋẋẋẋẋẋẋ]';
 
   @override
-  String get annotateActionReplace => '[Řéþłàçé ôřîĝîñàł ẋẋẋẋẋ]';
+  String get annotateActionReplace => '[Řéþłàçé ôřîĝîñàł ẋẋẋẋẋẋẋ]';
 
   @override
   String get annotateDiscardDialogTitle =>
-      '[Ðîšçàřđ ûñšàṽéđ àññôţàţîôñš? ẋẋẋẋẋẋẋ]';
+      '[Ðîšçàřđ ûñšàṽéđ àññôţàţîôñš? ẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String get annotateDiscardDialogBody =>
-      '[Ýôû ĥàṽé ûñšàṽéđ ɱàřķûþš. Iƒ ýôû éẋîţ ñôŵ, ýôûř çĥàñĝéš ŵîłł ƀé łôšţ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+      '[Ýôû ĥàṽé ûñšàṽéđ ɱàřƙûþš. Îƒ ýôû éẋîţ ñôŵ, ýôûř çĥàñĝéš ŵîłł ƀé łôšţ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String get annotateDiscardDialogActionDiscard => '[Ðîšçàřđ ẋẋẋ]';
 
   @override
-  String get annotateDiscardDialogActionKeep => '[Ķééþ éđîţîñĝ ẋẋẋẋ]';
+  String get annotateDiscardDialogActionKeep => '[Ķééþ éđîţîñĝ ẋẋẋẋẋ]';
 
   @override
-  String get annotateSaveSuccess => '[Âññôţàţîôñš šàṽéđ šûççéššƒûłłý ẋẋẋẋẋẋẋẋ]';
+  String get annotateSaveSuccess =>
+      '[Åññôţàţîôñš šàṽéđ šûççéššƒûłłý ẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
-  String get annotateToolbarHighlight => '[Ĥîĝĥłîĝĥţ ẋẋẋ]';
+  String get annotateToolbarHighlight => '[Ħîĝĥłîĝĥţ ẋẋẋẋ]';
 
   @override
-  String get annotateToolbarUnderline => '[Ûñđéřłîñé ẋẋẋ]';
+  String get annotateToolbarUnderline => '[Ûñđéřłîñé ẋẋẋẋ]';
 
   @override
-  String get annotateToolbarStrikethrough => '[Šţřîķéţĥřôûĝĥ ẋẋẋẋ]';
+  String get annotateToolbarStrikethrough => '[Šţřîƙéţĥřôûĝĥ ẋẋẋẋẋẋ]';
 
   @override
   String get annotateToolbarCopy => '[Çôþý ẋẋ]';
 
   @override
-  String get annotateColorYellow => '[Ýéłłôŵ ẋẋ]';
+  String get annotateColorYellow => '[Ýéłłôŵ ẋẋẋ]';
 
   @override
   String get annotateColorGreen => '[Ĝřééñ ẋẋ]';
 
   @override
-  String get annotateColorCyan => '[Çýàñ ẋ]';
+  String get annotateColorCyan => '[Çýàñ ẋẋ]';
 
   @override
-  String get annotateColorPink => '[Pîñķ ẋ]';
+  String get annotateColorPink => '[Þîñƙ ẋẋ]';
 
   @override
-  String get annotateColorOrange => '[Ôřàñĝé ẋẋ]';
+  String get annotateColorOrange => '[Öřàñĝé ẋẋẋ]';
 
   @override
-  String get annotateSaveTitle => '[Šàṽé àññôţàţîôñš ẋẋẋẋẋ]';
+  String get annotateSaveTitle => '[Šàṽé àññôţàţîôñš ẋẋẋẋẋẋẋ]';
 
   @override
-  String get annotateSaveProgress => '[Šàṽîñĝ àññôţàţîôñš... ẋẋẋẋẋẋ]';
+  String get annotateSaveProgress => '[Šàṽîñĝ àññôţàţîôñš... ẋẋẋẋẋẋẋẋẋ]';
 
   @override
-  String get annotateNoChanges => '[Ñô àññôţàţîôñš ţô šàṽé ẋẋẋẋẋ]';
+  String get annotateNoChanges => '[Ñô àññôţàţîôñš ţô šàṽé ẋẋẋẋẋẋẋẋẋ]';
 
   @override
-  String get annotateTooltipUndo => '[Ûñđô ẋ]';
+  String get annotateTooltipUndo => '[Ûñđô ẋẋ]';
 
   @override
-  String get annotateTooltipRedo => '[Řéđô ẋ]';
+  String get annotateTooltipRedo => '[Řéđô ẋẋ]';
 
   @override
-  String get annotateTooltipSave => '[Šàṽé ẋ]';
+  String get annotateTooltipSave => '[Šàṽé ẋẋ]';
 
   @override
-  String get annotateCopiedToClipboard => '[Çôþîéđ ţô çłîþƀôàřđ ẋẋẋẋẋ]';
+  String get annotateCopiedToClipboard => '[Çôþîéđ ţô çłîþƀôàřđ ẋẋẋẋẋẋẋẋ]';
 
   @override
-  String get annotateToolbarPen => '[Péñ ẋ]';
+  String get annotateToolbarPen => '[Þéñ ẋẋ]';
 
   @override
   String get annotatePenTipBanner =>
-      '[Dřàŵ ŵîţĥ ôñé fîñĝéř. Pàñ àñđ źôôm ŵîţĥ ţŵô fîñĝéřš. ẋẋẋẋẋẋẋẋẋẋ]';
+      '[Ðřàŵ ŵîţĥ ôñé ƒîñĝéř. Þàñ àñđ žôôɱ ŵîţĥ ţŵô ƒîñĝéřš. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
-  String get annotatePenSheetTitle => '[Péñ šéţţîñĝš ẋẋẋ]';
+  String get annotatePenSheetTitle => '[Þéñ šéţţîñĝš ẋẋẋẋẋ]';
 
   @override
-  String get annotatePenStrokeWidth => '[Šţřôķé ŵîđţĥ ẋẋẋ]';
+  String get annotatePenStrokeWidth => '[Šţřôƙé ŵîđţĥ ẋẋẋẋẋ]';
 
   @override
-  String get annotatePenEraserMode => '[Éřàšéř ẋẋ]';
+  String get annotatePenEraserMode => '[Éřàšéř ẋẋẋ]';
 
   @override
-  String get annotateColorBlack => '[Błàçķ ẋ]';
+  String get annotateColorBlack => '[Ɓłàçƙ ẋẋ]';
 
   @override
-  String get annotateColorRed => '[Řéđ ẋ]';
+  String get annotateColorRed => '[Řéđ ẋẋ]';
 
   @override
-  String get annotateColorPurple => '[Pûřþłé ẋẋ]';
+  String get annotateColorPurple => '[Þûřþłé ẋẋẋ]';
 
   @override
-  String get annotateColorBlue => '[Błûé ẋ]';
+  String get annotateColorBlue => '[Ɓłûé ẋẋ]';
 
   @override
-  String get toolSignPdf => '[Šîĝñ PDF ẋẋ]';
+  String get toolSignPdf => '[Šîĝñ ÞÐƑ ẋẋẋẋ]';
 
   @override
   String get toolSignPdfSubtitle =>
-      '[Àđđ šîĝñàţûřé àñđ đàţé ţô đôçûméñţš ẋẋẋẋẋẋẋ]';
+      '[Åđđ šîĝñàţûřé àñđ đàţé ţô đôçûɱéñţš ẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
-  String get signToolbarSign => '[Šîĝñ ẋ]';
+  String get signToolbarSign => '[Šîĝñ ẋẋ]';
 
   @override
-  String get signToolbarDate => '[Dàţé ẋ]';
+  String get signToolbarDate => '[Ðàţé ẋẋ]';
 
   @override
-  String get signToolbarClearAll => '[Çłéàř àłł ẋẋẋ]';
+  String get signToolbarClearAll => '[Çłéàř àłł ẋẋẋẋ]';
 
   @override
-  String get signPadTitle => '[Dřàŵ ýôûř šîĝñàţûřé ẋẋẋẋẋ]';
+  String get signPadTitle => '[Ðřàŵ ýôûř šîĝñàţûřé ẋẋẋẋẋẋẋẋ]';
 
   @override
-  String get signPadClear => '[Çłéàř ẋ]';
+  String get signPadClear => '[Çłéàř ẋẋ]';
 
   @override
-  String get signPadSave => '[Šàṽé šîĝñàţûřé ẋẋẋẋ]';
+  String get signPadSave => '[Šàṽé šîĝñàţûřé ẋẋẋẋẋẋ]';
 
   @override
-  String get signSheetTitle => '[Šàṽéđ šîĝñàţûřéš ẋẋẋẋ]';
+  String get signSheetTitle => '[Šàṽéđ šîĝñàţûřéš ẋẋẋẋẋẋẋ]';
 
   @override
-  String get signSheetCreateNew => '[Çřéàţé ñéŵ šîĝñàţûřé ẋẋẋẋẋ]';
+  String get signSheetCreateNew => '[Çřéàţé ñéŵ šîĝñàţûřé ẋẋẋẋẋẋẋẋ]';
 
   @override
   String get signMaxSignaturesReached =>
-      '[Màxîmûm ôf 5 šàṽéđ šîĝñàţûřéš řéàçĥéđ ẋẋẋẋẋẋẋ]';
+      '[Ṁàẋîɱûɱ ôƒ 5 šàṽéđ šîĝñàţûřéš řéàçĥéđ ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String get signMaxPlacedReached =>
-      '[Màxîmûm ôf 20 šîĝñàţûřéš þéř đôçûméñţ řéàçĥéđ ẋẋẋẋẋẋẋẋ]';
+      '[Ṁàẋîɱûɱ ôƒ 20 šîĝñàţûřéš þéř đôçûɱéñţ řéàçĥéđ ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
-  String get signDeleteSignatureTitle => '[Déłéţé šîĝñàţûřé? ẋẋẋẋ]';
+  String get signDeleteSignatureTitle => '[Ðéłéţé šîĝñàţûřé? ẋẋẋẋẋẋẋ]';
 
   @override
   String get signDeleteSignatureBody =>
-      '[Ţĥîš šîĝñàţûřé ŵîłł ƀé řémôṽéđ fřôm ýôûř šàṽéđ šîĝñàţûřéš. ẋẋẋẋẋẋẋẋẋẋ]';
+      '[Ťĥîš šîĝñàţûřé ŵîłł ƀé řéɱôṽéđ ƒřôɱ ýôûř šàṽéđ šîĝñàţûřéš. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
-  String get signConfirmClearAllTitle => '[Çłéàř àłł šîĝñàţûřéš? ẋẋẋẋẋ]';
+  String get signConfirmClearAllTitle => '[Çłéàř àłł šîĝñàţûřéš? ẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String get signConfirmClearAllBody =>
-      '[Àłł þłàçéđ šîĝñàţûřéš àñđ đàţéš ôñ ţĥîš đôçûméñţ ŵîłł ƀé řémôṽéđ. ẋẋẋẋẋẋẋẋẋẋẋẋ]';
+      '[Åłł þłàçéđ šîĝñàţûřéš àñđ đàţéš ôñ ţĥîš đôçûɱéñţ ŵîłł ƀé řéɱôṽéđ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
-  String get signSaveSuccess => '[Dôçûméñţ šîĝñéđ šûççéššfûłłý ẋẋẋẋẋ]';
+  String get signSaveSuccess => '[Ðôçûɱéñţ šîĝñéđ šûççéššƒûłłý ẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String get signNoSignaturesToSave =>
-      '[Ñô šîĝñàţûřéš þłàçéđ ôñ đôçûméñţ ẋẋẋẋẋẋ]';
+      '[Ñô šîĝñàţûřéš þłàçéđ ôñ đôçûɱéñţ ẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
-  String get signPlacedSignatureDelete => '[Déłéţé ẋ]';
+  String get signPlacedSignatureDelete => '[Ðéłéţé ẋẋẋ]';
 
   @override
-  String get signPlacedSignatureApply => '[Àþþłý ẋ]';
+  String get signPlacedSignatureApply => '[Åþþłý ẋẋ]';
 
   @override
-  String get signTooltipUndo => '[Ûñđô ẋ]';
+  String get signTooltipUndo => '[Ûñđô ẋẋ]';
 
   @override
-  String get signTooltipRedo => '[Řéđô ẋ]';
+  String get signTooltipRedo => '[Řéđô ẋẋ]';
 
   @override
-  String get signTooltipSave => '[Šàṽé ẋ]';
+  String get signTooltipSave => '[Šàṽé ẋẋ]';
 
   @override
   String annotatePenStrokeWidthValue(String width) {
-    return '[$width pt ẋẋ]';
+    return '[$width þţ ẋẋẋẋ]';
   }
 
   @override
   String get annotateErrorTooManyStrokes =>
-      '[!!! Ðöçûmêñţ håş réåçhêð ţhé mâxîmûm öf 5,000 şţrökêş ör 300,000 pöîñţş. !!!]';
+      '[Ðôçûɱéñţ ĥàš řéàçĥéđ ţĥé ɱàẋîɱûɱ ôƒ 5,000 šţřôƙéš ôř 300,000 þôîñţš. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String annotateChangesCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '[$count çhåñĝéş ẋ]',
-      one: '[1 çhåñĝé ẋ]',
+      other: '[$count çĥàñĝéš ẋẋẋẋẋẋ]',
+      one: '[1 çĥàñĝé ẋẋẋẋ]',
     );
     return '$_temp0';
   }
 
   @override
   String get annotatePenNotice =>
-      '[!!! Pêñ şţrökêş bêçömê pårţ öf ţhé påĝê whêñ şåvêð åñð çåññöţ bê êðîţêð låţêr. !!!]';
+      '[Þéñ šţřôƙéš ƀéçôɱé þàřţ ôƒ ţĥé þàĝé ŵĥéñ šàṽéđ àñđ çàññôţ ƀé éđîţéđ łàţéř. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
-  String get annotatePenNoticeDismiss => '[Ĝöţ îţ ẋ]';
+  String get annotatePenNoticeDismiss => '[Ĝôţ îţ ẋẋẋ]';
 
   @override
-  String get signPadBaselineHint => '[Šîĝñ hèré ẋ]';
+  String get signPadBaselineHint => '[Šîĝñ ĥéřé ẋẋẋẋ]';
 
   @override
-  String get signPadUndo => '[Ûñđô ẋ]';
+  String get signPadUndo => '[Ûñđô ẋẋ]';
 
   @override
-  String get signPadUseOnce => '[Ûsé ôñçé ẋ]';
+  String get signPadUseOnce => '[Ûšé ôñçé ẋẋẋẋ]';
 
   @override
-  String get signPadSaveAndUse => '[Šàṽé àñđ ûsé ẋ]';
+  String get signPadSaveAndUse => '[Šàṽé àñđ ûšé ẋẋẋẋẋ]';
 
   @override
-  String get tool_add_text => '[Àđđ Ţéxţ ẋ]';
+  String get tool_add_text => '[Åđđ Ťéẋţ ẋẋẋẋ]';
 
   @override
-  String get tool_add_text_desc => '[Îñsérţ ţéxţ böxés àñđ ñöţés öñţö pàĝés ẋ]';
+  String get tool_add_text_desc =>
+      '[Îñšéřţ ţéẋţ ƀôẋéš àñđ ñôţéš ôñţô þàĝéš ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String get addTextNoticePermanent =>
-      '[!!! Àđđéđ ţéxţ béçömés pàrţ öf ţhé pàĝé àñđ çàñ\'ţ bé éđîţéđ àfţér sàṽîñĝ. !!!]';
+      '[Åđđéđ ţéẋţ ƀéçôɱéš þàřţ ôƒ ţĥé þàĝé àñđ çàñ\'ţ ƀé éđîţéđ àƒţéř šàṽîñĝ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String get addTextNoticeRaster =>
-      '[!!! Ţéxţ îñ ţhîs làñĝûàĝé îs àđđéđ às àñ îmàĝé àñđ çàñ\'ţ bé séléçţéđ. !!!]';
+      '[Ťéẋţ îñ ţĥîš łàñĝûàĝé îš àđđéđ àš àñ îɱàĝé àñđ çàñ\'ţ ƀé šéłéçţéđ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
-  String get addTextNoticeGotIt => '[Ĝöţ îţ ẋ]';
+  String get addTextNoticeGotIt => '[Ĝôţ îţ ẋẋẋ]';
 
   @override
-  String get addTextActionAdd => '[Àđđ ţéxţ ẋ]';
+  String get addTextActionAdd => '[Åđđ ţéẋţ ẋẋẋẋ]';
 
   @override
-  String get addTextActionStyle => '[Šţýłé ẋ]';
+  String get addTextActionStyle => '[Šţýłé ẋẋ]';
 
   @override
-  String get addTextActionDelete => '[Déłéţé ẋ]';
+  String get addTextActionDelete => '[Ðéłéţé ẋẋẋ]';
 
   @override
-  String get addTextStyleSheetTitle => '[Ţéxţ sţýłé ẋ]';
+  String get addTextStyleSheetTitle => '[Ťéẋţ šţýłé ẋẋẋẋ]';
 
   @override
-  String get addTextFontSize => '[Föñţ sîzé ẋ]';
+  String get addTextFontSize => '[Ƒôñţ šîžé ẋẋẋẋ]';
 
   @override
-  String get addTextColor => '[Çöłör ẋ]';
+  String get addTextColor => '[Çôłôř ẋẋ]';
 
   @override
-  String get addTextStyle => '[Šţýłé ẋ]';
+  String get addTextStyle => '[Šţýłé ẋẋ]';
 
   @override
-  String get addTextAlign => '[Àłîĝñméñţ ẋ]';
+  String get addTextAlign => '[Åłîĝñɱéñţ ẋẋẋẋ]';
 
   @override
-  String get addTextBold => '[Böłđ ẋ]';
+  String get addTextBold => '[Ɓôłđ ẋẋ]';
 
   @override
-  String get addTextItalic => '[Îţàłîç ẋ]';
+  String get addTextItalic => '[Îţàłîç ẋẋẋ]';
 
   @override
-  String get addTextAlignStart => '[Šţàrţ ẋ]';
+  String get addTextAlignStart => '[Šţàřţ ẋẋ]';
 
   @override
-  String get addTextAlignCenter => '[Çéñţér ẋ]';
+  String get addTextAlignCenter => '[Çéñţéř ẋẋẋ]';
 
   @override
-  String get addTextAlignEnd => '[Éñđ ẋ]';
+  String get addTextAlignEnd => '[Éñđ ẋẋ]';
 
   @override
   String get addTextErrorTooManyBoxes =>
-      '[!!! Màxîmûm öf 30 ţéxţ böxés réàçhéđ !!!]';
+      '[Ṁàẋîɱûɱ ôƒ 30 ţéẋţ ƀôẋéš řéàçĥéđ ẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String get addTextErrorBoxTooLong =>
-      '[!!! Ţéxţ böx çàññöţ éxçééđ 2,000 çhàràçţérs !!!]';
+      '[Ťéẋţ ƀôẋ çàññôţ éẋçééđ 2,000 çĥàřàçţéřš ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
-  String get addTextPlaceholder => '[Ţýpé ţéxţ héré ẋ]';
+  String get addTextPlaceholder => '[Ťýþé ţéẋţ ĥéřé ẋẋẋẋẋẋ]';
 
   @override
-  String get addTextSamplePreview => '[Šàmþłé Þréṽîéŵ ẋ]';
+  String get addTextSamplePreview => '[Šàɱþłé Þřéṽîéŵ ẋẋẋẋẋẋ]';
 
   @override
   String addTextFontSizePt(int size) {
-    return '[$size þţ ẋ]';
+    return '[$size þţ ẋẋẋẋ]';
   }
 
   @override
-  String get premiumTitle => '[Đôç Ṽîéŵ Þřéɱîûɱ ẋẋẋ]';
+  String get premiumTitle => '[Ðôç Ṽîéŵ Þřéɱîûɱ ẋẋẋẋẋẋẋ]';
 
   @override
   String get premiumSubtitle =>
-      '[Ûñłôçķ Âññôţàţé & Şîĝñ ţôôłš àñđ éñĵôý à çôɱþłéţéłý àđ-ƒřéé éxþéřîéñçé. ẋẋẋẋẋẋ]';
+      '[Ûñłôçƙ Åññôţàţé & Šîĝñ ţôôłš àñđ éñĵôý à çôɱþłéţéłý àđ-ƒřéé éẋþéřîéñçé. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
-  String get premiumFeatureAllTools => '[Âññôţàţé & Şîĝñ ÞÐƑ ţôôłš ẋẋẋẋ]';
+  String get premiumFeatureAllTools => '[Åññôţàţé & Šîĝñ ÞÐƑ ţôôłš ẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String get premiumFeatureAllToolsSub =>
-      '[Ðřàŵ ɱàřķûþš, ĥîĝĥłîĝĥţ đôçûɱéñţš, àñđ šîĝñ ÞÐƑš éƒƒôřţłéššłý ẋẋẋẋẋẋ]';
+      '[Ðřàŵ ɱàřƙûþš, ĥîĝĥłîĝĥţ đôçûɱéñţš, àñđ šîĝñ ÞÐƑš éƒƒôřţłéššłý ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
-  String get premiumFeatureAdFree => '[100% Âđ-Ƒřéé Éxþéřîéñçé ẋẋẋẋ]';
+  String get premiumFeatureAdFree => '[100% Åđ-Ƒřéé Éẋþéřîéñçé ẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String get premiumFeatureAdFreeSub =>
-      '[Ñô ƀàññéřš, îñţéřřûþţîôñš, ôř đîšţřàçţîôñš àñýŵĥéřé ẋẋẋẋẋ]';
+      '[Ñô ƀàññéřš, îñţéřřûþţîôñš, ôř đîšţřàçţîôñš àñýŵĥéřé ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String get premiumFeatureUnlimitedConversions =>
-      '[Ûñłîɱîţéđ łôçàł çôñṽéřšîôñš ẋẋẋẋ]';
+      '[Ûñłîɱîţéđ łôçàł çôñṽéřšîôñš ẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String get premiumFeatureUnlimitedConversionsSub =>
-      '[Çôñṽéřţ đôçûɱéñţš ôñ-đéṽîçé ŵîţĥ žéřô ƒîłé łîɱîţš ẋẋẋẋẋ]';
+      '[Çôñṽéřţ đôçûɱéñţš ôñ-đéṽîçé ŵîţĥ žéřô ƒîłé łîɱîţš ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
-  String get premiumFeaturePrivacyFirst => '[100% Þřîṽàţé & Ôñ-Đéṽîçé ẋẋẋẋ]';
+  String get premiumFeaturePrivacyFirst =>
+      '[100% Þřîṽàţé & Öñ-Ðéṽîçé ẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String get premiumFeaturePrivacyFirstSub =>
-      '[Ƒîłéš àřé þřôçéššéđ łôçàłłý àñđ ñéṽéř ûþłôàđéđ ţô àñý šéřṽéř ẋẋẋẋẋ]';
+      '[Ƒîłéš àřé þřôçéššéđ łôçàłłý àñđ ñéṽéř ûþłôàđéđ ţô àñý šéřṽéř ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
-  String get premiumPlanYearly => '[Âññûàł Şûƀšçřîþţîôñ ẋẋẋ]';
+  String get premiumPlanYearly => '[Åññûàł Šûƀšçřîþţîôñ ẋẋẋẋẋẋẋẋ]';
 
   @override
   String premiumPlanYearlyTrial(int days, String price) {
-    return '[$days đàýš ƒřéé, ţĥéñ $price/ýéàř ẋẋẋẋ]';
+    return '[$days đàýš ƒřéé, ţĥéñ $price/ýéàř ẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
   }
 
   @override
-  String get premiumPlanMonthly => '[Môñţĥłý Şûƀšçřîþţîôñ ẋẋẋ]';
+  String get premiumPlanMonthly => '[Ṁôñţĥłý Šûƀšçřîþţîôñ ẋẋẋẋẋẋẋẋ]';
 
   @override
   String premiumPlanMonthlySub(String price) {
-    return '[$price/ɱôñţĥ ẋẋ]';
+    return '[$price/ɱôñţĥ ẋẋẋẋẋẋ]';
   }
 
   @override
   String premiumPlanYearlySub(String price) {
-    return '[$price/ýéàř ẋẋ]';
+    return '[$price/ýéàř ẋẋẋẋẋ]';
   }
 
   @override
   String premiumPlanMonthlyTrial(int days, String price) {
-    return '[$days đàýš ƒřéé, ţĥéñ $price/ɱôñţĥ ẋẋẋẋ]';
+    return '[$days đàýš ƒřéé, ţĥéñ $price/ɱôñţĥ ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
   }
 
   @override
   String premiumSavePercent(int percent) {
-    return '[Şàṽé $percent% ẋ]';
+    return '[Šàṽé $percent% ẋẋẋẋẋẋ]';
   }
 
   @override
-  String get premiumSaveUnknown => '[Şàṽé -% ẋ]';
+  String get premiumSaveUnknown => '[Šàṽé -% ẋẋẋ]';
 
   @override
   String premiumActionStartTrial(int days) {
-    return '[Şţàřţ $days-Đàý Ƒřéé Ţřîàł ẋẋẋ]';
+    return '[Šţàřţ $days-Ðàý Ƒřéé Ťřîàł ẋẋẋẋẋẋẋẋẋẋẋ]';
   }
 
   @override
   String get premiumSubscriptionsAvailableSoon =>
-      '[Şûƀšçřîþţîôñš ŵîłł ƀé àṽàîłàƀłé šôôñ. ẋẋẋẋẋ]';
+      '[Šûƀšçřîþţîôñš ŵîłł ƀé àṽàîłàƀłé šôôñ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String get premiumLoadPlansFailed =>
-      '[Çôûłđ ñôţ łôàđ þłàñš. Ţàþ ţô řéţřý ẋẋẋẋ]';
+      '[Çôûłđ ñôţ łôàđ þłàñš. Ťàþ ţô řéţřý ẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String errorCodeLabel(String code) {
-    return '[Éřřôř çôđé: $code ẋẋ]';
+    return '[Éřřôř çôđé: $code ẋẋẋẋẋẋẋẋ]';
   }
 
   @override
-  String get pagesEditPagesAction => '[Éđîţ þàĝéš ẋẋ]';
+  String get pagesEditPagesAction => '[Éđîţ þàĝéš ẋẋẋẋ]';
 
   @override
-  String get premiumCancelAnytime => '[Çàñçéł àñýţîɱé ẋẋ]';
+  String get premiumCancelAnytime => '[Çàñçéł àñýţîɱé ẋẋẋẋẋẋ]';
 
   @override
   String get premiumPendingStatus =>
-      '[Ýôûř þûřçĥàšé îš ƀéîñĝ þřôçéššéđ ƀý Ĝôôĝłé Þłàý. Éñţîţłéɱéñţš ŵîłł àçţîṽàţé ôñçé çôñƒîřɱéđ. ẋẋẋẋẋẋẋ]';
+      '[Ýôûř þûřçĥàšé îš ƀéîñĝ þřôçéššéđ ƀý Ĝôôĝłé Þłàý. Éñţîţłéɱéñţš ŵîłł àçţîṽàţé ôñçé çôñƒîřɱéđ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String get premiumRenewalDisclosurePricingUnavailable =>
-      '[Řéñéŵš àûţôɱàţîçàłłý. Þřîçîñĝ ŵîłł ƀé çôñƒîřɱéđ ƀý Ĝôôĝłé Þłàý àţ çĥéçkôûţ. Çàñçéł àñýţîɱé îñ Ĝôôĝłé Þłàý Şûƀšçřîþţîôñš. ẋẋẋẋẋẋẋẋ]';
+      '[Řéñéŵš àûţôɱàţîçàłłý. Þřîçîñĝ ŵîłł ƀé çôñƒîřɱéđ ƀý Ĝôôĝłé Þłàý àţ çĥéçƙôûţ. Çàñçéł àñýţîɱé îñ Ĝôôĝłé Þłàý Šûƀšçřîþţîôñš. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
-  String get premiumActionSubscribe => '[Şûƀšçřîƀé ẋ]';
+  String get premiumActionSubscribe => '[Šûƀšçřîƀé ẋẋẋẋ]';
 
   @override
-  String get premiumActionRestore => '[Řéšţôřé Þûřçĥàšéš ẋẋẋ]';
+  String get premiumActionRestore => '[Řéšţôřé Þûřçĥàšéš ẋẋẋẋẋẋẋ]';
 
   @override
   String get premiumBillingDisclaimer =>
-      '[Řéñéŵš àûţôɱàţîçàłłý. Çàñçéł àñýţîɱé îñ Ĝôôĝłé Þłàý Şûƀšçřîþţîôñš. ẋẋẋẋẋẋ]';
+      '[Řéñéŵš àûţôɱàţîçàłłý. Çàñçéł àñýţîɱé îñ Ĝôôĝłé Þłàý Šûƀšçřîþţîôñš. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
-  String get premiumTerms => '[Ţéřɱš ôƒ Şéřṽîçé ẋẋ]';
+  String get premiumTerms => '[Ťéřɱš ôƒ Šéřṽîçé ẋẋẋẋẋẋẋ]';
 
   @override
-  String get premiumPrivacy => '[Þřîṽàçý Þôłîçý ẋẋ]';
+  String get premiumPrivacy => '[Þřîṽàçý Þôłîçý ẋẋẋẋẋẋ]';
 
   @override
-  String get premiumActiveStatus => '[Ýôû àřé à Þřéɱîûɱ šûƀšçřîƀéř ẋẋẋẋ]';
+  String get premiumActiveStatus =>
+      '[Ýôû àřé à Þřéɱîûɱ šûƀšçřîƀéř ẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
-  String get premiumGraceStatus => '[Ôƒƒłîñé ĝřàçé þéřîôđ àçţîṽé ẋẋẋẋ]';
+  String get premiumGraceStatus => '[Öƒƒłîñé ĝřàçé þéřîôđ àçţîṽé ẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
-  String get premiumExpiredStatus => '[Şûƀšçřîþţîôñ éxþîřéđ ẋẋẋ]';
+  String get premiumExpiredStatus => '[Šûƀšçřîþţîôñ éẋþîřéđ ẋẋẋẋẋẋẋẋ]';
 
   @override
-  String get premiumRestoreSuccess => '[Þûřçĥàšéš řéšţôřéđ šûççéššƒûłłý. ẋẋẋẋ]';
+  String get premiumRestoreSuccess =>
+      '[Þûřçĥàšéš řéšţôřéđ šûççéššƒûłłý. ẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
-  String get premiumRestoreNone => '[Ñô àçţîṽé šûƀšçřîþţîôñš ƒôûñđ. ẋẋẋẋ]';
+  String get premiumRestoreNone =>
+      '[Ñô àçţîṽé šûƀšçřîþţîôñš ƒôûñđ. ẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String get premiumErrorGeneral =>
-      '[Ûñàƀłé ţô çôɱþłéţé þûřçĥàšé. Þłéàšé ţřý àĝàîñ. ẋẋẋẋẋ]';
+      '[Ûñàƀłé ţô çôɱþłéţé þûřçĥàšé. Þłéàšé ţřý àĝàîñ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
-  String get premiumPagesGateTitle => '[Đôç Ṽîéŵ Þřéɱîûɱ ẋẋẋ]';
+  String get premiumPagesGateTitle => '[Ðôç Ṽîéŵ Þřéɱîûɱ ẋẋẋẋẋẋẋ]';
 
   @override
   String get premiumPagesGateBody =>
-      '[Řéôřđéřîñĝ, řôţàţîñĝ, àñđ đéłéţîñĝ þàĝéš řéâûîřéš à Þřéɱîûɱ šûƀšçřîþţîôñ. ẋẋẋẋẋẋ]';
+      '[Řéôřđéřîñĝ, řôţàţîñĝ, àñđ đéłéţîñĝ þàĝéš řéʠûîřéš à Þřéɱîûɱ šûƀšçřîþţîôñ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
-  String get premiumPagesGateUpgrade => '[Ûþĝřàđé ţô Þřéɱîûɱ ẋẋẋ]';
+  String get premiumPagesGateUpgrade => '[Ûþĝřàđé ţô Þřéɱîûɱ ẋẋẋẋẋẋẋẋ]';
 
   @override
-  String get premiumTooltip => '[Đôç Ṽîéŵ Þřéɱîûɱ ẋẋẋ]';
+  String get premiumTooltip => '[Ðôç Ṽîéŵ Þřéɱîûɱ ẋẋẋẋẋẋẋ]';
 
   @override
-  String get premiumManageInPlay => '[Màñàĝé ẋ]';
+  String get premiumManageInPlay => '[Ṁàñàĝé ẋẋẋ]';
 
   @override
-  String get faqQuestion8 => '[Ŵĥàţ îš îñçłûđéđ ŵîţĥ Đôç Ṽîéŵ Þřéɱîûɱ? ẋẋẋẋẋ]';
+  String get faqQuestion8 =>
+      '[Ŵĥàţ îš îñçłûđéđ ŵîţĥ Ðôç Ṽîéŵ Þřéɱîûɱ? ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String get faqAnswer8 =>
-      '[Đôç Ṽîéŵ Þřéɱîûɱ ûñłôçķš àłł àđṽàñçéđ đôçûɱéñţ éđîţîñĝ ţôôłš, îñçłûđîñĝ ÞĐƑ þàĝé řéôřđéřîñĝ, řôţàţîñĝ, đéłéţîôñ, ÞĐƑ-ţô-Ŵôřđ çôñṽéřšîôñ, àññôţàţîôñš, šîĝñàţûřéš, àñđ çûšţôɱ ţéxţ îñšéřţîôñ, ŵĥîłé çôɱþłéţéłý éłîɱîñàţîñĝ àłł àđṽéřţîšéɱéñţš ţĥřôûĝĥôûţ ţĥé àþþ. Âłł đôçûɱéñţ þřôçéššîñĝ řéɱàîñš 100% ôñ-đéṽîçé. ẋẋẋẋẋẋẋẋẋ]';
+      '[Ðôç Ṽîéŵ Þřéɱîûɱ ûñłôçƙš àłł àđṽàñçéđ đôçûɱéñţ éđîţîñĝ ţôôłš, îñçłûđîñĝ ÞÐƑ þàĝé řéôřđéřîñĝ, řôţàţîôñ, đéłéţîôñ, ÞÐƑ-ţô-Ŵôřđ çôñṽéřšîôñ, àññôţàţîôñš, šîĝñàţûřéš, àñđ çûšţôɱ ţéẋţ îñšéřţîôñ, ŵĥîłé çôɱþłéţéłý éłîɱîñàţîñĝ àłł àđṽéřţîšéɱéñţš ţĥřôûĝĥôûţ ţĥé àþþ. Åłł đôçûɱéñţ þřôçéššîñĝ řéɱàîñš 100% ôñ-đéṽîçé. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String get faqQuestion9 =>
-      '[Çàñ Î ûšé Đôç Ṽîéŵ Þřéɱîûɱ ŵîţĥôûţ àñ îñţéřñéţ çôññéçţîôñ? ẋẋẋẋẋẋ]';
+      '[Çàñ Î ûšé Ðôç Ṽîéŵ Þřéɱîûɱ ŵîţĥôûţ àñ îñţéřñéţ çôññéçţîôñ? ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String get faqAnswer9 =>
-      '[Ýéš. Ôñçé àçţîṽàţéđ, Đôç Ṽîéŵ šéçûřéłý çàçĥéš ýôûř šûƀšçřîþţîôñ šţàţé ôñ ýôûř đéṽîçé ŵîţĥ àñ ôƒƒłîñé ĝřàçé þéřîôđ ôƒ ûþ ţô 7 çôñšéçûţîṽé đàýš. Ýôû çàñ çôñţîñûé ûšîñĝ àłł éđîţîñĝ ţôôłš ôƒƒłîñé đûřîñĝ ţĥîš þéřîôđ. ẋẋẋẋẋẋẋẋ]';
+      '[Ýéš. Öñçé àçţîṽàţéđ, Ðôç Ṽîéŵ šéçûřéłý çàçĥéš ýôûř šûƀšçřîþţîôñ šţàţé ôñ ýôûř đéṽîçé ŵîţĥ àñ ôƒƒłîñé ĝřàçé þéřîôđ ôƒ ûþ ţô 7 çôñšéçûţîṽé đàýš. Ýôû çàñ çôñţîñûé ûšîñĝ àłł éđîţîñĝ ţôôłš ôƒƒłîñé đûřîñĝ ţĥîš þéřîôđ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String get galleryDebugIapSectionTitle =>
-      '[15. ÎÂÞ & Þřéɱîûɱ Şîɱûłàţôř (Ĝ7) ẋẋẋẋ]';
+      '[15. ÎÅÞ & Þřéɱîûɱ Šîɱûłàţôř (Ĝ7) ẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
-  String get galleryDebugIapStateFree => '[Şéţ Ƒřéé ẋ]';
+  String get galleryDebugIapStateFree => '[Šéţ Ƒřéé ẋẋẋẋ]';
 
   @override
-  String get galleryDebugIapStateYearly => '[Şéţ Ýéàřłý Þřéɱîûɱ ẋẋẋ]';
+  String get galleryDebugIapStateYearly => '[Šéţ Ýéàřłý Þřéɱîûɱ ẋẋẋẋẋẋẋẋ]';
 
   @override
-  String get galleryDebugIapStateMonthly => '[Şéţ Môñţĥłý Þřéɱîûɱ ẋẋẋ]';
+  String get galleryDebugIapStateMonthly => '[Šéţ Ṁôñţĥłý Þřéɱîûɱ ẋẋẋẋẋẋẋẋ]';
 
   @override
-  String get galleryDebugIapStateGrace => '[Şéţ Ôƒƒłîñé Ĝřàçé (Âçţîṽé) ẋẋẋẋ]';
+  String get galleryDebugIapStateGrace =>
+      '[Šéţ Öƒƒłîñé Ĝřàçé (Åçţîṽé) ẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String get galleryDebugIapStateGraceExpired =>
-      '[Şéţ Ôƒƒłîñé Ĝřàçé (Éxþîřéđ) ẋẋẋẋ]';
+      '[Šéţ Öƒƒłîñé Ĝřàçé (Éẋþîřéđ) ẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
-  String get galleryDebugOpenPremium => '[Ôþéñ /þřéɱîûɱ Şçřééñ ẋẋẋ]';
+  String get galleryDebugOpenPremium => '[Öþéñ /þřéɱîûɱ Šçřééñ ẋẋẋẋẋẋẋẋ]';
 
   @override
-  String get galleryDebugIapProductSeenTrue => '[Şéţ Ƥřôđûçţ Şééñ: Ţřûé ẋẋẋ]';
+  String get galleryDebugIapProductSeenTrue =>
+      '[Šéţ Þřôđûçţ Šééñ: Ťřûé ẋẋẋẋẋẋẋẋẋ]';
 
   @override
-  String get galleryDebugIapProductSeenFalse => '[Şéţ Ƥřôđûçţ Şééñ: Ƒàłšé ẋẋẋ]';
+  String get galleryDebugIapProductSeenFalse =>
+      '[Šéţ Þřôđûçţ Šééñ: Ƒàłšé ẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
-  String get addWidgetSheetTitle => '[Âđđ ţô ĥôɱé šçřééñ ẋẋẋ]';
+  String get addWidgetSheetTitle => '[Åđđ ţô ĥôɱé šçřééñ ẋẋẋẋẋẋẋẋ]';
 
   @override
   String get addWidgetSheetSubtitle =>
-      '[Çĥôôšé à ŵîđĝéţ ţô àđđ ţô ýôûř ĥôɱé šçřééñ ẋẋẋẋẋ]';
+      '[Çĥôôšé à ŵîđĝéţ ţô àđđ ţô ýôûř ĥôɱé šçřééñ ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
-  String get widgetRecentFilesTitle => '[Řéçéñţ ƒîłéš ẋ]';
+  String get widgetRecentFilesTitle => '[Řéçéñţ ƒîłéš ẋẋẋẋẋ]';
 
   @override
-  String get widgetRecentFilesBadge => '[4 × 2 ẋ]';
+  String get widgetRecentFilesBadge => '[4 × 2 ẋẋ]';
 
   @override
   String get widgetRecentFilesDesc =>
-      '[Ṽîéŵ àñđ ôþéñ ýôûř řéçéñţłý ûšéđ ƒîłéš đîřéçţłý ƒřôɱ ýôûř ĥôɱé šçřééñ ẋẋẋẋẋẋẋ]';
+      '[Ṽîéŵ àñđ ôþéñ ýôûř řéçéñţłý ûšéđ ƒîłéš đîřéçţłý ƒřôɱ ýôûř ĥôɱé šçřééñ ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
-  String get widgetQuickToolsTitle => '[Qûîçķ ţôôłš ẋ]';
+  String get widgetQuickToolsTitle => '[Ǫûîçƙ ţôôłš ẋẋẋẋẋ]';
 
   @override
-  String get widgetQuickToolsBadge => '[4 × 1 ẋ]';
+  String get widgetQuickToolsBadge => '[4 × 1 ẋẋ]';
 
   @override
   String get widgetQuickToolsDesc =>
-      '[Ĵûɱþ đîřéçţłý ţô Şçàñ, Îɱàĝé ţô ÞĐƑ, Şéàřçĥ, ôř Îɱþôřţ ẋẋẋẋẋẋ]';
+      '[Ĵûɱþ đîřéçţłý ţô Šçàñ, Îɱàĝé ţô ÞÐƑ, Šéàřçĥ, ôř Îɱþôřţ ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
-  String get addWidgetButton => '[Âđđ ŵîđĝéţ ẋ]';
+  String get addWidgetButton => '[Åđđ ŵîđĝéţ ẋẋẋẋ]';
 
   @override
-  String get addWidgetManualTitle => '[Âđđ ŵîđĝéţ ɱàñûàłłý ẋẋẋ]';
+  String get addWidgetManualTitle => '[Åđđ ŵîđĝéţ ɱàñûàłłý ẋẋẋẋẋẋẋẋ]';
 
   @override
   String get addWidgetManualMessage =>
-      '[Ţôûçĥ àñđ ĥôłđ àñ éɱþţý šþàçé ôñ ýôûř ĥôɱé šçřééñ, ţàþ Ŵîđĝéţš, ƒîñđ Đôç Ṽîéŵ, àñđ đřàĝ îţ ţô ýôûř šçřééñ. ẋẋẋẋẋẋẋẋ]';
+      '[Ťôûçĥ àñđ ĥôłđ àñ éɱþţý šþàçé ôñ ýôûř ĥôɱé šçřééñ, ţàþ Ŵîđĝéţš, ƒîñđ Ðôç Ṽîéŵ, àñđ đřàĝ îţ ţô ýôûř šçřééñ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String get settingsQuickAccessNotificationTitle =>
-      '[Qûîçķ àççéšš ñôţîƒîçàţîôñ ẋẋẋẋ]';
+      '[Ǫûîçƙ àççéšš ñôţîƒîçàţîôñ ẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String get settingsQuickAccessNotificationSubtitle =>
-      '[Şĥôŵ âûîçķ ţôôłš îñ ñôţîƒîçàţîôñ ƀàř ẋẋẋẋ]';
+      '[Šĥôŵ ʠûîçƙ ţôôłš îñ ñôţîƒîçàţîôñ ƀàř ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
-  String get notificationPermissionDialogTitle => '[Âłłôŵ ñôţîƒîçàţîôñš ẋẋẋ]';
+  String get notificationPermissionDialogTitle =>
+      '[Åłłôŵ ñôţîƒîçàţîôñš ẋẋẋẋẋẋẋẋ]';
 
   @override
   String get notificationPermissionDialogDesc =>
-      '[Đôç Ṽîéŵ ñééđš ñôţîƒîçàţîôñ þéřɱîššîôñ ţô šĥôŵ ţĥé âûîçķ àççéšš ƀàř îñ ýôûř ñôţîƒîçàţîôñ ţřàý. ẋẋẋẋẋẋẋ]';
+      '[Ðôç Ṽîéŵ ñééđš ñôţîƒîçàţîôñ þéřɱîššîôñ ţô šĥôŵ ţĥé ʠûîçƙ àççéšš ƀàř îñ ýôûř ñôţîƒîçàţîôñ ţřàý. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
-  String get notificationTitle => '[Đôç Ṽîéŵ Qûîçķ Ţôôłš ẋẋẋ]';
+  String get notificationTitle => '[Ðôç Ṽîéŵ Ǫûîçƙ Ťôôłš ẋẋẋẋẋẋẋẋ]';
 
   @override
-  String get notificationBody => '[Şçàñ, çôñṽéřţ, ôř šéàřçĥ đôçûɱéñţš ẋẋẋẋ]';
+  String get notificationBody =>
+      '[Šçàñ, çôñṽéřţ, ôř šéàřçĥ đôçûɱéñţš ẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
-  String get notificationActionScan => '[Şçàñ ẋ]';
+  String get notificationActionScan => '[Šçàñ ẋẋ]';
 
   @override
-  String get notificationActionImageToPdf => '[Îɱàĝé ţô ÞĐƑ ẋẋ]';
+  String get notificationActionImageToPdf => '[Îɱàĝé ţô ÞÐƑ ẋẋẋẋẋ]';
 
   @override
-  String get notificationActionSearch => '[Şéàřçĥ ẋ]';
+  String get notificationActionSearch => '[Šéàřçĥ ẋẋẋ]';
 
   @override
-  String get settingsAdChoicesTitle => '[Âđ çĥôîçéš ẋẋ]';
+  String get settingsAdChoicesTitle => '[Åđ çĥôîçéš ẋẋẋẋ]';
 
   @override
   String get settingsAdChoicesSubtitle =>
-      '[Màñàĝé þřîṽàçý àñđ àđṽéřţîšîñĝ çĥôîçéš ẋẋẋẋẋẋ]';
+      '[Ṁàñàĝé þřîṽàçý àñđ àđṽéřţîšîñĝ çĥôîçéš ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
-  String get faqQuestion10 => '[Ŵĥý đôéš Đôç Ṽîéŵ šĥôŵ àđš? ẋẋẋẋẋẋ]';
+  String get faqQuestion10 => '[Ŵĥý đôéš Ðôç Ṽîéŵ šĥôŵ àđš? ẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String get faqAnswer10 =>
-      '[Âđš ƙééþ Đôç Ṽîéŵ ƒřéé. Þřéɱîûɱ řéɱôṽéš ţĥéɱ. Âđš àřé šéřṽéđ ƀý Ĝôôĝłé ÂđMôƀ àñđ ñéṽéř šéé ýôûř đôçûɱéñţš. ẋẋẋẋẋẋẋẋẋẋẋẋ]';
+      '[Åđš ƙééþ Ðôç Ṽîéŵ ƒřéé. Þřéɱîûɱ řéɱôṽéš ţĥéɱ. Åđš àřé šéřṽéđ ƀý Ĝôôĝłé ÅđṀôƀ àñđ ñéṽéř šéé ýôûř đôçûɱéñţš. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get editorActionHelp => '[Ħéłþ & ĝûîđé ẋẋẋẋẋ]';
+
+  @override
+  String get toolHelpTitle => '[Ħôŵ ţô ûšé ţĥîš ţôôł ẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get toolHelpGotIt => '[Ĝôţ îţ ẋẋẋ]';
+
+  @override
+  String get toolHelpAnnotateTitle => '[Åññôţàţé ÞÐƑ Ĝûîđé ẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get toolHelpAnnotateMarkupTitle =>
+      '[Ħîĝĥłîĝĥţ, Ûñđéřłîñé & Šţřîƙéţĥřôûĝĥ ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get toolHelpAnnotateMarkupDesc =>
+      '[Þřéšš àñđ ĥôłđ ôř đřàĝ àçřôšš àñý ţéẋţ îñ ţĥé đôçûɱéñţ. Å ɱéñû àþþéàřš ţô àþþłý Ûñđéřłîñé, Ħîĝĥłîĝĥţ, ôř Šţřîƙéţĥřôûĝĥ. Ñôţé: Řéʠûîřéš šéłéçţàƀłé ţéẋţ îñ ţĥé ÞÐƑ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get toolHelpAnnotatePenTitle => '[Þéñ & Ðřàŵîñĝ Ťôôł ẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get toolHelpAnnotatePenDesc =>
+      '[Ðřàŵ ƒřééĥàñđ àñýŵĥéřé ôñ ţĥé þàĝé. Îđéàł ƒôř šîĝñàţûřéš, ĥàñđŵřîţîñĝ ñôţéš, ôř àññôţàţîñĝ šçàññéđ îɱàĝé đôçûɱéñţš. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get toolHelpAnnotateColorsTitle => '[Çôłôřš & Éřàšéř ẋẋẋẋẋẋ]';
+
+  @override
+  String get toolHelpAnnotateColorsDesc =>
+      '[Þîçƙ çôłôřš ƒřôɱ ţĥé ƀôţţôɱ ƀàř. Öþéñ þéñ šéţţîñĝš ţô çĥàñĝé šţřôƙé ţĥîçƙñéšš ôř šŵîţçĥ ţô éřàšéř ɱôđé. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get annotateGuidanceUnderline =>
+      '[Ûñđéřłîñé ɱôđé: Łôñĝ-þřéšš ôř đřàĝ àçřôšš àñý ţéẋţ ôñ ţĥé þàĝé ţô ûñđéřłîñé îţ. (Ƒôř šçàññéđ đôçûɱéñţš, ûšé Þéñ.) ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get annotateGuidanceHighlight =>
+      '[Ħîĝĥłîĝĥţ ɱôđé: Łôñĝ-þřéšš ôř đřàĝ àçřôšš àñý ţéẋţ ôñ ţĥé þàĝé ţô ĥîĝĥłîĝĥţ îţ. (Ƒôř šçàññéđ đôçûɱéñţš, ûšé Þéñ.) ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get annotateGuidanceStrikethrough =>
+      '[Šţřîƙéţĥřôûĝĥ ɱôđé: Łôñĝ-þřéšš ôř đřàĝ àçřôšš àñý ţéẋţ ôñ ţĥé þàĝé ţô šţřîƙéţĥřôûĝĥ îţ. (Ƒôř šçàññéđ đôçûɱéñţš, ûšé Þéñ.) ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get toolHelpAddTextTitle => '[Åđđ Ťéẋţ Ĝûîđé ẋẋẋẋẋẋ]';
+
+  @override
+  String get toolHelpAddTextPlaceTitle => '[Þłàçé & Éđîţ Ťéẋţ ẋẋẋẋẋẋẋ]';
+
+  @override
+  String get toolHelpAddTextPlaceDesc =>
+      '[Ťàþ \'Åđđ\' îñ ţĥé ƀôţţôɱ ƀàř, ţĥéñ ţàþ àñýŵĥéřé ôñ ţĥé þàĝé ţô þłàçé à ţéẋţ ƀôẋ. Ťàþ îñšîđé ţĥé ƀôẋ ţô éđîţ ţéẋţ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get toolHelpAddTextMoveRotateTitle => '[Ṁôṽé & Řôţàţé ẋẋẋẋẋẋ]';
+
+  @override
+  String get toolHelpAddTextMoveRotateDesc =>
+      '[Ðřàĝ ţĥé ƀôẋ ôř ţĥé ţôþ-łéƒţ ɱôṽé ĥàñđłé (✢) ţô þôšîţîôñ ţéẋţ. Ðřàĝ ţĥé ţôþ řôţàţé ĥàñđłé (↻) ţô řôţàţé ţô àñý àñĝłé ŵîţĥ łîṽé đéĝřéé đîšþłàý. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get toolHelpAddTextStyleTitle => '[Šţýłé & Řéšîžé ẋẋẋẋẋẋ]';
+
+  @override
+  String get toolHelpAddTextStyleDesc =>
+      '[Ťàþ \'Šţýłé\' ţô çĥàñĝé ƒôñţ šîžé, çôłôř, ƀôłđ, îţàłîç, àñđ àłîĝñɱéñţ. Ðřàĝ ţĥé łéƒţ àñđ řîĝĥţ ĥàñđłéš ţô àđĵûšţ ŵîđţĥ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get toolHelpSignTitle => '[Šîĝñ ÞÐƑ Ĝûîđé ẋẋẋẋẋẋ]';
+
+  @override
+  String get toolHelpSignCreateTitle => '[Åđđ Šîĝñàţûřé ẋẋẋẋẋẋ]';
+
+  @override
+  String get toolHelpSignCreateDesc =>
+      '[Ťàþ \'Åđđ šîĝñàţûřé\' îñ ţĥé ƀôţţôɱ ƀàř ţô đřàŵ ôř çĥôôšé à šàṽéđ šîĝñàţûřé, ţĥéñ þłàçé îţ ôñ àñý þàĝé. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get toolHelpSignMoveRotateTitle => '[Ṁôṽé, Řôţàţé & Šçàłé ẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get toolHelpSignMoveRotateDesc =>
+      '[Ðřàĝ ţĥé šîĝñàţûřé ôř îţš ɱôṽé ĥàñđłé (✢) ţô þôšîţîôñ îţ. Ûšé ţĥé ţôþ ĥàñđłé (↻) ţô řôţàţé ôř ţĥé +90° ƀûţţôñ. Ðřàĝ àñý ôƒ ţĥé 4 çôřñéřš ţô šçàłé. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get toolHelpSignSaveTitle => '[Ðûþłîçàţé & Šàṽé ẋẋẋẋẋẋẋ]';
+
+  @override
+  String get toolHelpSignSaveDesc =>
+      '[Ûšé ţĥé çôþý îçôñ ţô đûþłîçàţé à šîĝñàţûřé. Ťàþ \'Šàṽé\' ŵĥéñ ƒîñîšĥéđ ţô àþþłý ýôûř šîĝñàţûřéš þéřɱàñéñţłý. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 }

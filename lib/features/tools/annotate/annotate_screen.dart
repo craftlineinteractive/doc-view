@@ -18,6 +18,7 @@ import '../../../data/services/pdf/pdf_annotation_service.dart';
 import '../../providers/providers.dart';
 import '../widgets/pdf_editor_shell.dart';
 import '../widgets/tool_file_picker_screen.dart';
+import '../widgets/tool_help_sheet.dart';
 import '../widgets/tool_progress_dialog.dart';
 import 'annotate_session_notifier.dart';
 import 'widgets/annotate_toolbar.dart';
@@ -312,6 +313,7 @@ class _AnnotateScreenState extends ConsumerState<AnnotateScreen> {
       documentInfo: session.documentInfo,
       changesCount: session.markups.length + session.strokes.length,
       onBack: () => context.pop(),
+      onHelp: () => ToolHelpSheet.show(context, type: ToolHelpType.annotate),
       bottomBar: AnnotateToolbar(
         activeTool: session.activeTool,
         selectedMarkupColor: session.selectedColor,
@@ -429,6 +431,71 @@ class _AnnotateScreenState extends ConsumerState<AnnotateScreen> {
                     context.l10n.annotatePenTipBanner,
                     style: DocViewTypography.bodySm.copyWith(
                       color: tokens.textSecondary,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+
+        // Active guidance banners for text markup modes
+        if (session.activeTool == AnnotateActiveTool.underline)
+          Container(
+            key: const Key('annotate_underline_guidance_banner'),
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            color: tokens.surfaceAlt,
+            child: Row(
+              children: [
+                Icon(Icons.format_underlined, size: 20, color: tokens.primaryBlue),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    context.l10n.annotateGuidanceUnderline,
+                    style: DocViewTypography.bodySm.copyWith(
+                      color: tokens.textPrimary,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        if (session.activeTool == AnnotateActiveTool.highlight)
+          Container(
+            key: const Key('annotate_highlight_guidance_banner'),
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            color: tokens.surfaceAlt,
+            child: Row(
+              children: [
+                Icon(Icons.border_color, size: 20, color: tokens.primaryBlue),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    context.l10n.annotateGuidanceHighlight,
+                    style: DocViewTypography.bodySm.copyWith(
+                      color: tokens.textPrimary,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        if (session.activeTool == AnnotateActiveTool.strikethrough)
+          Container(
+            key: const Key('annotate_strikethrough_guidance_banner'),
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            color: tokens.surfaceAlt,
+            child: Row(
+              children: [
+                Icon(Icons.format_strikethrough, size: 20, color: tokens.primaryBlue),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    context.l10n.annotateGuidanceStrikethrough,
+                    style: DocViewTypography.bodySm.copyWith(
+                      color: tokens.textPrimary,
                     ),
                   ),
                 ),

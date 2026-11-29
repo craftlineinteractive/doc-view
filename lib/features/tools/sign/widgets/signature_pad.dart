@@ -165,7 +165,7 @@ class _SignaturePadState extends State<SignaturePad> {
           ),
           // Top Bar
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             child: Row(
               children: [
                 Expanded(
@@ -188,8 +188,14 @@ class _SignaturePadState extends State<SignaturePad> {
                 ),
                 TextButton(
                   key: const Key('signature_pad_clear'),
+                  style: TextButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(horizontal: 8),
+                  ),
                   onPressed: hasContent ? _clear : null,
-                  child: Text(l10n.signPadClear),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(l10n.signPadClear),
+                  ),
                 ),
               ],
             ),

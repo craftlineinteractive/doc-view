@@ -26,6 +26,7 @@ class PdfEditorShell extends StatelessWidget {
     this.changesCount,
     this.bottomBar,
     this.onBack,
+    this.onHelp,
     super.key,
   });
 
@@ -42,6 +43,7 @@ class PdfEditorShell extends StatelessWidget {
   final int? changesCount;
   final Widget? bottomBar;
   final VoidCallback? onBack;
+  final VoidCallback? onHelp;
 
   /// Shows the standard confirmation dialog when user attempts to leave with unsaved changes.
   static Future<bool> showDiscardDialog(BuildContext context) async {
@@ -196,6 +198,13 @@ class PdfEditorShell extends StatelessWidget {
               ],
             ),
             actions: [
+              if (onHelp != null)
+                IconButton(
+                  key: const Key('editor_action_help'),
+                  icon: const Icon(Icons.help_outline),
+                  tooltip: context.l10n.editorActionHelp,
+                  onPressed: onHelp,
+                ),
               IconButton(
                 key: const Key('annotate_action_undo'),
                 icon: const Icon(Icons.undo),

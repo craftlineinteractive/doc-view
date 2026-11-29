@@ -125,17 +125,16 @@ class PenSheet extends StatelessWidget {
             const SizedBox(height: 20),
 
             // Stroke width slider (1 to 12 pt)
-            Row(
+            Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
               children: [
-                Expanded(
-                  child: Text(
-                    l10n.annotatePenStrokeWidth,
-                    style: DocViewTypography.bodyMedium.copyWith(
-                      color: tokens.textSecondary,
-                    ),
+                Text(
+                  l10n.annotatePenStrokeWidth,
+                  style: DocViewTypography.bodyMedium.copyWith(
+                    color: tokens.textSecondary,
                   ),
                 ),
-                const SizedBox(width: 8),
                 Text(
                   l10n.annotatePenStrokeWidthValue(strokeWidth.toStringAsFixed(1)),
                   style: DocViewTypography.bodyMedium.copyWith(

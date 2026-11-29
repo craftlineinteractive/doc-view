@@ -260,7 +260,7 @@
   "@onboardingPage3Desc": {
     "description": "Body description for onboarding page 3"
   },
-  "onboardingOfflineGuarantee": "[Ŷôûř ƒîłéš šţàý ôñ ýôûř đéṽîçé ẋẋẋẋẋẋẋẋ]",
+  "onboardingOfflineGuarantee": "[Ýôûř ƒîłéš šţàý ôñ ýôûř đéṽîçé ẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@onboardingOfflineGuarantee": {
     "description": "Offline and privacy badge text on onboarding page 3"
   },
@@ -308,11 +308,11 @@
   "@permissionStorageBody": {
     "description": "Explanation text on Android storage permission screen"
   },
-  "permissionReassuranceOfflineTitle": "[Ƒîłéš àřé ñéṽéř ûþłôàđéđ ẋẋẋẋẋẋ]",
+  "permissionReassuranceOfflineTitle": "[Ƒîłéš àřé ñéṽéř ûþłôàđéđ ẋẋẋẋẋẋẋẋẋẋ]",
   "@permissionReassuranceOfflineTitle": {
     "description": "Title for offline reassurance point"
   },
-  "permissionReassuranceOfflineDesc": "[Ŷôûř đôçûɱéñţš àřé þřôçéššéđ łôçàłłý ôñ ýôûř đéṽîçé. ẋẋẋẋẋẋẋẋ]",
+  "permissionReassuranceOfflineDesc": "[Ýôûř đôçûɱéñţš àřé þřôçéššéđ łôçàłłý ôñ ýôûř đéṽîçé. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@permissionReassuranceOfflineDesc": {
     "description": "Description for offline reassurance point"
   },
@@ -1164,35 +1164,35 @@
   "@faqAnswer6": {
     "description": "FAQ answer 6 regarding privacy and data policy"
   },
-  "faqQuestion7": "[Ŵĥý đîđ ÞÐƑ ţô Ŵôřđ çĥàñĝé ɱý łàýôûţ? ẋẋẋẋẋẋ]",
+  "faqQuestion7": "[Ŵĥý đîđ ÞÐƑ ţô Ŵôřđ çĥàñĝé ɱý łàýôûţ? ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@faqQuestion7": {
     "description": "FAQ question 7 regarding client-side PDF to Word conversion"
   },
-  "faqAnswer7": "[Ðôç Ṽîéŵ çôñṽéřţš ţĥé ţéẋţ ôñłý, ôñ ýôûř đéṽîçé. Ťàƀłéš, îɱàĝéš, çôłôřš àñđ łàýôûţ àřé ñôţ ƙéþţ. Šçàññéđ ÞÐƑš çàñ'ţ ƀé çôñṽéřţéđ ƀéçàûšé ţĥéřé îš ñô ţéẋţ ţô řéàđ. ẋẋẋẋẋẋẋẋẋẋ]",
+  "faqAnswer7": "[Ðôç Ṽîéŵ çôñṽéřţš ţĥé ţéẋţ ôñłý, ôñ ýôûř đéṽîçé. Ťàƀłéš, îɱàĝéš, çôłôřš àñđ łàýôûţ àřé ñôţ ƙéþţ. Šçàññéđ ÞÐƑš çàñ'ţ ƀé çôñṽéřţéđ ƀéçàûšé ţĥéřé îš ñô ţéẋţ ţô řéàđ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@faqAnswer7": {
     "description": "FAQ answer 7 regarding client-side PDF to Word conversion"
   },
-  "toolPdfToWord": "[ÞÐƑ ţô Ŵôřđ ẋẋẋẋ]",
+  "toolPdfToWord": "[ÞÐƑ ţô Ŵôřđ ẋẋẋẋẋ]",
   "@toolPdfToWord": {
     "description": "Title of the PDF to Word tool in Tools tab"
   },
-  "toolPdfToWordSub": "[Çôñṽéřţ ÞÐƑ ţô éđîţàƀłé Ŵôřđ đôçûɱéñţ ẋẋẋẋẋẋẋẋẋẋ]",
+  "toolPdfToWordSub": "[Çôñṽéřţ ÞÐƑ ţô éđîţàƀłé Ŵôřđ đôçûɱéñţ ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@toolPdfToWordSub": {
     "description": "Subtitle of the PDF to Word tool in Tools tab"
   },
-  "pdfToWordScreenTitle": "[ÞÐƑ ţô Ŵôřđ ẋẋẋẋ]",
+  "pdfToWordScreenTitle": "[ÞÐƑ ţô Ŵôřđ ẋẋẋẋẋ]",
   "@pdfToWordScreenTitle": {
     "description": "Header title of the PDF to Word screen"
   },
-  "pdfToWordBannerText": "[Ôñłý ţéẋţ îš çôñṽéřţéđ. Ťàƀłéš, îɱàĝéš, çôłôřš àñđ łàýôûţ àřé ñôţ ƙéþţ. ẋẋẋẋẋẋ]",
+  "pdfToWordBannerText": "[Öñłý ţéẋţ îš çôñṽéřţéđ. Ťàƀłéš, îɱàĝéš, çôłôřš àñđ łàýôûţ àřé ñôţ ƙéþţ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@pdfToWordBannerText": {
     "description": "Non-dismissible information banner in PDF to Word screen"
   },
-  "pdfToWordPageBreaks": "[Îñšéřţ þàĝé ƀřéàķš ƀéţŵééñ ÞÐƑ þàĝéš ẋẋẋẋẋẋẋẋẋẋ]",
+  "pdfToWordPageBreaks": "[Îñšéřţ þàĝé ƀřéàƙš ƀéţŵééñ ÞÐƑ þàĝéš ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@pdfToWordPageBreaks": {
     "description": "Switch tile title in PDF to Word screen"
   },
-  "pdfToWordPageBreaksSubtitle": "[Þřéšéřṽéš đôçûɱéñţ šţřûçţûřé àçřôšš þàĝéš ẋẋẋẋẋẋẋẋẋẋ]",
+  "pdfToWordPageBreaksSubtitle": "[Þřéšéřṽéš đôçûɱéñţ šţřûçţûřé àçřôšš þàĝéš ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@pdfToWordPageBreaksSubtitle": {
     "description": "Switch tile subtitle in PDF to Word screen"
   },
@@ -1200,19 +1200,19 @@
   "@pdfToWordSelectPdf": {
     "description": "Button to select a PDF file for conversion"
   },
-  "pdfToWordChangeFile": "[Çĥàñĝé ƒîłé ẋẋẋẋ]",
+  "pdfToWordChangeFile": "[Çĥàñĝé ƒîłé ẋẋẋẋẋ]",
   "@pdfToWordChangeFile": {
     "description": "Action to change the selected PDF file"
   },
-  "pdfToWordConvertAction": "[Çôñṽéřţ ţô Ŵôřđ ẋẋẋẋẋ]",
+  "pdfToWordConvertAction": "[Çôñṽéřţ ţô Ŵôřđ ẋẋẋẋẋẋ]",
   "@pdfToWordConvertAction": {
     "description": "Primary action button to begin conversion"
   },
-  "pdfToWordConverting": "[Çôñṽéřţîñĝ ţô Ŵôřđ... ẋẋẋẋẋẋ]",
+  "pdfToWordConverting": "[Çôñṽéřţîñĝ ţô Ŵôřđ... ẋẋẋẋẋẋẋẋẋ]",
   "@pdfToWordConverting": {
     "description": "Title shown on progress dialog during conversion"
   },
-  "pdfToWordConvertingProgress": "[Çôñṽéřţîñĝ þàĝé {current} ôƒ {total}... ẋẋẋẋẋẋ]",
+  "pdfToWordConvertingProgress": "[Çôñṽéřţîñĝ þàĝé {current} ôƒ {total}... ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@pdfToWordConvertingProgress": {
     "description": "Detailed progress subtitle showing current page",
     "placeholders": {
@@ -1224,55 +1224,55 @@
       }
     }
   },
-  "pdfToWordSuccess": "[Çôñṽéřţéđ ţô Ŵôřđ šûççéššƒûłłý ẋẋẋẋẋẋẋẋ]",
+  "pdfToWordSuccess": "[Çôñṽéřţéđ ţô Ŵôřđ šûççéššƒûłłý ẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@pdfToWordSuccess": {
     "description": "Success message on completion result sheet"
   },
-  "pdfToWordOpenInViewer": "[Ôþéñ îñ Ðôç Ṽîéŵ ẋẋẋẋẋ]",
+  "pdfToWordOpenInViewer": "[Öþéñ îñ Ðôç Ṽîéŵ ẋẋẋẋẋẋẋ]",
   "@pdfToWordOpenInViewer": {
     "description": "Action button in result sheet to open in Doc View Office viewer"
   },
-  "pdfToWordOpenWith": "[Ôþéñ ŵîţĥ... ẋẋẋẋ]",
+  "pdfToWordOpenWith": "[Öþéñ ŵîţĥ... ẋẋẋẋẋ]",
   "@pdfToWordOpenWith": {
     "description": "Action button in result sheet to open with external app"
   },
-  "pdfToWordShare": "[Šĥàřé ẋẋẋ]",
+  "pdfToWordShare": "[Šĥàřé ẋẋ]",
   "@pdfToWordShare": {
     "description": "Action button in result sheet to share converted file"
   },
-  "pdfToWordNoTextTitle": "[Ñô ţéẋţ ƒôûñđ ẋẋẋẋ]",
+  "pdfToWordNoTextTitle": "[Ñô ţéẋţ ƒôûñđ ẋẋẋẋẋẋ]",
   "@pdfToWordNoTextTitle": {
     "description": "Empty state title when PDF has no text layer"
   },
-  "pdfToWordNoTextMessage": "[Ñô ţéẋţ ƒôûñđ îñ ţĥîš ÞÐƑ. Šçàññéđ đôçûɱéñţš çàñ'ţ ƀé çôñṽéřţéđ. ẋẋẋẋẋẋ]",
+  "pdfToWordNoTextMessage": "[Ñô ţéẋţ ƒôûñđ îñ ţĥîš ÞÐƑ. Šçàññéđ đôçûɱéñţš çàñ'ţ ƀé çôñṽéřţéđ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@pdfToWordNoTextMessage": {
     "description": "Empty state message explaining scanned PDF limitation"
   },
-  "pdfToWordLargeFileWarning": "[Łàřĝé đôçûɱéñţ: çôñṽéřšîôñ ɱàý ţàķé šéṽéřàł ɱîñûţéš. ẋẋẋẋẋẋ]",
+  "pdfToWordLargeFileWarning": "[Łàřĝé đôçûɱéñţ: çôñṽéřšîôñ ɱàý ţàƙé šéṽéřàł ɱîñûţéš. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@pdfToWordLargeFileWarning": {
     "description": "Warning banner shown when document exceeds 100 MB or 500 pages"
   },
-  "pdfToWordInvalidFileName": "[Îñṽàłîđ ƒîłé ñàɱé ẋẋẋ]",
+  "pdfToWordInvalidFileName": "[Îñṽàłîđ ƒîłé ñàɱé ẋẋẋẋẋẋẋ]",
   "@pdfToWordInvalidFileName": {
     "description": "Validation error when file name contains illegal characters"
   },
-  "pdfToWordActionCancel": "[Çàñçéł ẋẋ]",
+  "pdfToWordActionCancel": "[Çàñçéł ẋẋẋ]",
   "@pdfToWordActionCancel": {
     "description": "Cancel button in conversion progress sheet"
   },
-  "pdfToWordEncryptedError": "[Ťĥé šéłéçţéđ ÞÐƑ îš þàššŵôřđ-þřôţéçţéđ. Þłéàšé ûñłôçķ îţ ţô çôñṽéřţ. ẋẋẋẋẋẋẋẋẋẋ]",
+  "pdfToWordEncryptedError": "[Ťĥé šéłéçţéđ ÞÐƑ îš þàššŵôřđ-þřôţéçţéđ. Þłéàšé ûñłôçƙ îţ ţô çôñṽéřţ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@pdfToWordEncryptedError": {
     "description": "Error message when PDF is encrypted"
   },
-  "pdfToWordPageLimitError": "[Ðôçûɱéñţ éẋçééđš ţĥé 1,000 þàĝéš łîɱîţ. ẋẋẋẋẋẋẋẋ]",
+  "pdfToWordPageLimitError": "[Ðôçûɱéñţ éẋçééđš ţĥé 1,000 þàĝéš łîɱîţ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@pdfToWordPageLimitError": {
     "description": "Error message when PDF exceeds 1,000 pages limit"
   },
-  "pdfToWordTextLimitError": "[Ðôçûɱéñţ éẋçééđš ţĥé 20 ṀƁ ţéẋţ łîɱîţ. ẋẋẋẋẋẋẋ]",
+  "pdfToWordTextLimitError": "[Ðôçûɱéñţ éẋçééđš ţĥé 20 ṀƁ ţéẋţ łîɱîţ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@pdfToWordTextLimitError": {
     "description": "Error message when extracted text exceeds 20 MB"
   },
-  "pdfToWordGeneralError": "[Ƒàîłéđ ţô çôñṽéřţ ÞÐƑ ţô Ŵôřđ. Þłéàšé ţřý àñôţĥéř ƒîłé. ẋẋẋẋẋẋẋẋ]",
+  "pdfToWordGeneralError": "[Ƒàîłéđ ţô çôñṽéřţ ÞÐƑ ţô Ŵôřđ. Þłéàšé ţřý àñôţĥéř ƒîłé. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@pdfToWordGeneralError": {
     "description": "Generic error message when conversion fails"
   },
@@ -3552,7 +3552,7 @@
   "@trashDetailsExpiresIn": {
     "description": "Label in Recycle bin details sheet for expiration timeframe"
   },
-  "trashRestoredToFallbackSuccess": "[Řéšţôřéđ ţô {location} (ôřîĝîñàł ƒôłđéř ñôţ ƒôûñđ) ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "trashRestoredToFallbackSuccess": "[Řéšţôřéđ ţô {location} (ôřîĝîñàł ƒôłđéř ñôţ ƒôûñđ) ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@trashRestoredToFallbackSuccess": {
     "description": "Snackbar message when a file is restored to imported/ fallback folder",
     "placeholders": {
@@ -3561,11 +3561,11 @@
       }
     }
   },
-  "trashDialogCopyFailedTitle": "[Çôûłđ ñôţ ɱôṽé ţô Řéçýçłé ƀîñ ẋẋẋẋẋẋẋẋẋẋẋ]",
+  "trashDialogCopyFailedTitle": "[Çôûłđ ñôţ ɱôṽé ţô Řéçýçłé ƀîñ ẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@trashDialogCopyFailedTitle": {
     "description": "Title when moving to trash fails due to copy or space error"
   },
-  "trashDialogCopyFailedBody": "[Çôûłđ ñôţ ɱôṽé \"{fileName}\" ţô ţĥé Řéçýçłé ƀîñ. Ðô ýôû ŵàñţ ţô đéłéţé îţ þéřɱàñéñţłý? Ťĥîš çàññôţ ƀé ûñđôñé. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "trashDialogCopyFailedBody": "[Çôûłđ ñôţ ɱôṽé \"{fileName}\" ţô ţĥé Řéçýçłé ƀîñ. Ðô ýôû ŵàñţ ţô đéłéţé îţ þéřɱàñéñţłý? Ťĥîš çàññôţ ƀé ûñđôñé. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@trashDialogCopyFailedBody": {
     "description": "Body asking whether to delete permanently when move to trash fails",
     "placeholders": {
@@ -3574,75 +3574,75 @@
       }
     }
   },
-  "trashDialogEmptyProgress": "[Éɱþţýîñĝ Řéçýçłé ƀîñ... ẋẋẋẋẋẋẋ]",
+  "trashDialogEmptyProgress": "[Éɱþţýîñĝ Řéçýçłé ƀîñ... ẋẋẋẋẋẋẋẋẋẋ]",
   "@trashDialogEmptyProgress": {
     "description": "Progress message while emptying recycle bin"
   },
-  "trashDialogMoveProgress": "[Môṽîñĝ ƒîłéš ţô Řéçýçłé ƀîñ... ẋẋẋẋẋ]",
+  "trashDialogMoveProgress": "[Ṁôṽîñĝ ƒîłéš ţô Řéçýçłé ƀîñ... ẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@trashDialogMoveProgress": {
     "description": "Progress message when moving more than 5 files to trash"
   },
-  "trashDialogNotEnoughSpaceTitle": "[Ñôţ éñôûĝĥ šţôřàĝé šþàçé ẋẋẋẋẋẋ]",
+  "trashDialogNotEnoughSpaceTitle": "[Ñôţ éñôûĝĥ šţôřàĝé šþàçé ẋẋẋẋẋẋẋẋẋẋ]",
   "@trashDialogNotEnoughSpaceTitle": {
     "description": "Dialog title when moving to trash fails due to insufficient space"
   },
-  "trashDialogNotEnoughSpaceBody": "[Ťĥéřé îš ñôţ éñôûĝĥ šţôřàĝé šþàçé ţô ɱôṽé ţô ţĥé Řéçýçłé ƀîñ. Ƒřéé ûþ šþàçé ƀý éɱþţýîñĝ ţĥé ƀîñ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "trashDialogNotEnoughSpaceBody": "[Ťĥéřé îš ñôţ éñôûĝĥ šţôřàĝé šþàçé ţô ɱôṽé ţô ţĥé Řéçýçłé ƀîñ. Ƒřéé ûþ šþàçé ƀý éɱþţýîñĝ ţĥé ƀîñ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@trashDialogNotEnoughSpaceBody": {
     "description": "Dialog message when moving to trash fails due to insufficient space"
   },
-  "trashActionFreeUpSpace": "[Ƒřéé ûþ šþàçé ẋẋẋẋẋ]",
+  "trashActionFreeUpSpace": "[Ƒřéé ûþ šþàçé ẋẋẋẋẋẋ]",
   "@trashActionFreeUpSpace": {
     "description": "Action button to navigate to Recycle bin and free up space"
   },
-  "trashDialogDeleteForeverProgress": "[Ðéłéţîñĝ ƒîłéš ƒôřéṽéř... ẋẋẋẋẋẋẋ]",
+  "trashDialogDeleteForeverProgress": "[Ðéłéţîñĝ ƒîłéš ƒôřéṽéř... ẋẋẋẋẋẋẋẋẋẋ]",
   "@trashDialogDeleteForeverProgress": {
     "description": "Progress message while deleting files forever"
   },
-  "galleryDebugAgeTrash": "[Âĝé àłł ţřàšĥ îţéɱš ƀý 29 đàýš ẋẋẋẋẋẋẋẋẋ]",
+  "galleryDebugAgeTrash": "[Åĝé àłł ţřàšĥ îţéɱš ƀý 29 đàýš ẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@galleryDebugAgeTrash": {
     "description": "Debug action in component gallery to age trash items"
   },
-  "galleryDebugSlowCopy": "[Şłôŵ ţřàšĥ çôþý (ţéšţîñĝ) ẋẋẋẋẋ]",
+  "galleryDebugSlowCopy": "[Šłôŵ ţřàšĥ çôþý (ţéšţîñĝ) ẋẋẋẋẋẋẋẋẋẋ]",
   "@galleryDebugSlowCopy": {
     "description": "Switch label to throttle copy loop in component gallery"
   },
-  "galleryDebugSlowCopySubtitle": "[Ţĥřôţţłéš çôþý łôôþ ţô ~20 MƁ/š ƒôř ƙîłł ţéšţîñĝ ẋẋẋẋẋẋẋẋẋẋ]",
+  "galleryDebugSlowCopySubtitle": "[Ťĥřôţţłéš çôþý łôôþ ţô ~20 ṀƁ/š ƒôř ƙîłł ţéšţîñĝ ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@galleryDebugSlowCopySubtitle": {
     "description": "Subtitle describing slow copy throttle testing feature"
   },
-  "galleryDebugSlowSave": "[Şłôŵ édîţôř šàṽé (ţéšţîñĝ) ẋẋẋẋẋ]",
+  "galleryDebugSlowSave": "[Šłôŵ éđîţôř šàṽé (ţéšţîñĝ) ẋẋẋẋẋẋẋẋẋẋẋ]",
   "@galleryDebugSlowSave": {
     "description": "Switch label to throttle PDF save in component gallery"
   },
-  "galleryDebugSlowSaveSubtitle": "[Ţĥřôţţłéš šàṽé łôôþ ţô ~8š ƒôř ƙîłł ţéšţîñĝ ẋẋẋẋẋẋẋẋẋẋ]",
+  "galleryDebugSlowSaveSubtitle": "[Ťĥřôţţłéš šàṽé łôôþ ţô ~8š ƒôř ƙîłł ţéšţîñĝ ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@galleryDebugSlowSaveSubtitle": {
     "description": "Subtitle describing slow save throttle testing feature"
   },
-  "galleryDebugSaveAnnotate": "[Šávé šámplé 100p (Áññótáté téšt) !!! !]",
+  "galleryDebugSaveAnnotate": "[Šàṽé šàɱþłé 100þ (Åññôţàţé ţéšţ) ẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@galleryDebugSaveAnnotate": {
     "description": "Debug button to test annotate save kill resilience"
   },
-  "galleryDebugSaveSign": "[Šávé šámplé 100p (Šígñ téšt) !!! ]",
+  "galleryDebugSaveSign": "[Šàṽé šàɱþłé 100þ (Šîĝñ ţéšţ) ẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@galleryDebugSaveSign": {
     "description": "Debug button to test sign save kill resilience"
   },
-  "galleryDebugSaveText": "[Šávé šámplé 100p (Ádd téxt téšt) !!! !]",
+  "galleryDebugSaveText": "[Šàṽé šàɱþłé 100þ (Åđđ ţéẋţ ţéšţ) ẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@galleryDebugSaveText": {
     "description": "Debug button to test add text save kill resilience"
   },
-  "galleryDebugMove190Mb": "[Môṽé 190MƁ ţéšţ ƒîłé ţô ţřàšĥ ẋẋẋẋẋẋẋ]",
+  "galleryDebugMove190Mb": "[Ṁôṽé 190ṀƁ ţéšţ ƒîłé ţô ţřàšĥ ẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@galleryDebugMove190Mb": {
     "description": "Debug button to move 190MB test file to trash"
   },
-  "galleryDebugRestoreLastTrash": "[Řéšţôřé łàšţ ţřàšĥ îţéɱ ẋẋẋẋẋẋ]",
+  "galleryDebugRestoreLastTrash": "[Řéšţôřé łàšţ ţřàšĥ îţéɱ ẋẋẋẋẋẋẋẋẋẋ]",
   "@galleryDebugRestoreLastTrash": {
     "description": "Debug button to restore last trash item"
   },
-  "galleryDebugEmptyTrash": "[Éɱþţý Řéçýçłé ƀîñ ẋẋẋẋẋ]",
+  "galleryDebugEmptyTrash": "[Éɱþţý Řéçýçłé ƀîñ ẋẋẋẋẋẋẋ]",
   "@galleryDebugEmptyTrash": {
     "description": "Debug button to empty recycle bin"
   },
-  "galleryDebugAgeTrashSuccess": "[Âĝéđ {count, plural, =1{1 îţéɱ} other{{count} îţéɱš}} ƀý 29 đàýš ẋẋẋẋẋẋẋẋẋ]",
+  "galleryDebugAgeTrashSuccess": "[Åĝéđ  ẋẋ]{count, plural, =1{[1 îţéɱ ẋẋẋ]} other{[{count} îţéɱš ẋẋẋẋẋẋ]}}[ ƀý 29 đàýš ẋẋẋẋẋ]",
   "@galleryDebugAgeTrashSuccess": {
     "description": "Success message after aging trash items in component gallery",
     "placeholders": {
@@ -3651,19 +3651,19 @@
       }
     }
   },
-  "annotateErrorPasswordProtected": "[Ťĥîš PÐF îš þàššŵôřđ-þřôţéçţéđ. ẋẋẋẋẋẋ]",
+  "annotateErrorPasswordProtected": "[Ťĥîš ÞÐƑ îš þàššŵôřđ-þřôţéçţéđ. ẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@annotateErrorPasswordProtected": {
     "description": "Error message when attempting to annotate a password-protected PDF"
   },
-  "annotateErrorCorrupt": "[Ťĥîš PÐF îš çôřřûþţéđ ôř çàññôţ ƀé řéàđ. ẋẋẋẋẋẋẋ]",
+  "annotateErrorCorrupt": "[Ťĥîš ÞÐƑ îš çôřřûþţéđ ôř çàññôţ ƀé řéàđ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@annotateErrorCorrupt": {
     "description": "Error message when a PDF file is invalid or corrupt"
   },
-  "annotateSignedReplaceBlocked": "[Řéþłàçîñĝ ţĥé ôřîĝîñàł šîĝñéđ PÐF îš ñôţ þéřɱîţţéđ. Płéàšé šàṽé àš à ñéŵ ƒîłé. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "annotateSignedReplaceBlocked": "[Řéþłàçîñĝ ţĥé ôřîĝîñàł šîĝñéđ ÞÐƑ îš ñôţ þéřɱîţţéđ. Þłéàšé šàṽé àš à ñéŵ ƒîłé. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@annotateSignedReplaceBlocked": {
     "description": "Warning message when trying to overwrite a digitally signed PDF"
   },
-  "annotateErrorSaveFailed": "[Fàîłéđ ţô šàṽé àññôţàţîôñš: {details} ẋẋẋẋẋẋẋẋẋ]",
+  "annotateErrorSaveFailed": "[Ƒàîłéđ ţô šàṽé àññôţàţîôñš: {details} ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@annotateErrorSaveFailed": {
     "description": "Error message when saving annotations fails",
     "placeholders": {
@@ -3672,27 +3672,27 @@
       }
     }
   },
-  "annotateErrorScannedPdf": "[Ťĥîš đôçûɱéñţ àþþéàřš ţô ƀé šçàññéđ ôř çôñţàîñš ñô šéłéçţàƀłé ţéẋţ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "annotateErrorScannedPdf": "[Ťĥîš đôçûɱéñţ àþþéàřš ţô ƀé šçàññéđ ôř çôñţàîñš ñô šéłéçţàƀłé ţéẋţ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@annotateErrorScannedPdf": {
     "description": "Notice when no selectable text is found on the current page"
   },
-  "annotateSignedBanner": "[Ðîĝîţàłłý šîĝñéđ PÐF: Šàṽîñĝ ŵîłł çřéàţé à ñéŵ çôþý ţô þřéšéřṽé ţĥé šîĝñàţûřé. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "annotateSignedBanner": "[Ðîĝîţàłłý šîĝñéđ ÞÐƑ: Šàṽîñĝ ŵîłł çřéàţé à ñéŵ çôþý ţô þřéšéřṽé ţĥé šîĝñàţûřé. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@annotateSignedBanner": {
     "description": "Warning banner displayed when editing a digitally signed PDF"
   },
-  "annotateActionSaveNew": "[Šàṽé àš ñéŵ ƒîłé ẋẋẋẋẋ]",
+  "annotateActionSaveNew": "[Šàṽé àš ñéŵ ƒîłé ẋẋẋẋẋẋẋ]",
   "@annotateActionSaveNew": {
     "description": "Action button in save dialog to save annotated PDF as a copy"
   },
-  "annotateActionReplace": "[Řéþłàçé ôřîĝîñàł ẋẋẋẋẋ]",
+  "annotateActionReplace": "[Řéþłàçé ôřîĝîñàł ẋẋẋẋẋẋẋ]",
   "@annotateActionReplace": {
     "description": "Action button in save dialog to overwrite original PDF"
   },
-  "annotateDiscardDialogTitle": "[Ðîšçàřđ ûñšàṽéđ àññôţàţîôñš? ẋẋẋẋẋẋẋ]",
+  "annotateDiscardDialogTitle": "[Ðîšçàřđ ûñšàṽéđ àññôţàţîôñš? ẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@annotateDiscardDialogTitle": {
     "description": "Title of confirmation dialog when exiting with unsaved annotations"
   },
-  "annotateDiscardDialogBody": "[Ýôû ĥàṽé ûñšàṽéđ ɱàřķûþš. Iƒ ýôû éẋîţ ñôŵ, ýôûř çĥàñĝéš ŵîłł ƀé łôšţ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "annotateDiscardDialogBody": "[Ýôû ĥàṽé ûñšàṽéđ ɱàřƙûþš. Îƒ ýôû éẋîţ ñôŵ, ýôûř çĥàñĝéš ŵîłł ƀé łôšţ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@annotateDiscardDialogBody": {
     "description": "Body of confirmation dialog when exiting with unsaved annotations"
   },
@@ -3700,23 +3700,23 @@
   "@annotateDiscardDialogActionDiscard": {
     "description": "Action button to discard unsaved annotations"
   },
-  "annotateDiscardDialogActionKeep": "[Ķééþ éđîţîñĝ ẋẋẋẋ]",
+  "annotateDiscardDialogActionKeep": "[Ķééþ éđîţîñĝ ẋẋẋẋẋ]",
   "@annotateDiscardDialogActionKeep": {
     "description": "Action button to stay on annotate screen and keep editing"
   },
-  "annotateSaveSuccess": "[Âññôţàţîôñš šàṽéđ šûççéššƒûłłý ẋẋẋẋẋẋẋẋ]",
+  "annotateSaveSuccess": "[Åññôţàţîôñš šàṽéđ šûççéššƒûłłý ẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@annotateSaveSuccess": {
     "description": "Snackbar message shown after saving annotations"
   },
-  "annotateToolbarHighlight": "[Ĥîĝĥłîĝĥţ ẋẋẋ]",
+  "annotateToolbarHighlight": "[Ħîĝĥłîĝĥţ ẋẋẋẋ]",
   "@annotateToolbarHighlight": {
     "description": "Toolbar label and action for highlight markup"
   },
-  "annotateToolbarUnderline": "[Ûñđéřłîñé ẋẋẋ]",
+  "annotateToolbarUnderline": "[Ûñđéřłîñé ẋẋẋẋ]",
   "@annotateToolbarUnderline": {
     "description": "Toolbar label and action for underline markup"
   },
-  "annotateToolbarStrikethrough": "[Šţřîķéţĥřôûĝĥ ẋẋẋẋ]",
+  "annotateToolbarStrikethrough": "[Šţřîƙéţĥřôûĝĥ ẋẋẋẋẋẋ]",
   "@annotateToolbarStrikethrough": {
     "description": "Toolbar label and action for strikethrough markup"
   },
@@ -3724,7 +3724,7 @@
   "@annotateToolbarCopy": {
     "description": "Context menu action to copy selected text"
   },
-  "annotateColorYellow": "[Ýéłłôŵ ẋẋ]",
+  "annotateColorYellow": "[Ýéłłôŵ ẋẋẋ]",
   "@annotateColorYellow": {
     "description": "Semantic name for yellow markup color"
   },
@@ -3732,175 +3732,175 @@
   "@annotateColorGreen": {
     "description": "Semantic name for green markup color"
   },
-  "annotateColorCyan": "[Çýàñ ẋ]",
+  "annotateColorCyan": "[Çýàñ ẋẋ]",
   "@annotateColorCyan": {
     "description": "Semantic name for cyan markup color"
   },
-  "annotateColorPink": "[Pîñķ ẋ]",
+  "annotateColorPink": "[Þîñƙ ẋẋ]",
   "@annotateColorPink": {
     "description": "Semantic name for pink markup color"
   },
-  "annotateColorOrange": "[Ôřàñĝé ẋẋ]",
+  "annotateColorOrange": "[Öřàñĝé ẋẋẋ]",
   "@annotateColorOrange": {
     "description": "Semantic name for orange markup color"
   },
-  "annotateSaveTitle": "[Šàṽé àññôţàţîôñš ẋẋẋẋẋ]",
+  "annotateSaveTitle": "[Šàṽé àññôţàţîôñš ẋẋẋẋẋẋẋ]",
   "@annotateSaveTitle": {
     "description": "Title of save options dialog or progress dialog"
   },
-  "annotateSaveProgress": "[Šàṽîñĝ àññôţàţîôñš... ẋẋẋẋẋẋ]",
+  "annotateSaveProgress": "[Šàṽîñĝ àññôţàţîôñš... ẋẋẋẋẋẋẋẋẋ]",
   "@annotateSaveProgress": {
     "description": "Progress message while saving annotations"
   },
-  "annotateNoChanges": "[Ñô àññôţàţîôñš ţô šàṽé ẋẋẋẋẋ]",
+  "annotateNoChanges": "[Ñô àññôţàţîôñš ţô šàṽé ẋẋẋẋẋẋẋẋẋ]",
   "@annotateNoChanges": {
     "description": "Notice when save is triggered with no markup changes"
   },
-  "annotateTooltipUndo": "[Ûñđô ẋ]",
+  "annotateTooltipUndo": "[Ûñđô ẋẋ]",
   "@annotateTooltipUndo": {
     "description": "Tooltip for undo annotation action"
   },
-  "annotateTooltipRedo": "[Řéđô ẋ]",
+  "annotateTooltipRedo": "[Řéđô ẋẋ]",
   "@annotateTooltipRedo": {
     "description": "Tooltip for redo annotation action"
   },
-  "annotateTooltipSave": "[Šàṽé ẋ]",
+  "annotateTooltipSave": "[Šàṽé ẋẋ]",
   "@annotateTooltipSave": {
     "description": "Tooltip for save annotations button"
   },
-  "annotateCopiedToClipboard": "[Çôþîéđ ţô çłîþƀôàřđ ẋẋẋẋẋ]",
+  "annotateCopiedToClipboard": "[Çôþîéđ ţô çłîþƀôàřđ ẋẋẋẋẋẋẋẋ]",
   "@annotateCopiedToClipboard": {
     "description": "Message displayed when text is copied to clipboard"
   },
-  "annotateToolbarPen": "[Péñ ẋ]",
+  "annotateToolbarPen": "[Þéñ ẋẋ]",
   "@annotateToolbarPen": {
     "description": "Toolbar label and action for freehand pen drawing tool"
   },
-  "annotatePenTipBanner": "[Dřàŵ ŵîţĥ ôñé fîñĝéř. Pàñ àñđ źôôm ŵîţĥ ţŵô fîñĝéřš. ẋẋẋẋẋẋẋẋẋẋ]",
+  "annotatePenTipBanner": "[Ðřàŵ ŵîţĥ ôñé ƒîñĝéř. Þàñ àñđ žôôɱ ŵîţĥ ţŵô ƒîñĝéřš. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@annotatePenTipBanner": {
     "description": "Instruction banner for using the pen drawing tool"
   },
-  "annotatePenSheetTitle": "[Péñ šéţţîñĝš ẋẋẋ]",
+  "annotatePenSheetTitle": "[Þéñ šéţţîñĝš ẋẋẋẋẋ]",
   "@annotatePenSheetTitle": {
     "description": "Title for the pen settings bottom sheet"
   },
-  "annotatePenStrokeWidth": "[Šţřôķé ŵîđţĥ ẋẋẋ]",
+  "annotatePenStrokeWidth": "[Šţřôƙé ŵîđţĥ ẋẋẋẋẋ]",
   "@annotatePenStrokeWidth": {
     "description": "Label for pen stroke width slider"
   },
-  "annotatePenEraserMode": "[Éřàšéř ẋẋ]",
+  "annotatePenEraserMode": "[Éřàšéř ẋẋẋ]",
   "@annotatePenEraserMode": {
     "description": "Label for eraser mode in pen sheet"
   },
-  "annotateColorBlack": "[Błàçķ ẋ]",
+  "annotateColorBlack": "[Ɓłàçƙ ẋẋ]",
   "@annotateColorBlack": {
     "description": "Semantic name for black pen color"
   },
-  "annotateColorRed": "[Řéđ ẋ]",
+  "annotateColorRed": "[Řéđ ẋẋ]",
   "@annotateColorRed": {
     "description": "Semantic name for red pen color"
   },
-  "annotateColorPurple": "[Pûřþłé ẋẋ]",
+  "annotateColorPurple": "[Þûřþłé ẋẋẋ]",
   "@annotateColorPurple": {
     "description": "Semantic name for purple pen color"
   },
-  "annotateColorBlue": "[Błûé ẋ]",
+  "annotateColorBlue": "[Ɓłûé ẋẋ]",
   "@annotateColorBlue": {
     "description": "Semantic name for blue pen color"
   },
-  "toolSignPdf": "[Šîĝñ PDF ẋẋ]",
+  "toolSignPdf": "[Šîĝñ ÞÐƑ ẋẋẋẋ]",
   "@toolSignPdf": {
     "description": "Tool title for PDF signing"
   },
-  "toolSignPdfSubtitle": "[Àđđ šîĝñàţûřé àñđ đàţé ţô đôçûméñţš ẋẋẋẋẋẋẋ]",
+  "toolSignPdfSubtitle": "[Åđđ šîĝñàţûřé àñđ đàţé ţô đôçûɱéñţš ẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@toolSignPdfSubtitle": {
     "description": "Tool subtitle for PDF signing"
   },
-  "signToolbarSign": "[Šîĝñ ẋ]",
+  "signToolbarSign": "[Šîĝñ ẋẋ]",
   "@signToolbarSign": {
     "description": "Toolbar action to open signature picker sheet"
   },
-  "signToolbarDate": "[Dàţé ẋ]",
+  "signToolbarDate": "[Ðàţé ẋẋ]",
   "@signToolbarDate": {
     "description": "Toolbar action to insert current date onto document"
   },
-  "signToolbarClearAll": "[Çłéàř àłł ẋẋẋ]",
+  "signToolbarClearAll": "[Çłéàř àłł ẋẋẋẋ]",
   "@signToolbarClearAll": {
     "description": "Toolbar action to clear all placed signatures and dates"
   },
-  "signPadTitle": "[Dřàŵ ýôûř šîĝñàţûřé ẋẋẋẋẋ]",
+  "signPadTitle": "[Ðřàŵ ýôûř šîĝñàţûřé ẋẋẋẋẋẋẋẋ]",
   "@signPadTitle": {
     "description": "Title of signature drawing pad screen"
   },
-  "signPadClear": "[Çłéàř ẋ]",
+  "signPadClear": "[Çłéàř ẋẋ]",
   "@signPadClear": {
     "description": "Action to clear the current signature stroke in the drawing pad"
   },
-  "signPadSave": "[Šàṽé šîĝñàţûřé ẋẋẋẋ]",
+  "signPadSave": "[Šàṽé šîĝñàţûřé ẋẋẋẋẋẋ]",
   "@signPadSave": {
     "description": "Action to save the drawn signature"
   },
-  "signSheetTitle": "[Šàṽéđ šîĝñàţûřéš ẋẋẋẋ]",
+  "signSheetTitle": "[Šàṽéđ šîĝñàţûřéš ẋẋẋẋẋẋẋ]",
   "@signSheetTitle": {
     "description": "Title of the saved signatures selection bottom sheet"
   },
-  "signSheetCreateNew": "[Çřéàţé ñéŵ šîĝñàţûřé ẋẋẋẋẋ]",
+  "signSheetCreateNew": "[Çřéàţé ñéŵ šîĝñàţûřé ẋẋẋẋẋẋẋẋ]",
   "@signSheetCreateNew": {
     "description": "Button to create a new signature"
   },
-  "signMaxSignaturesReached": "[Màxîmûm ôf 5 šàṽéđ šîĝñàţûřéš řéàçĥéđ ẋẋẋẋẋẋẋ]",
+  "signMaxSignaturesReached": "[Ṁàẋîɱûɱ ôƒ 5 šàṽéđ šîĝñàţûřéš řéàçĥéđ ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@signMaxSignaturesReached": {
     "description": "Warning message when 5 saved signatures limit is reached"
   },
-  "signMaxPlacedReached": "[Màxîmûm ôf 20 šîĝñàţûřéš þéř đôçûméñţ řéàçĥéđ ẋẋẋẋẋẋẋẋ]",
+  "signMaxPlacedReached": "[Ṁàẋîɱûɱ ôƒ 20 šîĝñàţûřéš þéř đôçûɱéñţ řéàçĥéđ ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@signMaxPlacedReached": {
     "description": "Warning message when 20 placed signatures limit is reached"
   },
-  "signDeleteSignatureTitle": "[Déłéţé šîĝñàţûřé? ẋẋẋẋ]",
+  "signDeleteSignatureTitle": "[Ðéłéţé šîĝñàţûřé? ẋẋẋẋẋẋẋ]",
   "@signDeleteSignatureTitle": {
     "description": "Title of dialog confirming deletion of a saved signature"
   },
-  "signDeleteSignatureBody": "[Ţĥîš šîĝñàţûřé ŵîłł ƀé řémôṽéđ fřôm ýôûř šàṽéđ šîĝñàţûřéš. ẋẋẋẋẋẋẋẋẋẋ]",
+  "signDeleteSignatureBody": "[Ťĥîš šîĝñàţûřé ŵîłł ƀé řéɱôṽéđ ƒřôɱ ýôûř šàṽéđ šîĝñàţûřéš. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@signDeleteSignatureBody": {
     "description": "Body of dialog confirming deletion of a saved signature"
   },
-  "signConfirmClearAllTitle": "[Çłéàř àłł šîĝñàţûřéš? ẋẋẋẋẋ]",
+  "signConfirmClearAllTitle": "[Çłéàř àłł šîĝñàţûřéš? ẋẋẋẋẋẋẋẋẋ]",
   "@signConfirmClearAllTitle": {
     "description": "Title of confirmation dialog when clearing all placed signatures"
   },
-  "signConfirmClearAllBody": "[Àłł þłàçéđ šîĝñàţûřéš àñđ đàţéš ôñ ţĥîš đôçûméñţ ŵîłł ƀé řémôṽéđ. ẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "signConfirmClearAllBody": "[Åłł þłàçéđ šîĝñàţûřéš àñđ đàţéš ôñ ţĥîš đôçûɱéñţ ŵîłł ƀé řéɱôṽéđ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@signConfirmClearAllBody": {
     "description": "Body of confirmation dialog when clearing all placed signatures"
   },
-  "signSaveSuccess": "[Dôçûméñţ šîĝñéđ šûççéššfûłłý ẋẋẋẋẋ]",
+  "signSaveSuccess": "[Ðôçûɱéñţ šîĝñéđ šûççéššƒûłłý ẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@signSaveSuccess": {
     "description": "Snackbar message shown after successfully saving a signed PDF"
   },
-  "signNoSignaturesToSave": "[Ñô šîĝñàţûřéš þłàçéđ ôñ đôçûméñţ ẋẋẋẋẋẋ]",
+  "signNoSignaturesToSave": "[Ñô šîĝñàţûřéš þłàçéđ ôñ đôçûɱéñţ ẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@signNoSignaturesToSave": {
     "description": "Notice when save is triggered without any placed signatures"
   },
-  "signPlacedSignatureDelete": "[Déłéţé ẋ]",
+  "signPlacedSignatureDelete": "[Ðéłéţé ẋẋẋ]",
   "@signPlacedSignatureDelete": {
     "description": "Action to delete a placed signature"
   },
-  "signPlacedSignatureApply": "[Àþþłý ẋ]",
+  "signPlacedSignatureApply": "[Åþþłý ẋẋ]",
   "@signPlacedSignatureApply": {
     "description": "Action to commit placement of signature"
   },
-  "signTooltipUndo": "[Ûñđô ẋ]",
+  "signTooltipUndo": "[Ûñđô ẋẋ]",
   "@signTooltipUndo": {
     "description": "Tooltip for undo signature action"
   },
-  "signTooltipRedo": "[Řéđô ẋ]",
+  "signTooltipRedo": "[Řéđô ẋẋ]",
   "@signTooltipRedo": {
     "description": "Tooltip for redo signature action"
   },
-  "signTooltipSave": "[Šàṽé ẋ]",
+  "signTooltipSave": "[Šàṽé ẋẋ]",
   "@signTooltipSave": {
     "description": "Tooltip for save signed PDF action"
   },
-  "annotatePenStrokeWidthValue": "[{width} pt ẋẋ]",
+  "annotatePenStrokeWidthValue": "[{width} þţ ẋẋẋẋ]",
   "@annotatePenStrokeWidthValue": {
     "description": "Stroke width value with unit in points",
     "placeholders": {
@@ -3909,11 +3909,11 @@
       }
     }
   },
-  "annotateErrorTooManyStrokes": "[!!! Ðöçûmêñţ håş réåçhêð ţhé mâxîmûm öf 5,000 şţrökêş ör 300,000 pöîñţş. !!!]",
+  "annotateErrorTooManyStrokes": "[Ðôçûɱéñţ ĥàš řéàçĥéđ ţĥé ɱàẋîɱûɱ ôƒ 5,000 šţřôƙéš ôř 300,000 þôîñţš. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@annotateErrorTooManyStrokes": {
     "description": "Error message when document stroke or point limit is exceeded"
   },
-  "annotateChangesCount": "{count, plural, =1{[1 çhåñĝé ẋ]} other{[{count} çhåñĝéş ẋ]}}",
+  "annotateChangesCount": "{count, plural, =1{[1 çĥàñĝé ẋẋẋẋ]} other{[{count} çĥàñĝéš ẋẋẋẋẋẋ]}}",
   "@annotateChangesCount": {
     "description": "Count of unsaved changes in editor",
     "placeholders": {
@@ -3922,119 +3922,119 @@
       }
     }
   },
-  "annotatePenNotice": "[!!! Pêñ şţrökêş bêçömê pårţ öf ţhé påĝê whêñ şåvêð åñð çåññöţ bê êðîţêð låţêr. !!!]",
+  "annotatePenNotice": "[Þéñ šţřôƙéš ƀéçôɱé þàřţ ôƒ ţĥé þàĝé ŵĥéñ šàṽéđ àñđ çàññôţ ƀé éđîţéđ łàţéř. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@annotatePenNotice": {
     "description": "One-time notice explaining that pen strokes are permanently flattened on save"
   },
-  "annotatePenNoticeDismiss": "[Ĝöţ îţ ẋ]",
+  "annotatePenNoticeDismiss": "[Ĝôţ îţ ẋẋẋ]",
   "@annotatePenNoticeDismiss": {
     "description": "Action to dismiss the pen stroke notice"
   },
-  "signPadBaselineHint": "[Šîĝñ hèré ẋ]",
+  "signPadBaselineHint": "[Šîĝñ ĥéřé ẋẋẋẋ]",
   "@signPadBaselineHint": {
     "description": "Hint text above the baseline in signature pad"
   },
-  "signPadUndo": "[Ûñđô ẋ]",
+  "signPadUndo": "[Ûñđô ẋẋ]",
   "@signPadUndo": {
     "description": "Action to undo the last drawn stroke in signature pad"
   },
-  "signPadUseOnce": "[Ûsé ôñçé ẋ]",
+  "signPadUseOnce": "[Ûšé ôñçé ẋẋẋẋ]",
   "@signPadUseOnce": {
     "description": "Action to use the drawn signature without saving"
   },
-  "signPadSaveAndUse": "[Šàṽé àñđ ûsé ẋ]",
+  "signPadSaveAndUse": "[Šàṽé àñđ ûšé ẋẋẋẋẋ]",
   "@signPadSaveAndUse": {
     "description": "Action to save the drawn signature and use it"
   },
-  "tool_add_text": "[Àđđ Ţéxţ ẋ]",
+  "tool_add_text": "[Åđđ Ťéẋţ ẋẋẋẋ]",
   "@tool_add_text": {
     "description": "Display name of the Add Text tool"
   },
-  "tool_add_text_desc": "[Îñsérţ ţéxţ böxés àñđ ñöţés öñţö pàĝés ẋ]",
+  "tool_add_text_desc": "[Îñšéřţ ţéẋţ ƀôẋéš àñđ ñôţéš ôñţô þàĝéš ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@tool_add_text_desc": {
     "description": "Description of the Add Text tool"
   },
-  "addTextNoticePermanent": "[!!! Àđđéđ ţéxţ béçömés pàrţ öf ţhé pàĝé àñđ çàñ'ţ bé éđîţéđ àfţér sàṽîñĝ. !!!]",
+  "addTextNoticePermanent": "[Åđđéđ ţéẋţ ƀéçôɱéš þàřţ ôƒ ţĥé þàĝé àñđ çàñ'ţ ƀé éđîţéđ àƒţéř šàṽîñĝ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@addTextNoticePermanent": {
     "description": "One-time notice explaining that added text cannot be edited after saving"
   },
-  "addTextNoticeRaster": "[!!! Ţéxţ îñ ţhîs làñĝûàĝé îs àđđéđ às àñ îmàĝé àñđ çàñ'ţ bé séléçţéđ. !!!]",
+  "addTextNoticeRaster": "[Ťéẋţ îñ ţĥîš łàñĝûàĝé îš àđđéđ àš àñ îɱàĝé àñđ çàñ'ţ ƀé šéłéçţéđ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@addTextNoticeRaster": {
     "description": "InfoBanner warning that non-Latin text is rendered as raster image"
   },
-  "addTextNoticeGotIt": "[Ĝöţ îţ ẋ]",
+  "addTextNoticeGotIt": "[Ĝôţ îţ ẋẋẋ]",
   "@addTextNoticeGotIt": {
     "description": "Action to dismiss Add Text notice"
   },
-  "addTextActionAdd": "[Àđđ ţéxţ ẋ]",
+  "addTextActionAdd": "[Åđđ ţéẋţ ẋẋẋẋ]",
   "@addTextActionAdd": {
     "description": "Bottom bar action to enter text placement mode"
   },
-  "addTextActionStyle": "[Šţýłé ẋ]",
+  "addTextActionStyle": "[Šţýłé ẋẋ]",
   "@addTextActionStyle": {
     "description": "Bottom bar action to open style sheet"
   },
-  "addTextActionDelete": "[Déłéţé ẋ]",
+  "addTextActionDelete": "[Ðéłéţé ẋẋẋ]",
   "@addTextActionDelete": {
     "description": "Bottom bar action to delete selected text box"
   },
-  "addTextStyleSheetTitle": "[Ţéxţ sţýłé ẋ]",
+  "addTextStyleSheetTitle": "[Ťéẋţ šţýłé ẋẋẋẋ]",
   "@addTextStyleSheetTitle": {
     "description": "Title of text styling bottom sheet"
   },
-  "addTextFontSize": "[Föñţ sîzé ẋ]",
+  "addTextFontSize": "[Ƒôñţ šîžé ẋẋẋẋ]",
   "@addTextFontSize": {
     "description": "Label for font size slider"
   },
-  "addTextColor": "[Çöłör ẋ]",
+  "addTextColor": "[Çôłôř ẋẋ]",
   "@addTextColor": {
     "description": "Label for color palette swatches"
   },
-  "addTextStyle": "[Šţýłé ẋ]",
+  "addTextStyle": "[Šţýłé ẋẋ]",
   "@addTextStyle": {
     "description": "Label for font style toggles"
   },
-  "addTextAlign": "[Àłîĝñméñţ ẋ]",
+  "addTextAlign": "[Åłîĝñɱéñţ ẋẋẋẋ]",
   "@addTextAlign": {
     "description": "Label for text alignment toggles"
   },
-  "addTextBold": "[Böłđ ẋ]",
+  "addTextBold": "[Ɓôłđ ẋẋ]",
   "@addTextBold": {
     "description": "Toggle button for bold text"
   },
-  "addTextItalic": "[Îţàłîç ẋ]",
+  "addTextItalic": "[Îţàłîç ẋẋẋ]",
   "@addTextItalic": {
     "description": "Toggle button for italic text"
   },
-  "addTextAlignStart": "[Šţàrţ ẋ]",
+  "addTextAlignStart": "[Šţàřţ ẋẋ]",
   "@addTextAlignStart": {
     "description": "Text alignment start"
   },
-  "addTextAlignCenter": "[Çéñţér ẋ]",
+  "addTextAlignCenter": "[Çéñţéř ẋẋẋ]",
   "@addTextAlignCenter": {
     "description": "Text alignment center"
   },
-  "addTextAlignEnd": "[Éñđ ẋ]",
+  "addTextAlignEnd": "[Éñđ ẋẋ]",
   "@addTextAlignEnd": {
     "description": "Text alignment end"
   },
-  "addTextErrorTooManyBoxes": "[!!! Màxîmûm öf 30 ţéxţ böxés réàçhéđ !!!]",
+  "addTextErrorTooManyBoxes": "[Ṁàẋîɱûɱ ôƒ 30 ţéẋţ ƀôẋéš řéàçĥéđ ẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@addTextErrorTooManyBoxes": {
     "description": "Error message when 30 text box limit is reached"
   },
-  "addTextErrorBoxTooLong": "[!!! Ţéxţ böx çàññöţ éxçééđ 2,000 çhàràçţérs !!!]",
+  "addTextErrorBoxTooLong": "[Ťéẋţ ƀôẋ çàññôţ éẋçééđ 2,000 çĥàřàçţéřš ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@addTextErrorBoxTooLong": {
     "description": "Error message when text box length exceeds 2000 chars"
   },
-  "addTextPlaceholder": "[Ţýpé ţéxţ héré ẋ]",
+  "addTextPlaceholder": "[Ťýþé ţéẋţ ĥéřé ẋẋẋẋẋẋ]",
   "@addTextPlaceholder": {
     "description": "Placeholder text inside new text box"
   },
-  "addTextSamplePreview": "[Šàmþłé Þréṽîéŵ ẋ]",
+  "addTextSamplePreview": "[Šàɱþłé Þřéṽîéŵ ẋẋẋẋẋẋ]",
   "@addTextSamplePreview": {
     "description": "Sample preview text shown in style sheet"
   },
-  "addTextFontSizePt": "[{size} þţ ẋ]",
+  "addTextFontSizePt": "[{size} þţ ẋẋẋẋ]",
   "@addTextFontSizePt": {
     "description": "Font size formatted in points",
     "placeholders": {
@@ -4043,51 +4043,51 @@
       }
     }
   },
-  "premiumTitle": "[Đôç Ṽîéŵ Þřéɱîûɱ ẋẋẋ]",
+  "premiumTitle": "[Ðôç Ṽîéŵ Þřéɱîûɱ ẋẋẋẋẋẋẋ]",
   "@premiumTitle": {
     "description": "Title of the premium subscription screen"
   },
-  "premiumSubtitle": "[Ûñłôçķ Âññôţàţé & Şîĝñ ţôôłš àñđ éñĵôý à çôɱþłéţéłý àđ-ƒřéé éxþéřîéñçé. ẋẋẋẋẋẋ]",
+  "premiumSubtitle": "[Ûñłôçƙ Åññôţàţé & Šîĝñ ţôôłš àñđ éñĵôý à çôɱþłéţéłý àđ-ƒřéé éẋþéřîéñçé. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@premiumSubtitle": {
     "description": "Subtitle of the premium subscription screen"
   },
-  "premiumFeatureAllTools": "[Âññôţàţé & Şîĝñ ÞÐƑ ţôôłš ẋẋẋẋ]",
+  "premiumFeatureAllTools": "[Åññôţàţé & Šîĝñ ÞÐƑ ţôôłš ẋẋẋẋẋẋẋẋẋẋ]",
   "@premiumFeatureAllTools": {
     "description": "Benefit title: premium editing tools unlocked"
   },
-  "premiumFeatureAllToolsSub": "[Ðřàŵ ɱàřķûþš, ĥîĝĥłîĝĥţ đôçûɱéñţš, àñđ šîĝñ ÞÐƑš éƒƒôřţłéššłý ẋẋẋẋẋẋ]",
+  "premiumFeatureAllToolsSub": "[Ðřàŵ ɱàřƙûþš, ĥîĝĥłîĝĥţ đôçûɱéñţš, àñđ šîĝñ ÞÐƑš éƒƒôřţłéššłý ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@premiumFeatureAllToolsSub": {
     "description": "Benefit description for premium editing tools"
   },
-  "premiumFeatureAdFree": "[100% Âđ-Ƒřéé Éxþéřîéñçé ẋẋẋẋ]",
+  "premiumFeatureAdFree": "[100% Åđ-Ƒřéé Éẋþéřîéñçé ẋẋẋẋẋẋẋẋẋẋ]",
   "@premiumFeatureAdFree": {
     "description": "Benefit title: ad-free"
   },
-  "premiumFeatureAdFreeSub": "[Ñô ƀàññéřš, îñţéřřûþţîôñš, ôř đîšţřàçţîôñš àñýŵĥéřé ẋẋẋẋẋ]",
+  "premiumFeatureAdFreeSub": "[Ñô ƀàññéřš, îñţéřřûþţîôñš, ôř đîšţřàçţîôñš àñýŵĥéřé ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@premiumFeatureAdFreeSub": {
     "description": "Benefit description for ad-free experience"
   },
-  "premiumFeatureUnlimitedConversions": "[Ûñłîɱîţéđ łôçàł çôñṽéřšîôñš ẋẋẋẋ]",
+  "premiumFeatureUnlimitedConversions": "[Ûñłîɱîţéđ łôçàł çôñṽéřšîôñš ẋẋẋẋẋẋẋẋẋẋẋ]",
   "@premiumFeatureUnlimitedConversions": {
     "description": "Benefit title: unlimited conversions"
   },
-  "premiumFeatureUnlimitedConversionsSub": "[Çôñṽéřţ đôçûɱéñţš ôñ-đéṽîçé ŵîţĥ žéřô ƒîłé łîɱîţš ẋẋẋẋẋ]",
+  "premiumFeatureUnlimitedConversionsSub": "[Çôñṽéřţ đôçûɱéñţš ôñ-đéṽîçé ŵîţĥ žéřô ƒîłé łîɱîţš ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@premiumFeatureUnlimitedConversionsSub": {
     "description": "Benefit description for unlimited conversions"
   },
-  "premiumFeaturePrivacyFirst": "[100% Þřîṽàţé & Ôñ-Đéṽîçé ẋẋẋẋ]",
+  "premiumFeaturePrivacyFirst": "[100% Þřîṽàţé & Öñ-Ðéṽîçé ẋẋẋẋẋẋẋẋẋẋ]",
   "@premiumFeaturePrivacyFirst": {
     "description": "Benefit title: privacy first"
   },
-  "premiumFeaturePrivacyFirstSub": "[Ƒîłéš àřé þřôçéššéđ łôçàłłý àñđ ñéṽéř ûþłôàđéđ ţô àñý šéřṽéř ẋẋẋẋẋ]",
+  "premiumFeaturePrivacyFirstSub": "[Ƒîłéš àřé þřôçéššéđ łôçàłłý àñđ ñéṽéř ûþłôàđéđ ţô àñý šéřṽéř ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@premiumFeaturePrivacyFirstSub": {
     "description": "Benefit description for on-device privacy"
   },
-  "premiumPlanYearly": "[Âññûàł Şûƀšçřîþţîôñ ẋẋẋ]",
+  "premiumPlanYearly": "[Åññûàł Šûƀšçřîþţîôñ ẋẋẋẋẋẋẋẋ]",
   "@premiumPlanYearly": {
     "description": "Label for annual subscription plan"
   },
-  "premiumPlanYearlyTrial": "[{days} đàýš ƒřéé, ţĥéñ {price}/ýéàř ẋẋẋẋ]",
+  "premiumPlanYearlyTrial": "[{days} đàýš ƒřéé, ţĥéñ {price}/ýéàř ẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@premiumPlanYearlyTrial": {
     "description": "Trial subtitle with dynamic store price and days",
     "placeholders": {
@@ -4099,20 +4099,11 @@
       }
     }
   },
-  "premiumPlanYearlySub": "[{price}/ýéàř ẋẋ]",
-  "@premiumPlanYearlySub": {
-    "description": "Annual subtitle with dynamic store price when trial is absent",
-    "placeholders": {
-      "price": {
-        "type": "String"
-      }
-    }
-  },
-  "premiumPlanMonthly": "[Môñţĥłý Şûƀšçřîþţîôñ ẋẋẋ]",
+  "premiumPlanMonthly": "[Ṁôñţĥłý Šûƀšçřîþţîôñ ẋẋẋẋẋẋẋẋ]",
   "@premiumPlanMonthly": {
     "description": "Label for monthly subscription plan"
   },
-  "premiumPlanMonthlySub": "[{price}/ɱôñţĥ ẋẋ]",
+  "premiumPlanMonthlySub": "[{price}/ɱôñţĥ ẋẋẋẋẋẋ]",
   "@premiumPlanMonthlySub": {
     "description": "Monthly subtitle with dynamic store price",
     "placeholders": {
@@ -4121,7 +4112,16 @@
       }
     }
   },
-  "premiumPlanMonthlyTrial": "[{days} đàýš ƒřéé, ţĥéñ {price}/ɱôñţĥ ẋẋẋẋ]",
+  "premiumPlanYearlySub": "[{price}/ýéàř ẋẋẋẋẋ]",
+  "@premiumPlanYearlySub": {
+    "description": "Annual subtitle with dynamic store price when trial is absent",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "premiumPlanMonthlyTrial": "[{days} đàýš ƒřéé, ţĥéñ {price}/ɱôñţĥ ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@premiumPlanMonthlyTrial": {
     "description": "Monthly trial subtitle with dynamic store price and days",
     "placeholders": {
@@ -4133,7 +4133,7 @@
       }
     }
   },
-  "premiumSavePercent": "[Şàṽé {percent}% ẋ]",
+  "premiumSavePercent": "[Šàṽé {percent}% ẋẋẋẋẋẋ]",
   "@premiumSavePercent": {
     "description": "Savings badge on annual plan when percentage is calculated",
     "placeholders": {
@@ -4142,11 +4142,11 @@
       }
     }
   },
-  "premiumSaveUnknown": "[Şàṽé -% ẋ]",
+  "premiumSaveUnknown": "[Šàṽé -% ẋẋẋ]",
   "@premiumSaveUnknown": {
     "description": "Savings badge on annual plan when savings percentage is calculating"
   },
-  "premiumActionStartTrial": "[Şţàřţ {days}-Đàý Ƒřéé Ţřîàł ẋẋẋ]",
+  "premiumActionStartTrial": "[Šţàřţ {days}-Ðàý Ƒřéé Ťřîàł ẋẋẋẋẋẋẋẋẋẋẋ]",
   "@premiumActionStartTrial": {
     "description": "Primary button for plan trial",
     "placeholders": {
@@ -4155,15 +4155,15 @@
       }
     }
   },
-  "premiumSubscriptionsAvailableSoon": "[Şûƀšçřîþţîôñš ŵîłł ƀé àṽàîłàƀłé šôôñ. ẋẋẋẋẋ]",
+  "premiumSubscriptionsAvailableSoon": "[Šûƀšçřîþţîôñš ŵîłł ƀé àṽàîłàƀłé šôôñ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@premiumSubscriptionsAvailableSoon": {
     "description": "Message displayed when subscription products have not been returned from store"
   },
-  "premiumLoadPlansFailed": "[Çôûłđ ñôţ łôàđ þłàñš. Ţàþ ţô řéţřý ẋẋẋẋ]",
+  "premiumLoadPlansFailed": "[Çôûłđ ñôţ łôàđ þłàñš. Ťàþ ţô řéţřý ẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@premiumLoadPlansFailed": {
     "description": "Error message when subscription plans fail to load or timeout after 8 seconds"
   },
-  "errorCodeLabel": "[Éřřôř çôđé: {code} ẋẋ]",
+  "errorCodeLabel": "[Éřřôř çôđé: {code} ẋẋẋẋẋẋẋẋ]",
   "@errorCodeLabel": {
     "description": "Label for machine-readable error codes",
     "placeholders": {
@@ -4172,232 +4172,340 @@
       }
     }
   },
-  "pagesEditPagesAction": "[Éđîţ þàĝéš ẋẋ]",
+  "pagesEditPagesAction": "[Éđîţ þàĝéš ẋẋẋẋ]",
   "@pagesEditPagesAction": {
     "description": "Button in read-only PagesScreen navigating to paywall"
   },
-  "premiumCancelAnytime": "[Çàñçéł àñýţîɱé ẋẋ]",
+  "premiumCancelAnytime": "[Çàñçéł àñýţîɱé ẋẋẋẋẋẋ]",
   "@premiumCancelAnytime": {
     "description": "Reassurance notice that subscription can be cancelled anytime"
   },
-  "premiumPendingStatus": "[Ýôûř þûřçĥàšé îš ƀéîñĝ þřôçéššéđ ƀý Ĝôôĝłé Þłàý. Éñţîţłéɱéñţš ŵîłł àçţîṽàţé ôñçé çôñƒîřɱéđ. ẋẋẋẋẋẋẋ]",
+  "premiumPendingStatus": "[Ýôûř þûřçĥàšé îš ƀéîñĝ þřôçéššéđ ƀý Ĝôôĝłé Þłàý. Éñţîţłéɱéñţš ŵîłł àçţîṽàţé ôñçé çôñƒîřɱéđ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@premiumPendingStatus": {
     "description": "Notice shown while purchase is pending in store"
   },
-  "premiumRenewalDisclosurePricingUnavailable": "[Řéñéŵš àûţôɱàţîçàłłý. Þřîçîñĝ ŵîłł ƀé çôñƒîřɱéđ ƀý Ĝôôĝłé Þłàý àţ çĥéçkôûţ. Çàñçéł àñýţîɱé îñ Ĝôôĝłé Þłàý Şûƀšçřîþţîôñš. ẋẋẋẋẋẋẋẋ]",
+  "premiumRenewalDisclosurePricingUnavailable": "[Řéñéŵš àûţôɱàţîçàłłý. Þřîçîñĝ ŵîłł ƀé çôñƒîřɱéđ ƀý Ĝôôĝłé Þłàý àţ çĥéçƙôûţ. Çàñçéł àñýţîɱé îñ Ĝôôĝłé Þłàý Šûƀšçřîþţîôñš. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@premiumRenewalDisclosurePricingUnavailable": {
     "description": "Renewal disclosure when pricing details could not be loaded from store"
   },
-  "premiumActionSubscribe": "[Şûƀšçřîƀé ẋ]",
+  "premiumActionSubscribe": "[Šûƀšçřîƀé ẋẋẋẋ]",
   "@premiumActionSubscribe": {
     "description": "Primary button for monthly subscription"
   },
-  "premiumActionRestore": "[Řéšţôřé Þûřçĥàšéš ẋẋẋ]",
+  "premiumActionRestore": "[Řéšţôřé Þûřçĥàšéš ẋẋẋẋẋẋẋ]",
   "@premiumActionRestore": {
     "description": "Button to restore past purchases"
   },
-  "premiumBillingDisclaimer": "[Řéñéŵš àûţôɱàţîçàłłý. Çàñçéł àñýţîɱé îñ Ĝôôĝłé Þłàý Şûƀšçřîþţîôñš. ẋẋẋẋẋẋ]",
+  "premiumBillingDisclaimer": "[Řéñéŵš àûţôɱàţîçàłłý. Çàñçéł àñýţîɱé îñ Ĝôôĝłé Þłàý Šûƀšçřîþţîôñš. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@premiumBillingDisclaimer": {
     "description": "Google Play billing disclosure notice"
   },
-  "premiumTerms": "[Ţéřɱš ôƒ Şéřṽîçé ẋẋ]",
+  "premiumTerms": "[Ťéřɱš ôƒ Šéřṽîçé ẋẋẋẋẋẋẋ]",
   "@premiumTerms": {
     "description": "Link label for terms of service"
   },
-  "premiumPrivacy": "[Þřîṽàçý Þôłîçý ẋẋ]",
+  "premiumPrivacy": "[Þřîṽàçý Þôłîçý ẋẋẋẋẋẋ]",
   "@premiumPrivacy": {
     "description": "Link label for privacy policy"
   },
-  "premiumActiveStatus": "[Ýôû àřé à Þřéɱîûɱ šûƀšçřîƀéř ẋẋẋẋ]",
+  "premiumActiveStatus": "[Ýôû àřé à Þřéɱîûɱ šûƀšçřîƀéř ẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@premiumActiveStatus": {
     "description": "Status badge when subscription is active"
   },
-  "premiumGraceStatus": "[Ôƒƒłîñé ĝřàçé þéřîôđ àçţîṽé ẋẋẋẋ]",
+  "premiumGraceStatus": "[Öƒƒłîñé ĝřàçé þéřîôđ àçţîṽé ẋẋẋẋẋẋẋẋẋẋẋ]",
   "@premiumGraceStatus": {
     "description": "Status badge when offline grace period is active"
   },
-  "premiumExpiredStatus": "[Şûƀšçřîþţîôñ éxþîřéđ ẋẋẋ]",
+  "premiumExpiredStatus": "[Šûƀšçřîþţîôñ éẋþîřéđ ẋẋẋẋẋẋẋẋ]",
   "@premiumExpiredStatus": {
     "description": "Status badge when subscription expired"
   },
-  "premiumRestoreSuccess": "[Þûřçĥàšéš řéšţôřéđ šûççéššƒûłłý. ẋẋẋẋ]",
+  "premiumRestoreSuccess": "[Þûřçĥàšéš řéšţôřéđ šûççéššƒûłłý. ẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@premiumRestoreSuccess": {
     "description": "Snackbar message when purchases are restored"
   },
-  "premiumRestoreNone": "[Ñô àçţîṽé šûƀšçřîþţîôñš ƒôûñđ. ẋẋẋẋ]",
+  "premiumRestoreNone": "[Ñô àçţîṽé šûƀšçřîþţîôñš ƒôûñđ. ẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@premiumRestoreNone": {
     "description": "Snackbar message when no subscription is found to restore"
   },
-  "premiumErrorGeneral": "[Ûñàƀłé ţô çôɱþłéţé þûřçĥàšé. Þłéàšé ţřý àĝàîñ. ẋẋẋẋẋ]",
+  "premiumErrorGeneral": "[Ûñàƀłé ţô çôɱþłéţé þûřçĥàšé. Þłéàšé ţřý àĝàîñ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@premiumErrorGeneral": {
     "description": "General purchase error message"
   },
-  "premiumPagesGateTitle": "[Đôç Ṽîéŵ Þřéɱîûɱ ẋẋẋ]",
+  "premiumPagesGateTitle": "[Ðôç Ṽîéŵ Þřéɱîûɱ ẋẋẋẋẋẋẋ]",
   "@premiumPagesGateTitle": {
     "description": "Dialog title gating pages screen modifications"
   },
-  "premiumPagesGateBody": "[Řéôřđéřîñĝ, řôţàţîñĝ, àñđ đéłéţîñĝ þàĝéš řéâûîřéš à Þřéɱîûɱ šûƀšçřîþţîôñ. ẋẋẋẋẋẋ]",
+  "premiumPagesGateBody": "[Řéôřđéřîñĝ, řôţàţîñĝ, àñđ đéłéţîñĝ þàĝéš řéʠûîřéš à Þřéɱîûɱ šûƀšçřîþţîôñ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@premiumPagesGateBody": {
     "description": "Dialog body gating pages screen modifications"
   },
-  "premiumPagesGateUpgrade": "[Ûþĝřàđé ţô Þřéɱîûɱ ẋẋẋ]",
+  "premiumPagesGateUpgrade": "[Ûþĝřàđé ţô Þřéɱîûɱ ẋẋẋẋẋẋẋẋ]",
   "@premiumPagesGateUpgrade": {
     "description": "Action button in pages screen gating dialog"
   },
-  "premiumTooltip": "[Đôç Ṽîéŵ Þřéɱîûɱ ẋẋẋ]",
+  "premiumTooltip": "[Ðôç Ṽîéŵ Þřéɱîûɱ ẋẋẋẋẋẋẋ]",
   "@premiumTooltip": {
     "description": "Tooltip for crown button in app bar"
   },
-  "premiumManageInPlay": "[Màñàĝé ẋ]",
+  "premiumManageInPlay": "[Ṁàñàĝé ẋẋẋ]",
   "@premiumManageInPlay": {
     "description": "Button to open Play Store subscriptions page"
   },
-  "faqQuestion8": "[Ŵĥàţ îš îñçłûđéđ ŵîţĥ Đôç Ṽîéŵ Þřéɱîûɱ? ẋẋẋẋẋ]",
+  "faqQuestion8": "[Ŵĥàţ îš îñçłûđéđ ŵîţĥ Ðôç Ṽîéŵ Þřéɱîûɱ? ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@faqQuestion8": {
     "description": "FAQ question 8 about Doc View Premium features"
   },
-  "faqAnswer8": "[Đôç Ṽîéŵ Þřéɱîûɱ ûñłôçķš àłł àđṽàñçéđ đôçûɱéñţ éđîţîñĝ ţôôłš, îñçłûđîñĝ ÞĐƑ þàĝé řéôřđéřîñĝ, řôţàţîñĝ, đéłéţîôñ, ÞĐƑ-ţô-Ŵôřđ çôñṽéřšîôñ, àññôţàţîôñš, šîĝñàţûřéš, àñđ çûšţôɱ ţéxţ îñšéřţîôñ, ŵĥîłé çôɱþłéţéłý éłîɱîñàţîñĝ àłł àđṽéřţîšéɱéñţš ţĥřôûĝĥôûţ ţĥé àþþ. Âłł đôçûɱéñţ þřôçéššîñĝ řéɱàîñš 100% ôñ-đéṽîçé. ẋẋẋẋẋẋẋẋẋ]",
+  "faqAnswer8": "[Ðôç Ṽîéŵ Þřéɱîûɱ ûñłôçƙš àłł àđṽàñçéđ đôçûɱéñţ éđîţîñĝ ţôôłš, îñçłûđîñĝ ÞÐƑ þàĝé řéôřđéřîñĝ, řôţàţîôñ, đéłéţîôñ, ÞÐƑ-ţô-Ŵôřđ çôñṽéřšîôñ, àññôţàţîôñš, šîĝñàţûřéš, àñđ çûšţôɱ ţéẋţ îñšéřţîôñ, ŵĥîłé çôɱþłéţéłý éłîɱîñàţîñĝ àłł àđṽéřţîšéɱéñţš ţĥřôûĝĥôûţ ţĥé àþþ. Åłł đôçûɱéñţ þřôçéššîñĝ řéɱàîñš 100% ôñ-đéṽîçé. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@faqAnswer8": {
     "description": "FAQ answer 8 about Doc View Premium"
   },
-  "faqQuestion9": "[Çàñ Î ûšé Đôç Ṽîéŵ Þřéɱîûɱ ŵîţĥôûţ àñ îñţéřñéţ çôññéçţîôñ? ẋẋẋẋẋẋ]",
+  "faqQuestion9": "[Çàñ Î ûšé Ðôç Ṽîéŵ Þřéɱîûɱ ŵîţĥôûţ àñ îñţéřñéţ çôññéçţîôñ? ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@faqQuestion9": {
     "description": "FAQ question 9 about offline grace period"
   },
-  "faqAnswer9": "[Ýéš. Ôñçé àçţîṽàţéđ, Đôç Ṽîéŵ šéçûřéłý çàçĥéš ýôûř šûƀšçřîþţîôñ šţàţé ôñ ýôûř đéṽîçé ŵîţĥ àñ ôƒƒłîñé ĝřàçé þéřîôđ ôƒ ûþ ţô 7 çôñšéçûţîṽé đàýš. Ýôû çàñ çôñţîñûé ûšîñĝ àłł éđîţîñĝ ţôôłš ôƒƒłîñé đûřîñĝ ţĥîš þéřîôđ. ẋẋẋẋẋẋẋẋ]",
+  "faqAnswer9": "[Ýéš. Öñçé àçţîṽàţéđ, Ðôç Ṽîéŵ šéçûřéłý çàçĥéš ýôûř šûƀšçřîþţîôñ šţàţé ôñ ýôûř đéṽîçé ŵîţĥ àñ ôƒƒłîñé ĝřàçé þéřîôđ ôƒ ûþ ţô 7 çôñšéçûţîṽé đàýš. Ýôû çàñ çôñţîñûé ûšîñĝ àłł éđîţîñĝ ţôôłš ôƒƒłîñé đûřîñĝ ţĥîš þéřîôđ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@faqAnswer9": {
     "description": "FAQ answer 9 about offline grace period"
   },
-  "galleryDebugIapSectionTitle": "[15. ÎÂÞ & Þřéɱîûɱ Şîɱûłàţôř (Ĝ7) ẋẋẋẋ]",
+  "galleryDebugIapSectionTitle": "[15. ÎÅÞ & Þřéɱîûɱ Šîɱûłàţôř (Ĝ7) ẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@galleryDebugIapSectionTitle": {
     "description": "Section header for IAP simulator in component gallery"
   },
-  "galleryDebugIapStateFree": "[Şéţ Ƒřéé ẋ]",
+  "galleryDebugIapStateFree": "[Šéţ Ƒřéé ẋẋẋẋ]",
   "@galleryDebugIapStateFree": {
     "description": "Button to set Free state"
   },
-  "galleryDebugIapStateYearly": "[Şéţ Ýéàřłý Þřéɱîûɱ ẋẋẋ]",
+  "galleryDebugIapStateYearly": "[Šéţ Ýéàřłý Þřéɱîûɱ ẋẋẋẋẋẋẋẋ]",
   "@galleryDebugIapStateYearly": {
     "description": "Button to set Yearly state"
   },
-  "galleryDebugIapStateMonthly": "[Şéţ Môñţĥłý Þřéɱîûɱ ẋẋẋ]",
+  "galleryDebugIapStateMonthly": "[Šéţ Ṁôñţĥłý Þřéɱîûɱ ẋẋẋẋẋẋẋẋ]",
   "@galleryDebugIapStateMonthly": {
     "description": "Button to set Monthly state"
   },
-  "galleryDebugIapStateGrace": "[Şéţ Ôƒƒłîñé Ĝřàçé (Âçţîṽé) ẋẋẋẋ]",
+  "galleryDebugIapStateGrace": "[Šéţ Öƒƒłîñé Ĝřàçé (Åçţîṽé) ẋẋẋẋẋẋẋẋẋẋẋ]",
   "@galleryDebugIapStateGrace": {
     "description": "Button to set active grace state"
   },
-  "galleryDebugIapStateGraceExpired": "[Şéţ Ôƒƒłîñé Ĝřàçé (Éxþîřéđ) ẋẋẋẋ]",
+  "galleryDebugIapStateGraceExpired": "[Šéţ Öƒƒłîñé Ĝřàçé (Éẋþîřéđ) ẋẋẋẋẋẋẋẋẋẋẋ]",
   "@galleryDebugIapStateGraceExpired": {
     "description": "Button to set expired grace state"
   },
-  "galleryDebugOpenPremium": "[Ôþéñ /þřéɱîûɱ Şçřééñ ẋẋẋ]",
+  "galleryDebugOpenPremium": "[Öþéñ /þřéɱîûɱ Šçřééñ ẋẋẋẋẋẋẋẋ]",
   "@galleryDebugOpenPremium": {
     "description": "Button to navigate to premium screen"
   },
-  "galleryDebugIapProductSeenTrue": "[Şéţ Ƥřôđûçţ Şééñ: Ţřûé ẋẋẋ]",
+  "galleryDebugIapProductSeenTrue": "[Šéţ Þřôđûçţ Šééñ: Ťřûé ẋẋẋẋẋẋẋẋẋ]",
   "@galleryDebugIapProductSeenTrue": {
     "description": "Button to simulate IAP product seen"
   },
-  "galleryDebugIapProductSeenFalse": "[Şéţ Ƥřôđûçţ Şééñ: Ƒàłšé ẋẋẋ]",
+  "galleryDebugIapProductSeenFalse": "[Šéţ Þřôđûçţ Šééñ: Ƒàłšé ẋẋẋẋẋẋẋẋẋẋ]",
   "@galleryDebugIapProductSeenFalse": {
     "description": "Button to simulate IAP product not seen"
   },
-  "addWidgetSheetTitle": "[Âđđ ţô ĥôɱé šçřééñ ẋẋẋ]",
+  "addWidgetSheetTitle": "[Åđđ ţô ĥôɱé šçřééñ ẋẋẋẋẋẋẋẋ]",
   "@addWidgetSheetTitle": {
     "description": "Title of the add widget bottom sheet"
   },
-  "addWidgetSheetSubtitle": "[Çĥôôšé à ŵîđĝéţ ţô àđđ ţô ýôûř ĥôɱé šçřééñ ẋẋẋẋẋ]",
+  "addWidgetSheetSubtitle": "[Çĥôôšé à ŵîđĝéţ ţô àđđ ţô ýôûř ĥôɱé šçřééñ ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@addWidgetSheetSubtitle": {
     "description": "Subtitle of the add widget bottom sheet"
   },
-  "widgetRecentFilesTitle": "[Řéçéñţ ƒîłéš ẋ]",
+  "widgetRecentFilesTitle": "[Řéçéñţ ƒîłéš ẋẋẋẋẋ]",
   "@widgetRecentFilesTitle": {
     "description": "Title of recent files widget"
   },
-  "widgetRecentFilesBadge": "[4 × 2 ẋ]",
+  "widgetRecentFilesBadge": "[4 × 2 ẋẋ]",
   "@widgetRecentFilesBadge": {
     "description": "Grid size badge for recent files widget"
   },
-  "widgetRecentFilesDesc": "[Ṽîéŵ àñđ ôþéñ ýôûř řéçéñţłý ûšéđ ƒîłéš đîřéçţłý ƒřôɱ ýôûř ĥôɱé šçřééñ ẋẋẋẋẋẋẋ]",
+  "widgetRecentFilesDesc": "[Ṽîéŵ àñđ ôþéñ ýôûř řéçéñţłý ûšéđ ƒîłéš đîřéçţłý ƒřôɱ ýôûř ĥôɱé šçřééñ ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@widgetRecentFilesDesc": {
     "description": "Description of recent files widget"
   },
-  "widgetQuickToolsTitle": "[Qûîçķ ţôôłš ẋ]",
+  "widgetQuickToolsTitle": "[Ǫûîçƙ ţôôłš ẋẋẋẋẋ]",
   "@widgetQuickToolsTitle": {
     "description": "Title of quick tools widget"
   },
-  "widgetQuickToolsBadge": "[4 × 1 ẋ]",
+  "widgetQuickToolsBadge": "[4 × 1 ẋẋ]",
   "@widgetQuickToolsBadge": {
     "description": "Grid size badge for quick tools widget"
   },
-  "widgetQuickToolsDesc": "[Ĵûɱþ đîřéçţłý ţô Şçàñ, Îɱàĝé ţô ÞĐƑ, Şéàřçĥ, ôř Îɱþôřţ ẋẋẋẋẋẋ]",
+  "widgetQuickToolsDesc": "[Ĵûɱþ đîřéçţłý ţô Šçàñ, Îɱàĝé ţô ÞÐƑ, Šéàřçĥ, ôř Îɱþôřţ ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@widgetQuickToolsDesc": {
     "description": "Description of quick tools widget"
   },
-  "addWidgetButton": "[Âđđ ŵîđĝéţ ẋ]",
+  "addWidgetButton": "[Åđđ ŵîđĝéţ ẋẋẋẋ]",
   "@addWidgetButton": {
     "description": "Button to pin selected widget to home screen"
   },
-  "addWidgetManualTitle": "[Âđđ ŵîđĝéţ ɱàñûàłłý ẋẋẋ]",
+  "addWidgetManualTitle": "[Åđđ ŵîđĝéţ ɱàñûàłłý ẋẋẋẋẋẋẋẋ]",
   "@addWidgetManualTitle": {
     "description": "Title of manual widget addition guide dialog"
   },
-  "addWidgetManualMessage": "[Ţôûçĥ àñđ ĥôłđ àñ éɱþţý šþàçé ôñ ýôûř ĥôɱé šçřééñ, ţàþ Ŵîđĝéţš, ƒîñđ Đôç Ṽîéŵ, àñđ đřàĝ îţ ţô ýôûř šçřééñ. ẋẋẋẋẋẋẋẋ]",
+  "addWidgetManualMessage": "[Ťôûçĥ àñđ ĥôłđ àñ éɱþţý šþàçé ôñ ýôûř ĥôɱé šçřééñ, ţàþ Ŵîđĝéţš, ƒîñđ Ðôç Ṽîéŵ, àñđ đřàĝ îţ ţô ýôûř šçřééñ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@addWidgetManualMessage": {
     "description": "Instructions for adding a widget manually"
   },
-  "settingsQuickAccessNotificationTitle": "[Qûîçķ àççéšš ñôţîƒîçàţîôñ ẋẋẋẋ]",
+  "settingsQuickAccessNotificationTitle": "[Ǫûîçƙ àççéšš ñôţîƒîçàţîôñ ẋẋẋẋẋẋẋẋẋẋ]",
   "@settingsQuickAccessNotificationTitle": {
     "description": "Title of quick access notification setting row"
   },
-  "settingsQuickAccessNotificationSubtitle": "[Şĥôŵ âûîçķ ţôôłš îñ ñôţîƒîçàţîôñ ƀàř ẋẋẋẋ]",
+  "settingsQuickAccessNotificationSubtitle": "[Šĥôŵ ʠûîçƙ ţôôłš îñ ñôţîƒîçàţîôñ ƀàř ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@settingsQuickAccessNotificationSubtitle": {
     "description": "Subtitle of quick access notification setting row"
   },
-  "notificationPermissionDialogTitle": "[Âłłôŵ ñôţîƒîçàţîôñš ẋẋẋ]",
+  "notificationPermissionDialogTitle": "[Åłłôŵ ñôţîƒîçàţîôñš ẋẋẋẋẋẋẋẋ]",
   "@notificationPermissionDialogTitle": {
     "description": "Title of notification permission pre-prompt dialog"
   },
-  "notificationPermissionDialogDesc": "[Đôç Ṽîéŵ ñééđš ñôţîƒîçàţîôñ þéřɱîššîôñ ţô šĥôŵ ţĥé âûîçķ àççéšš ƀàř îñ ýôûř ñôţîƒîçàţîôñ ţřàý. ẋẋẋẋẋẋẋ]",
+  "notificationPermissionDialogDesc": "[Ðôç Ṽîéŵ ñééđš ñôţîƒîçàţîôñ þéřɱîššîôñ ţô šĥôŵ ţĥé ʠûîçƙ àççéšš ƀàř îñ ýôûř ñôţîƒîçàţîôñ ţřàý. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@notificationPermissionDialogDesc": {
     "description": "Description of notification permission pre-prompt dialog"
   },
-  "notificationTitle": "[Đôç Ṽîéŵ Qûîçķ Ţôôłš ẋẋẋ]",
+  "notificationTitle": "[Ðôç Ṽîéŵ Ǫûîçƙ Ťôôłš ẋẋẋẋẋẋẋẋ]",
   "@notificationTitle": {
     "description": "Title of quick access notification"
   },
-  "notificationBody": "[Şçàñ, çôñṽéřţ, ôř šéàřçĥ đôçûɱéñţš ẋẋẋẋ]",
+  "notificationBody": "[Šçàñ, çôñṽéřţ, ôř šéàřçĥ đôçûɱéñţš ẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@notificationBody": {
     "description": "Body of quick access notification"
   },
-  "notificationActionScan": "[Şçàñ ẋ]",
+  "notificationActionScan": "[Šçàñ ẋẋ]",
   "@notificationActionScan": {
     "description": "Action label for scan in quick access notification"
   },
-  "notificationActionImageToPdf": "[Îɱàĝé ţô ÞĐƑ ẋẋ]",
+  "notificationActionImageToPdf": "[Îɱàĝé ţô ÞÐƑ ẋẋẋẋẋ]",
   "@notificationActionImageToPdf": {
     "description": "Action label for image to PDF in quick access notification"
   },
-  "notificationActionSearch": "[Şéàřçĥ ẋ]",
+  "notificationActionSearch": "[Šéàřçĥ ẋẋẋ]",
   "@notificationActionSearch": {
     "description": "Action label for search in quick access notification"
   },
-  "settingsAdChoicesTitle": "[Âđ çĥôîçéš ẋẋ]",
+  "settingsAdChoicesTitle": "[Åđ çĥôîçéš ẋẋẋẋ]",
   "@settingsAdChoicesTitle": {
     "description": "Settings row title to open UMP privacy options"
   },
-  "settingsAdChoicesSubtitle": "[Màñàĝé þřîṽàçý àñđ àđṽéřţîšîñĝ çĥôîçéš ẋẋẋẋẋẋ]",
+  "settingsAdChoicesSubtitle": "[Ṁàñàĝé þřîṽàçý àñđ àđṽéřţîšîñĝ çĥôîçéš ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@settingsAdChoicesSubtitle": {
     "description": "Settings row subtitle for Ad choices"
   },
-  "faqQuestion10": "[Ŵĥý đôéš Đôç Ṽîéŵ šĥôŵ àđš? ẋẋẋẋẋẋ]",
+  "faqQuestion10": "[Ŵĥý đôéš Ðôç Ṽîéŵ šĥôŵ àđš? ẋẋẋẋẋẋẋẋẋẋẋ]",
   "@faqQuestion10": {
     "description": "FAQ question 10 about ads policy"
   },
-  "faqAnswer10": "[Âđš ƙééþ Đôç Ṽîéŵ ƒřéé. Þřéɱîûɱ řéɱôṽéš ţĥéɱ. Âđš àřé šéřṽéđ ƀý Ĝôôĝłé ÂđMôƀ àñđ ñéṽéř šéé ýôûř đôçûɱéñţš. ẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "faqAnswer10": "[Åđš ƙééþ Ðôç Ṽîéŵ ƒřéé. Þřéɱîûɱ řéɱôṽéš ţĥéɱ. Åđš àřé šéřṽéđ ƀý Ĝôôĝłé ÅđṀôƀ àñđ ñéṽéř šéé ýôûř đôçûɱéñţš. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@faqAnswer10": {
     "description": "FAQ answer 10 about ads policy"
+  },
+  "editorActionHelp": "[Ħéłþ & ĝûîđé ẋẋẋẋẋ]",
+  "@editorActionHelp": {
+    "description": "Tooltip for editor help button in top app bar"
+  },
+  "toolHelpTitle": "[Ħôŵ ţô ûšé ţĥîš ţôôł ẋẋẋẋẋẋẋẋ]",
+  "@toolHelpTitle": {
+    "description": "Header title of the tool guide bottom sheet"
+  },
+  "toolHelpGotIt": "[Ĝôţ îţ ẋẋẋ]",
+  "@toolHelpGotIt": {
+    "description": "Button to dismiss the tool guide sheet"
+  },
+  "toolHelpAnnotateTitle": "[Åññôţàţé ÞÐƑ Ĝûîđé ẋẋẋẋẋẋẋẋ]",
+  "@toolHelpAnnotateTitle": {
+    "description": "Title of annotate tool guide sheet"
+  },
+  "toolHelpAnnotateMarkupTitle": "[Ħîĝĥłîĝĥţ, Ûñđéřłîñé & Šţřîƙéţĥřôûĝĥ ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "@toolHelpAnnotateMarkupTitle": {
+    "description": "Section title for text markup tools in annotate guide"
+  },
+  "toolHelpAnnotateMarkupDesc": "[Þřéšš àñđ ĥôłđ ôř đřàĝ àçřôšš àñý ţéẋţ îñ ţĥé đôçûɱéñţ. Å ɱéñû àþþéàřš ţô àþþłý Ûñđéřłîñé, Ħîĝĥłîĝĥţ, ôř Šţřîƙéţĥřôûĝĥ. Ñôţé: Řéʠûîřéš šéłéçţàƀłé ţéẋţ îñ ţĥé ÞÐƑ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "@toolHelpAnnotateMarkupDesc": {
+    "description": "Description explaining how text selection markups work"
+  },
+  "toolHelpAnnotatePenTitle": "[Þéñ & Ðřàŵîñĝ Ťôôł ẋẋẋẋẋẋẋẋ]",
+  "@toolHelpAnnotatePenTitle": {
+    "description": "Section title for pen drawing in annotate guide"
+  },
+  "toolHelpAnnotatePenDesc": "[Ðřàŵ ƒřééĥàñđ àñýŵĥéřé ôñ ţĥé þàĝé. Îđéàł ƒôř šîĝñàţûřéš, ĥàñđŵřîţîñĝ ñôţéš, ôř àññôţàţîñĝ šçàññéđ îɱàĝé đôçûɱéñţš. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "@toolHelpAnnotatePenDesc": {
+    "description": "Description explaining freehand pen drawing"
+  },
+  "toolHelpAnnotateColorsTitle": "[Çôłôřš & Éřàšéř ẋẋẋẋẋẋ]",
+  "@toolHelpAnnotateColorsTitle": {
+    "description": "Section title for colors and eraser in annotate guide"
+  },
+  "toolHelpAnnotateColorsDesc": "[Þîçƙ çôłôřš ƒřôɱ ţĥé ƀôţţôɱ ƀàř. Öþéñ þéñ šéţţîñĝš ţô çĥàñĝé šţřôƙé ţĥîçƙñéšš ôř šŵîţçĥ ţô éřàšéř ɱôđé. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "@toolHelpAnnotateColorsDesc": {
+    "description": "Description explaining color selection and eraser"
+  },
+  "annotateGuidanceUnderline": "[Ûñđéřłîñé ɱôđé: Łôñĝ-þřéšš ôř đřàĝ àçřôšš àñý ţéẋţ ôñ ţĥé þàĝé ţô ûñđéřłîñé îţ. (Ƒôř šçàññéđ đôçûɱéñţš, ûšé Þéñ.) ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "@annotateGuidanceUnderline": {
+    "description": "Active guidance banner shown when underline tool is selected"
+  },
+  "annotateGuidanceHighlight": "[Ħîĝĥłîĝĥţ ɱôđé: Łôñĝ-þřéšš ôř đřàĝ àçřôšš àñý ţéẋţ ôñ ţĥé þàĝé ţô ĥîĝĥłîĝĥţ îţ. (Ƒôř šçàññéđ đôçûɱéñţš, ûšé Þéñ.) ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "@annotateGuidanceHighlight": {
+    "description": "Active guidance banner shown when highlight tool is selected"
+  },
+  "annotateGuidanceStrikethrough": "[Šţřîƙéţĥřôûĝĥ ɱôđé: Łôñĝ-þřéšš ôř đřàĝ àçřôšš àñý ţéẋţ ôñ ţĥé þàĝé ţô šţřîƙéţĥřôûĝĥ îţ. (Ƒôř šçàññéđ đôçûɱéñţš, ûšé Þéñ.) ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "@annotateGuidanceStrikethrough": {
+    "description": "Active guidance banner shown when strikethrough tool is selected"
+  },
+  "toolHelpAddTextTitle": "[Åđđ Ťéẋţ Ĝûîđé ẋẋẋẋẋẋ]",
+  "@toolHelpAddTextTitle": {
+    "description": "Title of add text tool guide sheet"
+  },
+  "toolHelpAddTextPlaceTitle": "[Þłàçé & Éđîţ Ťéẋţ ẋẋẋẋẋẋẋ]",
+  "@toolHelpAddTextPlaceTitle": {
+    "description": "Section title for placing text in add text guide"
+  },
+  "toolHelpAddTextPlaceDesc": "[Ťàþ 'Åđđ' îñ ţĥé ƀôţţôɱ ƀàř, ţĥéñ ţàþ àñýŵĥéřé ôñ ţĥé þàĝé ţô þłàçé à ţéẋţ ƀôẋ. Ťàþ îñšîđé ţĥé ƀôẋ ţô éđîţ ţéẋţ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "@toolHelpAddTextPlaceDesc": {
+    "description": "Description of placing and editing text"
+  },
+  "toolHelpAddTextMoveRotateTitle": "[Ṁôṽé & Řôţàţé ẋẋẋẋẋẋ]",
+  "@toolHelpAddTextMoveRotateTitle": {
+    "description": "Section title for moving and rotating text"
+  },
+  "toolHelpAddTextMoveRotateDesc": "[Ðřàĝ ţĥé ƀôẋ ôř ţĥé ţôþ-łéƒţ ɱôṽé ĥàñđłé (✢) ţô þôšîţîôñ ţéẋţ. Ðřàĝ ţĥé ţôþ řôţàţé ĥàñđłé (↻) ţô řôţàţé ţô àñý àñĝłé ŵîţĥ łîṽé đéĝřéé đîšþłàý. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "@toolHelpAddTextMoveRotateDesc": {
+    "description": "Description of moving and rotating text box"
+  },
+  "toolHelpAddTextStyleTitle": "[Šţýłé & Řéšîžé ẋẋẋẋẋẋ]",
+  "@toolHelpAddTextStyleTitle": {
+    "description": "Section title for styling text"
+  },
+  "toolHelpAddTextStyleDesc": "[Ťàþ 'Šţýłé' ţô çĥàñĝé ƒôñţ šîžé, çôłôř, ƀôłđ, îţàłîç, àñđ àłîĝñɱéñţ. Ðřàĝ ţĥé łéƒţ àñđ řîĝĥţ ĥàñđłéš ţô àđĵûšţ ŵîđţĥ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "@toolHelpAddTextStyleDesc": {
+    "description": "Description of styling text"
+  },
+  "toolHelpSignTitle": "[Šîĝñ ÞÐƑ Ĝûîđé ẋẋẋẋẋẋ]",
+  "@toolHelpSignTitle": {
+    "description": "Title of sign tool guide sheet"
+  },
+  "toolHelpSignCreateTitle": "[Åđđ Šîĝñàţûřé ẋẋẋẋẋẋ]",
+  "@toolHelpSignCreateTitle": {
+    "description": "Section title for creating signature"
+  },
+  "toolHelpSignCreateDesc": "[Ťàþ 'Åđđ šîĝñàţûřé' îñ ţĥé ƀôţţôɱ ƀàř ţô đřàŵ ôř çĥôôšé à šàṽéđ šîĝñàţûřé, ţĥéñ þłàçé îţ ôñ àñý þàĝé. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "@toolHelpSignCreateDesc": {
+    "description": "Description of creating signature"
+  },
+  "toolHelpSignMoveRotateTitle": "[Ṁôṽé, Řôţàţé & Šçàłé ẋẋẋẋẋẋẋẋ]",
+  "@toolHelpSignMoveRotateTitle": {
+    "description": "Section title for transforming signature"
+  },
+  "toolHelpSignMoveRotateDesc": "[Ðřàĝ ţĥé šîĝñàţûřé ôř îţš ɱôṽé ĥàñđłé (✢) ţô þôšîţîôñ îţ. Ûšé ţĥé ţôþ ĥàñđłé (↻) ţô řôţàţé ôř ţĥé +90° ƀûţţôñ. Ðřàĝ àñý ôƒ ţĥé 4 çôřñéřš ţô šçàłé. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "@toolHelpSignMoveRotateDesc": {
+    "description": "Description of transforming signature"
+  },
+  "toolHelpSignSaveTitle": "[Ðûþłîçàţé & Šàṽé ẋẋẋẋẋẋẋ]",
+  "@toolHelpSignSaveTitle": {
+    "description": "Section title for duplicating and saving signature"
+  },
+  "toolHelpSignSaveDesc": "[Ûšé ţĥé çôþý îçôñ ţô đûþłîçàţé à šîĝñàţûřé. Ťàþ 'Šàṽé' ŵĥéñ ƒîñîšĥéđ ţô àþþłý ýôûř šîĝñàţûřéš þéřɱàñéñţłý. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "@toolHelpSignSaveDesc": {
+    "description": "Description of duplicating and saving signature"
   }
 }

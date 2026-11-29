@@ -5587,6 +5587,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ads keep Doc View free. Premium removes them. Ads are served by Google AdMob and never see your documents.'**
   String get faqAnswer10;
+
+  /// Tooltip for editor help button in top app bar
+  ///
+  /// In en, this message translates to:
+  /// **'Help & guide'**
+  String get editorActionHelp;
+
+  /// Header title of the tool guide bottom sheet
+  ///
+  /// In en, this message translates to:
+  /// **'How to use this tool'**
+  String get toolHelpTitle;
+
+  /// Button to dismiss the tool guide sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get toolHelpGotIt;
+
+  /// Title of annotate tool guide sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Annotate PDF Guide'**
+  String get toolHelpAnnotateTitle;
+
+  /// Section title for text markup tools in annotate guide
+  ///
+  /// In en, this message translates to:
+  /// **'Highlight, Underline & Strikethrough'**
+  String get toolHelpAnnotateMarkupTitle;
+
+  /// Description explaining how text selection markups work
+  ///
+  /// In en, this message translates to:
+  /// **'Press and hold or drag across any text in the document. A menu appears to apply Underline, Highlight, or Strikethrough. Note: Requires selectable text in the PDF.'**
+  String get toolHelpAnnotateMarkupDesc;
+
+  /// Section title for pen drawing in annotate guide
+  ///
+  /// In en, this message translates to:
+  /// **'Pen & Drawing Tool'**
+  String get toolHelpAnnotatePenTitle;
+
+  /// Description explaining freehand pen drawing
+  ///
+  /// In en, this message translates to:
+  /// **'Draw freehand anywhere on the page. Ideal for signatures, handwriting notes, or annotating scanned image documents.'**
+  String get toolHelpAnnotatePenDesc;
+
+  /// Section title for colors and eraser in annotate guide
+  ///
+  /// In en, this message translates to:
+  /// **'Colors & Eraser'**
+  String get toolHelpAnnotateColorsTitle;
+
+  /// Description explaining color selection and eraser
+  ///
+  /// In en, this message translates to:
+  /// **'Pick colors from the bottom bar. Open pen settings to change stroke thickness or switch to eraser mode.'**
+  String get toolHelpAnnotateColorsDesc;
+
+  /// Active guidance banner shown when underline tool is selected
+  ///
+  /// In en, this message translates to:
+  /// **'Underline mode: Long-press or drag across any text on the page to underline it. (For scanned documents, use Pen.)'**
+  String get annotateGuidanceUnderline;
+
+  /// Active guidance banner shown when highlight tool is selected
+  ///
+  /// In en, this message translates to:
+  /// **'Highlight mode: Long-press or drag across any text on the page to highlight it. (For scanned documents, use Pen.)'**
+  String get annotateGuidanceHighlight;
+
+  /// Active guidance banner shown when strikethrough tool is selected
+  ///
+  /// In en, this message translates to:
+  /// **'Strikethrough mode: Long-press or drag across any text on the page to strikethrough it. (For scanned documents, use Pen.)'**
+  String get annotateGuidanceStrikethrough;
+
+  /// Title of add text tool guide sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Add Text Guide'**
+  String get toolHelpAddTextTitle;
+
+  /// Section title for placing text in add text guide
+  ///
+  /// In en, this message translates to:
+  /// **'Place & Edit Text'**
+  String get toolHelpAddTextPlaceTitle;
+
+  /// Description of placing and editing text
+  ///
+  /// In en, this message translates to:
+  /// **'Tap \'Add\' in the bottom bar, then tap anywhere on the page to place a text box. Tap inside the box to edit text.'**
+  String get toolHelpAddTextPlaceDesc;
+
+  /// Section title for moving and rotating text
+  ///
+  /// In en, this message translates to:
+  /// **'Move & Rotate'**
+  String get toolHelpAddTextMoveRotateTitle;
+
+  /// Description of moving and rotating text box
+  ///
+  /// In en, this message translates to:
+  /// **'Drag the box or the top-left move handle (✢) to position text. Drag the top rotate handle (↻) to rotate to any angle with live degree display.'**
+  String get toolHelpAddTextMoveRotateDesc;
+
+  /// Section title for styling text
+  ///
+  /// In en, this message translates to:
+  /// **'Style & Resize'**
+  String get toolHelpAddTextStyleTitle;
+
+  /// Description of styling text
+  ///
+  /// In en, this message translates to:
+  /// **'Tap \'Style\' to change font size, color, bold, italic, and alignment. Drag the left and right handles to adjust width.'**
+  String get toolHelpAddTextStyleDesc;
+
+  /// Title of sign tool guide sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Sign PDF Guide'**
+  String get toolHelpSignTitle;
+
+  /// Section title for creating signature
+  ///
+  /// In en, this message translates to:
+  /// **'Add Signature'**
+  String get toolHelpSignCreateTitle;
+
+  /// Description of creating signature
+  ///
+  /// In en, this message translates to:
+  /// **'Tap \'Add signature\' in the bottom bar to draw or choose a saved signature, then place it on any page.'**
+  String get toolHelpSignCreateDesc;
+
+  /// Section title for transforming signature
+  ///
+  /// In en, this message translates to:
+  /// **'Move, Rotate & Scale'**
+  String get toolHelpSignMoveRotateTitle;
+
+  /// Description of transforming signature
+  ///
+  /// In en, this message translates to:
+  /// **'Drag the signature or its move handle (✢) to position it. Use the top handle (↻) to rotate or the +90° button. Drag any of the 4 corners to scale.'**
+  String get toolHelpSignMoveRotateDesc;
+
+  /// Section title for duplicating and saving signature
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate & Save'**
+  String get toolHelpSignSaveTitle;
+
+  /// Description of duplicating and saving signature
+  ///
+  /// In en, this message translates to:
+  /// **'Use the copy icon to duplicate a signature. Tap \'Save\' when finished to apply your signatures permanently.'**
+  String get toolHelpSignSaveDesc;
 }
 
 class _AppLocalizationsDelegate
