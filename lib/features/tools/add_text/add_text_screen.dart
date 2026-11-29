@@ -235,8 +235,8 @@ class _AddTextScreenState extends ConsumerState<AddTextScreen> {
       return;
     }
 
-    final boxWidth = (pageSize.width * 0.38).clamp(140.0, 220.0);
-    final boxHeight = (_sessionFontSize * 3.5).clamp(52.0, 100.0);
+    final boxWidth = (pageSize.width * 0.30).clamp(120.0, 180.0);
+    final boxHeight = (_sessionFontSize * 4.5).clamp(68.0, 120.0);
     final clampedLeft = tapPoint.dx.clamp(0.0, pageSize.width - boxWidth);
     final clampedTop = tapPoint.dy.clamp(0.0, pageSize.height - boxHeight);
 
@@ -330,6 +330,16 @@ class _AddTextScreenState extends ConsumerState<AddTextScreen> {
   void _updateBoxBounds(PdfTextBox box, Rect newBounds) {
     final updated = box.copyWith(bounds: newBounds);
     setState(() {
+      _session = _session.updateCurrent(
+        _textBoxes.map((b) => b.id == box.id ? updated : b).toList(),
+      );
+      _selectedBoxId = updated.id;
+    });
+  }
+
+  void _commitBoxBounds(PdfTextBox box, Rect finalBounds) {
+    final updated = box.copyWith(bounds: finalBounds);
+    setState(() {
       _session = _session.push(
         _textBoxes.map((b) => b.id == box.id ? updated : b).toList(),
       );
@@ -339,6 +349,16 @@ class _AddTextScreenState extends ConsumerState<AddTextScreen> {
 
   void _updateBoxRotation(PdfTextBox box, double newAngle) {
     final updated = box.copyWith(rotationDegrees: newAngle);
+    setState(() {
+      _session = _session.updateCurrent(
+        _textBoxes.map((b) => b.id == box.id ? updated : b).toList(),
+      );
+      _selectedBoxId = updated.id;
+    });
+  }
+
+  void _commitBoxRotation(PdfTextBox box, double finalAngle) {
+    final updated = box.copyWith(rotationDegrees: finalAngle);
     setState(() {
       _session = _session.push(
         _textBoxes.map((b) => b.id == box.id ? updated : b).toList(),
@@ -728,8 +748,11 @@ class _AddTextScreenState extends ConsumerState<AddTextScreen> {
                       });
                     },
                     onMoved: (newBounds) => _updateBoxBounds(box, newBounds),
+                    onMoveEnd: (finalBounds) => _commitBoxBounds(box, finalBounds),
                     onResized: (newBounds) => _updateBoxBounds(box, newBounds),
+                    onResizeEnd: (finalBounds) => _commitBoxBounds(box, finalBounds),
                     onRotated: (newAngle) => _updateBoxRotation(box, newAngle),
+                    onRotateEnd: (finalAngle) => _commitBoxRotation(box, finalAngle),
                     onTextChanged: (newText) {
                       final updated = box.copyWith(text: newText);
                       setState(() {
