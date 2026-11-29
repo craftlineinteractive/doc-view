@@ -133,6 +133,9 @@ class _RateUsSheetState extends State<RateUsSheet> {
                     setState(() {
                       _selectedRating = value;
                     });
+                    if (value == 5) {
+                      _handleRateOnStore();
+                    }
                   },
                 ),
               ),

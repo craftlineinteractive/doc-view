@@ -377,8 +377,12 @@ void main() {
             reason: 'Store and Help & feedback buttons must have identical size for rating $stars',
           );
 
-          // Nothing opened automatically
-          expect(storeOpenedCount, equals(0));
+          // Ratings 1-4 do not open automatically; 5-star rating auto-triggers store link
+          if (stars == 5) {
+            expect(storeOpenedCount, equals(1));
+          } else {
+            expect(storeOpenedCount, equals(0));
+          }
           expect(helpOpenedCount, equals(0));
         }
       },
