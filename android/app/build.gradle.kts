@@ -27,7 +27,19 @@ val configuredAdMobAppId: String = if (project.hasProperty("admobAppId")) {
     if (localPropertiesFile.exists()) {
         localProps.load(FileInputStream(localPropertiesFile))
     }
-    localProps.getProperty("admobAppId") ?: googleTestAppId
+    val fromLocal = localProps.getProperty("admobAppId")
+    if (fromLocal != null && fromLocal.isNotBlank()) {
+        fromLocal
+    } else {
+        val releaseAdsFile = rootProject.file("../config/release_ads.json")
+        if (releaseAdsFile.exists()) {
+            val content = releaseAdsFile.readText()
+            val match = Regex("\"ADMOB_APP_ID\"\\s*:\\s*\"([^\"]+)\"").find(content)
+            match?.groupValues?.get(1) ?: googleTestAppId
+        } else {
+            googleTestAppId
+        }
+    }
 }
 
 android {

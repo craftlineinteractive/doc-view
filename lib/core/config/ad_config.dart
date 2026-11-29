@@ -72,5 +72,6 @@ class AdConfig {
   }
 
   /// Backward-compatible flag for legacy placeholder UI.
-  static bool showPlaceholders = kDebugMode;
+  /// Set to false so no fake placeholder or preview UI is ever shown before ads load.
+  static bool showPlaceholders = false;
 }

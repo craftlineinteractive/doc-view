@@ -153,6 +153,9 @@ void main() {
 
     // 5. Ad Slot Collapse
     testWidgets('AdBannerSlot collapses to zero height when isLoaded is false', (tester) async {
+      AdConfig.showPlaceholders = true;
+      addTearDown(() => AdConfig.showPlaceholders = false);
+
       await tester.pumpWidget(
         _wrap(
           const AdBannerSlot(isLoaded: false),

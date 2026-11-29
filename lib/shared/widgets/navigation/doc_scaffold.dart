@@ -47,6 +47,7 @@ class DocScaffold extends StatelessWidget {
                 return AdBannerSlot(
                   isLoaded: isAdLoaded,
                   onTap: onAdTap,
+                  adsAllowed: adsAllowed,
                 );
               },
             ),

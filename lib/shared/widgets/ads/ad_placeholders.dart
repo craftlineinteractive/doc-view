@@ -85,6 +85,7 @@ class _AdBannerSlotState extends State<AdBannerSlot> {
     if (!mounted) return;
 
     try {
+      await MobileAds.instance.initialize();
       _bannerAd = BannerAd(
         adUnitId: adUnitId,
         size: adSize,
@@ -316,7 +317,7 @@ class _NativeAdRowState extends State<NativeAdRow> {
     _loadRealNativeAd();
   }
 
-  void _loadRealNativeAd() {
+  Future<void> _loadRealNativeAd() async {
     if (widget.adsAllowed == false || !AdConfig.isAdEnabled(AdType.native) || !AdConfig.enablePlatformChannelRequests) {
       return;
     }
@@ -324,6 +325,7 @@ class _NativeAdRowState extends State<NativeAdRow> {
     final adUnitId = AdConfig.getAdUnitId(AdType.native);
 
     try {
+      await MobileAds.instance.initialize();
       _nativeAd = NativeAd(
         adUnitId: adUnitId,
         request: const AdRequest(),
