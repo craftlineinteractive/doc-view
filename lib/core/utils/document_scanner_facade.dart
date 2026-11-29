@@ -18,8 +18,19 @@ class DocumentScannerFacade {
       return null;
     }
     return await ExternalActivityGuard.guard(() async {
-      // ignore: deprecated_member_use
-      return await CunningDocumentScanner.getPictures();
+      try {
+        final result = await CunningDocumentScanner.scanDocuments(
+          scannerSource: ScannerSource.camera,
+          androidScannerMode: AndroidScannerMode.full,
+          output: ScanOutput.images,
+        );
+        return result?.images;
+      } on CunningDocumentScannerException catch (e) {
+        if (e.code == 'permission_denied') {
+          return null;
+        }
+        rethrow;
+      }
     });
   }
 }
