@@ -33,11 +33,14 @@ class PdfOutputService {
   }
 
   /// Sanitizes a file name by removing illegal filesystem characters: / \ : * ? " < > |
-  static String sanitizeFileName(String name) {
+  static String sanitizeFileName(String name, {List<String> stripExtensions = const ['pdf']}) {
     var sanitized = name.replaceAll(RegExp(r'[\\/:*?"<>|]'), '').trim();
-    // Strip trailing .pdf or .PDF if user typed it
-    if (sanitized.toLowerCase().endsWith('.pdf')) {
-      sanitized = sanitized.substring(0, sanitized.length - 4).trim();
+    for (final ext in stripExtensions) {
+      final dotExt = '.${ext.toLowerCase()}';
+      if (sanitized.toLowerCase().endsWith(dotExt)) {
+        sanitized = sanitized.substring(0, sanitized.length - dotExt.length).trim();
+        break;
+      }
     }
     if (sanitized.isEmpty) {
       return 'Document';
@@ -45,16 +48,32 @@ class PdfOutputService {
     return sanitized;
   }
 
-  /// Finds a non-colliding [File] in [dir] with the given [baseName], appending " (1)", " (2)" as needed.
-  static File uniqueFileInDir(Directory dir, String baseName) {
-    final cleanName = sanitizeFileName(baseName);
-    var target = File(p.join(dir.path, '$cleanName.pdf'));
+  /// Finds a non-colliding [File] in [dir] with the given [baseName] and [extension].
+  static File uniqueFileWithExtensionInDir(
+    Directory dir,
+    String baseName,
+    String extension,
+  ) {
+    final cleanExt = extension.startsWith('.') ? extension.substring(1) : extension;
+    final cleanName = sanitizeFileName(baseName, stripExtensions: [cleanExt, 'pdf']);
+    var target = File(p.join(dir.path, '$cleanName.$cleanExt'));
     var counter = 1;
     while (target.existsSync()) {
-      target = File(p.join(dir.path, '$cleanName ($counter).pdf'));
+      target = File(p.join(dir.path, '$cleanName ($counter).$cleanExt'));
       counter++;
     }
     return target;
+  }
+
+  /// Returns a non-colliding [File] in `created/` with the given [extension].
+  Future<File> uniqueFileWithExtension(String baseName, String extension) async {
+    final dir = await getOutputDir();
+    return uniqueFileWithExtensionInDir(dir, baseName, extension);
+  }
+
+  /// Finds a non-colliding [File] in [dir] with the given [baseName], appending " (1)", " (2)" as needed.
+  static File uniqueFileInDir(Directory dir, String baseName) {
+    return uniqueFileWithExtensionInDir(dir, baseName, 'pdf');
   }
 
   /// Returns a non-colliding [File] in the application's `created/` directory.
@@ -65,7 +84,21 @@ class PdfOutputService {
 
   /// Builds a [DocFile] for the newly created PDF, upserts it into the SQLite repository,
   /// invalidates file list providers via [FileActionsController], and returns the persisted record.
-  Future<DocFile> registerOutput(File file) async {
+  Future<DocFile> registerOutput(File file) {
+    return registerConvertedFile(
+      file,
+      extension: 'pdf',
+      category: FileCategory.pdf,
+    );
+  }
+
+  /// Builds a [DocFile] for any converted/created output file, copies to public Documents/DocView
+  /// best-effort, upserts into SQLite, invalidates caches, and returns the persisted record.
+  Future<DocFile> registerConvertedFile(
+    File file, {
+    required String extension,
+    required FileCategory category,
+  }) async {
     final stat = await file.stat();
     final fileName = p.basename(file.path);
 
@@ -89,10 +122,10 @@ class PdfOutputService {
     final doc = DocFile(
       path: file.path,
       name: fileName,
-      extension: 'pdf',
+      extension: extension,
       sizeBytes: stat.size,
       modified: stat.modified,
-      category: FileCategory.pdf,
+      category: category,
       isBookmarked: false,
       lastOpened: null,
       isImported: true,

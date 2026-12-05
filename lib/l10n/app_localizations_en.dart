@@ -3073,14 +3073,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get premiumSubtitle =>
-      'Unlock Annotate & Sign tools and enjoy a completely ad-free experience.';
+      'Unlock unlimited monthly uses of every tool and enjoy a 100% ad-free experience.';
 
   @override
-  String get premiumFeatureAllTools => 'Annotate & Sign PDF tools';
+  String get premiumFeatureAllTools => 'Unlimited PDF & Convert Tools';
 
   @override
   String get premiumFeatureAllToolsSub =>
-      'Draw markups, highlight documents, and sign PDFs effortlessly';
+      'Remove monthly limits on Sign, Add Text, Convert, Merge, and Split';
 
   @override
   String get premiumFeatureAdFree => '100% Ad-Free Experience';
@@ -3436,6 +3436,131 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get toolHelpSignSaveDesc =>
       'Use the copy icon to duplicate a signature. Tap \'Save\' when finished to apply your signatures permanently.';
+
+  @override
+  String get toolPdfToImage => 'PDF to Image';
+
+  @override
+  String get toolPdfToImageSub => 'Save PDF pages as PNG or JPG';
+
+  @override
+  String get toolPdfToText => 'PDF to Text';
+
+  @override
+  String get toolPdfToTextSub => 'Extract PDF content to a TXT file';
+
+  @override
+  String get toolTextToPdf => 'Text to PDF';
+
+  @override
+  String get toolTextToPdfSub => 'Convert TXT or Markdown to PDF';
+
+  @override
+  String get toolCsvToPdf => 'CSV to PDF';
+
+  @override
+  String get toolCsvToPdfSub => 'Convert CSV tables into a PDF';
+
+  @override
+  String toolQuotaRemainingBanner(int remaining, int limit) {
+    return '$remaining of $limit free tool uses left this month';
+  }
+
+  @override
+  String get toolQuotaExhaustedBanner =>
+      'Monthly limit reached · Upgrade for unlimited';
+
+  @override
+  String get toolQuotaLimitTitle => 'Monthly Free Limit Reached';
+
+  @override
+  String toolQuotaLimitBody(int limit) {
+    return 'Every tool is free up to $limit uses per month. Upgrade to Doc View Premium for 100% unlimited tools & an ad-free experience, or wait until next month.';
+  }
+
+  @override
+  String get toolQuotaUpgradeAction => 'Unlock Unlimited Tools';
+
+  @override
+  String get convertSelectPdf => 'Select PDF';
+
+  @override
+  String get convertSelectTextFile => 'Select Text or Markdown File';
+
+  @override
+  String get convertSelectCsvFile => 'Select CSV or TSV File';
+
+  @override
+  String get convertOutputFormatLabel => 'Output format';
+
+  @override
+  String get convertPageRangeLabel => 'Page range (optional)';
+
+  @override
+  String get convertPageRangeHint => 'All pages (or e.g. 1-3, 5)';
+
+  @override
+  String get convertIncludePageHeaders => 'Include page headers';
+
+  @override
+  String get convertIncludePageHeadersSub =>
+      'Add page markers between extracted pages';
+
+  @override
+  String get convertOrPasteText => 'Or type / paste text below';
+
+  @override
+  String get convertPasteTextHint =>
+      'Enter text to convert into a PDF document...';
+
+  @override
+  String get convertPageSizeLabel => 'Page size';
+
+  @override
+  String get convertFontSizeLabel => 'Font size';
+
+  @override
+  String get convertOrientationLabel => 'Orientation';
+
+  @override
+  String get convertOrientationLandscape => 'Landscape';
+
+  @override
+  String get convertOrientationPortrait => 'Portrait';
+
+  @override
+  String get convertFontSmall => 'Small';
+
+  @override
+  String get convertFontMedium => 'Medium';
+
+  @override
+  String get convertFontLarge => 'Large';
+
+  @override
+  String get convertActionConvert => 'Convert';
+
+  @override
+  String get convertConvertingTitle => 'Converting...';
+
+  @override
+  String get convertSuccessTitle => 'Conversion Complete';
+
+  @override
+  String get convertErrorNoText => 'No selectable text was found in this PDF.';
+
+  @override
+  String get convertErrorEmptyInput =>
+      'Please select a file or enter text to convert.';
+
+  @override
+  String get convertErrorInvalidRange =>
+      'Invalid page range. Check total pages and syntax (e.g. 1-3, 5).';
+
+  @override
+  String convertErrorFailed(String details) {
+    return 'Conversion failed: $details';
+  }
 }
 
 /// The translations for English (`en_XA`).
@@ -6611,14 +6736,15 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
 
   @override
   String get premiumSubtitle =>
-      '[Ûñłôçƙ Åññôţàţé & Šîĝñ ţôôłš àñđ éñĵôý à çôɱþłéţéłý àđ-ƒřéé éẋþéřîéñçé. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+      '[Ûñłôçƙ ûñłîɱîţéđ ɱôñţĥłý ûšéš ôƒ éṽéřý ţôôł àñđ éñĵôý à 100% àđ-ƒřéé éẋþéřîéñçé. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
-  String get premiumFeatureAllTools => '[Åññôţàţé & Šîĝñ ÞÐƑ ţôôłš ẋẋẋẋẋẋẋẋẋẋ]';
+  String get premiumFeatureAllTools =>
+      '[Ûñłîɱîţéđ ÞÐƑ & Çôñṽéřţ Ťôôłš ẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String get premiumFeatureAllToolsSub =>
-      '[Ðřàŵ ɱàřƙûþš, ĥîĝĥłîĝĥţ đôçûɱéñţš, àñđ šîĝñ ÞÐƑš éƒƒôřţłéššłý ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+      '[Řéɱôṽé ɱôñţĥłý łîɱîţš ôñ Šîĝñ, Åđđ Ťéẋţ, Çôñṽéřţ, Ṁéřĝé, àñđ Šþłîţ ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String get premiumFeatureAdFree => '[100% Åđ-Ƒřéé Éẋþéřîéñçé ẋẋẋẋẋẋẋẋẋẋ]';
@@ -6987,4 +7113,133 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
   @override
   String get toolHelpSignSaveDesc =>
       '[Ûšé ţĥé çôþý îçôñ ţô đûþłîçàţé à šîĝñàţûřé. Ťàþ \'Šàṽé\' ŵĥéñ ƒîñîšĥéđ ţô àþþłý ýôûř šîĝñàţûřéš þéřɱàñéñţłý. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get toolPdfToImage => '[ÞÐƑ ţô Îɱàĝé ẋẋẋẋẋ]';
+
+  @override
+  String get toolPdfToImageSub => '[Šàṽé ÞÐƑ þàĝéš àš ÞÑĜ ôř ĴÞĜ ẋẋẋẋẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get toolPdfToText => '[ÞÐƑ ţô Ťéẋţ ẋẋẋẋẋ]';
+
+  @override
+  String get toolPdfToTextSub =>
+      '[Éẋţřàçţ ÞÐƑ çôñţéñţ ţô à ŤẊŤ ƒîłé ẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get toolTextToPdf => '[Ťéẋţ ţô ÞÐƑ ẋẋẋẋẋ]';
+
+  @override
+  String get toolTextToPdfSub =>
+      '[Çôñṽéřţ ŤẊŤ ôř Ṁàřƙđôŵñ ţô ÞÐƑ ẋẋẋẋẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get toolCsvToPdf => '[ÇŠṼ ţô ÞÐƑ ẋẋẋẋ]';
+
+  @override
+  String get toolCsvToPdfSub => '[Çôñṽéřţ ÇŠṼ ţàƀłéš îñţô à ÞÐƑ ẋẋẋẋẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String toolQuotaRemainingBanner(int remaining, int limit) {
+    return '[$remaining ôƒ $limit ƒřéé ţôôł ûšéš łéƒţ ţĥîš ɱôñţĥ ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+  }
+
+  @override
+  String get toolQuotaExhaustedBanner =>
+      '[Ṁôñţĥłý łîɱîţ řéàçĥéđ · Ûþĝřàđé ƒôř ûñłîɱîţéđ ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get toolQuotaLimitTitle => '[Ṁôñţĥłý Ƒřéé Łîɱîţ Řéàçĥéđ ẋẋẋẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String toolQuotaLimitBody(int limit) {
+    return '[Éṽéřý ţôôł îš ƒřéé ûþ ţô $limit ûšéš þéř ɱôñţĥ. Ûþĝřàđé ţô Ðôç Ṽîéŵ Þřéɱîûɱ ƒôř 100% ûñłîɱîţéđ ţôôłš & àñ àđ-ƒřéé éẋþéřîéñçé, ôř ŵàîţ ûñţîł ñéẋţ ɱôñţĥ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+  }
+
+  @override
+  String get toolQuotaUpgradeAction => '[Ûñłôçƙ Ûñłîɱîţéđ Ťôôłš ẋẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get convertSelectPdf => '[Šéłéçţ ÞÐƑ ẋẋẋẋ]';
+
+  @override
+  String get convertSelectTextFile =>
+      '[Šéłéçţ Ťéẋţ ôř Ṁàřƙđôŵñ Ƒîłé ẋẋẋẋẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get convertSelectCsvFile => '[Šéłéçţ ÇŠṼ ôř ŤŠṼ Ƒîłé ẋẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get convertOutputFormatLabel => '[Öûţþûţ ƒôřɱàţ ẋẋẋẋẋẋ]';
+
+  @override
+  String get convertPageRangeLabel => '[Þàĝé řàñĝé (ôþţîôñàł) ẋẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get convertPageRangeHint => '[Åłł þàĝéš (ôř é.ĝ. 1-3, 5) ẋẋẋẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get convertIncludePageHeaders => '[Îñçłûđé þàĝé ĥéàđéřš ẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get convertIncludePageHeadersSub =>
+      '[Åđđ þàĝé ɱàřƙéřš ƀéţŵééñ éẋţřàçţéđ þàĝéš ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get convertOrPasteText => '[Öř ţýþé / þàšţé ţéẋţ ƀéłôŵ ẋẋẋẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get convertPasteTextHint =>
+      '[Éñţéř ţéẋţ ţô çôñṽéřţ îñţô à ÞÐƑ đôçûɱéñţ... ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get convertPageSizeLabel => '[Þàĝé šîžé ẋẋẋẋ]';
+
+  @override
+  String get convertFontSizeLabel => '[Ƒôñţ šîžé ẋẋẋẋ]';
+
+  @override
+  String get convertOrientationLabel => '[Öřîéñţàţîôñ ẋẋẋẋẋ]';
+
+  @override
+  String get convertOrientationLandscape => '[Łàñđšçàþé ẋẋẋẋ]';
+
+  @override
+  String get convertOrientationPortrait => '[Þôřţřàîţ ẋẋẋẋ]';
+
+  @override
+  String get convertFontSmall => '[Šɱàłł ẋẋ]';
+
+  @override
+  String get convertFontMedium => '[Ṁéđîûɱ ẋẋẋ]';
+
+  @override
+  String get convertFontLarge => '[Łàřĝé ẋẋ]';
+
+  @override
+  String get convertActionConvert => '[Çôñṽéřţ ẋẋẋ]';
+
+  @override
+  String get convertConvertingTitle => '[Çôñṽéřţîñĝ... ẋẋẋẋẋẋ]';
+
+  @override
+  String get convertSuccessTitle => '[Çôñṽéřšîôñ Çôɱþłéţé ẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get convertErrorNoText =>
+      '[Ñô šéłéçţàƀłé ţéẋţ ŵàš ƒôûñđ îñ ţĥîš ÞÐƑ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get convertErrorEmptyInput =>
+      '[Þłéàšé šéłéçţ à ƒîłé ôř éñţéř ţéẋţ ţô çôñṽéřţ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get convertErrorInvalidRange =>
+      '[Îñṽàłîđ þàĝé řàñĝé. Çĥéçƙ ţôţàł þàĝéš àñđ šýñţàẋ (é.ĝ. 1-3, 5). ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String convertErrorFailed(String details) {
+    return '[Çôñṽéřšîôñ ƒàîłéđ: $details ẋẋẋẋẋẋẋẋẋẋẋẋ]';
+  }
 }

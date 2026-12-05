@@ -39,6 +39,8 @@ class ToolFilePickerScreen extends ConsumerStatefulWidget {
     this.allowMultiple = false,
     this.minSelection = 1,
     this.actionLabel,
+    this.category = FileCategory.pdf,
+    this.allowedExtensions,
     super.key,
   });
 
@@ -46,12 +48,16 @@ class ToolFilePickerScreen extends ConsumerStatefulWidget {
   final bool allowMultiple;
   final int minSelection;
   final String? actionLabel;
+  final FileCategory category;
+  final List<String>? allowedExtensions;
 
-  /// Convenience helper to pick a single PDF document.
+  /// Convenience helper to pick a single document of [category].
   static Future<DocFile?> pickSingle(
     BuildContext context, {
     String? title,
     String? actionLabel,
+    FileCategory category = FileCategory.pdf,
+    List<String>? allowedExtensions,
   }) async {
     final result = await Navigator.of(context).push<List<DocFile>>(
       MaterialPageRoute(
@@ -60,6 +66,8 @@ class ToolFilePickerScreen extends ConsumerStatefulWidget {
           allowMultiple: false,
           minSelection: 1,
           actionLabel: actionLabel,
+          category: category,
+          allowedExtensions: allowedExtensions,
         ),
       ),
     );
@@ -143,9 +151,10 @@ class _ToolFilePickerScreenState extends ConsumerState<ToolFilePickerScreen> {
 
   Future<void> _onBrowseFiles() async {
     try {
+      final exts = widget.allowedExtensions ?? const ['pdf'];
       final pickedFiles = await FilePicker.pickFiles(
         type: FileType.custom,
-        allowedExtensions: ['pdf'],
+        allowedExtensions: exts,
       );
 
       if (pickedFiles.isEmpty || !mounted) return;
@@ -157,14 +166,17 @@ class _ToolFilePickerScreenState extends ConsumerState<ToolFilePickerScreen> {
         final fileObj = File(path);
         if (!fileObj.existsSync()) continue;
         final stat = fileObj.statSync();
+        final ext = pf.name.contains('.')
+            ? '.${pf.name.split('.').last.toLowerCase()}'
+            : '.${exts.first}';
         final doc = DocFile(
           id: path.hashCode,
           path: path,
           name: pf.name,
-          extension: '.pdf',
+          extension: ext,
           sizeBytes: stat.size,
           modified: stat.modified,
-          category: FileCategory.pdf,
+          category: widget.category,
         );
         newFiles.add(doc);
       }
@@ -200,6 +212,15 @@ class _ToolFilePickerScreenState extends ConsumerState<ToolFilePickerScreen> {
 
     Iterable<DocFile> filtered = combined;
 
+    if (widget.allowedExtensions != null && widget.allowedExtensions!.isNotEmpty) {
+      final allowed = widget.allowedExtensions!.map((e) => e.toLowerCase()).toSet();
+      filtered = filtered.where((f) {
+        final dot = f.name.lastIndexOf('.');
+        final ext = dot != -1 ? f.name.substring(dot + 1).toLowerCase() : '';
+        return allowed.contains(ext);
+      });
+    }
+
     switch (_currentTab) {
       case _PickerTab.all:
         break;
@@ -229,7 +250,7 @@ class _ToolFilePickerScreenState extends ConsumerState<ToolFilePickerScreen> {
   @override
   Widget build(BuildContext context) {
     final tokens = context.tokens;
-    final pdfsAsync = ref.watch(filesProvider(FileCategory.pdf));
+    final filesAsync = ref.watch(filesProvider(widget.category));
     final defaultTitle = widget.allowMultiple
         ? context.l10n.toolPickerTitleSelectPdfs
         : context.l10n.toolPickerTitleSelectPdf;
@@ -359,7 +380,7 @@ class _ToolFilePickerScreenState extends ConsumerState<ToolFilePickerScreen> {
             ),
           ),
           Expanded(
-            child: pdfsAsync.when(
+            child: filesAsync.when(
               loading: () => const SingleChildScrollView(
                 padding: EdgeInsets.all(16),
                 child: SkeletonFileList(itemCount: 6),
@@ -390,13 +411,15 @@ class _ToolFilePickerScreenState extends ConsumerState<ToolFilePickerScreen> {
                     final file = displayFiles[index];
                     final isSelected = _selectedPaths.contains(file.path);
 
-                    // Trigger background page count calculation
-                    PdfPageCountService.instance.loadPageCount(
-                      file.path,
-                      onLoaded: () {
-                        if (mounted) setState(() {});
-                      },
-                    );
+                    // Trigger background page count calculation for PDFs
+                    if (widget.category == FileCategory.pdf) {
+                      PdfPageCountService.instance.loadPageCount(
+                        file.path,
+                        onLoaded: () {
+                          if (mounted) setState(() {});
+                        },
+                      );
+                    }
 
                     return _buildFileItem(context, file, isSelected);
                   },
@@ -484,8 +507,9 @@ class _ToolFilePickerScreenState extends ConsumerState<ToolFilePickerScreen> {
 
   Widget _buildFileItem(BuildContext context, DocFile file, bool isSelected) {
     final tokens = context.tokens;
-    final isError = PdfPageCountService.instance.isFlaggedError(file.path);
-    final pageCount = PdfPageCountService.instance.getCachedCount(file.path);
+    final isPdf = widget.category == FileCategory.pdf;
+    final isError = isPdf && PdfPageCountService.instance.isFlaggedError(file.path);
+    final pageCount = isPdf ? PdfPageCountService.instance.getCachedCount(file.path) : null;
 
     return InkWell(
       key: Key('picker_item_${file.path}'),
@@ -520,7 +544,7 @@ class _ToolFilePickerScreenState extends ConsumerState<ToolFilePickerScreen> {
               height: 52,
               child: FileThumbnail(
                 filePath: file.path,
-                category: FileCategory.pdf,
+                category: widget.category,
               ),
             ),
             const SizedBox(width: 12),
@@ -551,43 +575,45 @@ class _ToolFilePickerScreenState extends ConsumerState<ToolFilePickerScreen> {
                           color: tokens.textSecondary,
                         ),
                       ),
-                      if (isError)
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 6,
-                            vertical: 1,
-                          ),
-                          decoration: BoxDecoration(
-                            color: tokens.error.withValues(alpha: 0.12),
-                            borderRadius: BorderRadius.circular(4),
-                          ),
-                          child: Text(
-                            context.l10n.toolsBadgeProtectedOrDamaged,
-                            style: DocViewTypography.captionXs.copyWith(
-                              fontSize: 10,
-                              color: tokens.error,
-                              fontWeight: FontWeight.w600,
+                      if (isPdf) ...[
+                        if (isError)
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 6,
+                              vertical: 1,
                             ),
-                          ),
-                        )
-                      else if (pageCount != null)
-                        Text(
-                          '· ${context.l10n.toolsPageCountPlural(pageCount)}',
-                          style: DocViewTypography.captionXs.copyWith(
-                            color: tokens.textSecondary,
-                          ),
-                        )
-                      else
-                        Shimmer(
-                          child: Container(
-                            width: 32,
-                            height: 10,
                             decoration: BoxDecoration(
-                              color: tokens.hairline,
+                              color: tokens.error.withValues(alpha: 0.12),
                               borderRadius: BorderRadius.circular(4),
                             ),
+                            child: Text(
+                              context.l10n.toolsBadgeProtectedOrDamaged,
+                              style: DocViewTypography.captionXs.copyWith(
+                                fontSize: 10,
+                                color: tokens.error,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          )
+                        else if (pageCount != null)
+                          Text(
+                            '· ${context.l10n.toolsPageCountPlural(pageCount)}',
+                            style: DocViewTypography.captionXs.copyWith(
+                              color: tokens.textSecondary,
+                            ),
+                          )
+                        else
+                          Shimmer(
+                            child: Container(
+                              width: 32,
+                              height: 10,
+                              decoration: BoxDecoration(
+                                color: tokens.hairline,
+                                borderRadius: BorderRadius.circular(4),
+                              ),
+                            ),
                           ),
-                        ),
+                      ],
                     ],
                   ),
                 ],
@@ -608,13 +634,15 @@ class _ToolFilePickerScreenState extends ConsumerState<ToolFilePickerScreen> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Icon(
-              AppIcons.pdf,
+              widget.category.icon,
               size: 48,
               color: tokens.textSecondary.withValues(alpha: 0.5),
             ),
             const SizedBox(height: 16),
             Text(
-              context.l10n.toolsNoPdfsFound,
+              widget.category == FileCategory.pdf
+                  ? context.l10n.toolsNoPdfsFound
+                  : context.l10n.emptyCategoryDocsTitle,
               style: DocViewTypography.headlineSm.copyWith(
                 color: tokens.textPrimary,
                 fontWeight: FontWeight.bold,

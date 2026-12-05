@@ -3488,4 +3488,129 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get toolHelpSignSaveDesc =>
       'Use the copy icon to duplicate a signature. Tap \'Save\' when finished to apply your signatures permanently.';
+
+  @override
+  String get toolPdfToImage => 'PDF to Image';
+
+  @override
+  String get toolPdfToImageSub => 'Save PDF pages as PNG or JPG';
+
+  @override
+  String get toolPdfToText => 'PDF to Text';
+
+  @override
+  String get toolPdfToTextSub => 'Extract PDF content to a TXT file';
+
+  @override
+  String get toolTextToPdf => 'Text to PDF';
+
+  @override
+  String get toolTextToPdfSub => 'Convert TXT or Markdown to PDF';
+
+  @override
+  String get toolCsvToPdf => 'CSV to PDF';
+
+  @override
+  String get toolCsvToPdfSub => 'Convert CSV tables into a PDF';
+
+  @override
+  String toolQuotaRemainingBanner(int remaining, int limit) {
+    return '$remaining of $limit free tool uses left this month';
+  }
+
+  @override
+  String get toolQuotaExhaustedBanner =>
+      'Monthly limit reached · Upgrade for unlimited';
+
+  @override
+  String get toolQuotaLimitTitle => 'Monthly Free Limit Reached';
+
+  @override
+  String toolQuotaLimitBody(int limit) {
+    return 'Every tool is free up to $limit uses per month. Upgrade to Doc View Premium for 100% unlimited tools & an ad-free experience, or wait until next month.';
+  }
+
+  @override
+  String get toolQuotaUpgradeAction => 'Unlock Unlimited Tools';
+
+  @override
+  String get convertSelectPdf => 'Select PDF';
+
+  @override
+  String get convertSelectTextFile => 'Select Text or Markdown File';
+
+  @override
+  String get convertSelectCsvFile => 'Select CSV or TSV File';
+
+  @override
+  String get convertOutputFormatLabel => 'Output format';
+
+  @override
+  String get convertPageRangeLabel => 'Page range (optional)';
+
+  @override
+  String get convertPageRangeHint => 'All pages (or e.g. 1-3, 5)';
+
+  @override
+  String get convertIncludePageHeaders => 'Include page headers';
+
+  @override
+  String get convertIncludePageHeadersSub =>
+      'Add page markers between extracted pages';
+
+  @override
+  String get convertOrPasteText => 'Or type / paste text below';
+
+  @override
+  String get convertPasteTextHint =>
+      'Enter text to convert into a PDF document...';
+
+  @override
+  String get convertPageSizeLabel => 'Page size';
+
+  @override
+  String get convertFontSizeLabel => 'Font size';
+
+  @override
+  String get convertOrientationLabel => 'Orientation';
+
+  @override
+  String get convertOrientationLandscape => 'Landscape';
+
+  @override
+  String get convertOrientationPortrait => 'Portrait';
+
+  @override
+  String get convertFontSmall => 'Small';
+
+  @override
+  String get convertFontMedium => 'Medium';
+
+  @override
+  String get convertFontLarge => 'Large';
+
+  @override
+  String get convertActionConvert => 'Convert';
+
+  @override
+  String get convertConvertingTitle => 'Converting...';
+
+  @override
+  String get convertSuccessTitle => 'Conversion Complete';
+
+  @override
+  String get convertErrorNoText => 'No selectable text was found in this PDF.';
+
+  @override
+  String get convertErrorEmptyInput =>
+      'Please select a file or enter text to convert.';
+
+  @override
+  String get convertErrorInvalidRange =>
+      'Invalid page range. Check total pages and syntax (e.g. 1-3, 5).';
+
+  @override
+  String convertErrorFailed(String details) {
+    return 'Conversion failed: $details';
+  }
 }

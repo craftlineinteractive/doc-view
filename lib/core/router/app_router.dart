@@ -22,10 +22,13 @@ import '../../features/debug/component_gallery_screen.dart';
 import '../../features/shell/main_shell.dart';
 import '../../features/splash/splash_screen.dart';
 import '../../features/tools/create_pdf/create_pdf_screen.dart';
-import '../../features/tools/annotate/annotate_screen.dart';
 import '../../features/tools/add_text/add_text_screen.dart';
 import '../../features/tools/sign/sign_screen.dart';
+import '../../features/tools/convert/csv_to_pdf_screen.dart';
+import '../../features/tools/convert/pdf_to_image_screen.dart';
+import '../../features/tools/convert/pdf_to_text_screen.dart';
 import '../../features/tools/convert/pdf_to_word_screen.dart';
+import '../../features/tools/convert/text_to_pdf_screen.dart';
 import '../../features/tools/created_documents_screen.dart';
 import '../../features/tools/image_list_editor_screen.dart';
 import '../../features/tools/recycle_bin/recycle_bin_screen.dart';
@@ -138,17 +141,6 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => const CreatePdfScreen(),
       ),
       GoRoute(
-        path: '/tools/annotate',
-        name: 'tools-annotate',
-        parentNavigatorKey: rootNavigatorKey,
-        builder: (context, state) {
-          final extra = state.extra as Map<String, dynamic>?;
-          return AnnotateScreen(
-            initialFilePath: extra?['filePath'] as String?,
-          );
-        },
-      ),
-      GoRoute(
         path: '/tools/add-text',
         name: 'tools-add-text',
         parentNavigatorKey: rootNavigatorKey,
@@ -158,6 +150,30 @@ final routerProvider = Provider<GoRouter>((ref) {
             initialFilePath: extra?['filePath'] as String?,
           );
         },
+      ),
+      GoRoute(
+        path: '/tools/pdf-to-image',
+        name: 'tools-pdf-to-image',
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) => const PdfToImageScreen(),
+      ),
+      GoRoute(
+        path: '/tools/pdf-to-text',
+        name: 'tools-pdf-to-text',
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) => const PdfToTextScreen(),
+      ),
+      GoRoute(
+        path: '/tools/text-to-pdf',
+        name: 'tools-text-to-pdf',
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) => const TextToPdfScreen(),
+      ),
+      GoRoute(
+        path: '/tools/csv-to-pdf',
+        name: 'tools-csv-to-pdf',
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) => const CsvToPdfScreen(),
       ),
       GoRoute(
         path: '/tools/sign',

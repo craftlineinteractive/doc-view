@@ -14,7 +14,11 @@ import '../../data/models/sort_option.dart';
 import '../../data/models/trash_item.dart';
 import '../../data/repositories/file_repository.dart';
 import '../../data/repositories/settings_repository.dart';
+import '../../data/services/convert/csv_to_pdf_service.dart';
+import '../../data/services/convert/pdf_to_image_service.dart';
+import '../../data/services/convert/pdf_to_text_service.dart';
 import '../../data/services/convert/pdf_to_word_service.dart';
+import '../../data/services/convert/text_to_pdf_service.dart';
 import '../../data/services/file_manager_service.dart';
 import '../../data/services/file_operations_service.dart';
 import '../../data/services/import_service.dart';
@@ -721,6 +725,27 @@ final trashCountProvider = FutureProvider<int>((ref) async {
 /// PDF to Word conversion service provider.
 final pdfToWordServiceProvider = Provider<PdfToWordService>((ref) {
   return const PdfToWordService();
+});
+
+/// PDF to Image conversion service provider.
+final pdfToImageServiceProvider = Provider<PdfToImageService>((ref) {
+  final outputService = ref.watch(pdfOutputServiceProvider);
+  return PdfToImageService(outputService: outputService);
+});
+
+/// PDF to Text conversion service provider.
+final pdfToTextServiceProvider = Provider<PdfToTextService>((ref) {
+  return const PdfToTextService();
+});
+
+/// Text to PDF conversion service provider.
+final textToPdfServiceProvider = Provider<TextToPdfService>((ref) {
+  return const TextToPdfService();
+});
+
+/// CSV to PDF conversion service provider.
+final csvToPdfServiceProvider = Provider<CsvToPdfService>((ref) {
+  return const CsvToPdfService();
 });
 
 

@@ -4047,17 +4047,17 @@
   "@premiumTitle": {
     "description": "Title of the premium subscription screen"
   },
-  "premiumSubtitle": "[Ûñłôçƙ Åññôţàţé & Šîĝñ ţôôłš àñđ éñĵôý à çôɱþłéţéłý àđ-ƒřéé éẋþéřîéñçé. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "premiumSubtitle": "[Ûñłôçƙ ûñłîɱîţéđ ɱôñţĥłý ûšéš ôƒ éṽéřý ţôôł àñđ éñĵôý à 100% àđ-ƒřéé éẋþéřîéñçé. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@premiumSubtitle": {
     "description": "Subtitle of the premium subscription screen"
   },
-  "premiumFeatureAllTools": "[Åññôţàţé & Šîĝñ ÞÐƑ ţôôłš ẋẋẋẋẋẋẋẋẋẋ]",
+  "premiumFeatureAllTools": "[Ûñłîɱîţéđ ÞÐƑ & Çôñṽéřţ Ťôôłš ẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@premiumFeatureAllTools": {
-    "description": "Benefit title: premium editing tools unlocked"
+    "description": "Benefit title: unlimited access to all PDF and conversion tools"
   },
-  "premiumFeatureAllToolsSub": "[Ðřàŵ ɱàřƙûþš, ĥîĝĥłîĝĥţ đôçûɱéñţš, àñđ šîĝñ ÞÐƑš éƒƒôřţłéššłý ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "premiumFeatureAllToolsSub": "[Řéɱôṽé ɱôñţĥłý łîɱîţš ôñ Šîĝñ, Åđđ Ťéẋţ, Çôñṽéřţ, Ṁéřĝé, àñđ Šþłîţ ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@premiumFeatureAllToolsSub": {
-    "description": "Benefit description for premium editing tools"
+    "description": "Benefit description for unlimited tools"
   },
   "premiumFeatureAdFree": "[100% Åđ-Ƒřéé Éẋþéřîéñçé ẋẋẋẋẋẋẋẋẋẋ]",
   "@premiumFeatureAdFree": {
@@ -4507,5 +4507,175 @@
   "toolHelpSignSaveDesc": "[Ûšé ţĥé çôþý îçôñ ţô đûþłîçàţé à šîĝñàţûřé. Ťàþ 'Šàṽé' ŵĥéñ ƒîñîšĥéđ ţô àþþłý ýôûř šîĝñàţûřéš þéřɱàñéñţłý. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@toolHelpSignSaveDesc": {
     "description": "Description of duplicating and saving signature"
+  },
+  "toolPdfToImage": "[ÞÐƑ ţô Îɱàĝé ẋẋẋẋẋ]",
+  "@toolPdfToImage": {
+    "description": "Title of PDF to Image conversion tool"
+  },
+  "toolPdfToImageSub": "[Šàṽé ÞÐƑ þàĝéš àš ÞÑĜ ôř ĴÞĜ ẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "@toolPdfToImageSub": {
+    "description": "Subtitle of PDF to Image conversion tool"
+  },
+  "toolPdfToText": "[ÞÐƑ ţô Ťéẋţ ẋẋẋẋẋ]",
+  "@toolPdfToText": {
+    "description": "Title of PDF to Text conversion tool"
+  },
+  "toolPdfToTextSub": "[Éẋţřàçţ ÞÐƑ çôñţéñţ ţô à ŤẊŤ ƒîłé ẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "@toolPdfToTextSub": {
+    "description": "Subtitle of PDF to Text conversion tool"
+  },
+  "toolTextToPdf": "[Ťéẋţ ţô ÞÐƑ ẋẋẋẋẋ]",
+  "@toolTextToPdf": {
+    "description": "Title of Text to PDF conversion tool"
+  },
+  "toolTextToPdfSub": "[Çôñṽéřţ ŤẊŤ ôř Ṁàřƙđôŵñ ţô ÞÐƑ ẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "@toolTextToPdfSub": {
+    "description": "Subtitle of Text to PDF conversion tool"
+  },
+  "toolCsvToPdf": "[ÇŠṼ ţô ÞÐƑ ẋẋẋẋ]",
+  "@toolCsvToPdf": {
+    "description": "Title of CSV to PDF conversion tool"
+  },
+  "toolCsvToPdfSub": "[Çôñṽéřţ ÇŠṼ ţàƀłéš îñţô à ÞÐƑ ẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "@toolCsvToPdfSub": {
+    "description": "Subtitle of CSV to PDF conversion tool"
+  },
+  "toolQuotaRemainingBanner": "[{remaining} ôƒ {limit} ƒřéé ţôôł ûšéš łéƒţ ţĥîš ɱôñţĥ ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "@toolQuotaRemainingBanner": {
+    "description": "Banner on Tools tab showing remaining monthly free tool quota",
+    "placeholders": {
+      "remaining": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "toolQuotaExhaustedBanner": "[Ṁôñţĥłý łîɱîţ řéàçĥéđ · Ûþĝřàđé ƒôř ûñłîɱîţéđ ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "@toolQuotaExhaustedBanner": {
+    "description": "Banner on Tools tab when monthly free quota is exhausted"
+  },
+  "toolQuotaLimitTitle": "[Ṁôñţĥłý Ƒřéé Łîɱîţ Řéàçĥéđ ẋẋẋẋẋẋẋẋẋẋẋ]",
+  "@toolQuotaLimitTitle": {
+    "description": "Title of modal when monthly free tool limit is reached"
+  },
+  "toolQuotaLimitBody": "[Éṽéřý ţôôł îš ƒřéé ûþ ţô {limit} ûšéš þéř ɱôñţĥ. Ûþĝřàđé ţô Ðôç Ṽîéŵ Þřéɱîûɱ ƒôř 100% ûñłîɱîţéđ ţôôłš & àñ àđ-ƒřéé éẋþéřîéñçé, ôř ŵàîţ ûñţîł ñéẋţ ɱôñţĥ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "@toolQuotaLimitBody": {
+    "description": "Body copy explaining monthly free limit and Premium upgrade",
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "toolQuotaUpgradeAction": "[Ûñłôçƙ Ûñłîɱîţéđ Ťôôłš ẋẋẋẋẋẋẋẋẋ]",
+  "@toolQuotaUpgradeAction": {
+    "description": "Primary button in monthly quota limit sheet"
+  },
+  "convertSelectPdf": "[Šéłéçţ ÞÐƑ ẋẋẋẋ]",
+  "@convertSelectPdf": {
+    "description": "Prompt to select a PDF file for conversion"
+  },
+  "convertSelectTextFile": "[Šéłéçţ Ťéẋţ ôř Ṁàřƙđôŵñ Ƒîłé ẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "@convertSelectTextFile": {
+    "description": "Prompt to select a TXT or MD file for conversion"
+  },
+  "convertSelectCsvFile": "[Šéłéçţ ÇŠṼ ôř ŤŠṼ Ƒîłé ẋẋẋẋẋẋẋẋẋ]",
+  "@convertSelectCsvFile": {
+    "description": "Prompt to select a CSV or TSV file for conversion"
+  },
+  "convertOutputFormatLabel": "[Öûţþûţ ƒôřɱàţ ẋẋẋẋẋẋ]",
+  "@convertOutputFormatLabel": {
+    "description": "Label for output format selector"
+  },
+  "convertPageRangeLabel": "[Þàĝé řàñĝé (ôþţîôñàł) ẋẋẋẋẋẋẋẋẋ]",
+  "@convertPageRangeLabel": {
+    "description": "Label for optional page range input"
+  },
+  "convertPageRangeHint": "[Åłł þàĝéš (ôř é.ĝ. 1-3, 5) ẋẋẋẋẋẋẋẋẋẋẋ]",
+  "@convertPageRangeHint": {
+    "description": "Hint for optional page range input"
+  },
+  "convertIncludePageHeaders": "[Îñçłûđé þàĝé ĥéàđéřš ẋẋẋẋẋẋẋẋ]",
+  "@convertIncludePageHeaders": {
+    "description": "Toggle title for page headers in PDF to Text"
+  },
+  "convertIncludePageHeadersSub": "[Åđđ þàĝé ɱàřƙéřš ƀéţŵééñ éẋţřàçţéđ þàĝéš ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "@convertIncludePageHeadersSub": {
+    "description": "Toggle subtitle for page headers in PDF to Text"
+  },
+  "convertOrPasteText": "[Öř ţýþé / þàšţé ţéẋţ ƀéłôŵ ẋẋẋẋẋẋẋẋẋẋẋ]",
+  "@convertOrPasteText": {
+    "description": "Section label for typing or pasting text directly"
+  },
+  "convertPasteTextHint": "[Éñţéř ţéẋţ ţô çôñṽéřţ îñţô à ÞÐƑ đôçûɱéñţ... ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "@convertPasteTextHint": {
+    "description": "Hint in text input box for Text to PDF"
+  },
+  "convertPageSizeLabel": "[Þàĝé šîžé ẋẋẋẋ]",
+  "@convertPageSizeLabel": {
+    "description": "Label for page size selector in Text to PDF"
+  },
+  "convertFontSizeLabel": "[Ƒôñţ šîžé ẋẋẋẋ]",
+  "@convertFontSizeLabel": {
+    "description": "Label for font size selector in Text to PDF"
+  },
+  "convertOrientationLabel": "[Öřîéñţàţîôñ ẋẋẋẋẋ]",
+  "@convertOrientationLabel": {
+    "description": "Label for page orientation selector in CSV to PDF"
+  },
+  "convertOrientationLandscape": "[Łàñđšçàþé ẋẋẋẋ]",
+  "@convertOrientationLandscape": {
+    "description": "Landscape orientation option"
+  },
+  "convertOrientationPortrait": "[Þôřţřàîţ ẋẋẋẋ]",
+  "@convertOrientationPortrait": {
+    "description": "Portrait orientation option"
+  },
+  "convertFontSmall": "[Šɱàłł ẋẋ]",
+  "@convertFontSmall": {
+    "description": "Small font preset"
+  },
+  "convertFontMedium": "[Ṁéđîûɱ ẋẋẋ]",
+  "@convertFontMedium": {
+    "description": "Medium font preset"
+  },
+  "convertFontLarge": "[Łàřĝé ẋẋ]",
+  "@convertFontLarge": {
+    "description": "Large font preset"
+  },
+  "convertActionConvert": "[Çôñṽéřţ ẋẋẋ]",
+  "@convertActionConvert": {
+    "description": "Convert action button label"
+  },
+  "convertConvertingTitle": "[Çôñṽéřţîñĝ... ẋẋẋẋẋẋ]",
+  "@convertConvertingTitle": {
+    "description": "Title shown while conversion is running"
+  },
+  "convertSuccessTitle": "[Çôñṽéřšîôñ Çôɱþłéţé ẋẋẋẋẋẋẋẋ]",
+  "@convertSuccessTitle": {
+    "description": "Title shown when conversion completes successfully"
+  },
+  "convertErrorNoText": "[Ñô šéłéçţàƀłé ţéẋţ ŵàš ƒôûñđ îñ ţĥîš ÞÐƑ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "@convertErrorNoText": {
+    "description": "Error shown when PDF has no selectable text layer"
+  },
+  "convertErrorEmptyInput": "[Þłéàšé šéłéçţ à ƒîłé ôř éñţéř ţéẋţ ţô çôñṽéřţ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "@convertErrorEmptyInput": {
+    "description": "Error shown when trying to convert with empty input"
+  },
+  "convertErrorInvalidRange": "[Îñṽàłîđ þàĝé řàñĝé. Çĥéçƙ ţôţàł þàĝéš àñđ šýñţàẋ (é.ĝ. 1-3, 5). ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "@convertErrorInvalidRange": {
+    "description": "Error shown when page range is invalid"
+  },
+  "convertErrorFailed": "[Çôñṽéřšîôñ ƒàîłéđ: {details} ẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "@convertErrorFailed": {
+    "description": "Generic conversion failure message",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
   }
 }

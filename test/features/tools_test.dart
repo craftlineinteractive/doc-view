@@ -62,12 +62,16 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      // Exactly 13 tools present with specified keys
+      // 16 visible tools present (Annotate removed, 4 convert tools added)
       expect(find.byKey(const Key('tool_image_to_pdf')), findsOneWidget);
       expect(find.byKey(const Key('tool_scan_to_pdf')), findsOneWidget);
       expect(find.byKey(const Key('tool_create_pdf')), findsOneWidget);
       expect(find.byKey(const Key('tool_pdf_to_word')), findsOneWidget);
-      expect(find.byKey(const Key('tool_annotate')), findsOneWidget);
+      expect(find.byKey(const Key('tool_pdf_to_image')), findsOneWidget);
+      expect(find.byKey(const Key('tool_pdf_to_text')), findsOneWidget);
+      expect(find.byKey(const Key('tool_text_to_pdf')), findsOneWidget);
+      expect(find.byKey(const Key('tool_csv_to_pdf')), findsOneWidget);
+      expect(find.byKey(const Key('tool_annotate')), findsNothing);
       expect(find.byKey(const Key('tool_add_text')), findsOneWidget);
       expect(find.byKey(const Key('tool_sign')), findsOneWidget);
       expect(find.byKey(const Key('tool_manage_pages')), findsOneWidget);

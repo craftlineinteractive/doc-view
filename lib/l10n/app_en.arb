@@ -4017,17 +4017,17 @@
   "@premiumTitle": {
     "description": "Title of the premium subscription screen"
   },
-  "premiumSubtitle": "Unlock Annotate & Sign tools and enjoy a completely ad-free experience.",
+  "premiumSubtitle": "Unlock unlimited monthly uses of every tool and enjoy a 100% ad-free experience.",
   "@premiumSubtitle": {
     "description": "Subtitle of the premium subscription screen"
   },
-  "premiumFeatureAllTools": "Annotate & Sign PDF tools",
+  "premiumFeatureAllTools": "Unlimited PDF & Convert Tools",
   "@premiumFeatureAllTools": {
-    "description": "Benefit title: premium editing tools unlocked"
+    "description": "Benefit title: unlimited access to all PDF and conversion tools"
   },
-  "premiumFeatureAllToolsSub": "Draw markups, highlight documents, and sign PDFs effortlessly",
+  "premiumFeatureAllToolsSub": "Remove monthly limits on Sign, Add Text, Convert, Merge, and Split",
   "@premiumFeatureAllToolsSub": {
-    "description": "Benefit description for premium editing tools"
+    "description": "Benefit description for unlimited tools"
   },
   "premiumFeatureAdFree": "100% Ad-Free Experience",
   "@premiumFeatureAdFree": {
@@ -4477,5 +4477,175 @@
   "toolHelpSignSaveDesc": "Use the copy icon to duplicate a signature. Tap 'Save' when finished to apply your signatures permanently.",
   "@toolHelpSignSaveDesc": {
     "description": "Description of duplicating and saving signature"
+  },
+  "toolPdfToImage": "PDF to Image",
+  "@toolPdfToImage": {
+    "description": "Title of PDF to Image conversion tool"
+  },
+  "toolPdfToImageSub": "Save PDF pages as PNG or JPG",
+  "@toolPdfToImageSub": {
+    "description": "Subtitle of PDF to Image conversion tool"
+  },
+  "toolPdfToText": "PDF to Text",
+  "@toolPdfToText": {
+    "description": "Title of PDF to Text conversion tool"
+  },
+  "toolPdfToTextSub": "Extract PDF content to a TXT file",
+  "@toolPdfToTextSub": {
+    "description": "Subtitle of PDF to Text conversion tool"
+  },
+  "toolTextToPdf": "Text to PDF",
+  "@toolTextToPdf": {
+    "description": "Title of Text to PDF conversion tool"
+  },
+  "toolTextToPdfSub": "Convert TXT or Markdown to PDF",
+  "@toolTextToPdfSub": {
+    "description": "Subtitle of Text to PDF conversion tool"
+  },
+  "toolCsvToPdf": "CSV to PDF",
+  "@toolCsvToPdf": {
+    "description": "Title of CSV to PDF conversion tool"
+  },
+  "toolCsvToPdfSub": "Convert CSV tables into a PDF",
+  "@toolCsvToPdfSub": {
+    "description": "Subtitle of CSV to PDF conversion tool"
+  },
+  "toolQuotaRemainingBanner": "{remaining} of {limit} free tool uses left this month",
+  "@toolQuotaRemainingBanner": {
+    "description": "Banner on Tools tab showing remaining monthly free tool quota",
+    "placeholders": {
+      "remaining": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "toolQuotaExhaustedBanner": "Monthly limit reached · Upgrade for unlimited",
+  "@toolQuotaExhaustedBanner": {
+    "description": "Banner on Tools tab when monthly free quota is exhausted"
+  },
+  "toolQuotaLimitTitle": "Monthly Free Limit Reached",
+  "@toolQuotaLimitTitle": {
+    "description": "Title of modal when monthly free tool limit is reached"
+  },
+  "toolQuotaLimitBody": "Every tool is free up to {limit} uses per month. Upgrade to Doc View Premium for 100% unlimited tools & an ad-free experience, or wait until next month.",
+  "@toolQuotaLimitBody": {
+    "description": "Body copy explaining monthly free limit and Premium upgrade",
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "toolQuotaUpgradeAction": "Unlock Unlimited Tools",
+  "@toolQuotaUpgradeAction": {
+    "description": "Primary button in monthly quota limit sheet"
+  },
+  "convertSelectPdf": "Select PDF",
+  "@convertSelectPdf": {
+    "description": "Prompt to select a PDF file for conversion"
+  },
+  "convertSelectTextFile": "Select Text or Markdown File",
+  "@convertSelectTextFile": {
+    "description": "Prompt to select a TXT or MD file for conversion"
+  },
+  "convertSelectCsvFile": "Select CSV or TSV File",
+  "@convertSelectCsvFile": {
+    "description": "Prompt to select a CSV or TSV file for conversion"
+  },
+  "convertOutputFormatLabel": "Output format",
+  "@convertOutputFormatLabel": {
+    "description": "Label for output format selector"
+  },
+  "convertPageRangeLabel": "Page range (optional)",
+  "@convertPageRangeLabel": {
+    "description": "Label for optional page range input"
+  },
+  "convertPageRangeHint": "All pages (or e.g. 1-3, 5)",
+  "@convertPageRangeHint": {
+    "description": "Hint for optional page range input"
+  },
+  "convertIncludePageHeaders": "Include page headers",
+  "@convertIncludePageHeaders": {
+    "description": "Toggle title for page headers in PDF to Text"
+  },
+  "convertIncludePageHeadersSub": "Add page markers between extracted pages",
+  "@convertIncludePageHeadersSub": {
+    "description": "Toggle subtitle for page headers in PDF to Text"
+  },
+  "convertOrPasteText": "Or type / paste text below",
+  "@convertOrPasteText": {
+    "description": "Section label for typing or pasting text directly"
+  },
+  "convertPasteTextHint": "Enter text to convert into a PDF document...",
+  "@convertPasteTextHint": {
+    "description": "Hint in text input box for Text to PDF"
+  },
+  "convertPageSizeLabel": "Page size",
+  "@convertPageSizeLabel": {
+    "description": "Label for page size selector in Text to PDF"
+  },
+  "convertFontSizeLabel": "Font size",
+  "@convertFontSizeLabel": {
+    "description": "Label for font size selector in Text to PDF"
+  },
+  "convertOrientationLabel": "Orientation",
+  "@convertOrientationLabel": {
+    "description": "Label for page orientation selector in CSV to PDF"
+  },
+  "convertOrientationLandscape": "Landscape",
+  "@convertOrientationLandscape": {
+    "description": "Landscape orientation option"
+  },
+  "convertOrientationPortrait": "Portrait",
+  "@convertOrientationPortrait": {
+    "description": "Portrait orientation option"
+  },
+  "convertFontSmall": "Small",
+  "@convertFontSmall": {
+    "description": "Small font preset"
+  },
+  "convertFontMedium": "Medium",
+  "@convertFontMedium": {
+    "description": "Medium font preset"
+  },
+  "convertFontLarge": "Large",
+  "@convertFontLarge": {
+    "description": "Large font preset"
+  },
+  "convertActionConvert": "Convert",
+  "@convertActionConvert": {
+    "description": "Convert action button label"
+  },
+  "convertConvertingTitle": "Converting...",
+  "@convertConvertingTitle": {
+    "description": "Title shown while conversion is running"
+  },
+  "convertSuccessTitle": "Conversion Complete",
+  "@convertSuccessTitle": {
+    "description": "Title shown when conversion completes successfully"
+  },
+  "convertErrorNoText": "No selectable text was found in this PDF.",
+  "@convertErrorNoText": {
+    "description": "Error shown when PDF has no selectable text layer"
+  },
+  "convertErrorEmptyInput": "Please select a file or enter text to convert.",
+  "@convertErrorEmptyInput": {
+    "description": "Error shown when trying to convert with empty input"
+  },
+  "convertErrorInvalidRange": "Invalid page range. Check total pages and syntax (e.g. 1-3, 5).",
+  "@convertErrorInvalidRange": {
+    "description": "Error shown when page range is invalid"
+  },
+  "convertErrorFailed": "Conversion failed: {details}",
+  "@convertErrorFailed": {
+    "description": "Generic conversion failure message",
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
   }
 }

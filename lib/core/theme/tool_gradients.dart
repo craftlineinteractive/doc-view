@@ -99,4 +99,32 @@ abstract final class ToolGradients {
     end: Alignment.bottomRight,
     colors: [Color(0xFFD97706), Color(0xFFB45309)],
   );
+
+  /// Rose to magenta gradient for PDF to Image conversion.
+  static const LinearGradient pdfToImage = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [Color(0xFFEC4899), Color(0xFFBE185D)],
+  );
+
+  /// Indigo-slate gradient for PDF to Text conversion.
+  static const LinearGradient pdfToText = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [Color(0xFF475569), Color(0xFF1E293B)],
+  );
+
+  /// Sky-indigo gradient for Text to PDF conversion.
+  static const LinearGradient textToPdf = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [Color(0xFF38BDF8), Color(0xFF0369A1)],
+  );
+
+  /// Emerald-teal gradient for CSV to PDF conversion.
+  static const LinearGradient csvToPdf = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [Color(0xFF10B981), Color(0xFF047857)],
+  );
 }

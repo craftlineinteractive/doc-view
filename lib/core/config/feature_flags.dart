@@ -16,8 +16,8 @@ const bool createPdfEnabled = true;
 /// Enables Recycle bin tool (Phase G4c).
 const bool recycleBinEnabled = true;
 
-/// Enables PDF annotation tool (Phase G5).
-const bool annotateEnabled = true;
+/// Enables PDF annotation tool (removed per user request).
+const bool annotateEnabled = false;
 
 /// Enables PDF Add Text tool (Phase G5).
 const bool addTextEnabled = true;

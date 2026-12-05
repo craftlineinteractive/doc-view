@@ -7,9 +7,9 @@ void main() {
   final AppLocalizations l10n = AppLocalizationsEn();
 
   group('Tool Registry Contract Tests', () {
-    test('Default G6 visible tools count is exactly 13', () {
+    test('Default visible tools count is exactly 16 (Annotate removed, 4 convert tools added)', () {
       final visible = getVisibleTools();
-      expect(visible.length, 13);
+      expect(visible.length, 16);
 
       final visibleIds = visible.map((t) => t.id).toList();
       expect(
@@ -19,7 +19,10 @@ void main() {
           'scan_to_pdf',
           'create_pdf',
           'pdf_to_word',
-          'annotate',
+          'pdf_to_image',
+          'pdf_to_text',
+          'text_to_pdf',
+          'csv_to_pdf',
           'add_text',
           'sign',
           'manage_pages',
@@ -32,18 +35,21 @@ void main() {
       );
     });
 
-    test('Visible tools per section match G6 specification', () {
+    test('Visible tools per section match specification', () {
       final convertTools = getToolsForSection(ToolSection.convertAndCreate);
       expect(convertTools.map((t) => t.id).toList(), [
         'image_to_pdf',
         'scan_to_pdf',
         'create_pdf',
         'pdf_to_word',
+        'pdf_to_image',
+        'pdf_to_text',
+        'text_to_pdf',
+        'csv_to_pdf',
       ]);
 
       final editTools = getToolsForSection(ToolSection.editAndManage);
       expect(editTools.map((t) => t.id).toList(), [
-        'annotate',
         'add_text',
         'sign',
         'manage_pages',
@@ -82,12 +88,14 @@ void main() {
       }
 
       final forbiddenFromVisible = [
+        'annotate',
         'ocr',
         'compress',
         'protect',
         'unlock',
         'word_to_pdf',
         'ppt_to_pdf',
+        'excel_to_pdf',
         'edit_text',
         'template',
       ];

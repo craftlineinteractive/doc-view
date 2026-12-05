@@ -106,11 +106,15 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    // Verify presence of all 13 enabled G6 tool tiles
+    // Verify presence of all 16 enabled tool tiles (Annotate removed, 4 convert tools added)
     final imageTile = find.byKey(const Key('tool_image_to_pdf'));
     final scanTile = find.byKey(const Key('tool_scan_to_pdf'));
     final createTile = find.byKey(const Key('tool_create_pdf'));
     final pdfToWordTile = find.byKey(const Key('tool_pdf_to_word'));
+    final pdfToImageTile = find.byKey(const Key('tool_pdf_to_image'));
+    final pdfToTextTile = find.byKey(const Key('tool_pdf_to_text'));
+    final textToPdfTile = find.byKey(const Key('tool_text_to_pdf'));
+    final csvToPdfTile = find.byKey(const Key('tool_csv_to_pdf'));
     final annotateTile = find.byKey(const Key('tool_annotate'));
     final signTile = find.byKey(const Key('tool_sign'));
     final manageTile = find.byKey(const Key('tool_manage_pages'));
@@ -124,7 +128,11 @@ void main() {
     expect(scanTile, findsOneWidget);
     expect(createTile, findsOneWidget);
     expect(pdfToWordTile, findsOneWidget);
-    expect(annotateTile, findsOneWidget);
+    expect(pdfToImageTile, findsOneWidget);
+    expect(pdfToTextTile, findsOneWidget);
+    expect(textToPdfTile, findsOneWidget);
+    expect(csvToPdfTile, findsOneWidget);
+    expect(annotateTile, findsNothing);
     expect(signTile, findsOneWidget);
     expect(manageTile, findsOneWidget);
     expect(mergeTile, findsOneWidget);
@@ -138,7 +146,11 @@ void main() {
     expect(find.text('Scan to PDF'), findsOneWidget);
     expect(find.text('Create PDF'), findsOneWidget);
     expect(find.text('PDF to Word'), findsOneWidget);
-    expect(find.text('Annotate'), findsOneWidget);
+    expect(find.text('PDF to Image'), findsOneWidget);
+    expect(find.text('PDF to Text'), findsOneWidget);
+    expect(find.text('Text to PDF'), findsOneWidget);
+    expect(find.text('CSV to PDF'), findsOneWidget);
+    expect(find.text('Annotate'), findsNothing);
     expect(find.text('Add Text'), findsOneWidget);
     expect(find.text('Sign'), findsOneWidget);
     expect(find.text('Manage Pages'), findsOneWidget);
@@ -148,7 +160,7 @@ void main() {
     expect(find.text('Recycle bin'), findsOneWidget);
     expect(find.text('Print PDF'), findsOneWidget);
 
-    // Assert exactly 13 tool tiles exist in G6
+    // Assert exactly 16 tool tiles exist
     final foundToolTiles = find.byWidgetPredicate((widget) {
       if (widget.key is ValueKey<String>) {
         final keyVal = (widget.key as ValueKey<String>).value;
@@ -156,7 +168,7 @@ void main() {
       }
       return false;
     });
-    expect(foundToolTiles, findsNWidgets(13));
+    expect(foundToolTiles, findsNWidgets(16));
 
     // Verify accessibility guidelines on ToolsScreen
     final handle = tester.ensureSemantics();

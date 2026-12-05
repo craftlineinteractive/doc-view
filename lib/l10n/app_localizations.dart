@@ -5123,19 +5123,19 @@ abstract class AppLocalizations {
   /// Subtitle of the premium subscription screen
   ///
   /// In en, this message translates to:
-  /// **'Unlock Annotate & Sign tools and enjoy a completely ad-free experience.'**
+  /// **'Unlock unlimited monthly uses of every tool and enjoy a 100% ad-free experience.'**
   String get premiumSubtitle;
 
-  /// Benefit title: premium editing tools unlocked
+  /// Benefit title: unlimited access to all PDF and conversion tools
   ///
   /// In en, this message translates to:
-  /// **'Annotate & Sign PDF tools'**
+  /// **'Unlimited PDF & Convert Tools'**
   String get premiumFeatureAllTools;
 
-  /// Benefit description for premium editing tools
+  /// Benefit description for unlimited tools
   ///
   /// In en, this message translates to:
-  /// **'Draw markups, highlight documents, and sign PDFs effortlessly'**
+  /// **'Remove monthly limits on Sign, Add Text, Convert, Merge, and Split'**
   String get premiumFeatureAllToolsSub;
 
   /// Benefit title: ad-free
@@ -5749,6 +5749,234 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Use the copy icon to duplicate a signature. Tap \'Save\' when finished to apply your signatures permanently.'**
   String get toolHelpSignSaveDesc;
+
+  /// Title of PDF to Image conversion tool
+  ///
+  /// In en, this message translates to:
+  /// **'PDF to Image'**
+  String get toolPdfToImage;
+
+  /// Subtitle of PDF to Image conversion tool
+  ///
+  /// In en, this message translates to:
+  /// **'Save PDF pages as PNG or JPG'**
+  String get toolPdfToImageSub;
+
+  /// Title of PDF to Text conversion tool
+  ///
+  /// In en, this message translates to:
+  /// **'PDF to Text'**
+  String get toolPdfToText;
+
+  /// Subtitle of PDF to Text conversion tool
+  ///
+  /// In en, this message translates to:
+  /// **'Extract PDF content to a TXT file'**
+  String get toolPdfToTextSub;
+
+  /// Title of Text to PDF conversion tool
+  ///
+  /// In en, this message translates to:
+  /// **'Text to PDF'**
+  String get toolTextToPdf;
+
+  /// Subtitle of Text to PDF conversion tool
+  ///
+  /// In en, this message translates to:
+  /// **'Convert TXT or Markdown to PDF'**
+  String get toolTextToPdfSub;
+
+  /// Title of CSV to PDF conversion tool
+  ///
+  /// In en, this message translates to:
+  /// **'CSV to PDF'**
+  String get toolCsvToPdf;
+
+  /// Subtitle of CSV to PDF conversion tool
+  ///
+  /// In en, this message translates to:
+  /// **'Convert CSV tables into a PDF'**
+  String get toolCsvToPdfSub;
+
+  /// Banner on Tools tab showing remaining monthly free tool quota
+  ///
+  /// In en, this message translates to:
+  /// **'{remaining} of {limit} free tool uses left this month'**
+  String toolQuotaRemainingBanner(int remaining, int limit);
+
+  /// Banner on Tools tab when monthly free quota is exhausted
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly limit reached · Upgrade for unlimited'**
+  String get toolQuotaExhaustedBanner;
+
+  /// Title of modal when monthly free tool limit is reached
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly Free Limit Reached'**
+  String get toolQuotaLimitTitle;
+
+  /// Body copy explaining monthly free limit and Premium upgrade
+  ///
+  /// In en, this message translates to:
+  /// **'Every tool is free up to {limit} uses per month. Upgrade to Doc View Premium for 100% unlimited tools & an ad-free experience, or wait until next month.'**
+  String toolQuotaLimitBody(int limit);
+
+  /// Primary button in monthly quota limit sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock Unlimited Tools'**
+  String get toolQuotaUpgradeAction;
+
+  /// Prompt to select a PDF file for conversion
+  ///
+  /// In en, this message translates to:
+  /// **'Select PDF'**
+  String get convertSelectPdf;
+
+  /// Prompt to select a TXT or MD file for conversion
+  ///
+  /// In en, this message translates to:
+  /// **'Select Text or Markdown File'**
+  String get convertSelectTextFile;
+
+  /// Prompt to select a CSV or TSV file for conversion
+  ///
+  /// In en, this message translates to:
+  /// **'Select CSV or TSV File'**
+  String get convertSelectCsvFile;
+
+  /// Label for output format selector
+  ///
+  /// In en, this message translates to:
+  /// **'Output format'**
+  String get convertOutputFormatLabel;
+
+  /// Label for optional page range input
+  ///
+  /// In en, this message translates to:
+  /// **'Page range (optional)'**
+  String get convertPageRangeLabel;
+
+  /// Hint for optional page range input
+  ///
+  /// In en, this message translates to:
+  /// **'All pages (or e.g. 1-3, 5)'**
+  String get convertPageRangeHint;
+
+  /// Toggle title for page headers in PDF to Text
+  ///
+  /// In en, this message translates to:
+  /// **'Include page headers'**
+  String get convertIncludePageHeaders;
+
+  /// Toggle subtitle for page headers in PDF to Text
+  ///
+  /// In en, this message translates to:
+  /// **'Add page markers between extracted pages'**
+  String get convertIncludePageHeadersSub;
+
+  /// Section label for typing or pasting text directly
+  ///
+  /// In en, this message translates to:
+  /// **'Or type / paste text below'**
+  String get convertOrPasteText;
+
+  /// Hint in text input box for Text to PDF
+  ///
+  /// In en, this message translates to:
+  /// **'Enter text to convert into a PDF document...'**
+  String get convertPasteTextHint;
+
+  /// Label for page size selector in Text to PDF
+  ///
+  /// In en, this message translates to:
+  /// **'Page size'**
+  String get convertPageSizeLabel;
+
+  /// Label for font size selector in Text to PDF
+  ///
+  /// In en, this message translates to:
+  /// **'Font size'**
+  String get convertFontSizeLabel;
+
+  /// Label for page orientation selector in CSV to PDF
+  ///
+  /// In en, this message translates to:
+  /// **'Orientation'**
+  String get convertOrientationLabel;
+
+  /// Landscape orientation option
+  ///
+  /// In en, this message translates to:
+  /// **'Landscape'**
+  String get convertOrientationLandscape;
+
+  /// Portrait orientation option
+  ///
+  /// In en, this message translates to:
+  /// **'Portrait'**
+  String get convertOrientationPortrait;
+
+  /// Small font preset
+  ///
+  /// In en, this message translates to:
+  /// **'Small'**
+  String get convertFontSmall;
+
+  /// Medium font preset
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get convertFontMedium;
+
+  /// Large font preset
+  ///
+  /// In en, this message translates to:
+  /// **'Large'**
+  String get convertFontLarge;
+
+  /// Convert action button label
+  ///
+  /// In en, this message translates to:
+  /// **'Convert'**
+  String get convertActionConvert;
+
+  /// Title shown while conversion is running
+  ///
+  /// In en, this message translates to:
+  /// **'Converting...'**
+  String get convertConvertingTitle;
+
+  /// Title shown when conversion completes successfully
+  ///
+  /// In en, this message translates to:
+  /// **'Conversion Complete'**
+  String get convertSuccessTitle;
+
+  /// Error shown when PDF has no selectable text layer
+  ///
+  /// In en, this message translates to:
+  /// **'No selectable text was found in this PDF.'**
+  String get convertErrorNoText;
+
+  /// Error shown when trying to convert with empty input
+  ///
+  /// In en, this message translates to:
+  /// **'Please select a file or enter text to convert.'**
+  String get convertErrorEmptyInput;
+
+  /// Error shown when page range is invalid
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid page range. Check total pages and syntax (e.g. 1-3, 5).'**
+  String get convertErrorInvalidRange;
+
+  /// Generic conversion failure message
+  ///
+  /// In en, this message translates to:
+  /// **'Conversion failed: {details}'**
+  String convertErrorFailed(String details);
 }
 
 class _AppLocalizationsDelegate

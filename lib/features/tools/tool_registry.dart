@@ -24,6 +24,7 @@ class ToolDef {
     this.onTap,
     this.isEnabled = _defaultEnabled,
     this.isPremium = _defaultDisabled,
+    this.countsTowardQuota = true,
   });
 
   /// Unique identifier used for widget keys and analytics (e.g. 'image_to_pdf').
@@ -55,6 +56,9 @@ class ToolDef {
 
   /// Dynamic predicate determining if tool requires premium status.
   final bool Function() isPremium;
+
+  /// Whether completing actions in this tool consumes the free monthly quota.
+  final bool countsTowardQuota;
 
   static bool _defaultEnabled() => true;
   static bool _defaultDisabled() => false;
@@ -103,19 +107,48 @@ final List<ToolDef> toolRegistry = <ToolDef>[
     route: '/tools/pdf-to-word',
     isEnabled: () => conversionsEnabled,
   ),
+  ToolDef(
+    id: 'pdf_to_image',
+    section: ToolSection.convertAndCreate,
+    title: (l10n) => l10n.toolPdfToImage,
+    subtitle: (l10n) => l10n.toolPdfToImageSub,
+    icon: Icons.collections_outlined,
+    gradient: ToolGradients.pdfToImage,
+    route: '/tools/pdf-to-image',
+    isEnabled: () => conversionsEnabled,
+  ),
+  ToolDef(
+    id: 'pdf_to_text',
+    section: ToolSection.convertAndCreate,
+    title: (l10n) => l10n.toolPdfToText,
+    subtitle: (l10n) => l10n.toolPdfToTextSub,
+    icon: Icons.article_outlined,
+    gradient: ToolGradients.pdfToText,
+    route: '/tools/pdf-to-text',
+    isEnabled: () => conversionsEnabled,
+  ),
+  ToolDef(
+    id: 'text_to_pdf',
+    section: ToolSection.convertAndCreate,
+    title: (l10n) => l10n.toolTextToPdf,
+    subtitle: (l10n) => l10n.toolTextToPdfSub,
+    icon: Icons.text_snippet_outlined,
+    gradient: ToolGradients.textToPdf,
+    route: '/tools/text-to-pdf',
+    isEnabled: () => conversionsEnabled,
+  ),
+  ToolDef(
+    id: 'csv_to_pdf',
+    section: ToolSection.convertAndCreate,
+    title: (l10n) => l10n.toolCsvToPdf,
+    subtitle: (l10n) => l10n.toolCsvToPdfSub,
+    icon: Icons.table_chart_outlined,
+    gradient: ToolGradients.csvToPdf,
+    route: '/tools/csv-to-pdf',
+    isEnabled: () => conversionsEnabled,
+  ),
 
   // --- Section 2: Edit & Manage ---
-  ToolDef(
-    id: 'annotate',
-    section: ToolSection.editAndManage,
-    title: (l10n) => l10n.toolAnnotate,
-    subtitle: (l10n) => l10n.toolAnnotateSub,
-    icon: Icons.edit_note_outlined,
-    gradient: ToolGradients.annotate,
-    route: '/tools/annotate',
-    isEnabled: () => annotateEnabled,
-    isPremium: () => premiumEnabled,
-  ),
   ToolDef(
     id: 'add_text',
     section: ToolSection.editAndManage,
@@ -135,7 +168,6 @@ final List<ToolDef> toolRegistry = <ToolDef>[
     gradient: ToolGradients.sign,
     route: '/tools/sign',
     isEnabled: () => signEnabled,
-    isPremium: () => premiumEnabled,
   ),
   ToolDef(
     id: 'manage_pages',
@@ -178,6 +210,7 @@ final List<ToolDef> toolRegistry = <ToolDef>[
     gradient: ToolGradients.importFiles,
     route: null, // Handled via ImportService in screen
     isEnabled: () => true,
+    countsTowardQuota: false,
   ),
   ToolDef(
     id: 'recycle_bin',
@@ -188,6 +221,7 @@ final List<ToolDef> toolRegistry = <ToolDef>[
     gradient: ToolGradients.recycleBin,
     route: '/tools/recycle-bin',
     isEnabled: () => recycleBinEnabled,
+    countsTowardQuota: false,
   ),
   ToolDef(
     id: 'print_pdf',
