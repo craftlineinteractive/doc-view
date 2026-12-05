@@ -4,6 +4,7 @@ import '../../../core/config/feature_flags.dart';
 import 'play_purchase_gateway.dart';
 import 'premium_controller.dart';
 import 'purchase_gateway.dart';
+import 'tool_usage_controller.dart';
 
 /// Provider exposing the active billing gateway.
 ///
@@ -59,4 +60,36 @@ final locksActiveProvider = Provider<bool>((ref) {
 final adsAllowedProvider = Provider<bool>((ref) {
   final isPremium = ref.watch(isPremiumProvider);
   return !isPremium;
+});
+
+/// Global provider managing monthly free tool usage quota.
+final toolUsageControllerProvider = Provider<ToolUsageController>((ref) {
+  final controller = ToolUsageController();
+  ref.onDispose(controller.dispose);
+  return controller;
+});
+
+/// Reactive stream of monthly tool usage state.
+final toolUsageStateStreamProvider = StreamProvider<ToolUsageState>((ref) {
+  final controller = ref.watch(toolUsageControllerProvider);
+  return controller.stateStream;
+});
+
+/// Reactive remaining free tool uses this calendar month.
+final remainingToolUsesProvider = Provider<int>((ref) {
+  final controller = ref.watch(toolUsageControllerProvider);
+  final asyncState = ref.watch(toolUsageStateStreamProvider);
+  final state = asyncState.asData?.value ?? controller.state;
+  return state.remainingCount;
+});
+
+/// Reactive boolean indicating whether the monthly free tool quota is exhausted.
+final isToolQuotaReachedProvider = Provider<bool>((ref) {
+  final locksActive = ref.watch(locksActiveProvider);
+  final isPremium = ref.watch(isPremiumProvider);
+  if (!locksActive || isPremium) return false;
+  final controller = ref.watch(toolUsageControllerProvider);
+  final asyncState = ref.watch(toolUsageStateStreamProvider);
+  final state = asyncState.asData?.value ?? controller.state;
+  return state.isLimitReached;
 });

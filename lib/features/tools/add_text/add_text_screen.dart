@@ -14,6 +14,7 @@ import '../../../data/models/pdf_text_box.dart';
 import '../../../data/services/pdf/pdf_annotation_service.dart';
 import '../../../data/services/pdf/text_layout_engine.dart';
 import '../../providers/providers.dart';
+import '../../../shared/widgets/modals/monthly_limit_sheet.dart';
 import '../../../shared/widgets/reader/reader_bottom_row.dart';
 import '../widgets/editor_session.dart';
 import '../widgets/pdf_editor_shell.dart';
@@ -453,6 +454,9 @@ class _AddTextScreenState extends ConsumerState<AddTextScreen> {
   }
 
   Future<void> _executeSave({required bool replaceOriginal}) async {
+    final allowed = await ToolQuotaGuard.checkOrShowLimit(context, ref);
+    if (!allowed || !mounted) return;
+
     final sourcePath = _filePath!;
 
     showDialog(
@@ -496,6 +500,8 @@ class _AddTextScreenState extends ConsumerState<AddTextScreen> {
       setState(() {
         _session = _session.markClean();
       });
+
+      await ToolQuotaGuard.recordSuccessUse(ref);
 
       if (mounted) {
         Navigator.of(context, rootNavigator: true).pop(); // dismiss progress dialog

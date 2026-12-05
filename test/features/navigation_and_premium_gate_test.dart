@@ -3,11 +3,12 @@ import 'package:docview/core/router/app_router.dart';
 import 'package:docview/core/theme/app_theme.dart';
 import 'package:docview/data/models/doc_file.dart';
 import 'package:docview/data/services/billing/billing_providers.dart';
+import 'package:docview/data/services/billing/tool_usage_controller.dart';
 import 'package:docview/data/services/convert/pdf_to_word_service.dart';
 import 'package:docview/features/premium/premium_screen.dart';
 import 'package:docview/features/providers/providers.dart';
 import 'package:docview/features/tools/convert/pdf_to_word_screen.dart';
-import 'package:docview/features/tools/tools_screen.dart';
+import 'package:docview/features/tools/widgets/tool_file_picker_screen.dart';
 import 'package:docview/l10n/app_localizations.dart';
 import 'package:docview/shared/widgets/navigation/doc_bottom_nav_bar.dart';
 import 'package:flutter/material.dart';
@@ -117,6 +118,7 @@ void main() {
       required bool locksActive,
       required bool isPremium,
       required _TestRouteObserver observer,
+      ToolUsageController? usageController,
       String initialRoute = '/tools',
     }) {
       return ProviderScope(
@@ -124,6 +126,8 @@ void main() {
           routerInitialLocationProvider.overrideWithValue(initialRoute),
           locksActiveProvider.overrideWithValue(locksActive),
           isPremiumProvider.overrideWithValue(isPremium),
+          if (usageController != null)
+            toolUsageControllerProvider.overrideWithValue(usageController),
           createdFilesProvider.overrideWith((ref) => Future.value([])),
           categoryCountsProvider.overrideWith((ref) => Future.value(<FileCategory, int>{})),
           filesProvider(FileCategory.pdf).overrideWith((ref) => Future.value([
@@ -144,102 +148,115 @@ void main() {
       );
     }
 
-    testWidgets('State 1: Locks inactive -> Annotate tile does not push /premium', (tester) async {
+    testWidgets('State 1: Locks inactive -> Sign tile opens directly without /premium', (tester) async {
       final observer = _TestRouteObserver();
       await tester.pumpWidget(
         buildTestApp(locksActive: false, isPremium: false, observer: observer),
       );
       await tester.pumpAndSettle();
 
-      // Tap Annotate tool
-      final annotateTile = find.byKey(const Key('tool_annotate'));
-      expect(annotateTile, findsOneWidget);
-      await tester.tap(annotateTile);
-      await tester.pumpAndSettle();
+      // Annotate removed
+      expect(find.byKey(const Key('tool_annotate')), findsNothing);
 
-      // /premium was not pushed; picker is shown
-      expect(find.byType(PremiumScreen), findsNothing);
-      expect(find.text('Annotate'), findsWidgets);
-    });
-
-    testWidgets('State 2: Locks active & User Free -> Annotate tile pushes /premium; Back returns to Tools', (tester) async {
-      final observer = _TestRouteObserver();
-      await tester.pumpWidget(
-        buildTestApp(locksActive: true, isPremium: false, observer: observer),
-      );
-      await tester.pumpAndSettle();
-
-      // Tap Annotate tool (paid feature)
-      final annotateTile = find.byKey(const Key('tool_annotate'));
-      expect(annotateTile, findsOneWidget);
-      await tester.tap(annotateTile);
-      await tester.pumpAndSettle();
-
-      // /premium was pushed on top of stack
-      expect(find.byType(PremiumScreen), findsOneWidget);
-
-      // Tap Close button on Premium screen
-      final closeButton = find.byKey(const Key('btn_premium_close')).hitTestable();
-      if (closeButton.evaluate().isNotEmpty) {
-        await tester.tap(closeButton);
-      } else {
-        // Fallback to close icon
-        final closeIcon = find.byWidgetPredicate(
-          (w) => w is IconButton || (w.runtimeType.toString() == 'DocIconButton'),
-        ).first;
-        await tester.tap(closeIcon);
-      }
-      await tester.pumpAndSettle();
-
-      // Back returns to Tools tab
-      expect(find.byType(PremiumScreen), findsNothing);
-      expect(find.byType(ToolsScreen), findsOneWidget);
-    });
-
-    testWidgets('State 3: User is Premium -> Annotate tile opens directly without /premium', (tester) async {
-      final observer = _TestRouteObserver();
-      await tester.pumpWidget(
-        buildTestApp(locksActive: true, isPremium: true, observer: observer),
-      );
-      await tester.pumpAndSettle();
-
-      // Tap Annotate tile
-      final annotateTile = find.byKey(const Key('tool_annotate'));
-      expect(annotateTile, findsOneWidget);
-      await tester.tap(annotateTile);
-      await tester.pumpAndSettle();
-
-      // Opens picker directly, no /premium
-      expect(find.byType(PremiumScreen), findsNothing);
-      expect(find.text('Annotate'), findsWidgets);
-    });
-
-    testWidgets('State 2: Locks active & User Free -> Sign tile pushes /premium; Back returns to Tools', (tester) async {
-      final observer = _TestRouteObserver();
-      await tester.pumpWidget(
-        buildTestApp(locksActive: true, isPremium: false, observer: observer),
-      );
-      await tester.pumpAndSettle();
-
-      // Tap Sign tool (paid feature)
+      // Tap Sign tool (free when locks inactive or quota remaining)
       final signTile = find.byKey(const Key('tool_sign'));
       expect(signTile, findsOneWidget);
       await tester.tap(signTile);
       await tester.pumpAndSettle();
 
-      // /premium was pushed
-      expect(find.byType(PremiumScreen), findsOneWidget);
+      // /premium was not pushed; picker is shown
+      expect(find.byType(PremiumScreen), findsNothing);
+      expect(find.byType(ToolFilePickerScreen), findsOneWidget);
+      expect(find.text('Sign'), findsWidgets);
+    });
 
-      // Tap close button
-      final closeIcon = find.byWidgetPredicate(
-        (w) => w is IconButton || (w.runtimeType.toString() == 'DocIconButton'),
-      ).first;
-      await tester.tap(closeIcon);
+    testWidgets('State 2: Locks active, Free with remaining quota -> Sign opens directly', (tester) async {
+      final observer = _TestRouteObserver();
+      final usageCtrl = ToolUsageController();
+      await tester.pumpWidget(
+        buildTestApp(
+          locksActive: true,
+          isPremium: false,
+          observer: observer,
+          usageController: usageCtrl,
+        ),
+      );
       await tester.pumpAndSettle();
 
-      // Back returns to Tools tab
+      final signTile = find.byKey(const Key('tool_sign'));
+      expect(signTile, findsOneWidget);
+      await tester.tap(signTile);
+      await tester.pumpAndSettle();
+
       expect(find.byType(PremiumScreen), findsNothing);
-      expect(find.byType(ToolsScreen), findsOneWidget);
+      expect(find.byKey(const Key('monthly_limit_sheet')), findsNothing);
+      expect(find.byType(ToolFilePickerScreen), findsOneWidget);
+      expect(find.text('Sign'), findsWidgets);
+    });
+
+    testWidgets('State 2b: Locks active, Free with exhausted quota -> shows MonthlyLimitSheet and opens /premium', (tester) async {
+      final observer = _TestRouteObserver();
+      final prefs = await SharedPreferences.getInstance();
+      final monthKey = ToolUsageController.formatMonthKey(DateTime.now());
+      await prefs.setString(ToolUsageController.prefKeyUsageMonth, monthKey);
+      await prefs.setInt(
+        ToolUsageController.prefKeyUsageCount,
+        ToolUsageController.defaultMonthlyFreeLimit,
+      );
+      final usageCtrl = ToolUsageController(prefs: prefs);
+      await usageCtrl.ensureLoaded();
+
+      await tester.pumpWidget(
+        buildTestApp(
+          locksActive: true,
+          isPremium: false,
+          observer: observer,
+          usageController: usageCtrl,
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byKey(const Key('tool_sign')));
+      await tester.pumpAndSettle();
+
+      // MonthlyLimitSheet is presented; tapping Unlock pushes /premium
+      expect(find.byKey(const Key('monthly_limit_sheet')), findsOneWidget);
+      await tester.tap(find.byKey(const Key('monthly_limit_upgrade_btn')));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+
+      expect(find.byType(PremiumScreen), findsOneWidget);
+    });
+
+    testWidgets('State 3: User is Premium -> Sign opens directly even if free count reached', (tester) async {
+      final observer = _TestRouteObserver();
+      final prefs = await SharedPreferences.getInstance();
+      final monthKey = ToolUsageController.formatMonthKey(DateTime.now());
+      await prefs.setString(ToolUsageController.prefKeyUsageMonth, monthKey);
+      await prefs.setInt(
+        ToolUsageController.prefKeyUsageCount,
+        ToolUsageController.defaultMonthlyFreeLimit,
+      );
+      final usageCtrl = ToolUsageController(prefs: prefs);
+      await usageCtrl.ensureLoaded();
+
+      await tester.pumpWidget(
+        buildTestApp(
+          locksActive: true,
+          isPremium: true,
+          observer: observer,
+          usageController: usageCtrl,
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byKey(const Key('tool_sign')));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(PremiumScreen), findsNothing);
+      expect(find.byKey(const Key('monthly_limit_sheet')), findsNothing);
+      expect(find.byType(ToolFilePickerScreen), findsOneWidget);
+      expect(find.text('Sign'), findsWidgets);
     });
   });
 

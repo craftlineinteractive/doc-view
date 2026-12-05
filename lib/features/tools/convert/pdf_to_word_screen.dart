@@ -20,6 +20,7 @@ import '../../../data/services/convert/pdf_to_word_service.dart';
 import '../../../shared/widgets/buttons/doc_buttons.dart';
 import '../../../shared/widgets/buttons/doc_icon_button.dart';
 import '../../../shared/widgets/modals/doc_modals.dart';
+import '../../../shared/widgets/modals/monthly_limit_sheet.dart';
 import '../../../shared/widgets/status/doc_status_widgets.dart';
 import '../../providers/providers.dart';
 import '../widgets/tool_file_picker_screen.dart';
@@ -163,6 +164,9 @@ class _PdfToWordScreenState extends ConsumerState<PdfToWordScreen> {
     final file = _selectedFile;
     if (file == null) return;
 
+    final allowed = await ToolQuotaGuard.checkOrShowLimit(context, ref);
+    if (!allowed || !mounted) return;
+
     final l10n = context.l10n;
     final totalPages = _preflight?.pageCount ?? 1;
 
@@ -266,6 +270,8 @@ class _PdfToWordScreenState extends ConsumerState<PdfToWordScreen> {
 
       // Invalidate file cache so converted file appears immediately
       ref.read(fileActionsControllerProvider).invalidateAll();
+
+      await ToolQuotaGuard.recordSuccessUse(ref);
 
       if (!mounted) return;
 

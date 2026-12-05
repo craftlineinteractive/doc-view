@@ -17,6 +17,7 @@ import '../../core/utils/app_log.dart';
 import '../../core/utils/file_ingest_helper.dart';
 import '../../data/models/doc_file.dart';
 import '../../data/services/pdf/pdf_page_edit_service.dart';
+import '../../shared/widgets/modals/monthly_limit_sheet.dart';
 import '../providers/providers.dart';
 
 /// Screen allowing users to inspect, reorder, rotate, delete, insert,
@@ -332,6 +333,8 @@ class _PagesScreenState extends ConsumerState<PagesScreen> {
     );
 
     if (confirmedName != null && confirmedName.isNotEmpty && mounted) {
+      final allowed = await ToolQuotaGuard.checkOrShowLimit(context, ref);
+      if (!allowed || !mounted) return;
       setState(() => _isSaving = true);
       try {
         final outputService = ref.read(pdfOutputServiceProvider);
@@ -343,6 +346,7 @@ class _PagesScreenState extends ConsumerState<PagesScreen> {
         );
 
         await outputService.registerOutput(outputFile);
+        await ToolQuotaGuard.recordSuccessUse(ref);
 
         if (mounted) {
           setState(() {
@@ -445,6 +449,8 @@ class _PagesScreenState extends ConsumerState<PagesScreen> {
     );
 
     if (shouldSave == true && mounted) {
+      final allowed = await ToolQuotaGuard.checkOrShowLimit(context, ref);
+      if (!allowed || !mounted) return;
       setState(() => _isSaving = true);
       try {
         final outputService = ref.read(pdfOutputServiceProvider);
@@ -477,6 +483,8 @@ class _PagesScreenState extends ConsumerState<PagesScreen> {
           outputService.actionsController.invalidateAll();
           finalSavedPath = widget.file.path;
         }
+
+        await ToolQuotaGuard.recordSuccessUse(ref);
 
         if (mounted) {
           setState(() {

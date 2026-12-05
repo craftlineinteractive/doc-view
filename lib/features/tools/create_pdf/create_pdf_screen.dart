@@ -14,6 +14,7 @@ import '../../../shared/widgets/create_pdf/color_swatch_row.dart';
 import '../../../shared/widgets/create_pdf/page_count_stepper.dart';
 import '../../../shared/widgets/create_pdf/paper_preview.dart';
 import '../../../shared/widgets/create_pdf/template_card.dart';
+import '../../../shared/widgets/modals/monthly_limit_sheet.dart';
 import '../../../shared/widgets/navigation/doc_app_bar.dart';
 import '../../../shared/widgets/navigation/doc_scaffold.dart';
 import '../../providers/providers.dart';
@@ -118,6 +119,9 @@ class _CreatePdfScreenState extends ConsumerState<CreatePdfScreen> {
     final fileName = _nameController.text.trim();
     if (fileName.isEmpty) return;
 
+    final allowed = await ToolQuotaGuard.checkOrShowLimit(context, ref);
+    if (!allowed || !mounted) return;
+
     setState(() => _isGenerating = true);
 
     var progressDone = 0;
@@ -161,6 +165,9 @@ class _CreatePdfScreenState extends ConsumerState<CreatePdfScreen> {
         Navigator.of(context, rootNavigator: true).pop();
         setState(() => _isGenerating = false);
 
+        await ToolQuotaGuard.recordSuccessUse(ref);
+        if (!mounted) return;
+
         // Preload interstitial after successful tool operation result is produced
         unawaited(ref.read(adServiceProvider).preloadInterstitialAfterSuccess());
 
@@ -169,11 +176,11 @@ class _CreatePdfScreenState extends ConsumerState<CreatePdfScreen> {
           context,
           files: [docFile],
           onDone: () async {
+            if (!mounted) return;
+            final navigator = Navigator.of(context);
+            await InterstitialPlaceholder.show(context, ref: ref);
             if (mounted) {
-              await InterstitialPlaceholder.show(context, ref: ref);
-              if (mounted) {
-                Navigator.of(context).pop();
-              }
+              navigator.pop();
             }
           },
         );

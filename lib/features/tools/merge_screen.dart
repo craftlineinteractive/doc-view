@@ -17,6 +17,7 @@ import '../../data/services/ads/ad_service.dart';
 import '../../data/services/pdf/pdf_merge_service.dart';
 import '../../shared/widgets/ads/ad_placeholders.dart';
 import '../../shared/widgets/buttons/doc_icon_button.dart';
+import '../../shared/widgets/modals/monthly_limit_sheet.dart';
 import '../../shared/widgets/tiles/file_thumbnail.dart';
 import '../../shared/widgets/tiles/pdf_thumbnail_source.dart';
 import '../providers/providers.dart';
@@ -146,6 +147,9 @@ class _MergeScreenState extends ConsumerState<MergeScreen> {
   Future<void> _mergePdfs() async {
     if (_files.length < 2 || _flaggedCount > 0) return;
 
+    final allowed = await ToolQuotaGuard.checkOrShowLimit(context, ref);
+    if (!allowed || !mounted) return;
+
     final trimmedName = _nameController.text.trim();
     final validation = validateFileName(trimmedName);
     if (validation != null) {
@@ -196,6 +200,9 @@ class _MergeScreenState extends ConsumerState<MergeScreen> {
         Navigator.of(context, rootNavigator: true).pop();
         setState(() => _isMerging = false);
 
+        await ToolQuotaGuard.recordSuccessUse(ref);
+        if (!mounted) return;
+
         // Preload interstitial after successful tool operation result is produced
         unawaited(ref.read(adServiceProvider).preloadInterstitialAfterSuccess());
 
@@ -203,11 +210,11 @@ class _MergeScreenState extends ConsumerState<MergeScreen> {
           context,
           files: [mergedDoc],
           onDone: () async {
+            if (!mounted) return;
+            final navigator = Navigator.of(context);
+            await InterstitialPlaceholder.show(context, ref: ref);
             if (mounted) {
-              await InterstitialPlaceholder.show(context, ref: ref);
-              if (mounted) {
-                Navigator.of(context).pop();
-              }
+              navigator.pop();
             }
           },
         );

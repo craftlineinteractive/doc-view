@@ -15,6 +15,7 @@ import '../../core/utils/file_ingest_helper.dart';
 import '../../data/models/doc_file.dart';
 import '../../data/services/billing/billing_providers.dart';
 import '../../shared/widgets/buttons/doc_icon_button.dart';
+import '../../shared/widgets/modals/monthly_limit_sheet.dart';
 import '../../shared/widgets/navigation/doc_scaffold.dart';
 import '../providers/providers.dart';
 import 'image_list_editor_screen.dart';
@@ -100,24 +101,6 @@ class ToolsScreen extends ConsumerWidget {
           ),
         );
       }
-    }
-  }
-
-  Future<void> _onAnnotate(BuildContext context) async {
-    final title = context.l10n.toolAnnotate;
-    while (context.mounted) {
-      if (!context.mounted) break;
-      final picked = await ToolFilePickerScreen.pickSingle(
-        context,
-        title: title,
-      );
-
-      if (picked == null || !context.mounted) break;
-
-      await context.push(
-        '/tools/annotate',
-        extra: {'filePath': picked.path},
-      );
     }
   }
 
@@ -246,7 +229,7 @@ class ToolsScreen extends ConsumerWidget {
     }
   }
 
-  Future<void> _onPrintPdf(BuildContext context) async {
+  Future<void> _onPrintPdf(BuildContext context, WidgetRef ref) async {
     final picked = await ToolFilePickerScreen.pickSingle(
       context,
       title: context.l10n.toolPickerTitleSelectPdf,
@@ -254,6 +237,8 @@ class ToolsScreen extends ConsumerWidget {
     );
 
     if (picked != null && context.mounted) {
+      final allowed = await ToolQuotaGuard.checkOrShowLimit(context, ref);
+      if (!allowed || !context.mounted) return;
       try {
         final cached = await FileIngestHelper.ingestToCache(picked.path, subDir: 'print_inputs');
         final targetDoc = DocFile(
@@ -266,6 +251,7 @@ class ToolsScreen extends ConsumerWidget {
         );
         const printService = PrintPdfService();
         await printService.printDocument(targetDoc);
+        await ToolQuotaGuard.recordSuccessUse(ref);
       } on PrintPdfException catch (e, st) {
         AppLog.e('Tools', 'print_pdf_failed', e, st);
         if (context.mounted) {
@@ -290,48 +276,43 @@ class ToolsScreen extends ConsumerWidget {
     }
   }
 
-  void _handleToolTap(BuildContext context, WidgetRef ref, ToolDef tool) {
-    final locksActive = ref.read(locksActiveProvider);
-    final isPremium = ref.read(isPremiumProvider);
-    if (tool.isPremium() && (locksActive && !isPremium)) {
-      context.push('/premium');
-      return;
+  Future<void> _handleToolTap(BuildContext context, WidgetRef ref, ToolDef tool) async {
+    if (tool.countsTowardQuota) {
+      final allowed = await ToolQuotaGuard.checkOrShowLimit(context, ref);
+      if (!allowed || !context.mounted) return;
     }
 
     switch (tool.id) {
       case 'image_to_pdf':
-        _onImageToPdf(context);
+        await _onImageToPdf(context);
         break;
       case 'scan_to_pdf':
-        _onScanToPdf(context);
-        break;
-      case 'annotate':
-        _onAnnotate(context);
+        await _onScanToPdf(context);
         break;
       case 'add_text':
-        _onAddText(context);
+        await _onAddText(context);
         break;
       case 'sign':
-        _onSign(context);
+        await _onSign(context);
         break;
       case 'manage_pages':
-        _onManagePages(context);
+        await _onManagePages(context);
         break;
       case 'merge_pdf':
-        _onMergePdf(context);
+        await _onMergePdf(context);
         break;
       case 'split_pdf':
-        _onSplitPdf(context);
+        await _onSplitPdf(context);
         break;
       case 'import_files':
-        _onImportFiles(context, ref);
+        await _onImportFiles(context, ref);
         break;
       case 'print_pdf':
-        _onPrintPdf(context);
+        await _onPrintPdf(context, ref);
         break;
       default:
         if (tool.route != null) {
-          context.push(tool.route!);
+          await context.push(tool.route!);
         }
         break;
     }
@@ -380,6 +361,10 @@ class ToolsScreen extends ConsumerWidget {
     final editTools = getToolsForSection(ToolSection.editAndManage);
     final otherTools = getToolsForSection(ToolSection.others);
     final isPremium = ref.watch(isPremiumProvider);
+    final locksActive = ref.watch(locksActiveProvider);
+    final remainingUses = ref.watch(remainingToolUsesProvider);
+    final usageLimit = ref.read(toolUsageControllerProvider).monthlyLimit;
+    final showQuotaBanner = locksActive && !isPremium;
 
     return PopScope(
       canPop: false,
@@ -444,6 +429,14 @@ class ToolsScreen extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            if (showQuotaBanner) ...[
+              _MonthlyQuotaBanner(
+                remaining: remainingUses,
+                limit: usageLimit,
+                onUpgrade: () => context.push('/premium'),
+              ),
+              const SizedBox(height: 16),
+            ],
             // Section 1: Convert & Create
             if (convertTools.isNotEmpty) ...[
               Text(
@@ -502,4 +495,73 @@ class ToolsScreen extends ConsumerWidget {
     ),
   );
 }
+}
+
+class _MonthlyQuotaBanner extends StatelessWidget {
+  const _MonthlyQuotaBanner({
+    required this.remaining,
+    required this.limit,
+    required this.onUpgrade,
+  });
+
+  final int remaining;
+  final int limit;
+  final VoidCallback onUpgrade;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = context.tokens;
+    final l10n = context.l10n;
+    final exhausted = remaining <= 0;
+
+    return Material(
+      color: exhausted
+          ? tokens.premiumGold.withValues(alpha: 0.14)
+          : tokens.primaryBlue.withValues(alpha: 0.08),
+      borderRadius: BorderRadius.circular(12),
+      child: InkWell(
+        key: const Key('tools_monthly_quota_banner'),
+        onTap: onUpgrade,
+        borderRadius: BorderRadius.circular(12),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(
+              color: exhausted
+                  ? tokens.premiumGold.withValues(alpha: 0.4)
+                  : tokens.primaryBlue.withValues(alpha: 0.2),
+            ),
+          ),
+          child: Row(
+            children: [
+              Icon(
+                exhausted ? AppIcons.crown : Icons.bolt_rounded,
+                size: 18,
+                color: exhausted ? tokens.premiumGold : tokens.primaryBlue,
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  exhausted
+                      ? l10n.toolQuotaExhaustedBanner
+                      : l10n.toolQuotaRemainingBanner(remaining, limit),
+                  style: DocViewTypography.bodySm.copyWith(
+                    color: tokens.textPrimary,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Icon(
+                Icons.chevron_right_rounded,
+                size: 18,
+                color: tokens.textSecondary,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }

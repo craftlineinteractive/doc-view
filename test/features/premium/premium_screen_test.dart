@@ -5,6 +5,7 @@ import 'package:docview/data/models/doc_file.dart';
 import 'package:docview/data/services/billing/billing_providers.dart';
 import 'package:docview/data/services/billing/fake_purchase_gateway.dart';
 import 'package:docview/data/services/billing/premium_controller.dart';
+import 'package:docview/data/services/billing/tool_usage_controller.dart';
 import 'package:docview/data/services/pdf/pdf_page_edit_service.dart';
 import 'package:docview/features/premium/premium_screen.dart';
 import 'package:docview/features/tools/tools_screen.dart';
@@ -53,10 +54,10 @@ void main() {
       // Crown icon and titles
       expect(find.byType(PremiumScreen), findsOneWidget);
       expect(find.text('Doc View Premium'), findsWidgets);
-      expect(find.textContaining('Unlock Annotate & Sign tools'), findsOneWidget);
+      expect(find.textContaining('unlimited monthly uses'), findsOneWidget);
 
       // Benefits list
-      expect(find.text('Annotate & Sign PDF tools'), findsOneWidget);
+      expect(find.text('Unlimited PDF & Convert Tools'), findsOneWidget);
       expect(find.text('100% Ad-Free Experience'), findsOneWidget);
       expect(find.text('Unlimited local conversions'), findsOneWidget);
       expect(find.text('100% Private & On-Device'), findsOneWidget);
@@ -275,7 +276,7 @@ void main() {
       expect(find.byKey(const Key('tool_crown_badge_manage_pages')), findsNothing);
     });
 
-    testWidgets('ToolsScreen renders gold Crown badges ONLY on Annotate and Sign when locksActive is true', (tester) async {
+    testWidgets('ToolsScreen shows monthly quota banner when locksActive is true and user is free', (tester) async {
       premiumController.setSimulatedState(isPremium: false, iapProductSeen: true);
 
       await tester.pumpApp(
@@ -287,14 +288,13 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      // Top app bar crown button
+      // Top app bar crown button + monthly free quota banner
       expect(find.byKey(const Key('tools_crown_button')), findsOneWidget);
+      expect(find.byKey(const Key('tools_monthly_quota_banner')), findsOneWidget);
 
-      // Verify badges exist ONLY on Annotate and Sign
-      expect(find.byKey(const Key('tool_crown_badge_annotate')), findsOneWidget);
-      expect(find.byKey(const Key('tool_crown_badge_sign')), findsOneWidget);
-
-      // All other tools are free (no crown badge)
+      // No tools have hard-locked crown badges anymore (every tool is free within monthly limit)
+      expect(find.byKey(const Key('tool_crown_badge_annotate')), findsNothing);
+      expect(find.byKey(const Key('tool_crown_badge_sign')), findsNothing);
       expect(find.byKey(const Key('tool_crown_badge_pdf_to_word')), findsNothing);
       expect(find.byKey(const Key('tool_crown_badge_add_text')), findsNothing);
       expect(find.byKey(const Key('tool_crown_badge_manage_pages')), findsNothing);
@@ -302,7 +302,7 @@ void main() {
       expect(find.byKey(const Key('tool_crown_badge_scan_to_pdf')), findsNothing);
     });
 
-    testWidgets('ToolsScreen hides crown badges when user is premium', (tester) async {
+    testWidgets('ToolsScreen hides monthly quota banner when user is premium', (tester) async {
       premiumController.setSimulatedState(
         isPremium: true,
         activeProductId: IapConfig.subscriptionProductId,
@@ -317,8 +317,8 @@ void main() {
       );
       await tester.pumpAndSettle();
 
+      expect(find.byKey(const Key('tools_monthly_quota_banner')), findsNothing);
       expect(find.byKey(const Key('tool_crown_badge_pdf_to_word')), findsNothing);
-      expect(find.byKey(const Key('tool_crown_badge_annotate')), findsNothing);
       expect(find.byKey(const Key('tool_crown_badge_sign')), findsNothing);
       expect(find.byKey(const Key('tool_crown_badge_manage_pages')), findsNothing);
     });
@@ -360,29 +360,19 @@ void main() {
       expect(find.byKey(const Key('pages_edit_pages_button')), findsNothing);
     });
 
-    testWidgets('PremiumGate locks ONLY annotate and sign for free users when locksActive is true', (tester) async {
+    testWidgets('PremiumGate unlocks tools while free monthly quota has uses remaining, and locks when exhausted', (tester) async {
       premiumController.setSimulatedState(isPremium: false, iapProductSeen: true);
+      final usageCtrl = ToolUsageController();
+      await usageCtrl.ensureLoaded();
 
-      late bool annotateLocked;
       late bool signLocked;
       late bool addTextLocked;
       late bool managePagesLocked;
       late bool pdfToWordLocked;
 
       await tester.pumpApp(
-        Builder(
-          builder: (context) => const SizedBox.shrink(),
-        ),
-        overrides: [
-          premiumControllerProvider.overrideWithValue(premiumController),
-          locksActiveProvider.overrideWithValue(true),
-        ],
-      );
-      // Use Consumer to read WidgetRef
-      await tester.pumpApp(
         _GateProbe(
           onBuilt: (ref) {
-            annotateLocked = PremiumGate.isLocked(ref, PremiumFeature.annotate);
             signLocked = PremiumGate.isLocked(ref, PremiumFeature.sign);
             addTextLocked = PremiumGate.isLocked(ref, PremiumFeature.addText);
             managePagesLocked = PremiumGate.isLocked(ref, PremiumFeature.managePages);
@@ -391,16 +381,39 @@ void main() {
         ),
         overrides: [
           premiumControllerProvider.overrideWithValue(premiumController),
+          toolUsageControllerProvider.overrideWithValue(usageCtrl),
           locksActiveProvider.overrideWithValue(true),
         ],
       );
       await tester.pumpAndSettle();
 
-      expect(annotateLocked, isTrue);
-      expect(signLocked, isTrue);
+      expect(signLocked, isFalse);
       expect(addTextLocked, isFalse);
       expect(managePagesLocked, isFalse);
       expect(pdfToWordLocked, isFalse);
+
+      // Exhaust monthly free quota
+      usageCtrl.setSimulatedUsageForTesting(
+        usedCount: ToolUsageController.defaultMonthlyFreeLimit,
+      );
+
+      await tester.pumpApp(
+        _GateProbe(
+          onBuilt: (ref) {
+            signLocked = PremiumGate.isLocked(ref, PremiumFeature.sign);
+            addTextLocked = PremiumGate.isLocked(ref, PremiumFeature.addText);
+          },
+        ),
+        overrides: [
+          premiumControllerProvider.overrideWithValue(premiumController),
+          toolUsageControllerProvider.overrideWithValue(usageCtrl),
+          locksActiveProvider.overrideWithValue(true),
+        ],
+      );
+      await tester.pumpAndSettle();
+
+      expect(signLocked, isTrue);
+      expect(addTextLocked, isTrue);
     });
   });
 }

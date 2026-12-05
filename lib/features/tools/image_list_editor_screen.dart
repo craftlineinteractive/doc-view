@@ -20,6 +20,7 @@ import '../../data/services/pdf/image_to_pdf_service.dart';
 import '../../shared/widgets/ads/ad_placeholders.dart';
 import '../../shared/widgets/buttons/doc_buttons.dart';
 import '../../shared/widgets/buttons/doc_icon_button.dart';
+import '../../shared/widgets/modals/monthly_limit_sheet.dart';
 import '../../shared/widgets/navigation/doc_app_bar.dart';
 import '../../shared/widgets/navigation/doc_scaffold.dart';
 import '../../shared/widgets/tools/doc_tool_widgets.dart';
@@ -180,6 +181,9 @@ class _ImageListEditorScreenState extends ConsumerState<ImageListEditorScreen> {
   Future<void> _createPdf() async {
     if (_imagePaths.isEmpty) return;
 
+    final allowed = await ToolQuotaGuard.checkOrShowLimit(context, ref);
+    if (!allowed || !mounted) return;
+
     final trimmedName = _nameController.text.trim();
     final fileName = trimmedName.isEmpty
         ? '${widget.defaultNamePrefix}_${DateFormat('yyyyMMdd_HHmm').format(DateTime.now())}'
@@ -228,6 +232,9 @@ class _ImageListEditorScreenState extends ConsumerState<ImageListEditorScreen> {
         Navigator.of(context, rootNavigator: true).pop();
         setState(() => _isCreating = false);
 
+        await ToolQuotaGuard.recordSuccessUse(ref);
+        if (!mounted) return;
+
         // Preload interstitial after successful tool operation result is produced
         unawaited(ref.read(adServiceProvider).preloadInterstitialAfterSuccess());
 
@@ -236,11 +243,11 @@ class _ImageListEditorScreenState extends ConsumerState<ImageListEditorScreen> {
           context,
           files: [docFile],
           onDone: () async {
+            if (!mounted) return;
+            final navigator = Navigator.of(context);
+            await InterstitialPlaceholder.show(context, ref: ref);
             if (mounted) {
-              await InterstitialPlaceholder.show(context, ref: ref);
-              if (mounted) {
-                Navigator.of(context).pop();
-              }
+              navigator.pop();
             }
           },
         );

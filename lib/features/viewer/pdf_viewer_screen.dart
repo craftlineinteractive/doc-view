@@ -16,6 +16,7 @@ import '../../core/theme/doc_view_typography.dart';
 import '../../core/utils/format_utils.dart';
 import '../../data/models/doc_file.dart';
 import '../../data/services/billing/billing_providers.dart';
+import '../../shared/widgets/modals/monthly_limit_sheet.dart';
 import '../../shared/widgets/reader/reader_bottom_row.dart';
 import '../../shared/widgets/reader/reader_orientation.dart';
 import '../../shared/widgets/reader/reader_search_bar.dart';
@@ -670,7 +671,9 @@ class _PdfViewerScreenState extends ConsumerState<PdfViewerScreen> {
               ),
               tooltip: l10n.readerTooltipConvertToWord,
               constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
-              onPressed: () {
+              onPressed: () async {
+                final allowed = await ToolQuotaGuard.checkOrShowLimit(context, ref);
+                if (!allowed || !mounted) return;
                 context.push(
                   '/tools/pdf-to-word',
                   extra: {
