@@ -134,10 +134,22 @@ abstract final class DocumentPreflight {
       return TooLargeFailure(sizeBytes: total, limitBytes: maxUncompressed);
     }
 
-    final DocumentFormat? format = FormatDetector.fromOoxmlParts(
-      entries.map((_ZipEntry e) => e.name).toSet(),
-    ) ??
+    final Set<String> names = entries.map((_ZipEntry e) => e.name).toSet();
+    DocumentFormat? format = FormatDetector.fromOoxmlParts(names) ??
         FormatDetector.fromOdfHeader(bytes);
+    if (format == null &&
+        names.contains('mimetype') &&
+        names.contains('content.xml')) {
+      // Some programs do not write the mimetype first, as the standard wants.
+      final DocumentFormat? named = FormatDetector.fromExtension(fileName);
+      if (const <DocumentFormat>{
+        DocumentFormat.odt,
+        DocumentFormat.ods,
+        DocumentFormat.odp,
+      }.contains(named)) {
+        format = named;
+      }
+    }
     if (format == null) {
       return CorruptDocumentFailure(
         detail: 'no OOXML main part; extension says ${_extensionOf(fileName)}',

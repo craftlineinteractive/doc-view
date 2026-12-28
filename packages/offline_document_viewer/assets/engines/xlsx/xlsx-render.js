@@ -315,6 +315,9 @@
     return p.join(';') + ';';
   }
 
+  /** Shorter texts stay on one line. */
+  const LONG_TEXT = 28;
+
   /* ---- ana render ------------------------------------------------------ */
 
   const colName = (n) => {
@@ -454,7 +457,17 @@
         if (stickyCol) out.push(` class="${stickyCol.trim()}"`);
         if (cell && cell.f) out.push(` title="=${escapeAttr(cell.f)}"`);
         out.push(` style="${cellCss(xf, isNumber, layout.gridlines)}">`);
-        out.push(escapeHtml(text));
+        // Without a style layer nothing says that a cell wraps. A long text would
+        // be cut or make its column so wide that the sheet becomes tiny.
+        if (!xf && !isNumber && text.length > LONG_TEXT) {
+          const info = cols[c];
+          const width = Math.max(240, Math.min(400, (info && info.wpx) || 0));
+          out.push(`<div style="white-space:pre-wrap;overflow-wrap:anywhere;width:max-content;max-width:${width}px">`);
+          out.push(escapeHtml(text));
+          out.push('</div>');
+        } else {
+          out.push(escapeHtml(text));
+        }
         out.push('</td>');
       }
       out.push('</tr>');

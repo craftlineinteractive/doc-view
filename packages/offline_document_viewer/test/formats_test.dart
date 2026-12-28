@@ -91,6 +91,16 @@ void main() {
       expect(detect('renamed.docx', _file('table.odt')), DocumentFormat.odt);
     });
 
+    test('OpenDocument file whose type is not written first', () {
+      final Uint8List bytes = _file('table.odt');
+      // Nothing at the start of the file names the type any more.
+      for (int i = 30; i < 160; i++) {
+        if (bytes[i] == 'o'.codeUnitAt(0)) bytes[i] = 'x'.codeUnitAt(0);
+      }
+      expect(detect('table.odt', bytes), DocumentFormat.odt);
+      expect(detect('table.ods', bytes), DocumentFormat.ods);
+    });
+
     test('a bank export that is text but is called .xls', () {
       expect(detect('bank.xls', utf8.encode('Date\tAmount\n1\t2\n')),
           DocumentFormat.csv);
