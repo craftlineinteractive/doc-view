@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter/widgets.dart';
@@ -320,6 +321,18 @@ class _DocumentViewState extends State<DocumentView> {
     final Workspace? workspace = _workspace;
     if (workspace == null) {
       return _placeholder(context);
+    }
+
+    // On Android the WebView keeps its place and size from the start. A view that
+    // is moved or resized after it has drawn stays blank there.
+    if (Platform.isAndroid) {
+      return Stack(
+        fit: StackFit.expand,
+        children: <Widget>[
+          _buildWebView(workspace),
+          if (!_rendered) _placeholder(context),
+        ],
+      );
     }
 
     // While the engine works the placeholder covers the surface, but the

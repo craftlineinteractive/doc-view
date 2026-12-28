@@ -53,7 +53,9 @@ abstract final class ViewerBridge {
       displayZoomControls: false,
       // Text selection and screen readers are deliberately left enabled.
       disableContextMenu: false,
-      useHybridComposition: true,
+      // Hybrid composition leaves the whole app black on Android when the user
+      // comes back to it after a document was closed.
+      useHybridComposition: false,
 
       // — Android: serve the workspace from the virtual https origin —
       webViewAssetLoader: Platform.isAndroid
