@@ -22,6 +22,7 @@ import 'data/services/billing/billing_providers.dart';
 import 'data/services/notifications/document_reminder_service.dart';
 import 'data/services/notifications/quick_access_notification_service.dart';
 import 'data/services/widgets/deep_link_service.dart';
+import 'data/services/widgets/widget_data_store.dart';
 import 'features/files/external_open.dart';
 import 'features/files/open_document.dart';
 import 'features/providers/providers.dart';
@@ -143,6 +144,7 @@ class _DocReaderAppState extends ConsumerState<DocReaderApp>
       final router = ref.read(routerProvider);
       final deepLinks = DeepLinkService(widgetRef: ref, router: router)..init();
       unawaited(ref.read(fileActionsControllerProvider).updateWidgets());
+      unawaited(_keepPremiumWidgetsLocked());
       await ref.read(documentReminderServiceProvider).init(
             onOpen: (link) => runAfterStartup(router, () {
               if (mounted) deepLinks.handleUri(link);
@@ -155,6 +157,19 @@ class _DocReaderAppState extends ConsumerState<DocReaderApp>
     } catch (e, st) {
       AppLog.e('App', 'notifications_init_failed', e, st);
     }
+  }
+
+  /// Before the saved premium state is known everybody counts as not premium, so
+  /// the widgets must wait for it.
+  Future<void> _keepPremiumWidgetsLocked() async {
+    await ref.read(premiumControllerProvider).loaded;
+    if (!mounted) return;
+    ref.listenManual<bool>(
+      premiumLockedProvider,
+      (_, locked) =>
+          ref.read(widgetDataStoreProvider).updatePremiumLocked(locked),
+      fireImmediately: true,
+    );
   }
 
   Future<void> _showQuickPanel() async {

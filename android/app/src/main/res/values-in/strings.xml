@@ -20,4 +20,5 @@
     <string name="widget_tool_image_to_pdf">Gambar ke PDF</string>
     <string name="widget_tool_search">Cari</string>
     <string name="widget_tool_import">Impor</string>
+    <string name="widget_premium_text">Termasuk dalam Premium</string>
 </resources>

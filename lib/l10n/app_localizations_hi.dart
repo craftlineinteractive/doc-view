@@ -3129,6 +3129,13 @@ class AppLocalizationsHi extends AppLocalizations {
       'बिना किसी फ़ाइल सीमा के डिवाइस पर ही दस्तावेज़ बदलें';
 
   @override
+  String get premiumFeatureWidgets => 'प्रीमियम विजेट';
+
+  @override
+  String get premiumFeatureWidgetsSub =>
+      'आपकी होम स्क्रीन पर सब एक में, पढ़ना जारी रखें और बुकमार्क';
+
+  @override
   String get premiumFeaturePrivacyFirst => '100% निजी और ऑन-डिवाइस';
 
   @override

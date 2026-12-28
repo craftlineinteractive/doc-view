@@ -3132,6 +3132,13 @@ class AppLocalizationsId extends AppLocalizations {
       'Konversi dokumen di perangkat tanpa batas file';
 
   @override
+  String get premiumFeatureWidgets => 'Widget Premium';
+
+  @override
+  String get premiumFeatureWidgetsSub =>
+      'Semua dalam satu, Lanjutkan membaca, dan Markah di layar utama Anda';
+
+  @override
   String get premiumFeaturePrivacyFirst => '100% Pribadi & Di Perangkat';
 
   @override

@@ -12,14 +12,20 @@ import '../../../l10n/app_localizations.dart';
 enum HomeWidgetKind {
   recentFiles('recent_files'),
   quickTools('quick_tools'),
+  searchBar('search_bar'),
   hub('hub'),
   continueReading('continue_reading'),
-  bookmarks('bookmarks'),
-  searchBar('search_bar');
+  bookmarks('bookmarks');
 
   const HomeWidgetKind(this.id);
 
   final String id;
+
+  /// The same split is in HomeWidgets.kt (premiumTitle).
+  bool get isPremium => switch (this) {
+        recentFiles || quickTools || searchBar => false,
+        hub || continueReading || bookmarks => true,
+      };
 
   String title(AppLocalizations l10n) => switch (this) {
         recentFiles => l10n.widgetRecentFilesTitle,

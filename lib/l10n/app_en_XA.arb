@@ -4075,6 +4075,14 @@
   "@premiumFeatureUnlimitedConversionsSub": {
     "description": "Benefit description for unlimited conversions"
   },
+  "premiumFeatureWidgets": "[Þřéɱîûɱ ŵîđĝéţš ẋẋẋẋẋẋ]",
+  "@premiumFeatureWidgets": {
+    "description": "Title of the Premium benefit about home screen widgets"
+  },
+  "premiumFeatureWidgetsSub": "[Åłł îñ ôñé, Çôñţîñûé řéàđîñĝ àñđ Ɓôôƙɱàřƙš ôñ ýôûř ĥôɱé šçřééñ ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "@premiumFeatureWidgetsSub": {
+    "description": "Names of the home screen widgets that belong to Premium. Use the same names as widgetHubTitle, widgetContinueTitle and tabBookmarks"
+  },
   "premiumFeaturePrivacyFirst": "[100% Þřîṽàţé & Öñ-Ðéṽîçé ẋẋẋẋẋẋẋẋẋẋ]",
   "@premiumFeaturePrivacyFirst": {
     "description": "Benefit title: privacy first"

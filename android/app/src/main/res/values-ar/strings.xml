@@ -20,4 +20,5 @@
     <string name="widget_tool_image_to_pdf">صورة إلى PDF</string>
     <string name="widget_tool_search">بحث</string>
     <string name="widget_tool_import">استيراد</string>
+    <string name="widget_premium_text">ضمن Premium</string>
 </resources>

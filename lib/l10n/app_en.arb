@@ -4039,6 +4039,14 @@
   "@premiumFeatureUnlimitedConversionsSub": {
     "description": "Benefit description for unlimited conversions"
   },
+  "premiumFeatureWidgets": "Premium widgets",
+  "@premiumFeatureWidgets": {
+    "description": "Title of the Premium benefit about home screen widgets"
+  },
+  "premiumFeatureWidgetsSub": "All in one, Continue reading and Bookmarks on your home screen",
+  "@premiumFeatureWidgetsSub": {
+    "description": "Names of the home screen widgets that belong to Premium. Use the same names as widgetHubTitle, widgetContinueTitle and tabBookmarks"
+  },
   "premiumFeaturePrivacyFirst": "100% Private & On-Device",
   "@premiumFeaturePrivacyFirst": {
     "description": "Benefit title: privacy first"

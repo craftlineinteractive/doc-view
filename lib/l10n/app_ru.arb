@@ -840,6 +840,8 @@
   "premiumFeatureAdFreeSub": "Никаких баннеров, пауз и отвлекающих элементов",
   "premiumFeatureUnlimitedConversions": "Безлимитная локальная конвертация",
   "premiumFeatureUnlimitedConversionsSub": "Конвертируйте документы на устройстве без ограничений по файлам",
+  "premiumFeatureWidgets": "Виджеты Premium",
+  "premiumFeatureWidgetsSub": "«Всё в одном», «Продолжить чтение» и «Закладки» на главном экране",
   "premiumFeaturePrivacyFirst": "100% приватно и локально",
   "premiumFeaturePrivacyFirstSub": "Файлы обрабатываются на устройстве и никогда не отправляются на сервер",
   "premiumPlanYearly": "Годовая подписка",

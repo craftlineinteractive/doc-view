@@ -3171,6 +3171,13 @@ class AppLocalizationsFr extends AppLocalizations {
       'Convertissez des documents sur votre appareil sans aucune limite de fichiers';
 
   @override
+  String get premiumFeatureWidgets => 'Widgets Premium';
+
+  @override
+  String get premiumFeatureWidgetsSub =>
+      'Tout en un, Reprendre la lecture et Favoris sur votre écran d\'accueil';
+
+  @override
   String get premiumFeaturePrivacyFirst => '100 % privé et sur l\'appareil';
 
   @override

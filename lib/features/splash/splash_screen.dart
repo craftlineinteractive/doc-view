@@ -9,7 +9,11 @@ import '../../core/extensions/l10n_extension.dart';
 import '../../core/theme/doc_view_colors.dart';
 import '../../core/theme/doc_view_tokens.dart';
 import '../../core/theme/doc_view_typography.dart';
+import '../../core/router/app_router.dart';
 import '../../data/services/ads/ad_service.dart';
+import '../../data/services/billing/billing_providers.dart';
+import '../../data/services/widgets/deep_link_service.dart';
+import '../../data/services/widgets/widget_data_store.dart';
 import '../files/external_open.dart';
 import '../providers/providers.dart';
 
@@ -71,7 +75,16 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
     final sinceStart = Stopwatch()..start();
     final ads = ref.read(adServiceProvider);
     final mayHaveAd = ads.countStart();
-    final minDisplayFuture = Future.delayed(const Duration(milliseconds: 500));
+    // Someone who tapped a locked widget wants the plans, not the splash.
+    final toPremium = DeepLinkService.isPremiumLink(
+      await ref.read(startLinkProvider.future),
+    );
+    if (!mounted) return;
+    final minDisplayFuture = toPremium
+        ? ref.read(premiumControllerProvider).loaded
+        : Future<void>.delayed(
+            const Duration(milliseconds: 500) - sinceStart.elapsed,
+          );
 
     // Ensure database and settings are initialized
     Future<void> initDb() async {
@@ -129,7 +142,9 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
           mayStillShow: () async => mounted && !await openedByLink(),
         );
       }
-      if (mounted) context.go('/home');
+      if (!mounted) return;
+      final router = GoRouter.of(context)..go('/home');
+      if (toPremium && !ref.read(isPremiumProvider)) openPremium(router);
     } else {
       context.go('/onboarding');
     }

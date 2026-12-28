@@ -20,4 +20,5 @@
     <string name="widget_tool_image_to_pdf">Imagen a PDF</string>
     <string name="widget_tool_search">Buscar</string>
     <string name="widget_tool_import">Importar</string>
+    <string name="widget_premium_text">Incluido en Premium</string>
 </resources>

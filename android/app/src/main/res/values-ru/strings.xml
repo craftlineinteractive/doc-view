@@ -20,4 +20,5 @@
     <string name="widget_tool_image_to_pdf">Фото в PDF</string>
     <string name="widget_tool_search">Поиск</string>
     <string name="widget_tool_import">Импорт</string>
+    <string name="widget_premium_text">Входит в Premium</string>
 </resources>

@@ -23,4 +23,5 @@
     <string name="widget_sample_pdf" translatable="false">Rental agreement.pdf</string>
     <string name="widget_sample_excel" translatable="false">Budget.xlsx</string>
     <string name="widget_sample_word" translatable="false">Resume.docx</string>
+    <string name="widget_premium_text">Included in Premium</string>
 </resources>

@@ -501,6 +501,13 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen>
                             ),
                             const SizedBox(height: 14),
                             _BenefitRow(
+                              icon: Icons.widgets_rounded,
+                              iconColor: const Color(0xFF00838F),
+                              title: l10n.premiumFeatureWidgets,
+                              subtitle: l10n.premiumFeatureWidgetsSub,
+                            ),
+                            const SizedBox(height: 14),
+                            _BenefitRow(
                               icon: Icons.shield_outlined,
                               iconColor: const Color(0xFF8B5CF6),
                               title: l10n.premiumFeaturePrivacyFirst,

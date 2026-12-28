@@ -3154,6 +3154,13 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dokumente direkt auf dem Gerät ohne Dateilimits umwandeln';
 
   @override
+  String get premiumFeatureWidgets => 'Premium-Widgets';
+
+  @override
+  String get premiumFeatureWidgetsSub =>
+      'Alles in einem, Weiterlesen und Lesezeichen auf dem Startbildschirm';
+
+  @override
   String get premiumFeaturePrivacyFirst => '100 % privat & lokal auf dem Gerät';
 
   @override

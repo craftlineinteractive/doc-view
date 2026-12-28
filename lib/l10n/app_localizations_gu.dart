@@ -3116,6 +3116,13 @@ class AppLocalizationsGu extends AppLocalizations {
       'શૂન્ય ફાઇલ મર્યાદા સાથે ડિવાઇસ પર દસ્તાવેજો કન્વર્ટ કરો';
 
   @override
+  String get premiumFeatureWidgets => 'પ્રીમિયમ વિજેટ્સ';
+
+  @override
+  String get premiumFeatureWidgetsSub =>
+      'તમારી હોમ સ્ક્રીન પર બધું એકમાં, વાંચવાનું ચાલુ રાખો અને બુકમાર્ક્સ';
+
+  @override
   String get premiumFeaturePrivacyFirst => '100% ખાનગી અને ઓન-ડિવાઇસ';
 
   @override

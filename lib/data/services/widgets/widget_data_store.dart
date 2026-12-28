@@ -21,6 +21,7 @@ import '../../models/doc_file.dart';
 class WidgetDataStore {
   static const String keyRecentFilesJson = 'recent_files_json';
   static const String keyBookmarksJson = 'bookmarks_json';
+  static const String keyPremiumLocked = 'premium_widgets_locked';
 
   /// Widgets that show recent files, by the name of their Android class.
   static const List<String> recentFilesWidgets = [
@@ -29,6 +30,13 @@ class WidgetDataStore {
     'HubWidgetReceiver',
   ];
   static const List<String> bookmarkWidgets = ['BookmarksWidgetReceiver'];
+
+  /// Widgets that show a crown instead of files for people without Premium.
+  static const List<String> premiumWidgets = [
+    'HubWidgetReceiver',
+    'ContinueReadingWidgetReceiver',
+    'BookmarksWidgetReceiver',
+  ];
 
   static const MethodChannel _widgetChannel =
       MethodChannel('com.craftlineinteractive.docview/widgets');
@@ -45,6 +53,21 @@ class WidgetDataStore {
   /// Stores up to 5 bookmarked [files] and redraws the widget that shows them.
   Future<void> updateBookmarks(List<DocFile> files) =>
       _update(keyBookmarksJson, files, bookmarkWidgets);
+
+  /// Locks or opens the Premium widgets on the home screen.
+  Future<void> updatePremiumLocked(bool locked) async {
+    try {
+      final saved =
+          await _storage.getWidgetData<bool>(keyPremiumLocked) ?? false;
+      if (saved == locked) return;
+      await _storage.saveWidgetData<bool>(keyPremiumLocked, locked);
+      for (final widget in premiumWidgets) {
+        await _storage.updateWidget(name: widget, androidName: widget);
+      }
+    } catch (e) {
+      debugPrint('WidgetDataStore: the lock could not be updated: $e');
+    }
+  }
 
   Future<void> _update(
     String key,
@@ -126,6 +149,15 @@ class DefaultHomeWidgetStorage implements HomeWidgetStorage {
   Future<bool?> updateWidget({String? name, String? androidName, String? iOSName}) =>
       HomeWidget.updateWidget(name: name, androidName: androidName, iOSName: iOSName);
 }
+
+/// The link of the widget or notification that started the app, if any.
+final startLinkProvider = FutureProvider<Uri?>((ref) async {
+  try {
+    return await HomeWidget.initiallyLaunchedFromHomeWidget();
+  } catch (_) {
+    return null;
+  }
+});
 
 final widgetDataStoreProvider = Provider<WidgetDataStore>((ref) {
   return WidgetDataStore();

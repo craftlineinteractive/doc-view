@@ -1,10 +1,13 @@
 import 'dart:async';
 import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show ProviderListenable;
 import 'package:go_router/go_router.dart';
 import 'package:home_widget/home_widget.dart';
 
 import '../../repositories/file_repository.dart';
+import '../billing/billing_providers.dart';
+import 'widget_data_store.dart';
 import '../../../core/router/app_router.dart';
 import '../../../features/providers/providers.dart';
 
@@ -20,23 +23,19 @@ class DeepLinkService {
   final GoRouter router;
   StreamSubscription<Uri?>? _sub;
 
-  FileRepository get _repo {
-    if (widgetRef != null) return widgetRef!.read(fileRepositoryProvider);
-    if (ref != null) return ref!.read(fileRepositoryProvider);
-    throw StateError('Neither widgetRef nor ref is available');
-  }
+  T _read<T>(ProviderListenable<T> provider) =>
+      widgetRef != null ? widgetRef!.read(provider) : ref!.read(provider);
 
-  FileActionsController get _actionsController {
-    if (widgetRef != null) return widgetRef!.read(fileActionsControllerProvider);
-    if (ref != null) return ref!.read(fileActionsControllerProvider);
-    throw StateError('Neither widgetRef nor ref is available');
-  }
+  FileRepository get _repo => _read(fileRepositoryProvider);
 
-  HomeTabNotifier get _homeTab {
-    if (widgetRef != null) return widgetRef!.read(homeTabProvider.notifier);
-    if (ref != null) return ref!.read(homeTabProvider.notifier);
-    throw StateError('Neither widgetRef nor ref is available');
-  }
+  FileActionsController get _actionsController =>
+      _read(fileActionsControllerProvider);
+
+  HomeTabNotifier get _homeTab => _read(homeTabProvider.notifier);
+
+  /// Tapped on a locked widget.
+  static bool isPremiumLink(Uri? uri) =>
+      uri?.scheme == 'docview' && uri?.host == 'premium';
 
   /// Initializes listening to widget click events and checks cold start intent.
   void init() {
@@ -46,8 +45,9 @@ class DeepLinkService {
       }
     });
 
-    HomeWidget.initiallyLaunchedFromHomeWidget().then((uri) {
-      if (uri != null) {
+    _read(startLinkProvider.future).then((uri) {
+      // The splash screen opens Premium itself, without showing Home first.
+      if (uri != null && !isPremiumLink(uri)) {
         runAfterStartup(router, () => handleUri(uri));
       }
     });
@@ -66,6 +66,16 @@ class DeepLinkService {
 
     if (host == 'home' || (host.isEmpty && (path == '/' || path == '/home'))) {
       router.go('/home');
+      return;
+    }
+
+    if (isPremiumLink(uri)) {
+      // The widget may still look locked just after a purchase.
+      if (_read(isPremiumProvider)) {
+        router.go('/home');
+      } else {
+        openPremium(router);
+      }
       return;
     }
 

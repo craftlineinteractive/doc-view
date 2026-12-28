@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/extensions/l10n_extension.dart';
-import '../../../core/theme/app_icons.dart';
 import '../../../core/theme/doc_view_tokens.dart';
 import '../../../core/theme/doc_view_typography.dart';
 import '../../../data/services/billing/billing_providers.dart';
+import '../../../shared/widgets/badges/crown_badge.dart';
 import '../tool_registry.dart';
 
 /// Compact, accessible grid tile for tools on the redesigned Tools tab.
@@ -30,9 +30,7 @@ class ToolGridTile extends ConsumerWidget {
     final tokens = context.tokens;
     final title = tool.title(context.l10n);
     final subtitle = tool.subtitle(context.l10n);
-    final locksActive = ref.watch(locksActiveProvider);
-    final isPremium = ref.watch(isPremiumProvider);
-    final showCrownBadge = locksActive && !isPremium && tool.isPremium();
+    final showCrownBadge = ref.watch(premiumLockedProvider) && tool.isPremium();
 
     return Semantics(
       button: true,
@@ -67,29 +65,8 @@ class ToolGridTile extends ConsumerWidget {
                         Positioned(
                           top: -3,
                           right: -3,
-                          child: Container(
+                          child: CrownBadge(
                             key: Key('tool_crown_badge_${tool.id}'),
-                            padding: const EdgeInsets.all(3.5),
-                            decoration: BoxDecoration(
-                              color: tokens.premiumGold,
-                              shape: BoxShape.circle,
-                              border: Border.all(
-                                color: Colors.white,
-                                width: 1.5,
-                              ),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: tokens.premiumGold.withValues(alpha: 0.45),
-                                  blurRadius: 4,
-                                  offset: const Offset(0, 1),
-                                ),
-                              ],
-                            ),
-                            child: const Icon(
-                              AppIcons.crown,
-                              size: 11,
-                              color: Colors.white,
-                            ),
                           ),
                         ),
                     ],

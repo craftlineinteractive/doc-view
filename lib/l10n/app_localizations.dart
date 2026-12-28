@@ -5156,6 +5156,18 @@ abstract class AppLocalizations {
   /// **'Convert documents on-device with zero file limits'**
   String get premiumFeatureUnlimitedConversionsSub;
 
+  /// Title of the Premium benefit about home screen widgets
+  ///
+  /// In en, this message translates to:
+  /// **'Premium widgets'**
+  String get premiumFeatureWidgets;
+
+  /// Names of the home screen widgets that belong to Premium. Use the same names as widgetHubTitle, widgetContinueTitle and tabBookmarks
+  ///
+  /// In en, this message translates to:
+  /// **'All in one, Continue reading and Bookmarks on your home screen'**
+  String get premiumFeatureWidgetsSub;
+
   /// Benefit title: privacy first
   ///
   /// In en, this message translates to:

@@ -90,6 +90,14 @@ void runAfterStartup(GoRouter router, void Function() action) {
   router.routerDelegate.addListener(listener);
 }
 
+/// Opens the Premium screen on top of the current page. A second quick tap does
+/// not open it twice.
+void openPremium(GoRouter router) {
+  final pages = router.routerDelegate.currentConfiguration;
+  if (pages.isNotEmpty && pages.last.matchedLocation == '/premium') return;
+  router.push('/premium');
+}
+
 /// Whether one of the main tabs is visible with no page, sheet or dialog on top.
 bool isPlainTab(GoRouter router) =>
     const {'/home', '/tools', '/settings'}

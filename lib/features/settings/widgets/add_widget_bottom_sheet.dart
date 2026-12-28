@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/extensions/l10n_extension.dart';
+import '../../../core/router/app_router.dart';
 import '../../../core/theme/doc_view_tokens.dart';
 import '../../../core/theme/doc_view_typography.dart';
+import '../../../data/services/billing/billing_providers.dart';
 import '../../../data/services/widgets/widget_data_store.dart';
+import '../../../shared/widgets/badges/crown_badge.dart';
 import '../../../shared/widgets/buttons/doc_buttons.dart';
 import '../../../shared/widgets/dialogs/doc_dialog.dart';
 import '../../../shared/widgets/sheets/doc_bottom_sheet.dart';
@@ -51,6 +55,8 @@ class _AddWidgetBottomSheetState extends ConsumerState<AddWidgetBottomSheet> {
     super.dispose();
   }
 
+  void _openPremium() => openPremium(GoRouter.of(context));
+
   Future<void> _onAddWidgetPressed() async {
     if (_isAdding) return;
     setState(() => _isAdding = true);
@@ -83,6 +89,9 @@ class _AddWidgetBottomSheetState extends ConsumerState<AddWidgetBottomSheet> {
   @override
   Widget build(BuildContext context) {
     final tokens = context.tokens;
+    final premiumLocked = ref.watch(premiumLockedProvider);
+    final isLocked =
+        premiumLocked && HomeWidgetKind.values[_currentPage].isPremium;
 
     return DocBottomSheet(
       key: const Key('add_widget_bottom_sheet'),
@@ -111,7 +120,8 @@ class _AddWidgetBottomSheetState extends ConsumerState<AddWidgetBottomSheet> {
                 setState(() => _currentPage = page);
               },
               children: [
-                for (final kind in HomeWidgetKind.values) _buildCard(kind, tokens),
+                for (final kind in HomeWidgetKind.values)
+                  _buildCard(kind, tokens, premiumLocked && kind.isPremium),
               ],
             ),
           ),
@@ -133,9 +143,11 @@ class _AddWidgetBottomSheetState extends ConsumerState<AddWidgetBottomSheet> {
           // Sticky action button
           DocPrimaryButton(
             key: const Key('add_widget_primary_button'),
-            label: context.l10n.addWidgetButton,
+            label: isLocked
+                ? context.l10n.premiumPagesGateUpgrade
+                : context.l10n.addWidgetButton,
             isLoading: _isAdding,
-            onPressed: _onAddWidgetPressed,
+            onPressed: isLocked ? _openPremium : _onAddWidgetPressed,
           ),
           const SizedBox(height: 8),
         ],
@@ -157,9 +169,9 @@ class _AddWidgetBottomSheetState extends ConsumerState<AddWidgetBottomSheet> {
     );
   }
 
-  Widget _buildCard(HomeWidgetKind kind, DocViewTokens tokens) {
+  Widget _buildCard(HomeWidgetKind kind, DocViewTokens tokens, bool isLocked) {
     final l10n = context.l10n;
-    return Padding(
+    final card = Padding(
       key: Key('widget_card_${kind.id}'),
       padding: const EdgeInsets.symmetric(horizontal: 4),
       child: Column(
@@ -187,15 +199,25 @@ class _AddWidgetBottomSheetState extends ConsumerState<AddWidgetBottomSheet> {
           Row(
             children: [
               Expanded(
-                child: Text(
-                  kind.title(l10n),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: DocViewTypography.headlineSm.copyWith(
-                    color: tokens.textPrimary,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 17,
-                  ),
+                child: Row(
+                  children: [
+                    Flexible(
+                      child: Text(
+                        kind.title(l10n),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: DocViewTypography.headlineSm.copyWith(
+                          color: tokens.textPrimary,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 17,
+                        ),
+                      ),
+                    ),
+                    if (isLocked) ...[
+                      const SizedBox(width: 8),
+                      const CrownBadge(),
+                    ],
+                  ],
                 ),
               ),
               const SizedBox(width: 8),
@@ -227,6 +249,16 @@ class _AddWidgetBottomSheetState extends ConsumerState<AddWidgetBottomSheet> {
             ),
           ),
         ],
+      ),
+    );
+    if (!isLocked) return card;
+    return Semantics(
+      button: true,
+      hint: l10n.premiumPagesGateUpgrade,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: _openPremium,
+        child: card,
       ),
     );
   }

@@ -20,4 +20,5 @@
     <string name="widget_tool_image_to_pdf">इमेज से PDF</string>
     <string name="widget_tool_search">खोजें</string>
     <string name="widget_tool_import">इंपोर्ट</string>
+    <string name="widget_premium_text">प्रीमियम में शामिल</string>
 </resources>

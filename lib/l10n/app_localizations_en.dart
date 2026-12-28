@@ -3104,6 +3104,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Convert documents on-device with zero file limits';
 
   @override
+  String get premiumFeatureWidgets => 'Premium widgets';
+
+  @override
+  String get premiumFeatureWidgetsSub =>
+      'All in one, Continue reading and Bookmarks on your home screen';
+
+  @override
   String get premiumFeaturePrivacyFirst => '100% Private & On-Device';
 
   @override
@@ -6912,6 +6919,13 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
   @override
   String get premiumFeatureUnlimitedConversionsSub =>
       '[Çôñṽéřţ đôçûɱéñţš ôñ-đéṽîçé ŵîţĥ žéřô ƒîłé łîɱîţš ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get premiumFeatureWidgets => '[Þřéɱîûɱ ŵîđĝéţš ẋẋẋẋẋẋ]';
+
+  @override
+  String get premiumFeatureWidgetsSub =>
+      '[Åłł îñ ôñé, Çôñţîñûé řéàđîñĝ àñđ Ɓôôƙɱàřƙš ôñ ýôûř ĥôɱé šçřééñ ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String get premiumFeaturePrivacyFirst =>

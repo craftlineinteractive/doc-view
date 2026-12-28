@@ -3097,6 +3097,13 @@ class AppLocalizationsAr extends AppLocalizations {
       'حوّل المستندات على جهازك دون أي حدود للملفات';
 
   @override
+  String get premiumFeatureWidgets => 'أدوات الشاشة الرئيسية Premium';
+
+  @override
+  String get premiumFeatureWidgetsSub =>
+      'الكل في واحد ومتابعة القراءة والمفضلة على شاشتك الرئيسية';
+
+  @override
   String get premiumFeaturePrivacyFirst => 'خصوصية 100% وعلى جهازك';
 
   @override

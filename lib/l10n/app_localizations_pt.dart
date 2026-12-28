@@ -3150,6 +3150,13 @@ class AppLocalizationsPt extends AppLocalizations {
       'Converta documentos no dispositivo sem limite de arquivos';
 
   @override
+  String get premiumFeatureWidgets => 'Widgets Premium';
+
+  @override
+  String get premiumFeatureWidgetsSub =>
+      'Tudo em um, Continuar lendo e Favoritos na sua tela inicial';
+
+  @override
   String get premiumFeaturePrivacyFirst => '100% privado e no dispositivo';
 
   @override
@@ -6903,6 +6910,13 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get premiumFeatureUnlimitedConversionsSub =>
       'Converta documentos no dispositivo sem limite de arquivos';
+
+  @override
+  String get premiumFeatureWidgets => 'Widgets Premium';
+
+  @override
+  String get premiumFeatureWidgetsSub =>
+      'Tudo em um, Continuar lendo e Favoritos na sua tela inicial';
 
   @override
   String get premiumFeaturePrivacyFirst => '100% privado e no dispositivo';

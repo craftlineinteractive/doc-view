@@ -3164,6 +3164,13 @@ class AppLocalizationsEs extends AppLocalizations {
       'Convierte documentos en tu dispositivo sin límite de archivos';
 
   @override
+  String get premiumFeatureWidgets => 'Widgets Premium';
+
+  @override
+  String get premiumFeatureWidgetsSub =>
+      'Todo en uno, Seguir leyendo y Marcadores en tu pantalla de inicio';
+
+  @override
   String get premiumFeaturePrivacyFirst => '100 % privado y en tu dispositivo';
 
   @override

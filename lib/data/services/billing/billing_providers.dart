@@ -54,6 +54,12 @@ final locksActiveProvider = Provider<bool>((ref) {
   return state.iapProductSeen;
 });
 
+/// Whether features that belong to Premium only, such as some home screen widgets,
+/// are locked for this user.
+final premiumLockedProvider = Provider<bool>(
+  (ref) => ref.watch(locksActiveProvider) && !ref.watch(isPremiumProvider),
+);
+
 /// Reactive boolean provider determining whether advertisements should be displayed.
 ///
 /// Evaluates to `false` (ads suppressed) if the user is a Premium subscriber.

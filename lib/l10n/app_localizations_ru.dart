@@ -3137,6 +3137,13 @@ class AppLocalizationsRu extends AppLocalizations {
       'Конвертируйте документы на устройстве без ограничений по файлам';
 
   @override
+  String get premiumFeatureWidgets => 'Виджеты Premium';
+
+  @override
+  String get premiumFeatureWidgetsSub =>
+      '«Всё в одном», «Продолжить чтение» и «Закладки» на главном экране';
+
+  @override
   String get premiumFeaturePrivacyFirst => '100% приватно и локально';
 
   @override

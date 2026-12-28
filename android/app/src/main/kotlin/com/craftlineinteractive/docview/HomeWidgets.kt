@@ -27,18 +27,35 @@ abstract class DocWidgetReceiver : HomeWidgetProvider() {
     /** Builds the content for a widget of this size in portrait, or 0 when the size is unknown. */
     abstract fun buildViews(context: Context, data: SharedPreferences, widthDp: Int, heightDp: Int): RemoteViews
 
+    /**
+     * Name of a widget that belongs to Premium, or null for a free one. The app has the same
+     * split in HomeWidgetKind.isPremium.
+     */
+    protected open val premiumTitle: Int? = null
+
+    /** Draws the widget without any file names. A tap on it opens the Premium screen. */
+    protected open fun lockedViews(context: Context, title: Int): RemoteViews =
+        RemoteViews(context.packageName, R.layout.widget_locked).apply {
+            setTextViewText(R.id.widget_title, context.getString(title))
+            setOnClickPendingIntent(android.R.id.background, open(context, "docview://premium"))
+        }
+
     override fun onUpdate(
         context: Context,
         appWidgetManager: AppWidgetManager,
         appWidgetIds: IntArray,
         widgetData: SharedPreferences
     ) {
+        // Not saved yet means that the app does not know, so nothing is locked.
+        val lockedTitle = premiumTitle.takeIf { widgetData.getBoolean(PREMIUM_LOCKED, false) }
         appWidgetIds.forEach { id ->
             // In portrait a widget has its minimum width and its maximum height.
             val options = appWidgetManager.getAppWidgetOptions(id)
             val width = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH)
             val height = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT)
-            appWidgetManager.updateAppWidget(id, buildViews(context, widgetData, width, height))
+            val views = lockedTitle?.let { lockedViews(context, it) }
+                ?: buildViews(context, widgetData, width, height)
+            appWidgetManager.updateAppWidget(id, views)
         }
     }
 
@@ -171,6 +188,7 @@ abstract class DocWidgetReceiver : HomeWidgetProvider() {
     companion object {
         const val RECENT_FILES = "recent_files_json"
         const val BOOKMARKS = "bookmarks_json"
+        private const val PREMIUM_LOCKED = "premium_widgets_locked"
         private const val ROW_HEIGHT_DP = 46
         private const val WIDE_FROM_DP = 200
     }
@@ -187,6 +205,8 @@ class RecentFilesWidgetReceiver : DocWidgetReceiver() {
 }
 
 class BookmarksWidgetReceiver : DocWidgetReceiver() {
+    override val premiumTitle = R.string.widget_bookmarks_title
+
     override fun buildViews(context: Context, data: SharedPreferences, widthDp: Int, heightDp: Int) =
         RemoteViews(context.packageName, R.layout.widget_bookmarks).apply {
             setOnClickPendingIntent(R.id.widget_header, open(context, "docview://bookmarks"))
@@ -211,6 +231,15 @@ class SearchBarWidgetReceiver : DocWidgetReceiver() {
 
 /** The document that was opened last, one tap away. */
 class ContinueReadingWidgetReceiver : DocWidgetReceiver() {
+    override val premiumTitle = R.string.widget_continue_title
+
+    override fun lockedViews(context: Context, title: Int) =
+        super.lockedViews(context, title).apply {
+            setInt(android.R.id.background, "setBackgroundResource", R.drawable.widget_continue_background)
+            setTextColor(R.id.widget_title, Color.WHITE)
+            setTextColor(R.id.widget_premium_text, Color.parseColor("#D9FFFFFF"))
+        }
+
     override fun buildViews(context: Context, data: SharedPreferences, widthDp: Int, heightDp: Int) =
         RemoteViews(context.packageName, R.layout.widget_continue_reading).apply {
             val file = files(data, RECENT_FILES).firstOrNull()
@@ -226,6 +255,8 @@ class ContinueReadingWidgetReceiver : DocWidgetReceiver() {
 
 /** Search, tools and recent documents in one large widget. */
 class HubWidgetReceiver : DocWidgetReceiver() {
+    override val premiumTitle = R.string.widget_hub_title
+
     override fun buildViews(context: Context, data: SharedPreferences, widthDp: Int, heightDp: Int) =
         RemoteViews(context.packageName, R.layout.widget_hub).apply {
             setOnClickPendingIntent(R.id.search_pill, open(context, "docview://search"))
