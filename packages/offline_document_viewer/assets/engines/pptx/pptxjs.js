@@ -358,10 +358,9 @@
                     var slide_ext = filename_no_path_no_ext_ary.pop();
                     filename_no_path_no_ext = filename_no_path_no_ext_ary.join(".");
                 }
-                var slide_number = 1;
-                if (filename_no_path_no_ext != "" && filename_no_path.indexOf("slide") != -1) {
-                    slide_number = Number(filename_no_path_no_ext.substr(5));
-                }
+                /* PATCH: the place in the deck, not the number in the file name, which
+                   stays the same when a slide is moved. */
+                var slide_number = i + 1;
                 var slideHtml = processSingleSlide(zip, filename, i, slideSize);
                 post_ary.push({
                     "type": "slide",
@@ -431,9 +430,34 @@
                 }
             }
             return {
-                "slides": slidesLocArray,
+                "slides": sortSlidesByDeck(zip, slidesLocArray),
                 "slideLayouts": slideLayoutsLocArray
             };
+        }
+
+        /* PATCH: [Content_Types].xml lists the slides in any order. The order of the
+           deck is p:sldIdLst in ppt/presentation.xml. When it cannot be read in full
+           the slides keep the order they came in. */
+        function sortSlidesByDeck(zip, slides) {
+            try {
+                var asArray = function (x) { return Array.isArray(x) ? x : [x]; };
+                var targets = {};
+                var rels = readXmlFile(zip, "ppt/_rels/presentation.xml.rels");
+                asArray(rels["Relationships"]["Relationship"]).forEach(function (rel) {
+                    var target = rel["attrs"]["Target"];
+                    targets[rel["attrs"]["Id"]] = target.charAt(0) == "/" ? target.substr(1) : "ppt/" + target;
+                });
+                var presentation = readXmlFile(zip, "ppt/presentation.xml")["p:presentation"];
+                var ordered = asArray(presentation["p:sldIdLst"]["p:sldId"]).map(function (slide) {
+                    return targets[slide["attrs"]["r:id"]];
+                });
+                var isComplete = ordered.length == slides.length && slides.every(function (slide) {
+                    return ordered.indexOf(slide) != -1;
+                });
+                return isComplete ? ordered : slides;
+            } catch (e) {
+                return slides;
+            }
         }
 
         function getSlideSizeAndSetDefaultTextStyle(zip) {

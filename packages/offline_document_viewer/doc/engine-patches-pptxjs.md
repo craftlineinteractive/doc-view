@@ -81,6 +81,22 @@ içindeki div'lerde `width: auto` + `display: block` (PPTXjs her paragrafa sabit
 
 ---
 
+## 6. Slides were shown in file name order
+
+**Symptom:** A deck whose slides were moved showed them in the wrong order.
+
+**Cause:** `getContentTypes` returned the slides as `[Content_Types].xml` lists
+them, and `processPPTX` then sorted by the number in the file name. Neither
+changes when a slide is moved; the order of the deck is `p:sldIdLst` in
+`ppt/presentation.xml`.
+
+**Patch:** `sortSlidesByDeck` orders the slides by `p:sldIdLst` through
+`ppt/_rels/presentation.xml.rels` (targets may start with `/`), and
+`slide_number` is the place in that list. If a part is missing or does not
+match, the old order stays.
+
+---
+
 ## Ayrıca: `dingbat.js` yüklenmeli
 
 Yama değil ama kolay atlanan bir nokta — upstream'in kendi `index.html` demosu
@@ -99,6 +115,6 @@ ve tüm sembol dönüşümü sessizce devre dışı olur.
 
 ## Bakım maliyeti
 
-PPTXjs güncellenirse beş yamanın hepsi yeniden uygulanmalı. Upstream yavaş
+PPTXjs güncellenirse altı yamanın hepsi yeniden uygulanmalı. Upstream yavaş
 ilerliyor (26 açık issue), yani yama yükü kalıcı. 1, 2, 3 ve 4 numaralı yamalar
 net spec uygunluk düzeltmeleri — upstream'e PR olarak gönderilmeye değer.
