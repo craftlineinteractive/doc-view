@@ -208,6 +208,35 @@ void main() {
       expect(find.byType(GridView), findsOneWidget);
       expect(find.byType(ImageGridTile), findsNWidgets(2));
     });
+
+    testWidgets('the select button picks no file by itself', (tester) async {
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            filesProvider(FileCategory.pdf).overrideWith((ref) async => [
+                  _mockFile(id: 1, name: 'one.pdf', category: FileCategory.pdf),
+                  _mockFile(id: 2, name: 'two.pdf', category: FileCategory.pdf),
+                ]),
+          ],
+          child: MaterialApp(
+            theme: AppTheme.lightTheme,
+            home: const FilesScreen(category: FileCategory.pdf),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      List<bool> picked() =>
+          tester.widgetList<FileRow>(find.byType(FileRow)).map((row) => row.isSelected).toList();
+
+      await tester.tap(find.byTooltip('Select files'));
+      await tester.pumpAndSettle();
+      expect(tester.widget<FileRow>(find.byType(FileRow).first).isSelectionMode, isTrue);
+      expect(picked(), [false, false]);
+
+      await tester.tap(find.byType(FileRow).last);
+      await tester.pumpAndSettle();
+      expect(picked(), [false, true]);
+    });
   });
 
   group('Phase 2 PDF Thumbnail Source Fallback Tests', () {

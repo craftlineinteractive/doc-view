@@ -29,11 +29,11 @@ class SelectionNotifier extends Notifier<SelectionState> {
   @override
   SelectionState build() => const SelectionState();
 
-  /// Starts selection mode with [initialPath] selected.
-  void startSelection(String initialPath) {
+  /// Starts selection mode, with [initialPath] selected when one is given.
+  void startSelection([String? initialPath]) {
     state = SelectionState(
       isSelectionMode: true,
-      selectedPaths: {initialPath},
+      selectedPaths: {?initialPath},
     );
   }
 

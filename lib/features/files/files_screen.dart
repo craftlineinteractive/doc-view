@@ -272,9 +272,8 @@ class FilesScreen extends ConsumerWidget {
                     },
                     onSort: () => SortBottomSheet.show(context),
                     onSelect: () {
-                      if (files.isNotEmpty) {
-                        selectionNotifier.startSelection(files.first.path);
-                      }
+                      // No file is picked: the first one may be scrolled out of sight.
+                      if (files.isNotEmpty) selectionNotifier.startSelection();
                     },
                   ),
                   orElse: () => _CategorySubAppBar(
