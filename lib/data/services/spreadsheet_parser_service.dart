@@ -5,6 +5,7 @@ import 'dart:ui';
 import 'package:archive/archive.dart';
 import 'package:csv/csv.dart';
 import 'package:excel/excel.dart';
+import '../../core/utils/sheet_layout.dart';
 import '../../core/utils/spreadsheet_helpers.dart';
 import '../models/spreadsheet_data.dart';
 
@@ -45,12 +46,14 @@ class SpreadsheetParserService {
         ? file.uri.pathSegments.last
         : 'Spreadsheet';
 
+    final glyphs = CellGlyphWidths.measure();
     return await Isolate.run<WorkbookData>(() {
       return _parseWorker(
         filePath: filePath,
         fileName: fileName,
         requestedSheetIndex: sheetIndex,
         fileSizeBytes: fileLength,
+        glyphs: glyphs,
       );
     }).timeout(
       parseTimeout,
@@ -65,6 +68,7 @@ WorkbookData _parseWorker({
   required String fileName,
   required int requestedSheetIndex,
   required int fileSizeBytes,
+  required CellGlyphWidths glyphs,
 }) {
   final lastDot = filePath.lastIndexOf('.');
   final ext = lastDot != -1
@@ -77,6 +81,7 @@ WorkbookData _parseWorker({
       fileName: fileName,
       fileSizeBytes: fileSizeBytes,
       isTsv: ext == 'tsv',
+      glyphs: glyphs,
     );
   } else if (ext == 'xlsx' || ext == 'xlsm') {
     return _parseExcelWorker(
@@ -84,6 +89,7 @@ WorkbookData _parseWorker({
       fileName: fileName,
       fileSizeBytes: fileSizeBytes,
       requestedSheetIndex: requestedSheetIndex,
+      glyphs: glyphs,
     );
   } else {
     throw const SpreadsheetUnsupportedException();
@@ -120,6 +126,7 @@ WorkbookData _parseExcelWorker({
   required String fileName,
   required int fileSizeBytes,
   required int requestedSheetIndex,
+  required CellGlyphWidths glyphs,
 }) {
   final file = File(filePath);
   final bytes = file.readAsBytesSync();
@@ -193,24 +200,8 @@ WorkbookData _parseExcelWorker({
     }
   }
 
-  // Column widths and row heights
-  final columnWidths = <int, double>{};
-  final rawColWidths = sheet.getColumnWidths;
-  for (final entry in rawColWidths.entries) {
-    if (entry.key < cappedCols) {
-      columnWidths[entry.key] = entry.value;
-    }
-  }
-
-  final rowHeights = <int, double>{};
-  final rawRowHeights = sheet.getRowHeights;
-  for (final entry in rawRowHeights.entries) {
-    if (entry.key < cappedRows) {
-      rowHeights[entry.key] = entry.value;
-    }
-  }
-
-  final formulaResults = _readFormulaResults(bytes, activeSheetName);
+  final sheetXml = _readSheetXml(bytes, activeSheetName);
+  final formulaResults = _formulaResults(sheetXml);
 
   // Sparse cell store
   final cells = <CellCoordinate, SpreadsheetCell>{};
@@ -303,6 +294,7 @@ WorkbookData _parseExcelWorker({
           fontSize: cs.fontSize,
           numberFormat: cs.numberFormat.formatCode,
           textAlign: align,
+          wrapText: cs.wrap == TextWrapping.WrapText,
         );
       } else {
         // Default alignments based on type
@@ -322,14 +314,33 @@ WorkbookData _parseExcelWorker({
     }
   }
 
+  // Excel saves widths in characters of 7 pixels and heights in points.
+  final layout = SheetLayout.compute(
+    rowCount: cappedRows,
+    columnCount: cappedCols,
+    cells: cells,
+    mergedRanges: mergedRanges,
+    glyphs: glyphs,
+    savedWidths: {
+      for (final MapEntry(:key, :value)
+          in (_savedColumnWidths(sheetXml) ?? sheet.getColumnWidths).entries)
+        if (key < cappedCols) key: value * 7 + 5,
+    },
+    savedHeights: {
+      for (final MapEntry(:key, :value) in sheet.getRowHeights.entries)
+        if (key < cappedRows) key: value * 96 / 72,
+    },
+  );
+
   final sheetData = SheetData(
     name: activeSheetName,
     rowCount: cappedRows,
     columnCount: cappedCols,
     cells: cells,
-    columnWidths: columnWidths,
-    rowHeights: rowHeights,
+    columnWidths: layout.columnWidths,
+    rowHeights: layout.rowHeights,
     mergedRanges: mergedRanges,
+    overflows: layout.overflows,
     isTruncated: isTruncated,
     totalUncappedRows: totalRows,
     totalUncappedCols: totalCols,
@@ -345,11 +356,12 @@ WorkbookData _parseExcelWorker({
   );
 }
 
-/// Reads the saved results of formula cells, keyed by cell name such as "C12".
-///
-/// The excel package keeps only the formula text, so totals would show as
-/// "SUM(A1:A9)" instead of the number.
-Map<String, String> _readFormulaResults(List<int> bytes, String sheetName) {
+String? _attribute(String tag, String name) =>
+    RegExp('\\s$name="([^"]*)"').firstMatch(tag)?.group(1);
+
+/// The XML of one sheet, for what the excel package doesn't pass on. Empty when
+/// the file has an unusual layout.
+String _readSheetXml(List<int> bytes, String sheetName) {
   try {
     final archive = ZipDecoder().decodeBytes(bytes);
     String read(String name) {
@@ -357,37 +369,61 @@ Map<String, String> _readFormulaResults(List<int> bytes, String sheetName) {
       return file == null ? '' : utf8.decode(file.content as List<int>);
     }
 
-    String? attribute(String tag, String name) =>
-        RegExp('\\s$name="([^"]*)"').firstMatch(tag)?.group(1);
-
     final sheetTag = RegExp(r'<sheet\s[^>]*>')
         .allMatches(read('xl/workbook.xml'))
         .map((m) => m.group(0)!)
-        .firstWhere((t) => _unescapeXml(attribute(t, 'name') ?? '') == sheetName);
-    final id = attribute(sheetTag, 'r:id');
+        .firstWhere((t) => _unescapeXml(_attribute(t, 'name') ?? '') == sheetName);
+    final id = _attribute(sheetTag, 'r:id');
     final target = RegExp(r'<Relationship\s[^>]*>')
         .allMatches(read('xl/_rels/workbook.xml.rels'))
         .map((m) => m.group(0)!)
-        .where((t) => attribute(t, 'Id') == id)
-        .map((t) => attribute(t, 'Target')!)
+        .where((t) => _attribute(t, 'Id') == id)
+        .map((t) => _attribute(t, 'Target')!)
         .first;
-    final xml = read(target.startsWith('/') ? target.substring(1) : 'xl/$target');
-
-    final results = <String, String>{};
-    final value = RegExp(r'<v[^>]*>([^<]+)</v>');
-    for (final cell
-        in RegExp(r'<c\s([^>]*[^/>])>(.*?)</c>', dotAll: true).allMatches(xml)) {
-      final body = cell.group(2)!;
-      if (!body.contains('<f')) continue;
-      final name = attribute(' ${cell.group(1)}', 'r');
-      final text = value.firstMatch(body)?.group(1);
-      if (name != null && text != null) results[name] = _unescapeXml(text);
-    }
-    return results;
+    return read(target.startsWith('/') ? target.substring(1) : 'xl/$target');
   } catch (_) {
-    // Unusual package layout: the formula text is shown instead.
-    return const {};
+    return '';
   }
+}
+
+/// Reads the saved results of formula cells, keyed by cell name such as "C12".
+///
+/// The excel package keeps only the formula text, so totals would show as
+/// "SUM(A1:A9)" instead of the number.
+Map<String, String> _formulaResults(String sheetXml) {
+  final results = <String, String>{};
+  final value = RegExp(r'<v[^>]*>([^<]+)</v>');
+  for (final cell in RegExp(r'<c\s([^>]*[^/>])>(.*?)</c>', dotAll: true)
+      .allMatches(sheetXml)) {
+    final body = cell.group(2)!;
+    if (!body.contains('<f')) continue;
+    final name = _attribute(' ${cell.group(1)}', 'r');
+    final text = value.firstMatch(body)?.group(1);
+    if (name != null && text != null) results[name] = _unescapeXml(text);
+  }
+  return results;
+}
+
+/// Column widths in characters. One `<col>` can stand for many columns, of which
+/// the excel package keeps only the first.
+Map<int, double>? _savedColumnWidths(String sheetXml) {
+  final end = sheetXml.indexOf('<sheetData');
+  if (end == -1) return null;
+  final widths = <int, double>{};
+  for (final match
+      in RegExp(r'<col\s[^>]*>').allMatches(sheetXml.substring(0, end))) {
+    final tag = match.group(0)!;
+    final first = int.tryParse(_attribute(tag, 'min') ?? '');
+    final last = int.tryParse(_attribute(tag, 'max') ?? '') ?? first;
+    final width = double.tryParse(_attribute(tag, 'width') ?? '');
+    if (first == null || last == null || width == null) continue;
+    for (var c = first;
+        c <= last && c <= SpreadsheetParserService.maxColsPerSheet;
+        c++) {
+      widths[c - 1] = width;
+    }
+  }
+  return widths;
 }
 
 String _unescapeXml(String text) => text
@@ -403,6 +439,7 @@ WorkbookData _parseDelimitedWorker({
   required String fileName,
   required int fileSizeBytes,
   required bool isTsv,
+  required CellGlyphWidths glyphs,
 }) {
   final file = File(filePath);
   final bytes = file.readAsBytesSync();
@@ -485,6 +522,13 @@ WorkbookData _parseDelimitedWorker({
     }
   }
 
+  final layout = SheetLayout.compute(
+    rowCount: cappedRows,
+    columnCount: cappedCols,
+    cells: cells,
+    glyphs: glyphs,
+  );
+
   final cleanSheetName = fileName.contains('.')
       ? fileName.substring(0, fileName.lastIndexOf('.'))
       : fileName;
@@ -494,6 +538,9 @@ WorkbookData _parseDelimitedWorker({
     rowCount: cappedRows,
     columnCount: cappedCols,
     cells: cells,
+    columnWidths: layout.columnWidths,
+    rowHeights: layout.rowHeights,
+    overflows: layout.overflows,
     isTruncated: isTruncated,
     totalUncappedRows: totalRows,
     totalUncappedCols: totalCols,

@@ -12,7 +12,7 @@ import '../sheets/doc_bottom_sheet.dart';
 ///
 /// Features:
 /// - Leading chip indicating current selection reference (e.g. "C2", "Col B", "Row 4", "All", "-").
-/// - Single-line display with ellipsis showing formula or formatted cell value.
+/// - Up to 4 lines of the formula or formatted cell value, and a sign when there is more.
 /// - Tap opens bottom sheet inspector for long strings and multi-line content.
 /// - Trailing copy button copying cell or TSV range to clipboard (capped at 5,000 cells).
 class FormulaBar extends StatelessWidget {
@@ -20,6 +20,7 @@ class FormulaBar extends StatelessWidget {
   final SpreadsheetSelection selection;
 
   static const int kMaxCopyCells = 5000;
+  static const int _maxLines = 4;
 
   const FormulaBar({
     super.key,
@@ -38,8 +39,15 @@ class FormulaBar extends StatelessWidget {
 
     final activeText = formulaText.isNotEmpty ? formulaText : displayText;
 
+    final textStyle = DocViewTypography.bodyMedium.copyWith(
+      color: formulaText.isNotEmpty
+          ? tokens.excel.solid
+          : (activeText.isEmpty ? tokens.textSecondary : tokens.textPrimary),
+      fontFamily: formulaText.isNotEmpty ? 'monospace' : null,
+    );
+
     return Container(
-      height: 48,
+      constraints: const BoxConstraints(minHeight: 48),
       padding: const EdgeInsets.symmetric(horizontal: 12),
       decoration: BoxDecoration(
         color: tokens.surfaceAlt,
@@ -76,16 +84,38 @@ class FormulaBar extends StatelessWidget {
               borderRadius: BorderRadius.circular(6),
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
-                child: Text(
-                  activeText,
-                  style: DocViewTypography.bodyMedium.copyWith(
-                    color: formulaText.isNotEmpty
-                        ? tokens.excel.solid
-                        : (activeText.isEmpty ? tokens.textSecondary : tokens.textPrimary),
-                    fontFamily: formulaText.isNotEmpty ? 'monospace' : null,
-                  ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+                child: LayoutBuilder(
+                  builder: (context, constraints) {
+                    final painter = TextPainter(
+                      text: TextSpan(text: activeText, style: textStyle),
+                      textDirection: Directionality.of(context),
+                      textScaler: MediaQuery.textScalerOf(context),
+                      maxLines: _maxLines,
+                    )..layout(maxWidth: constraints.maxWidth);
+                    final hasMore = painter.didExceedMaxLines;
+                    painter.dispose();
+                    return Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            activeText,
+                            style: textStyle,
+                            maxLines: _maxLines,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        if (hasMore)
+                          Padding(
+                            padding: const EdgeInsetsDirectional.only(start: 6),
+                            child: Icon(
+                              Icons.open_in_full_rounded,
+                              size: 16,
+                              color: tokens.primaryBlue,
+                            ),
+                          ),
+                      ],
+                    );
+                  },
                 ),
               ),
             ),
@@ -264,7 +294,9 @@ class FormulaBar extends StatelessWidget {
                 const SizedBox(height: 12),
               ],
               Container(
-                constraints: const BoxConstraints(maxHeight: 280),
+                constraints: BoxConstraints(
+                  maxHeight: MediaQuery.sizeOf(bottomSheetContext).height * 0.55,
+                ),
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
                   color: tokens.surfaceAlt,

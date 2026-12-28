@@ -1,3 +1,4 @@
+import 'dart:math';
 import 'dart:ui';
 import 'package:intl/intl.dart';
 import '../../data/models/spreadsheet_data.dart';
@@ -111,19 +112,76 @@ String formatCellDisplayValue(SpreadsheetCell cell, Locale locale) {
   }
 }
 
+/// What a spreadsheet number format such as `#,##0.00%` asks for.
+class _NumberPattern {
+  _NumberPattern._({
+    this.isGeneral = false,
+    this.isDate = false,
+    this.isPercent = false,
+    this.hasGrouping = false,
+    this.decimals = 0,
+  });
+
+  factory _NumberPattern(String format) {
+    // Only the first section applies to positive numbers; quoted text and colour
+    // or locale tags are not digits.
+    final pattern = format
+        .split(';')
+        .first
+        .replaceAll(RegExp(r'"[^"]*"|\[[^\]]*\]|\\.'), '');
+    final lower = pattern.toLowerCase();
+    return _NumberPattern._(
+      isGeneral: lower.isEmpty || lower == 'general' || lower == '@',
+      isDate: RegExp(r'[dy]').hasMatch(lower),
+      isPercent: pattern.contains('%'),
+      hasGrouping: pattern.contains(','),
+      decimals:
+          RegExp(r'\.([0#?]+)').firstMatch(pattern)?.group(1)?.length ?? 0,
+    );
+  }
+
+  /// A sheet has few formats and many cells.
+  static final Map<String, _NumberPattern> _cache = {};
+  static _NumberPattern of(String format) =>
+      _cache[format] ??= _NumberPattern(format);
+
+  final bool isGeneral;
+  final bool isDate;
+  final bool isPercent;
+  final bool hasGrouping;
+  final int decimals;
+}
+
+/// Number of characters that [formatCellDisplayValue] shows at most for a cell
+/// that is not text, without the cost of formatting it.
+int displayLength(SpreadsheetCell cell) {
+  final raw = cell.rawValue;
+  if (cell.type == CellDataType.date) return 12;
+  final value = cell.type == CellDataType.number ? num.tryParse(raw) : null;
+  if (value == null) return raw.length;
+
+  final pattern = _NumberPattern.of(cell.style?.numberFormat ?? '');
+  if (pattern.isGeneral) return raw.contains('.') ? min(raw.length, 22) : raw.length;
+  if (pattern.isDate) return 12;
+  var digits = 1;
+  for (var rest = value.abs() * (pattern.isPercent ? 100 : 1); rest >= 10; rest /= 10) {
+    digits++;
+  }
+  return digits +
+      1 + // the last digit can round up to one more
+      (value < 0 ? 1 : 0) +
+      (pattern.hasGrouping ? digits ~/ 2 : 0) + // 12,34,567 in Hindi
+      (pattern.decimals > 0 ? pattern.decimals + 1 : 0) +
+      (pattern.isPercent ? 2 : 0);
+}
+
 /// Shows [value] the way the spreadsheet's own number format asks for. Without a
 /// format the digits stay as they are, so years, IDs and phone numbers do not get
 /// thousands separators.
 String _formatNumber(num value, String raw, String format, String locale) {
-  // Only the first section applies to positive numbers; quoted text and colour or
-  // locale tags are not digits.
-  final pattern = format
-      .split(';')
-      .first
-      .replaceAll(RegExp(r'"[^"]*"|\[[^\]]*\]|\\.'), '');
-  final lower = pattern.toLowerCase();
+  final pattern = _NumberPattern.of(format);
 
-  if (lower.isEmpty || lower == 'general' || lower == '@') {
+  if (pattern.isGeneral) {
     if (!raw.contains('.')) return raw;
     if (value == value.roundToDouble() && value.abs() < 1e15) {
       return value.toInt().toString();
@@ -132,19 +190,17 @@ String _formatNumber(num value, String raw, String format, String locale) {
     return num.parse(value.toStringAsPrecision(15)).toString();
   }
 
-  if (RegExp(r'[dy]').hasMatch(lower)) {
+  if (pattern.isDate) {
     // Excel counts days from 1899-12-30.
     final date = DateTime.utc(1899, 12, 30)
         .add(Duration(seconds: (value * Duration.secondsPerDay).round()));
     return DateFormat.yMd(locale).format(date);
   }
 
-  final decimals = RegExp(r'\.([0#?]+)').firstMatch(pattern)?.group(1)?.length ?? 0;
-  final isPercent = pattern.contains('%');
   final digits = NumberFormat.decimalPattern(locale)
-    ..minimumFractionDigits = decimals
-    ..maximumFractionDigits = decimals;
-  if (!pattern.contains(',')) digits.turnOffGrouping();
-  final text = digits.format(isPercent ? value * 100 : value);
-  return isPercent ? '$text%' : text;
+    ..minimumFractionDigits = pattern.decimals
+    ..maximumFractionDigits = pattern.decimals;
+  if (!pattern.hasGrouping) digits.turnOffGrouping();
+  final text = digits.format(pattern.isPercent ? value * 100 : value);
+  return pattern.isPercent ? '$text%' : text;
 }

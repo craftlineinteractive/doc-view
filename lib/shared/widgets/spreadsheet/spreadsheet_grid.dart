@@ -4,6 +4,7 @@ import 'package:two_dimensional_scrollables/two_dimensional_scrollables.dart';
 import '../../../core/extensions/l10n_extension.dart';
 import '../../../core/theme/doc_view_tokens.dart';
 import '../../../core/theme/doc_view_typography.dart';
+import '../../../core/utils/sheet_layout.dart';
 import '../../../core/utils/spreadsheet_helpers.dart';
 import '../../../data/models/spreadsheet_data.dart';
 import '../reader/reader_orientation.dart';
@@ -18,7 +19,8 @@ import '../reader/reader_orientation.dart';
 /// - Pinch-to-zoom (50% to 300%) with scroll freeze while 2 pointers are active.
 /// - Search match highlighting with active match border.
 /// - Screen-reader optimization announcing selected cell coordinates and value.
-/// - Text scaling clamped to 1.3x and strictly LTR grid layout.
+/// - Long text wraps or continues over empty cells; see [SheetLayout].
+/// - System text size enlarges the whole grid, up to 1.3x. Strictly LTR layout.
 /// - Empty sheet fallback state.
 class SpreadsheetGrid extends StatefulWidget {
   final SheetData sheet;
@@ -46,6 +48,11 @@ class SpreadsheetGrid extends StatefulWidget {
     this.verticalScrollController,
   });
 
+  /// Factor for all sizes in the grid: the zoom and the system text size.
+  static double scaleOf(BuildContext context, double zoomScale) =>
+      zoomScale.clamp(0.5, 3.0) *
+      (MediaQuery.textScalerOf(context).scale(10) / 10).clamp(1.0, 1.3);
+
   @override
   State<SpreadsheetGrid> createState() => _SpreadsheetGridState();
 }
@@ -54,12 +61,8 @@ class _SpreadsheetGridState extends State<SpreadsheetGrid> {
   int _activePointerCount = 0;
   double _baseScale = 1.0;
 
-  static const double _kDefaultColWidth = 96.0;
-  static const double _kDefaultRowHeight = 34.0;
   static const double _kHeaderColWidth = 48.0;
   static const double _kHeaderRowHeight = 28.0;
-  static const double _kMinColWidth = 36.0;
-  static const double _kMinRowHeight = 22.0;
 
   void _onPointerDown(PointerDownEvent event) {
     setState(() {
@@ -83,7 +86,7 @@ class _SpreadsheetGridState extends State<SpreadsheetGrid> {
   Widget build(BuildContext context) {
     final tokens = context.tokens;
     final l10n = context.l10n;
-    final scale = widget.zoomScale.clamp(0.5, 3.0);
+    final scale = SpreadsheetGrid.scaleOf(context, widget.zoomScale);
     final isPinching = _activePointerCount >= 2;
 
     Widget content;
@@ -101,8 +104,7 @@ class _SpreadsheetGridState extends State<SpreadsheetGrid> {
       );
     }
 
-    return MediaQuery.withClampedTextScaling(
-      maxScaleFactor: 1.3,
+    return MediaQuery.withNoTextScaling(
       child: Directionality(
         textDirection: TextDirection.ltr,
         child: Listener(
@@ -204,10 +206,8 @@ class _SpreadsheetGridState extends State<SpreadsheetGrid> {
           );
         }
         final dataCol = colIndex - 1;
-        final rawWidth = sheet.columnWidths[dataCol] ?? _kDefaultColWidth;
-        final scaledWidth = (rawWidth * scale).clamp(_kMinColWidth * scale, 400.0 * scale);
         return TableSpan(
-          extent: FixedTableSpanExtent(scaledWidth),
+          extent: FixedTableSpanExtent(sheet.columnWidth(dataCol) * scale),
         );
       },
       rowBuilder: (rowIndex) {
@@ -217,10 +217,8 @@ class _SpreadsheetGridState extends State<SpreadsheetGrid> {
           );
         }
         final dataRow = rowIndex - 1;
-        final rawHeight = sheet.rowHeights[dataRow] ?? _kDefaultRowHeight;
-        final scaledHeight = (rawHeight * scale).clamp(_kMinRowHeight * scale, 200.0 * scale);
         return TableSpan(
-          extent: FixedTableSpanExtent(scaledHeight),
+          extent: FixedTableSpanExtent(sheet.rowHeight(dataRow) * scale),
         );
       },
       cellBuilder: (context, vicinity) {
@@ -253,7 +251,8 @@ class _SpreadsheetGridState extends State<SpreadsheetGrid> {
         // 4. Data Cell
         final dataRow = r - 1;
         final dataCol = c - 1;
-        final merged = sheet.findMergedRange(dataRow, dataCol);
+        final merged = sheet.findMergedRange(dataRow, dataCol) ??
+            sheet.overflows[CellCoordinate(dataRow, dataCol)];
 
         if (merged != null) {
           final cell = sheet.cellAt(merged.startRow, merged.startColumn);
@@ -263,14 +262,14 @@ class _SpreadsheetGridState extends State<SpreadsheetGrid> {
             columnMergeStart: merged.startColumn + 1,
             columnMergeSpan: merged.columnSpan,
             child: _buildDataCell(
-              context: context,
               tokens: tokens,
               l10n: l10n,
-              row: dataRow,
-              col: dataCol,
+              // The table can ask for any cell of the range.
+              row: merged.startRow,
+              col: merged.startColumn,
+              rowSpan: merged.rowSpan,
               cell: cell,
               scale: scale,
-              isMerged: true,
             ),
           );
         }
@@ -278,14 +277,12 @@ class _SpreadsheetGridState extends State<SpreadsheetGrid> {
         final cell = sheet.cellAt(dataRow, dataCol);
         return TableViewCell(
           child: _buildDataCell(
-            context: context,
             tokens: tokens,
             l10n: l10n,
             row: dataRow,
             col: dataCol,
             cell: cell,
             scale: scale,
-            isMerged: false,
           ),
         );
       },
@@ -404,14 +401,13 @@ class _SpreadsheetGridState extends State<SpreadsheetGrid> {
   }
 
   Widget _buildDataCell({
-    required BuildContext context,
     required DocViewTokens tokens,
     required dynamic l10n,
     required int row,
     required int col,
     required SpreadsheetCell? cell,
     required double scale,
-    required bool isMerged,
+    int rowSpan = 1,
   }) {
     final isSelected = widget.selection.isCellSelected(row, col);
     final isSearchMatch = widget.allSearchMatches != null &&
@@ -448,6 +444,37 @@ class _SpreadsheetGridState extends State<SpreadsheetGrid> {
     final locale = Localizations.localeOf(context);
     final displayValue = cell != null ? formatCellDisplayValue(cell, locale) : '';
 
+    final fontSize = cellFontSize(cell?.style);
+    final wraps = cell != null && cellTextWraps(cell);
+    var height = 0.0;
+    if (wraps) {
+      for (var r = row; r < row + rowSpan; r++) {
+        height += widget.sheet.rowHeight(r);
+      }
+    }
+    final text = Text(
+      displayValue,
+      style: TextStyle(
+        color: cell?.style?.fontColor ?? tokens.textPrimary,
+        fontFamily: DocViewTypography.fontInter,
+        fontSize: fontSize * scale,
+        letterSpacing: 0,
+        fontWeight:
+            cell?.style?.isBold == true ? FontWeight.bold : FontWeight.normal,
+        fontStyle:
+            cell?.style?.isItalic == true ? FontStyle.italic : FontStyle.normal,
+      ),
+      // Every line is equally high, so no line is ever shown by half.
+      strutStyle: StrutStyle(
+        fontSize: fontSize * scale,
+        height: kCellLineHeight,
+        forceStrutHeight: true,
+      ),
+      textAlign: cell?.style?.textAlign,
+      maxLines: wraps ? cellLinesForHeight(height, fontSize) : 1,
+      overflow: TextOverflow.ellipsis,
+    );
+
     final cellWidget = GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: () {
@@ -458,33 +485,20 @@ class _SpreadsheetGridState extends State<SpreadsheetGrid> {
         }
       },
       child: Container(
-        decoration: BoxDecoration(
-          color: cellBg,
-          border: cellBorder,
-        ),
+        color: cellBg,
+        // In front of the cell, where it takes no room from the text.
+        foregroundDecoration: BoxDecoration(border: cellBorder),
         padding: EdgeInsets.symmetric(
-          horizontal: (6.0 * scale).clamp(3.0, 12.0),
-          vertical: (4.0 * scale).clamp(2.0, 8.0),
+          horizontal: kCellPaddingX * scale,
+          vertical: kCellPaddingY * scale,
         ),
         alignment: _getAlignmentForCell(cell),
         child: displayValue.isEmpty
             ? const SizedBox.shrink()
-            : Text(
-                displayValue,
-                style: TextStyle(
-                  color: cell?.style?.fontColor ?? tokens.textPrimary,
-                  fontSize: ((cell?.style?.fontSize?.toDouble() ?? 12.5) * scale)
-                      .clamp(8.5, 22.0),
-                  fontWeight: cell?.style?.isBold == true
-                      ? FontWeight.bold
-                      : FontWeight.normal,
-                  fontStyle: cell?.style?.isItalic == true
-                      ? FontStyle.italic
-                      : FontStyle.normal,
-                ),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
+            : wraps
+                ? text
+                // Half a number reads as a different number.
+                : FittedBox(fit: BoxFit.scaleDown, child: text),
       ),
     );
 

@@ -171,6 +171,7 @@ class CellStyleData {
     this.fontSize,
     this.numberFormat,
     this.textAlign = TextAlign.start,
+    this.wrapText = false,
   });
 
   final bool isBold;
@@ -180,6 +181,7 @@ class CellStyleData {
   final int? fontSize;
   final String? numberFormat;
   final TextAlign textAlign;
+  final bool wrapText;
 
   @override
   bool operator ==(Object other) =>
@@ -191,7 +193,8 @@ class CellStyleData {
           other.backgroundColor == backgroundColor &&
           other.fontSize == fontSize &&
           other.numberFormat == numberFormat &&
-          other.textAlign == textAlign;
+          other.textAlign == textAlign &&
+          other.wrapText == wrapText;
 
   @override
   int get hashCode => Object.hash(
@@ -202,6 +205,7 @@ class CellStyleData {
         fontSize,
         numberFormat,
         textAlign,
+        wrapText,
       );
 }
 
@@ -246,6 +250,7 @@ class SheetData {
     this.columnWidths = const {},
     this.rowHeights = const {},
     this.mergedRanges = const [],
+    this.overflows = const {},
     this.isTruncated = false,
     this.totalUncappedRows = 0,
     this.totalUncappedCols = 0,
@@ -255,12 +260,41 @@ class SheetData {
   final int rowCount;
   final int columnCount;
   final Map<CellCoordinate, SpreadsheetCell> cells;
+
+  /// Sizes in dp at zoom 1.0, see SheetLayout.
   final Map<int, double> columnWidths;
   final Map<int, double> rowHeights;
   final List<MergedCellRange> mergedRanges;
+
+  /// Text that continues over empty cells, see SheetLayout.
+  final Map<CellCoordinate, MergedCellRange> overflows;
   final bool isTruncated;
   final int totalUncappedRows;
   final int totalUncappedCols;
+
+  static const double defaultColumnWidth = 96;
+  static const double defaultRowHeight = 34;
+
+  double columnWidth(int column) => columnWidths[column] ?? defaultColumnWidth;
+  double rowHeight(int row) => rowHeights[row] ?? defaultRowHeight;
+
+  /// Distance from the start of the sheet to a column, at zoom 1.0.
+  double columnOffset(int column) {
+    var offset = 0.0;
+    for (var c = 0; c < column; c++) {
+      offset += columnWidth(c);
+    }
+    return offset;
+  }
+
+  /// Distance from the top of the sheet to a row, at zoom 1.0.
+  double rowOffset(int row) {
+    var offset = 0.0;
+    for (var r = 0; r < row; r++) {
+      offset += rowHeight(r);
+    }
+    return offset;
+  }
 
   SpreadsheetCell? cellAt(int row, int col) => cells[CellCoordinate(row, col)];
 

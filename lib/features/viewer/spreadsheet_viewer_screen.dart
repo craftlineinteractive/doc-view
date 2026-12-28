@@ -228,19 +228,18 @@ class _SpreadsheetViewerScreenState
       _selection = SpreadsheetSelection.cell(coord.row, coord.column);
     });
 
-    // Approximate coordinate offset and animate into view
-    final targetX = (coord.column * 96.0 * _zoomScale).clamp(
-      0.0,
-      _horizontalScrollController.hasClients
-          ? _horizontalScrollController.position.maxScrollExtent
-          : 0.0,
-    );
-    final targetY = (coord.row * 34.0 * _zoomScale).clamp(
-      0.0,
-      _verticalScrollController.hasClients
-          ? _verticalScrollController.position.maxScrollExtent
-          : 0.0,
-    );
+    // Bring the cell next to the pinned headers.
+    final sheet = _cachedWorkbook!.activeSheet;
+    final scale = SpreadsheetGrid.scaleOf(context, _zoomScale);
+    double target(ScrollController controller, double offset) =>
+        controller.hasClients
+            ? (offset * scale)
+                .clamp(0.0, controller.position.maxScrollExtent)
+            : 0.0;
+    final targetX =
+        target(_horizontalScrollController, sheet.columnOffset(coord.column));
+    final targetY =
+        target(_verticalScrollController, sheet.rowOffset(coord.row));
 
     if (_horizontalScrollController.hasClients) {
       _horizontalScrollController.animateTo(
