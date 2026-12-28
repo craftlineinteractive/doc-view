@@ -194,6 +194,20 @@ void main() {
       expect(find.text('PDF'), findsOneWidget);
     });
 
+    testWidgets('FileThumbnail names the format of the file, not of the category',
+        (tester) async {
+      for (final (path, category, label) in [
+        ('/table.csv', FileCategory.excel, 'CSV'),
+        ('/old.xls', FileCategory.excel, 'XLS'),
+        ('/no_ending', FileCategory.excel, 'XLSX'),
+      ]) {
+        await tester.pumpWidget(
+          _wrap(FileThumbnail(filePath: path, category: category)),
+        );
+        expect(find.text(label), findsOneWidget);
+      }
+    });
+
     // 7. Segmented Control Selection
     testWidgets('DocSegmentedControl updates selection on tap', (tester) async {
       int selected = 0;

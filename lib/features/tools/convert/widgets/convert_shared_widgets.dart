@@ -107,6 +107,9 @@ class ConvertSourceFileCard extends StatelessWidget {
               FileTypeBadge(
                 category: file?.category ?? category,
                 size: BadgeSize.large,
+                // The only tool for tables reads CSV files.
+                extension: file?.extension ??
+                    (category == FileCategory.excel ? 'csv' : null),
               ),
               const SizedBox(width: 14),
               Expanded(

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:path/path.dart' as p;
 import '../../../core/constants/file_types.dart';
 import '../../../core/theme/doc_view_tokens.dart';
 import '../skeletons/shimmer.dart';
@@ -75,6 +76,8 @@ class _FileThumbnailState extends State<FileThumbnail> {
   Widget build(BuildContext context) {
     final tokens = context.tokens;
 
+    final extension = p.extension(widget.filePath).replaceFirst('.', '');
+
     final fallback = SizedBox(
       width: widget.width,
       height: widget.height,
@@ -82,6 +85,7 @@ class _FileThumbnailState extends State<FileThumbnail> {
         child: FileTypeBadge(
           category: widget.category,
           size: BadgeSize.large,
+          extension: extension,
         ),
       ),
     );
@@ -125,6 +129,7 @@ class _FileThumbnailState extends State<FileThumbnail> {
                 child: FileTypeBadge(
                   category: widget.category,
                   size: BadgeSize.small,
+                  extension: extension,
                 ),
               ),
             ),
