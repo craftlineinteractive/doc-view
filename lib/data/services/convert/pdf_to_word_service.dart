@@ -550,7 +550,10 @@ List<WordParagraph> _groupLinesIntoParagraphs(List<TextLine> rawLines) {
 
     currentRuns.add(
       WordRun(
-        text: line.text,
+        text: currentRuns.isNotEmpty &&
+                _needsSpaceBetween(currentRuns.last.text, line.text)
+            ? ' ${line.text}'
+            : line.text,
         isBold: isBold,
         isItalic: isItalic,
         isRtl: isRtl,
@@ -562,6 +565,16 @@ List<WordParagraph> _groupLinesIntoParagraphs(List<TextLine> rawLines) {
 
   flushParagraph();
   return paragraphs;
+}
+
+/// Whether two lines of one paragraph need a space where they are joined. Not
+/// after a hyphen, and not between Chinese or Japanese characters.
+bool _needsSpaceBetween(String before, String after) {
+  final glue = RegExp(r'[\s\-\u00AD\u2E80-\uD7FF\uF900-\uFAFF\uFF00-\uFFEF]');
+  return before.isNotEmpty &&
+      after.isNotEmpty &&
+      !glue.hasMatch(before[before.length - 1]) &&
+      !RegExp(r'\s').hasMatch(after[0]);
 }
 
 bool _isBulletMarker(String text) {

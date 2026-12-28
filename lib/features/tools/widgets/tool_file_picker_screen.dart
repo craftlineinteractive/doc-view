@@ -733,25 +733,29 @@ class _ToolFilePickerScreenState extends ConsumerState<ToolFilePickerScreen> {
           ),
           const SizedBox(width: 8),
           Flexible(
-            child: ElevatedButton(
-              key: const Key('tool_picker_confirm_btn'),
-              onPressed: canConfirm ? _onConfirm : null,
-              style: ElevatedButton.styleFrom(
-                minimumSize: const Size(88, 44),
-                backgroundColor: tokens.primaryBlue,
-                foregroundColor: Colors.white,
-                disabledBackgroundColor: tokens.primaryBlue.withValues(alpha: 0.38),
-                disabledForegroundColor: Colors.white.withValues(alpha: 0.6),
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
+            child: Align(
+              alignment: AlignmentDirectional.centerEnd,
+              heightFactor: 1,
+              child: ElevatedButton(
+                key: const Key('tool_picker_confirm_btn'),
+                onPressed: canConfirm ? _onConfirm : null,
+                style: ElevatedButton.styleFrom(
+                  minimumSize: const Size(88, 44),
+                  backgroundColor: tokens.primaryBlue,
+                  foregroundColor: Colors.white,
+                  disabledBackgroundColor: tokens.primaryBlue.withValues(alpha: 0.38),
+                  disabledForegroundColor: Colors.white.withValues(alpha: 0.6),
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
                 ),
-              ),
-              child: Text(
-                defaultAction,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(fontWeight: FontWeight.bold),
+                child: Text(
+                  defaultAction,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(fontWeight: FontWeight.bold),
+                ),
               ),
             ),
           ),

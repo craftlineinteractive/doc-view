@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import '../../../core/constants/file_types.dart';
 import '../../../core/extensions/l10n_extension.dart';
 import '../../../core/theme/app_icons.dart';
 import '../../../core/theme/doc_view_colors.dart';
 import '../../../core/theme/doc_view_tokens.dart';
 import '../../../core/theme/doc_view_typography.dart';
 import '../buttons/doc_buttons.dart';
+import '../tiles/doc_folded_icon.dart';
 
 /// Modal bottom sheet chassis with 28pt top radius and 36x4 drag handle.
 class DocBottomSheet extends StatelessWidget {
@@ -421,14 +423,10 @@ class ResultSheet extends StatelessWidget {
             ),
             child: Row(
               children: [
-                Container(
-                  width: 44,
-                  height: 44,
-                  decoration: BoxDecoration(
-                    color: tokens.pdf.tint,
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: Icon(AppIcons.pdf, size: 24, color: tokens.pdf.solid),
+                DocFoldedIcon(
+                  category: categoryFromPath(fileName) ?? FileCategory.other,
+                  width: 36,
+                  height: 42,
                 ),
                 const SizedBox(width: 14),
                 Expanded(

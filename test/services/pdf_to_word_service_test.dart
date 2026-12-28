@@ -229,6 +229,34 @@ void main() {
       );
     });
 
+    test('lines of one paragraph do not run into each other', () async {
+      final pdfPath = '${tempDir.path}/lines.pdf';
+      final doc = PdfDocument();
+      final font = PdfStandardFont(PdfFontFamily.helvetica, 12);
+      final graphics = doc.pages.add().graphics;
+      for (final (i, line) in ['the total', 'amount is well-', 'known'].indexed) {
+        graphics.drawString(line, font,
+            bounds: Rect.fromLTWH(0, 20 + i * 14, 400, 14));
+      }
+      await File(pdfPath).writeAsBytes(doc.saveSync());
+      doc.dispose();
+
+      final result = await service.convertPdfToWord(
+        sourcePath: pdfPath,
+        outputPath: '${tempDir.path}/lines.docx',
+        insertPageBreaks: false,
+      );
+      final xml = utf8.decode(
+        ZipDecoder()
+            .decodeBytes(await File(result).readAsBytes())
+            .files
+            .firstWhere((e) => e.name == 'word/document.xml')
+            .content as List<int>,
+      );
+      final text = xml.replaceAll(RegExp(r'<[^>]*>|\n *'), '');
+      expect(text, contains('the total amount is well-known'));
+    });
+
     test('Converts without page breaks when insertPageBreaks is false', () async {
       final pdfPath = '${tempDir.path}/multipage_nobreak.pdf';
       final doc = PdfDocument();
