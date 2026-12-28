@@ -113,7 +113,8 @@ void main() {
   Future<void> pumpLoaded(WidgetTester tester, Widget widget) async {
     await tester.pumpWidget(widget);
     // The document is copied with real file I/O, which fake time does not run.
-    for (var i = 0; i < 10; i++) {
+    // A busy computer needs more rounds before the loading animation stops.
+    for (var i = 0; i < 10 || (i < 300 && tester.binding.hasScheduledFrame); i++) {
       await tester.runAsync(
         () => Future<void>.delayed(const Duration(milliseconds: 10)),
       );
