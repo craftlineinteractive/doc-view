@@ -40,6 +40,7 @@ class DocumentView extends StatefulWidget {
     this.onReady,
     this.onFailure,
     this.onTap,
+    this.bottomInset = 0,
     super.key,
   });
 
@@ -85,6 +86,10 @@ class DocumentView extends StatefulWidget {
   /// Called when the user taps the document surface without selecting text.
   final VoidCallback? onTap;
 
+  /// Height that a floating toolbar covers at the bottom of the view. The
+  /// document gets this much free space below its last line.
+  final double bottomInset;
+
   @override
   State<DocumentView> createState() => _DocumentViewState();
 }
@@ -121,6 +126,8 @@ class _DocumentViewState extends State<DocumentView> {
     if (oldWidget.source != widget.source) {
       _reset();
       unawaited(_prepare());
+    } else if (oldWidget.bottomInset != widget.bottomInset && _rendered) {
+      unawaited(_applyBottomInset());
     }
   }
 
@@ -245,6 +252,7 @@ class _DocumentViewState extends State<DocumentView> {
           return;
         }
         setState(() => _rendered = true);
+        unawaited(_applyBottomInset());
         _reportReady(
           unitCount: (message.payload['units'] as int?) ?? 0,
           outline: ((message.payload['outline'] as List<Object?>?) ??
@@ -275,6 +283,18 @@ class _DocumentViewState extends State<DocumentView> {
           ),
         );
     }
+  }
+
+  Future<void> _applyBottomInset() async {
+    if (widget.bottomInset <= 0) return;
+    await _webView?.evaluateJavascript(source: '''
+(function () {
+  var stage = document.querySelector('.stage');
+  if (stage) stage.style.paddingBottom = '16px';
+  // On the body, because a fitted Word page gives the stage a fixed height.
+  document.body.style.paddingBottom = '${widget.bottomInset}px';
+})();
+''');
   }
 
   Future<void> _search(String query) async {

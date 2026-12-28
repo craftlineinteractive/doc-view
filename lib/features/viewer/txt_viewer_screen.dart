@@ -640,7 +640,12 @@ class _TxtViewerScreenState extends ConsumerState<TxtViewerScreen> {
                             },
                             child: ListView.builder(
                               controller: _scrollController,
-                              padding: EdgeInsets.fromLTRB(20, 16, 20, 80 + bottomInset),
+                              padding: EdgeInsets.fromLTRB(
+                                20,
+                                16,
+                                20,
+                                ReaderBottomRow.coveredHeight(bottomInset) + 16,
+                              ),
                               itemCount: lines.length,
                               itemBuilder: (context, index) {
                                 final line = lines[index];
@@ -690,9 +695,12 @@ class _TxtViewerScreenState extends ConsumerState<TxtViewerScreen> {
           AnimatedPositioned(
             duration: const Duration(milliseconds: 200),
             curve: Curves.easeOut,
-            bottom: _showChrome ? (16 + bottomInset) : -(100 + bottomInset),
-            left: 20,
-            right: 20,
+            bottom: ReaderBottomRow.bottomOffset(
+              visible: _showChrome,
+              bottomInset: bottomInset,
+            ),
+            left: ReaderBottomRow.sideMargin,
+            right: ReaderBottomRow.sideMargin,
             child: ReaderBottomRow(
               items: [
                 // 1. Rotate

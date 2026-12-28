@@ -270,6 +270,7 @@ class _OfficeViewerScreenState extends ConsumerState<OfficeViewerScreen> {
                       source: _source,
                       controller: _controller,
                       onTap: _toggleChrome,
+                      bottomInset: ReaderBottomRow.coveredHeight(bottomInset),
                       placeholderBuilder: (_) => const ReaderLoading(),
                       errorBuilder: (context, failure) {
                         return _buildErrorState(context, failure, tokens, l10n);
@@ -309,9 +310,12 @@ class _OfficeViewerScreenState extends ConsumerState<OfficeViewerScreen> {
           AnimatedPositioned(
             duration: const Duration(milliseconds: 200),
             curve: Curves.easeOut,
-            bottom: _showChrome ? (16 + bottomInset) : -(100 + bottomInset),
-            left: 20,
-            right: 20,
+            bottom: ReaderBottomRow.bottomOffset(
+              visible: _showChrome,
+              bottomInset: bottomInset,
+            ),
+            left: ReaderBottomRow.sideMargin,
+            right: ReaderBottomRow.sideMargin,
             child: ReaderBottomRow(
               items: [
                 // 1. Rotate

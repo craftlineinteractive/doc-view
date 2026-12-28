@@ -439,7 +439,12 @@ class _SpreadsheetViewerScreenState
 
               // 7. Floating Bottom Action Toolbar
               Padding(
-                padding: EdgeInsets.fromLTRB(20, 10, 20, 16 + bottomInset),
+                padding: EdgeInsets.fromLTRB(
+                  ReaderBottomRow.sideMargin,
+                  6,
+                  ReaderBottomRow.sideMargin,
+                  8 + bottomInset,
+                ),
                 child: ReaderBottomRow(
                   items: [
                     // 1. Rotate

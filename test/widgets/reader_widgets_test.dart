@@ -85,6 +85,64 @@ void main() {
       expect(tappedIndex, equals(3));
     });
 
+    testWidgets('is as wide as its buttons, keeps its height and lets touches pass beside it',
+        (tester) async {
+      var documentTaps = 0;
+      Future<Rect> show(int count, {double textScale = 1}) async {
+        await tester.pumpWidget(
+          _buildTestApp(
+            child: MediaQuery(
+              data: MediaQueryData(textScaler: TextScaler.linear(textScale)),
+              child: Stack(
+                children: [
+                  Positioned.fill(
+                    child: GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: () => documentTaps++,
+                    ),
+                  ),
+                  Positioned(
+                    left: ReaderBottomRow.sideMargin,
+                    right: ReaderBottomRow.sideMargin,
+                    bottom: 0,
+                    child: ReaderBottomRow(
+                      items: [
+                        for (var i = 0; i < count; i++)
+                          ReaderBottomRowItem(
+                            icon: Icons.search,
+                            label: 'Durchgestrichen',
+                            onTap: () {},
+                          ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+        expect(tester.takeException(), isNull);
+        return tester.getRect(find.byType(BackdropFilter));
+      }
+
+      tester.view.physicalSize = const Size(360, 640);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+
+      final short = await show(3);
+      expect(short.size, const Size(3 * 66 + 8, ReaderBottomRow.height));
+      expect(short.center.dx, 180);
+      await tester.tapAt(short.centerLeft - const Offset(20, 0));
+      expect(documentTaps, 1);
+
+      final full = await show(5, textScale: 2);
+      expect(full, const Rect.fromLTWH(24, 640 - 52, 360 - 48, 52));
+      for (final button in tester.widgetList(find.byType(InkWell))) {
+        final size = tester.getSize(find.byWidget(button));
+        expect(size.width >= 48 && size.height >= 48, isTrue, reason: '$size');
+      }
+    });
+
   });
 
   group('ReaderSearchBar Widget Tests', () {

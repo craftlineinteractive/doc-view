@@ -55,7 +55,9 @@ class _PdfViewerScreenState extends ConsumerState<PdfViewerScreen> {
   bool _showChrome = true;
   bool _showPagePill = true;
   Timer? _pagePillIdleTimer;
-  EdgeInsets _docBoundaryMargin = const EdgeInsets.only(top: 130, bottom: 160);
+  // Used until the size of the system bars is known.
+  EdgeInsets _docBoundaryMargin =
+      EdgeInsets.only(top: 130, bottom: ReaderBottomRow.coveredHeight(48));
   bool _appliedExactBoundaryMargin = false;
 
   bool _isHorizontal = false;
@@ -118,7 +120,7 @@ class _PdfViewerScreenState extends ConsumerState<PdfViewerScreen> {
     final topInset = MediaQuery.paddingOf(context).top;
     final bottomInset = MediaQuery.paddingOf(context).bottom;
     final topChromeHeight = topInset + 64.0;
-    final bottomChromeHeight = bottomInset + 96.0;
+    final bottomChromeHeight = ReaderBottomRow.coveredHeight(bottomInset) + 10;
     return EdgeInsets.only(
       top: topChromeHeight / safeZoom,
       bottom: bottomChromeHeight / safeZoom,
@@ -446,7 +448,7 @@ class _PdfViewerScreenState extends ConsumerState<PdfViewerScreen> {
           // 3. Floating Page Pill (auto-fades after 2.5s idle)
           if (!_isLoading && _pageCount > 0)
             Positioned(
-              bottom: 96 + bottomInset,
+              bottom: ReaderBottomRow.coveredHeight(bottomInset) + 10,
               left: 0,
               right: 0,
               child: Center(
@@ -517,9 +519,12 @@ class _PdfViewerScreenState extends ConsumerState<PdfViewerScreen> {
           AnimatedPositioned(
             duration: const Duration(milliseconds: 220),
             curve: Curves.easeOut,
-            bottom: _showChrome ? (16 + bottomInset) : -(100 + bottomInset),
-            left: 20,
-            right: 20,
+            bottom: ReaderBottomRow.bottomOffset(
+              visible: _showChrome,
+              bottomInset: bottomInset,
+            ),
+            left: ReaderBottomRow.sideMargin,
+            right: ReaderBottomRow.sideMargin,
             child: IgnorePointer(
               ignoring: !_showChrome,
               child: ReaderBottomRow(

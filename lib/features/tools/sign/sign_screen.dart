@@ -375,7 +375,10 @@ class _SignScreenState extends ConsumerState<SignScreen> {
       bottomBar: SafeArea(
         top: false,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+          padding: const EdgeInsets.symmetric(
+            horizontal: ReaderBottomRow.sideMargin,
+            vertical: 8,
+          ),
           child: ReaderBottomRow(
             items: [
               ReaderBottomRowItem(
