@@ -2063,7 +2063,8 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get viewerLegacyFormatBanner => 'Format lama: hanya teks';
+  String get viewerLegacyFormatBanner =>
+      'Tampilan sederhana: sebagian format mungkin tidak ada';
 
   @override
   String get viewerSpreadsheetTruncatedBanner =>
@@ -2209,9 +2210,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get imageViewerErrorCorrupt => 'Tidak dapat memuat gambar';
-
-  @override
-  String get imageViewerLoading => 'Memuat gambar…';
 
   @override
   String get viewerDispatcherFileMissing => 'File sudah tidak ada';

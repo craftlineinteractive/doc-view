@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/constants/app_constants.dart';
 import '../../core/extensions/l10n_extension.dart';
 import '../../core/theme/app_icons.dart';
+import '../../core/theme/doc_view_colors.dart';
 import '../../core/theme/doc_view_tokens.dart';
 import '../../core/theme/doc_view_typography.dart';
 import '../../shared/widgets/buttons/doc_buttons.dart';
@@ -33,11 +34,7 @@ class NotificationStep extends StatelessWidget {
               ExcludeSemantics(
                 child: DecoratedBox(
                   decoration: BoxDecoration(
-                    gradient: const LinearGradient(
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                      colors: [Color(0xFF5BA8FF), Color(0xFF1A4FD6)],
-                    ),
+                    color: DocViewColors.primaryBlue,
                     borderRadius: BorderRadius.circular(28),
                   ),
                   child: MediaQuery.withNoTextScaling(

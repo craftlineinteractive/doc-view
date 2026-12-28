@@ -310,11 +310,7 @@ class _PromoHero extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.fromLTRB(24, 24, 24, 22),
       decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [Color(0xFF3B82F6), Color(0xFF1A4FD6), Color(0xFF4A1FB8)],
-        ),
+        color: DocViewColors.primaryBlue,
       ),
       child: Column(
         children: [
@@ -322,11 +318,7 @@ class _PromoHero extends StatelessWidget {
             width: 64,
             height: 64,
             decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [Color(0xFFFFD66B), Color(0xFFF5A524)],
-              ),
+              color: const Color(0xFFF5A524),
               borderRadius: BorderRadius.circular(20),
               boxShadow: const [
                 BoxShadow(

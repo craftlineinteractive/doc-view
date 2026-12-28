@@ -5,12 +5,12 @@ import '../../../core/theme/doc_view_tokens.dart';
 import '../../../core/theme/doc_view_typography.dart';
 import '../buttons/doc_icon_button.dart';
 
-/// Interactive tool card on the Tools tab with glossy gradient icon badge.
+/// Interactive tool card on the Tools tab with a coloured icon.
 class ToolCard extends StatelessWidget {
   final String title;
   final String description;
   final IconData icon;
-  final LinearGradient gradient;
+  final Color color;
   final VoidCallback onTap;
 
   const ToolCard({
@@ -18,7 +18,7 @@ class ToolCard extends StatelessWidget {
     required this.title,
     required this.description,
     required this.icon,
-    required this.gradient,
+    required this.color,
     required this.onTap,
   });
 
@@ -43,16 +43,16 @@ class ToolCard extends StatelessWidget {
             ),
             child: Row(
               children: [
-                // Glossy gradient container
+                // Icon
                 Container(
                   width: 52,
                   height: 52,
                   decoration: BoxDecoration(
-                    gradient: gradient,
+                    color: color,
                     borderRadius: BorderRadius.circular(16),
                     boxShadow: [
                       BoxShadow(
-                        color: gradient.colors.first.withValues(alpha: 0.3),
+                        color: color.withValues(alpha: 0.3),
                         blurRadius: 8,
                         offset: const Offset(0, 3),
                       ),

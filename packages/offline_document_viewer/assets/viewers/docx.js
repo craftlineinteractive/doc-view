@@ -49,12 +49,15 @@
 
   /** Anahat için başlıkları toplar — görüntüleyicideki "İçindekiler". */
   function collectOutline() {
-    const headings = stage.querySelectorAll('h1, h2, h3');
+    // docx-preview writes headings as paragraphs with the name of their style.
+    const headings = stage.querySelectorAll(
+      'p.docx_title, p[class^="docx_heading"]'
+    );
     const labels = [];
-    headings.forEach(function (node, index) {
+    headings.forEach(function (node) {
       const text = (node.textContent || '').trim();
       if (text) {
-        node.setAttribute('data-outline', String(index));
+        node.setAttribute('data-outline', String(labels.length));
         labels.push(text);
       }
     });
@@ -98,57 +101,7 @@
   });
 
   Bridge.on('search', function (payload) {
-    const query = (payload.query || '').toLocaleLowerCase('tr');
-
-    // Önceki vurguları temizle.
-    stage.querySelectorAll('mark.hit').forEach(function (mark) {
-      const parent = mark.parentNode;
-      parent.replaceChild(document.createTextNode(mark.textContent), mark);
-      parent.normalize();
-    });
-
-    if (!query) {
-      Bridge.send('searchResult', { hits: 0 });
-      return;
-    }
-
-    let hits = 0;
-    const walker = document.createTreeWalker(stage, NodeFilter.SHOW_TEXT);
-    const targets = [];
-    while (walker.nextNode()) {
-      const node = walker.currentNode;
-      if (node.nodeValue.toLocaleLowerCase('tr').indexOf(query) >= 0) {
-        targets.push(node);
-      }
-    }
-
-    targets.forEach(function (node) {
-      const value = node.nodeValue;
-      const lower = value.toLocaleLowerCase('tr');
-      const fragment = document.createDocumentFragment();
-      let cursor = 0;
-      let found = lower.indexOf(query, cursor);
-      while (found >= 0) {
-        fragment.appendChild(
-          document.createTextNode(value.slice(cursor, found))
-        );
-        const mark = document.createElement('mark');
-        mark.className = 'hit';
-        mark.textContent = value.slice(found, found + query.length);
-        fragment.appendChild(mark);
-        hits++;
-        cursor = found + query.length;
-        found = lower.indexOf(query, cursor);
-      }
-      fragment.appendChild(document.createTextNode(value.slice(cursor)));
-      node.parentNode.replaceChild(fragment, node);
-    });
-
-    const first = stage.querySelector('mark.hit');
-    if (first) {
-      first.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
-    Bridge.send('searchResult', { hits: hits });
+    Bridge.searchText(stage, payload.query);
   });
 
   Bridge.start(render);

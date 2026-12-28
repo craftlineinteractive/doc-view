@@ -102,7 +102,6 @@ class _LanguageScreenState extends ConsumerState<LanguageScreen> {
     ];
 
     return DocScaffold(
-      applyHeaderGradient: true,
       showDockedBanner: true,
       isAdLoaded: true,
       appBar: DocSubAppBar(

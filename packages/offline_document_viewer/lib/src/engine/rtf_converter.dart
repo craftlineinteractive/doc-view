@@ -10,8 +10,8 @@ import 'dart:typed_data';
 ///
 /// Scope is deliberate. Character formatting, paragraphs, alignment, lists,
 /// colours and fonts are handled — those carry the meaning of a document.
-/// Embedded objects, drawings and absolute positioning are skipped rather
-/// than approximated badly.
+/// PNG and JPEG pictures and simple tables are shown as well. Embedded objects,
+/// drawings and absolute positioning are skipped rather than approximated badly.
 abstract final class RtfConverter {
   /// Converts [bytes] to an HTML fragment.
   ///
@@ -34,6 +34,7 @@ class _Style {
     this.subscript = false,
     this.fontSizeHalfPoints = 24,
     this.colorIndex = 0,
+    this.font = 0,
   });
 
   bool bold;
@@ -44,6 +45,7 @@ class _Style {
   bool subscript;
   int fontSizeHalfPoints;
   int colorIndex;
+  int font;
 
   _Style clone() => _Style(
         bold: bold,
@@ -54,6 +56,7 @@ class _Style {
         subscript: subscript,
         fontSizeHalfPoints: fontSizeHalfPoints,
         colorIndex: colorIndex,
+        font: font,
       );
 
   /// Whether anything differs from the document default.
@@ -78,8 +81,15 @@ class _RtfReader {
   /// Index 0 is RTF's "auto" colour, created by the leading `;` in the
   /// colour table. Pre-seeding it would shift every later index by one.
   final List<String> _colors = <String>[];
+  final Map<int, int> _fontCharsets = <int, int>{};
+  int _codePage = 1252;
   final StringBuffer _out = StringBuffer();
   final StringBuffer _paragraph = StringBuffer();
+
+  /// Finished cells of the table row that is being read.
+  final List<String> _cells = <String>[];
+  bool _inCell = false;
+  bool _inTable = false;
 
   String _alignment = 'left';
   int _indentTwips = 0;
@@ -98,7 +108,7 @@ class _RtfReader {
 
   /// Destinations whose contents are metadata, not body text.
   static const Set<String> _skippedDestinations = <String>{
-    'fonttbl', 'stylesheet', 'info', 'pict', 'object', 'header', 'footer',
+    'stylesheet', 'info', 'nonshppict', 'object', 'header', 'footer',
     'footnote', 'annotation', 'xmlnstbl', 'listtable', 'listoverridetable',
     'themedata', 'colorschememapping', 'latentstyles', 'datastore', 'generator',
   };
@@ -127,7 +137,9 @@ class _RtfReader {
         _emit(ch);
       }
     }
+    _inCell = false;
     _flushParagraph();
+    _closeTable();
     if (_inList) {
       _out.write('</ul>');
     }
@@ -174,8 +186,7 @@ class _RtfReader {
           if (_skipFallback > 0) {
             _skipFallback--;
           } else {
-            // Windows-1252 covers the Latin range these files use.
-            _emit(String.fromCharCode(_win1252(value)));
+            _emit(String.fromCharCode(_decodeByte(value)));
           }
         }
       }
@@ -185,7 +196,10 @@ class _RtfReader {
     // \* marks a destination that may be discarded wholesale.
     if (first == '*') {
       _index++;
-      _skipGroup();
+      // Pictures are the exception: Word wraps them in such a destination.
+      if (!_source.startsWith(r'\shppict', _index)) {
+        _skipGroup();
+      }
       return;
     }
 
@@ -226,6 +240,40 @@ class _RtfReader {
       case 'sect':
         _flushParagraph();
 
+      case 'intbl':
+        _inCell = true;
+
+      case 'cell':
+      case 'nestcell':
+        _flushRun();
+        _cells.add(_paragraph.toString().trim());
+        _paragraph.clear();
+
+      case 'row':
+      case 'nestrow':
+        if (_cells.isNotEmpty) {
+          _closeList();
+          _out
+            ..write(_inTable ? '' : '<table>')
+            ..write('<tr>')
+            ..writeAll(_cells.map((String cell) => '<td>$cell</td>'))
+            ..write('</tr>');
+          _cells.clear();
+          _inTable = true;
+        }
+
+      case 'pict':
+        _readPicture();
+
+      case 'fonttbl':
+        _readFontTable();
+
+      case 'ansicpg':
+        _codePage = parameter ?? 1252;
+
+      case 'f':
+        _style.font = parameter ?? 0;
+
       case 'line':
         _paragraph.write('<br>');
 
@@ -237,6 +285,7 @@ class _RtfReader {
         _out.write('<hr class="page-break">');
 
       case 'pard':
+        _inCell = false;
         _alignment = 'left';
         _indentTwips = 0;
         _closeList();
@@ -357,24 +406,68 @@ class _RtfReader {
     }
   }
 
-  /// Consumes the current group and everything nested inside it.
+  /// Consumes the rest of the current group and everything nested inside it.
+  ///
+  /// Stops at the closing brace of the group itself, which [run] then reads.
   void _skipGroup() {
     int depth = 0;
     while (_index < _source.length) {
       final String ch = _source[_index];
-      if (ch == '{') {
+      if (ch == '\\') {
+        // An escaped brace belongs to the text.
+        _index++;
+      } else if (ch == '{') {
         depth++;
       } else if (ch == '}') {
         if (depth == 0) {
           return;
         }
         depth--;
-        if (depth == 0) {
-          _index++;
-          return;
-        }
       }
       _index++;
+    }
+  }
+
+  /// Reads a `\pict` group. PNG and JPEG are shown; other kinds are drawings
+  /// for Windows that no browser can display.
+  void _readPicture() {
+    final int start = _index;
+    _skipGroup();
+    final String group = _source.substring(start, _index);
+    final String? type = group.contains(r'\pngblip')
+        ? 'png'
+        : group.contains(r'\jpegblip')
+            ? 'jpeg'
+            : null;
+    if (type == null) {
+      return;
+    }
+    // What is left without nested groups and control words is the picture.
+    final String hex = group
+        .replaceAll(RegExp(r'\{[^{}]*\}'), '')
+        .replaceAll(RegExp(r'\\[a-z]+-?\d* ?'), '')
+        .replaceAll(RegExp('[^0-9a-fA-F]'), '');
+    final Uint8List bytes = Uint8List(hex.length ~/ 2);
+    for (int i = 0; i < bytes.length; i++) {
+      bytes[i] = int.parse(hex.substring(i * 2, i * 2 + 2), radix: 16);
+    }
+    final int? width = int.tryParse(
+      RegExp(r'\\picwgoal(\d+)').firstMatch(group)?.group(1) ?? '',
+    );
+    _flushRun();
+    _paragraph.write(
+      '<img alt=""${width == null ? '' : ' width="${width ~/ 15}"'} '
+      'src="data:image/$type;base64,${base64Encode(bytes)}">',
+    );
+  }
+
+  /// The character set of every font. Old writers mark Russian text only here.
+  void _readFontTable() {
+    final int start = _index;
+    _skipGroup();
+    for (final RegExpMatch match in RegExp(r'\\f(\d+)[^;{}]*?\\fcharset(\d+)')
+        .allMatches(_source.substring(start, _index))) {
+      _fontCharsets[int.parse(match.group(1)!)] = int.parse(match.group(2)!);
     }
   }
 
@@ -385,7 +478,8 @@ class _RtfReader {
   final StringBuffer _pending = StringBuffer();
   _Style? _pendingStyle;
 
-  void _emit(String text) {
+  void _emit(String character) {
+    final String text = _symbol(character);
     if (_skipFallback > 0) {
       _skipFallback--;
       return;
@@ -396,6 +490,33 @@ class _RtfReader {
     }
     _pendingStyle = current.clone();
     _pending.write(text);
+  }
+
+  /// Word writes bullets with the Symbol fonts of Windows, as characters that
+  /// no other font has.
+  static String _symbol(String character) {
+    final int code = character.codeUnitAt(0);
+    if (code < 0xF000 || code > 0xF0FF) {
+      return character;
+    }
+    return switch (code & 0xFF) {
+      0xA7 => '▪',
+      0xD8 => '➢',
+      0xFC => '✓',
+      0x6F => '○',
+      0xE0 => '→',
+      _ => '•',
+    };
+  }
+
+  int _decodeByte(int byte) {
+    final int charset = _fontCharsets[_style.font] ?? 0;
+    // The Symbol character set.
+    if (charset == 2 && byte >= 0x80) {
+      return 0xF000 + byte;
+    }
+    final bool isCyrillic = charset == 204 || (charset <= 1 && _codePage == 1251);
+    return isCyrillic ? _win1251(byte) : _win1252(byte);
   }
 
   void _flushRun() {
@@ -496,13 +617,26 @@ class _RtfReader {
     }
   }
 
+  void _closeTable() {
+    if (_inTable) {
+      _out.write('</table>');
+      _inTable = false;
+    }
+  }
+
   void _flushParagraph() {
     _flushRun();
+    if (_inCell) {
+      // Several paragraphs in one cell.
+      _paragraph.write('<br>');
+      return;
+    }
     final String content = _paragraph.toString().trim();
     _paragraph.clear();
     if (content.isEmpty) {
       return;
     }
+    _closeTable();
     if (_inList) {
       _out.write('<li>$content</li>');
       return;
@@ -533,6 +667,26 @@ class _RtfReader {
     final int code = ch.codeUnitAt(0);
     return code >= 48 && code <= 57;
   }
+
+  static int _win1251(int byte) => switch (byte) {
+        >= 0xC0 => byte - 0xC0 + 0x0410,
+        0xA8 => 0x0401,
+        0xB8 => 0x0451,
+        0xB9 => 0x2116,
+        // Ukrainian and Belarusian
+        0xAA => 0x0404,
+        0xBA => 0x0454,
+        0xAF => 0x0407,
+        0xBF => 0x0457,
+        0xB2 => 0x0406,
+        0xB3 => 0x0456,
+        0xA5 => 0x0490,
+        0xB4 => 0x0491,
+        0xA1 => 0x040E,
+        0xA2 => 0x045E,
+        0x88 => 0x20AC,
+        _ => _win1252(byte),
+      };
 
   /// Windows-1252 differs from Latin-1 only in 0x80–0x9F, which is exactly
   /// where the typographic characters RTF files use tend to live.

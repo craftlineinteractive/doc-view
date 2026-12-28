@@ -2721,9 +2721,9 @@
       "ext": { "type": "String" }
     }
   },
-  "viewerLegacyFormatBanner": "Legacy format: text only",
+  "viewerLegacyFormatBanner": "Simplified view: some formatting may be missing",
   "@viewerLegacyFormatBanner": {
-    "description": "Notice banner for legacy office formats (doc, ppt, xls, rtf)"
+    "description": "Notice banner for older office and OpenDocument files (doc, ppt, xls, rtf, odt, ods, odp)"
   },
   "viewerSpreadsheetTruncatedBanner": "Large spreadsheet: showing the first 3000 rows",
   "@viewerSpreadsheetTruncatedBanner": {
@@ -2893,10 +2893,6 @@
   "imageViewerErrorCorrupt": "Unable to load image",
   "@imageViewerErrorCorrupt": {
     "description": "Error message when image file cannot be decoded"
-  },
-  "imageViewerLoading": "Loading image…",
-  "@imageViewerLoading": {
-    "description": "Loading label while decoding image in image viewer"
   },
   "viewerDispatcherFileMissing": "File no longer exists",
   "@viewerDispatcherFileMissing": {

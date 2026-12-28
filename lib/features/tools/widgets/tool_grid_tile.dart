@@ -11,7 +11,7 @@ import '../tool_registry.dart';
 /// Compact, accessible grid tile for tools on the redesigned Tools tab.
 ///
 /// Specs:
-/// - 52dp gradient icon, like an app icon
+/// - 52dp icon, like an app icon
 /// - 2-line centered label underneath with ellipsis
 /// - Minimum 48dp interactive touch target
 /// - Gold Crown badge in top-right corner when tool is premium and user is free
@@ -57,7 +57,7 @@ class ToolGridTile extends ConsumerWidget {
                         width: 52,
                         height: 52,
                         decoration: BoxDecoration(
-                          gradient: tool.gradient,
+                          color: tool.color,
                           borderRadius: BorderRadius.circular(14),
                         ),
                         alignment: Alignment.center,

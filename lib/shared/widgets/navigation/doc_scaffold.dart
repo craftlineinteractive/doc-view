@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../data/services/billing/billing_providers.dart';
 import '../ads/ad_placeholders.dart';
 
-/// App scaffold enforcing edge-to-edge layout, header background gradients,
+/// App scaffold enforcing edge-to-edge layout,
 /// docked 60pt AdMob banner slot, and >=16pt FAB clearance above ads and bottom bar.
 class DocScaffold extends StatelessWidget {
   final PreferredSizeWidget? appBar;
@@ -12,7 +12,6 @@ class DocScaffold extends StatelessWidget {
   final Widget? bottomNavigationBar;
   final Widget? bottomSheet;
   final bool showDockedBanner;
-  final bool applyHeaderGradient;
   final bool isAdLoaded;
   final VoidCallback? onAdTap;
 
@@ -24,7 +23,6 @@ class DocScaffold extends StatelessWidget {
     this.bottomNavigationBar,
     this.bottomSheet,
     this.showDockedBanner = false,
-    this.applyHeaderGradient = false,
     this.isAdLoaded = true,
     this.onAdTap,
   });

@@ -6,7 +6,7 @@ import '../../core/extensions/l10n_extension.dart';
 import '../../core/theme/app_icons.dart';
 import '../../core/theme/doc_view_colors.dart';
 import '../../core/theme/doc_view_typography.dart';
-import '../../core/theme/tool_gradients.dart';
+import '../../core/theme/tool_colors.dart';
 
 /// Illustration of one onboarding page, drawn on a 340 x 340 canvas.
 class OnboardingArt extends StatelessWidget {
@@ -165,22 +165,22 @@ class OnboardingArt extends StatelessWidget {
   List<Widget> _tools(BuildContext context) {
     final l10n = context.l10n;
     final tools = [
-      (l10n.toolScanToPdf, AppIcons.scanner, ToolGradients.scanToPdf),
-      (l10n.toolImageToPdf, AppIcons.image, ToolGradients.imageToPdf),
-      (l10n.toolSign, Icons.draw_outlined, ToolGradients.addText),
-      (l10n.toolMergePdf, AppIcons.merge, ToolGradients.mergePdf),
-      (l10n.toolPdfToWord, AppIcons.word, ToolGradients.managePages),
-      (l10n.toolSplitPdf, AppIcons.split, ToolGradients.splitPdf),
+      (l10n.toolScanToPdf, AppIcons.scanner, ToolColors.scanToPdf),
+      (l10n.toolImageToPdf, AppIcons.image, ToolColors.imageToPdf),
+      (l10n.toolSign, Icons.draw_outlined, ToolColors.addText),
+      (l10n.toolMergePdf, AppIcons.merge, ToolColors.mergePdf),
+      (l10n.toolPdfToWord, AppIcons.word, ToolColors.managePages),
+      (l10n.toolSplitPdf, AppIcons.split, ToolColors.splitPdf),
     ];
     return [
-      for (final (i, (label, icon, gradient)) in tools.indexed)
+      for (final (i, (label, icon, color)) in tools.indexed)
         _floating(
           left: 4 + (i % 3) * 112,
           // The middle column sits lower, which keeps the grid from looking stiff.
           top: 14 + (i ~/ 3) * 152 + (i % 3 == 1 ? 26 : 0),
           phase: i * 1.1,
           depth: 1 + (i % 3) * 0.25,
-          child: _ToolIcon(label: label, icon: icon, gradient: gradient),
+          child: _ToolIcon(label: label, icon: icon, color: color),
         ),
     ];
   }
@@ -261,9 +261,7 @@ class _SheetLines extends StatelessWidget {
           Container(
             height: 38,
             decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                colors: [Color(0xFFFFE1E1), Color(0xFFFFC2C2)],
-              ),
+              color: const Color(0xFFFFD2D2),
               borderRadius: BorderRadius.circular(8),
             ),
           ),
@@ -354,11 +352,7 @@ class _Folder extends StatelessWidget {
             top: 12,
             child: DecoratedBox(
               decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [Color(0xFFFFFFFF), Color(0xFFD5E6FF)],
-                ),
+                color: Colors.white,
                 borderRadius: BorderRadius.circular(30),
                 boxShadow: _softShadow,
               ),
@@ -423,11 +417,7 @@ class _ReaderPhone extends StatelessWidget {
             Container(
               height: 74,
               decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [Color(0xFFC4B5FD), Color(0xFF8B5CF6)],
-                ),
+                color: const Color(0xFFA78BFA),
                 borderRadius: BorderRadius.circular(12),
               ),
               child: const Center(
@@ -497,12 +487,12 @@ class _ToolIcon extends StatelessWidget {
   const _ToolIcon({
     required this.label,
     required this.icon,
-    required this.gradient,
+    required this.color,
   });
 
   final String label;
   final IconData icon;
-  final LinearGradient gradient;
+  final Color color;
 
   @override
   Widget build(BuildContext context) {
@@ -514,7 +504,7 @@ class _ToolIcon extends StatelessWidget {
             width: 84,
             height: 84,
             decoration: BoxDecoration(
-              gradient: gradient,
+              color: color,
               borderRadius: BorderRadius.circular(26),
               border: Border.all(color: Colors.white, width: 3),
               boxShadow: _softShadow,

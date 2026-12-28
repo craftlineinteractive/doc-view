@@ -2080,7 +2080,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get viewerLegacyFormatBanner => 'Formato heredado: solo texto';
+  String get viewerLegacyFormatBanner =>
+      'Vista simplificada: puede faltar parte del formato';
 
   @override
   String get viewerSpreadsheetTruncatedBanner =>
@@ -2228,9 +2229,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get imageViewerErrorCorrupt => 'No se pudo cargar la imagen';
-
-  @override
-  String get imageViewerLoading => 'Cargando imagen…';
 
   @override
   String get viewerDispatcherFileMissing => 'El archivo ya no existe';

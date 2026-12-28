@@ -3,6 +3,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter/services.dart' show ByteData, rootBundle;
 import 'package:path_provider/path_provider.dart';
 
@@ -57,7 +58,7 @@ class WorkspaceBuilder {
   /// keeps seeing documents produced by the previous version, which is silent
   /// and very hard to diagnose: the code is fixed, the tests pass, and the
   /// screen still shows the old output.
-  static const int _layoutRevision = 14;
+  static const int _layoutRevision = 15;
 
   /// SheetJS reads `.xls` and `.csv` as well as `.xlsx`, so all three share
   /// one bundle. The style layer simply finds nothing to read in the legacy
@@ -76,6 +77,17 @@ class WorkspaceBuilder {
       },
   );
 
+  static const _EngineBundle _openDocumentBundle = _EngineBundle(
+      shell: '$_package/assets/viewers/odf.html',
+      support: <String>[
+        '$_package/assets/viewers/page.css',
+        '$_package/assets/viewers/odf.js',
+      ],
+      engine: <String, String>{
+        'engine/jszip3.min.js': '$_package/assets/engines/docx/jszip3.min.js',
+      },
+  );
+
   /// Assets each format needs. `viewer.html` is a fixed name so the bridge has
   /// a single entry point regardless of format.
   static const Map<DocumentFormat, _EngineBundle> _bundles =
@@ -83,6 +95,9 @@ class WorkspaceBuilder {
     DocumentFormat.xlsx: _spreadsheetBundle,
     DocumentFormat.xls: _spreadsheetBundle,
     DocumentFormat.csv: _spreadsheetBundle,
+    DocumentFormat.ods: _spreadsheetBundle,
+    DocumentFormat.odt: _openDocumentBundle,
+    DocumentFormat.odp: _openDocumentBundle,
     DocumentFormat.docx: _EngineBundle(
       shell: '$_package/assets/viewers/docx.html',
       support: <String>[
@@ -227,18 +242,22 @@ class WorkspaceBuilder {
     final String body = switch (format) {
       DocumentFormat.rtf => RtfConverter.toHtml(bytes),
       DocumentFormat.doc =>
-        _paragraphsToHtml(LegacyTextExtractor.extractDoc(bytes)),
+        linesToHtml(LegacyTextExtractor.extractDoc(bytes)),
       DocumentFormat.ppt =>
-        _paragraphsToHtml(LegacyTextExtractor.extractPpt(bytes)),
+        linesToHtml(LegacyTextExtractor.extractPpt(bytes)),
       _ => '',
     };
+    if (body.isEmpty) {
+      // The host explains this in the language of the user.
+      throw const FormatException('no readable text');
+    }
 
     final String shell = await rootBundle
         .loadString('$_package/assets/viewers/text.html');
     await File('${root.path}/viewer.html').writeAsString(
       shell
           .replaceFirst('__CSP__', _cspFor())
-          .replaceFirst('__BODY__', body.isEmpty ? _emptyBody : body),
+          .replaceFirst('__BODY__', body),
       flush: true,
     );
 
@@ -262,19 +281,39 @@ class WorkspaceBuilder {
     }
   }
 
-  /// Shown when a legacy file yields no readable text — an empty page beats a
-  /// blank screen with no explanation.
-  static const String _emptyBody =
-      '<p class="empty">No readable text could be extracted '
-      'from this document.</p>';
-
-  static String _paragraphsToHtml(List<String> paragraphs) => paragraphs
-      .map(
-        (String line) => '<p>${line.replaceAll('&', '&amp;')
-            .replaceAll('<', '&lt;')
-            .replaceAll('>', '&gt;')}</p>',
-      )
-      .join();
+  /// Turns the lines of [LegacyTextExtractor] into paragraphs, table rows,
+  /// headings and page breaks.
+  @visibleForTesting
+  static String linesToHtml(List<String> lines) {
+    const HtmlEscape escape = HtmlEscape(HtmlEscapeMode.element);
+    final StringBuffer out = StringBuffer();
+    bool inTable = false;
+    for (final String line in lines) {
+      final bool isRow = line.contains(LegacyTextExtractor.cellMark);
+      if (isRow != inTable) {
+        out.write(isRow ? '<table>' : '</table>');
+        inTable = isRow;
+      }
+      if (isRow) {
+        final Iterable<String> cells = line
+            .split(LegacyTextExtractor.cellMark)
+            .map((String cell) => '<td>${escape.convert(cell.trim())}</td>');
+        out.write('<tr>${cells.join()}</tr>');
+      } else if (line == LegacyTextExtractor.slideMark) {
+        if (out.isNotEmpty) {
+          out.write('<hr class="page-break">');
+        }
+      } else if (line.startsWith(LegacyTextExtractor.titleMark)) {
+        out.write('<h2>${escape.convert(line.substring(1))}</h2>');
+      } else {
+        out.write('<p>${escape.convert(line)}</p>');
+      }
+    }
+    if (inTable) {
+      out.write('</table>');
+    }
+    return out.toString();
+  }
 
   Future<void> _install(Directory root, _EngineBundle bundle) async {
     await _copyShell(bundle.shell, '${root.path}/viewer.html');

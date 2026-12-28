@@ -333,7 +333,7 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen>
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    // 1. Animated Gold Crown with Radial Glow
+                    // 1. Animated gold crown on a light ring
                     AnimatedBuilder(
                       animation: _animController,
                       builder: (context, child) {
@@ -347,13 +347,8 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen>
                                 height: 100,
                                 decoration: BoxDecoration(
                                   shape: BoxShape.circle,
-                                  gradient: RadialGradient(
-                                    colors: [
-                                      tokens.premiumGold.withValues(
-                                        alpha: 0.28 * _crownGlow.value,
-                                      ),
-                                      Colors.transparent,
-                                    ],
+                                  color: tokens.premiumGold.withValues(
+                                    alpha: 0.16 * _crownGlow.value,
                                   ),
                                 ),
                               ),
@@ -934,7 +929,7 @@ class _IncludedTools extends StatelessWidget {
                       width: 26,
                       height: 26,
                       decoration: BoxDecoration(
-                        gradient: tool.gradient,
+                        color: tool.color,
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Icon(tool.icon, size: 15, color: Colors.white),

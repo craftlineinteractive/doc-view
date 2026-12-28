@@ -83,7 +83,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         isAndroid && (allFilesAccessAsync.value == false);
 
     return DocScaffold(
-      applyHeaderGradient: true,
       showDockedBanner: true,
       isAdLoaded: true,
       appBar: DocHomeAppBar(

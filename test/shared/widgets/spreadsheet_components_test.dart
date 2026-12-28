@@ -195,23 +195,6 @@ void main() {
       expect(captured!.isEntireSheet, isTrue);
     });
 
-    testWidgets('renders shimmer skeleton when isLoading is true', (tester) async {
-      await tester.pumpWidget(
-        _buildTestHarness(
-          child: SpreadsheetGrid(
-            sheet: sampleSheet,
-            selection: const SpreadsheetSelection.none(),
-            onSelectionChanged: (_) {},
-            isLoading: true,
-          ),
-        ),
-      );
-      await tester.pump();
-
-      expect(find.byType(TableView), findsOneWidget);
-      expect(find.text('Product'), findsNothing);
-    });
-
     testWidgets('applies ColorFiltered matrix when isTableInverted is true', (tester) async {
       await tester.pumpWidget(
         _buildTestHarness(

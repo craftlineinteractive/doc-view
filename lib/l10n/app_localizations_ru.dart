@@ -2067,7 +2067,8 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get viewerLegacyFormatBanner => 'Устаревший формат: только текст';
+  String get viewerLegacyFormatBanner =>
+      'Упрощённый вид: часть оформления может отсутствовать';
 
   @override
   String get viewerSpreadsheetTruncatedBanner =>
@@ -2214,9 +2215,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get imageViewerErrorCorrupt => 'Не удалось загрузить изображение';
-
-  @override
-  String get imageViewerLoading => 'Загрузка изображения…';
 
   @override
   String get viewerDispatcherFileMissing => 'Файл больше не существует';

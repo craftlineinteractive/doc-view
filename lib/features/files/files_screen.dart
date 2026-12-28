@@ -226,7 +226,6 @@ class FilesScreen extends ConsumerWidget {
       },
       child: DocScaffold(
         showDockedBanner: !selection.isSelectionMode,
-        applyHeaderGradient: false,
         appBar: selection.isSelectionMode
             ? DocSelectionAppBar(
                 selectedCount: selection.count,

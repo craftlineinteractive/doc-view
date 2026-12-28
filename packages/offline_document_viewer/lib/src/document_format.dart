@@ -36,6 +36,27 @@ enum DocumentFormat {
     ooxmlMainPart: 'ppt/presentation.xml',
   ),
 
+  /// OpenDocument Text (LibreOffice, Google Docs).
+  odt(
+    extensions: <String>['odt'],
+    fidelity: FidelityLevel.partial,
+    family: FormatFamily.word,
+  ),
+
+  /// OpenDocument Spreadsheet.
+  ods(
+    extensions: <String>['ods'],
+    fidelity: FidelityLevel.partial,
+    family: FormatFamily.excel,
+  ),
+
+  /// OpenDocument Presentation.
+  odp(
+    extensions: <String>['odp'],
+    fidelity: FidelityLevel.partial,
+    family: FormatFamily.powerPoint,
+  ),
+
   /// Legacy binary Excel. Values only — the old format carries no style data
   /// the engine can read.
   xls(
@@ -189,6 +210,24 @@ abstract final class FormatDetector {
       if (main != null && entryNames.contains(main)) {
         return format;
       }
+    }
+    return null;
+  }
+
+  /// Resolves an OpenDocument format from the `mimetype` entry, which the
+  /// standard puts first and uncompressed.
+  static DocumentFormat? fromOdfHeader(Uint8List bytes) {
+    final String head = String.fromCharCodes(
+      bytes.sublist(0, bytes.length < 160 ? bytes.length : 160),
+    );
+    if (head.contains('opendocument.text')) {
+      return DocumentFormat.odt;
+    }
+    if (head.contains('opendocument.spreadsheet')) {
+      return DocumentFormat.ods;
+    }
+    if (head.contains('opendocument.presentation')) {
+      return DocumentFormat.odp;
     }
     return null;
   }

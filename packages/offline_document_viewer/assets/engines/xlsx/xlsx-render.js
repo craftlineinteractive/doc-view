@@ -261,7 +261,10 @@
   /* ---- CSS üretimi ----------------------------------------------------- */
 
   function cellCss(xf, isNumber, gridlines) {
-    if (!xf) return gridlines ? 'border:1px solid #dcdfe4;' : '';
+    if (!xf) {
+      return (gridlines ? 'border:1px solid #dcdfe4;' : '') +
+        'white-space:nowrap;' + (isNumber ? 'text-align:right;' : '');
+    }
     const p = [];
 
     if (xf.fill) p.push(`background:${xf.fill}`);
@@ -334,7 +337,8 @@
     const isOle = bytes[0] === 0xd0 && bytes[1] === 0xcf;
     let wb;
     if (!isZip && !isOle) {
-      let text = new TextDecoder('utf-8').decode(bytes);
+      const isUtf16 = bytes[0] === 0xff && bytes[1] === 0xfe;
+      let text = new TextDecoder(isUtf16 ? 'utf-16le' : 'utf-8').decode(bytes);
       // Strip a byte order mark; SheetJS would treat it as part of the first
       // column name.
       if (text.charCodeAt(0) === 0xfeff) {
@@ -370,7 +374,11 @@
         ? await parseSheetLayout(zipRef, paths[name])
         : { styleAt: {}, rows: {}, freeze: null, gridlines: true };
 
-      sheets.push(buildTable(ws, layout, styles, opts, name));
+      // SheetJS leaves XML entities in the sheet names of OpenDocument files.
+      const title = isZip && !paths[name]
+        ? new DOMParser().parseFromString(name, 'text/html').documentElement.textContent
+        : name;
+      sheets.push(buildTable(ws, layout, styles, opts, title));
     }
 
     return {
@@ -379,9 +387,15 @@
     };
   }
 
+  /** Empty cells say "nothing here" in every language. */
+  const emptyTable = () => {
+    const row = '<tr>' + '<td style="border:1px solid #dcdfe4;min-width:72px;height:24px"></td>'.repeat(6) + '</tr>';
+    return '<table class="sheet"><tbody>' + row.repeat(20) + '</tbody></table>';
+  };
+
   function buildTable(ws, layout, styles, opts, name) {
     const ref = ws['!ref'];
-    if (!ref) return { name, html: '<p class="empty">boş sayfa</p>', rows: 0, cols: 0, truncated: false };
+    if (!ref) return { name, html: emptyTable(), rows: 0, cols: 0, truncated: false };
 
     const range = XLSX.utils.decode_range(ref);
     const lastRow = Math.min(range.e.r, range.s.r + opts.maxRows - 1);

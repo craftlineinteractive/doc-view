@@ -4,8 +4,6 @@ import 'package:flutter/material.dart';
 abstract final class DocViewColors {
   // --- Light Palette ---
   static const Color backgroundLight = Color(0xFFF2F2F7);
-  static const Color headerGradientStartLight = Color(0xFFF2F2F7);
-  static const Color headerGradientEndLight = Color(0xFFF2F2F7);
   static const Color surfaceLight = Color(0xFFFFFFFF);
   static const Color surfaceHoverLight = Color(0xFFE9E9EE);
   static const Color surfaceAltLight = Color(0xFFF9F9FB);
@@ -38,8 +36,6 @@ abstract final class DocViewColors {
 
   // --- Dark Palette (black with neutral grays) ---
   static const Color backgroundDark = Color(0xFF000000);
-  static const Color headerGradientStartDark = Color(0xFF000000);
-  static const Color headerGradientEndDark = Color(0xFF000000);
   static const Color surfaceDark = Color(0xFF1C1C1E);
   static const Color surfaceHoverDark = Color(0xFF2C2C2E);
   static const Color surfaceAltDark = Color(0xFF242426);

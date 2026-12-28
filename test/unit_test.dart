@@ -71,9 +71,9 @@ void main() {
       expect(isOfficeViewerSupported('old.ppt'), isTrue);
 
       // Excluded formats (open externally or other viewers)
-      expect(isOfficeViewerSupported('document.odt'), isFalse);
-      expect(isOfficeViewerSupported('sheet.ods'), isFalse);
-      expect(isOfficeViewerSupported('slides.odp'), isFalse);
+      expect(isOfficeViewerSupported('document.odt'), isTrue);
+      expect(isOfficeViewerSupported('sheet.ods'), isTrue);
+      expect(isOfficeViewerSupported('slides.odp'), isTrue);
       expect(isOfficeViewerSupported('manual.pdf'), isFalse);
       expect(isOfficeViewerSupported('photo.png'), isFalse);
       expect(isOfficeViewerSupported('notes.txt'), isFalse);

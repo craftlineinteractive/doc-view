@@ -358,9 +358,7 @@ class _LightPreview extends StatelessWidget {
             height: 6,
             width: double.infinity,
             decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                colors: [Color(0xFFF2F2F7), Colors.white],
-              ),
+              color: const Color(0xFFF2F2F7),
               borderRadius: BorderRadius.circular(4),
             ),
           ),

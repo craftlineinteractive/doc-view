@@ -342,7 +342,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         context.go('/home');
       },
       child: DocScaffold(
-        applyHeaderGradient: true,
         showDockedBanner: true,
         isAdLoaded: true,
       body: SafeArea(

@@ -3410,10 +3410,10 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{1 unit • {ext}} other{{count} units • {ext}}}'**
   String viewerOfficeUnitsSubtitle(int count, String ext);
 
-  /// Notice banner for legacy office formats (doc, ppt, xls, rtf)
+  /// Notice banner for older office and OpenDocument files (doc, ppt, xls, rtf, odt, ods, odp)
   ///
   /// In en, this message translates to:
-  /// **'Legacy format: text only'**
+  /// **'Simplified view: some formatting may be missing'**
   String get viewerLegacyFormatBanner;
 
   /// Notice banner displayed when a sheet exceeds the 20,000 row or 100 column safety limit
@@ -3637,12 +3637,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unable to load image'**
   String get imageViewerErrorCorrupt;
-
-  /// Loading label while decoding image in image viewer
-  ///
-  /// In en, this message translates to:
-  /// **'Loading image…'**
-  String get imageViewerLoading;
 
   /// Snackbar shown when opening a file that no longer exists on disk
   ///

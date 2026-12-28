@@ -36,12 +36,12 @@ class _ShimmerState extends State<Shimmer> with SingleTickerProviderStateMixin {
     super.initState();
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 1400),
+      duration: const Duration(milliseconds: 800),
     );
     final disableAnimations = WidgetsBinding
         .instance.platformDispatcher.accessibilityFeatures.disableAnimations;
     if (!disableAnimations && !_isTestEnvironment) {
-      _controller.repeat();
+      _controller.repeat(reverse: true);
     }
   }
 
@@ -70,19 +70,11 @@ class _ShimmerState extends State<Shimmer> with SingleTickerProviderStateMixin {
     return AnimatedBuilder(
       animation: _controller,
       builder: (context, child) {
-        return ShaderMask(
-          blendMode: BlendMode.srcATop,
-          shaderCallback: (bounds) {
-            final t = _controller.value;
-            // Sweep from left (-1.5) to right (2.5)
-            final dx = -1.5 + (4.0 * t);
-            return LinearGradient(
-              begin: Alignment(dx - 0.5, 0),
-              end: Alignment(dx + 0.5, 0),
-              colors: [base, highlight, base],
-              stops: const [0.0, 0.5, 1.0],
-            ).createShader(bounds);
-          },
+        return ColorFiltered(
+          colorFilter: ColorFilter.mode(
+            Color.lerp(base, highlight, Curves.easeInOut.transform(_controller.value))!,
+            BlendMode.srcATop,
+          ),
           child: child,
         );
       },

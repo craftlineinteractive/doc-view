@@ -27,8 +27,10 @@ class DocumentViewController extends ChangeNotifier {
   DocumentFailure? _failure;
   int _position = 0;
   int _lastSearchHits = 0;
+  int? _currentHit;
 
   Future<void> Function(String query)? _searchHandler;
+  Future<void> Function(int delta)? _searchStepHandler;
   Future<void> Function(int index)? _gotoHandler;
 
   /// Current lifecycle state.
@@ -52,6 +54,12 @@ class DocumentViewController extends ChangeNotifier {
   /// and locale-aware, so Turkish `İ`/`ı` behave correctly.
   Future<void> search(String query) async => _searchHandler?.call(query);
 
+  /// Index of the search hit that is shown now, or null without hits.
+  int? get currentHit => _currentHit;
+
+  /// Shows the next (1) or previous (-1) search hit.
+  Future<void> searchStep(int delta) async => _searchStepHandler?.call(delta);
+
   /// Scrolls to the page, sheet or slide at [index].
   Future<void> goTo(int index) async => _gotoHandler?.call(index);
 
@@ -61,8 +69,10 @@ class DocumentViewController extends ChangeNotifier {
   @internal
   void attach({
     required Future<void> Function(String query) onSearch,
+    required Future<void> Function(int delta) onSearchStep,
     required Future<void> Function(int index) onGoto,
   }) {
+    _searchStepHandler = onSearchStep;
     _searchHandler = onSearch;
     _gotoHandler = onGoto;
   }
@@ -71,6 +81,7 @@ class DocumentViewController extends ChangeNotifier {
   @internal
   void detach() {
     _searchHandler = null;
+    _searchStepHandler = null;
     _gotoHandler = null;
   }
 
@@ -113,11 +124,12 @@ class DocumentViewController extends ChangeNotifier {
 
   /// @nodoc
   @internal
-  void reportSearchHits(int hits) {
-    if (_lastSearchHits == hits) {
+  void reportSearchHits(int hits, {int? current}) {
+    if (_lastSearchHits == hits && _currentHit == current) {
       return;
     }
     _lastSearchHits = hits;
+    _currentHit = current;
     notifyListeners();
   }
 }

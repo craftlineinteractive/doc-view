@@ -85,22 +85,6 @@ void main() {
       expect(tappedIndex, equals(3));
     });
 
-    testWidgets('renders skeleton state cleanly when isLoading is true', (tester) async {
-      await tester.pumpWidget(
-        _buildTestApp(
-          child: const Center(
-            child: ReaderBottomRow(
-              isLoading: true,
-              items: [],
-            ),
-          ),
-        ),
-      );
-      await tester.pump();
-
-      expect(find.text('Search'), findsNothing);
-      expect(find.byType(ReaderBottomRow), findsOneWidget);
-    });
   });
 
   group('ReaderSearchBar Widget Tests', () {

@@ -7,7 +7,6 @@ import '../../../core/theme/doc_view_typography.dart';
 import '../../../core/utils/spreadsheet_helpers.dart';
 import '../../../data/models/spreadsheet_data.dart';
 import '../reader/reader_orientation.dart';
-import '../skeletons/shimmer.dart';
 
 /// Interactive virtualized spreadsheet grid viewer built on [TableView.builder].
 ///
@@ -20,14 +19,13 @@ import '../skeletons/shimmer.dart';
 /// - Search match highlighting with active match border.
 /// - Screen-reader optimization announcing selected cell coordinates and value.
 /// - Text scaling clamped to 1.3x and strictly LTR grid layout.
-/// - Skeleton placeholder state via [isLoading] and empty sheet fallback state.
+/// - Empty sheet fallback state.
 class SpreadsheetGrid extends StatefulWidget {
   final SheetData sheet;
   final SpreadsheetSelection selection;
   final ValueChanged<SpreadsheetSelection> onSelectionChanged;
   final double zoomScale;
   final ValueChanged<double>? onZoomChanged;
-  final bool isLoading;
   final bool isTableInverted;
   final CellCoordinate? currentSearchMatch;
   final Set<CellCoordinate>? allSearchMatches;
@@ -41,7 +39,6 @@ class SpreadsheetGrid extends StatefulWidget {
     required this.onSelectionChanged,
     this.zoomScale = 1.0,
     this.onZoomChanged,
-    this.isLoading = false,
     this.isTableInverted = false,
     this.currentSearchMatch,
     this.allSearchMatches,
@@ -91,9 +88,7 @@ class _SpreadsheetGridState extends State<SpreadsheetGrid> {
 
     Widget content;
 
-    if (widget.isLoading) {
-      content = _buildSkeletonGrid(context, tokens, scale);
-    } else if (widget.sheet.rowCount == 0 && widget.sheet.columnCount == 0) {
+    if (widget.sheet.rowCount == 0 && widget.sheet.columnCount == 0) {
       content = _buildEmptyState(context, tokens, l10n);
     } else {
       content = _buildTableView(context, tokens, l10n, scale, isPinching);
@@ -169,45 +164,6 @@ class _SpreadsheetGridState extends State<SpreadsheetGrid> {
             ),
           ],
         ),
-      ),
-    );
-  }
-
-  Widget _buildSkeletonGrid(
-    BuildContext context,
-    DocViewTokens tokens,
-    double scale,
-  ) {
-    return Shimmer(
-      child: TableView.builder(
-        pinnedRowCount: 1,
-        pinnedColumnCount: 1,
-        columnCount: 8,
-        rowCount: 18,
-        columnBuilder: (col) => TableSpan(
-          extent: FixedTableSpanExtent(
-            col == 0 ? _kHeaderColWidth * scale : _kDefaultColWidth * scale,
-          ),
-        ),
-        rowBuilder: (row) => TableSpan(
-          extent: FixedTableSpanExtent(
-            row == 0 ? _kHeaderRowHeight * scale : _kDefaultRowHeight * scale,
-          ),
-        ),
-        cellBuilder: (context, vicinity) {
-          final isHeader = vicinity.row == 0 || vicinity.column == 0;
-          return TableViewCell(
-            child: Container(
-              margin: const EdgeInsets.all(2),
-              decoration: BoxDecoration(
-                color: isHeader
-                    ? tokens.surfaceAlt
-                    : tokens.shimmerBase.withValues(alpha: 0.35),
-                borderRadius: BorderRadius.circular(2),
-              ),
-            ),
-          );
-        },
       ),
     );
   }

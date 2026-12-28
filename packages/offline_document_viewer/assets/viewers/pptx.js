@@ -36,8 +36,22 @@
         const outline = [];
         slides.forEach(function (slide, index) {
           slide.setAttribute('data-slide', String(index));
-          const text = (slide.textContent || '').trim().split('\n')[0];
-          outline.push(text ? text.slice(0, 60) : 'Slayt ' + (index + 1));
+          // The title of the slide, or else its first text. An empty entry gets
+          // a name in the language of the user on the Dart side.
+          const boxes = slide.querySelectorAll(
+            '.content[_type="title"], .content[_type="ctrTitle"], .content'
+          );
+          let text = '';
+          for (let i = 0; i < boxes.length && !text; i++) {
+            const isTitle = /title/i.test(boxes[i].getAttribute('_type') || '');
+            if (isTitle) {
+              text = boxes[i].textContent.trim();
+            }
+          }
+          for (let i = 0; i < boxes.length && !text; i++) {
+            text = boxes[i].textContent.trim();
+          }
+          outline.push(text.replace(/\s+/g, ' ').slice(0, 60));
         });
         Bridge.send('rendered', {
           ms: Math.round(performance.now() - startedAt),
@@ -57,7 +71,6 @@
      alıyoruz, böylece tarayıcı layout kutusu görsel kutuyla birebir örtüşür. */
   function fitToWidth(slides) {
     const available = document.documentElement.clientWidth;
-    let totalHeight = 0;
     slides.forEach(function (slide) {
       const naturalWidth = slide.dataset.naturalWidth ? parseFloat(slide.dataset.naturalWidth) : slide.offsetWidth;
       const naturalHeight = slide.dataset.naturalHeight ? parseFloat(slide.dataset.naturalHeight) : slide.offsetHeight;
@@ -92,12 +105,11 @@
       slide.style.transformOrigin = 'top left';
       slide.style.transform = 'scale(' + scale + ')';
       slide.style.margin = '0';
-
-      totalHeight += scaledHeight + 16;
     });
 
-    stage.style.minHeight = totalHeight + 'px';
-    stage.style.paddingBottom = '32px';
+    // PPTXjs gives its container the height of the unscaled slides. That would
+    // leave a long empty area after the last slide.
+    document.getElementById('all_slides_warpper').style.height = 'auto';
   }
 
   window.addEventListener('resize', function () {
@@ -145,21 +157,7 @@
   });
 
   Bridge.on('search', function (payload) {
-    const query = (payload.query || '').toLocaleLowerCase('tr');
-    let hits = 0;
-    stage.querySelectorAll('.slide').forEach(function (slide) {
-      const match =
-        query && (slide.textContent || '').toLocaleLowerCase('tr').indexOf(query) >= 0;
-      slide.classList.toggle('hit', Boolean(match));
-      if (match) {
-        hits++;
-      }
-    });
-    const first = stage.querySelector('.slide.hit');
-    if (first) {
-      first.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-    Bridge.send('searchResult', { hits: hits });
+    Bridge.searchText(stage, payload.query);
   });
 
   Bridge.start(render);

@@ -141,7 +141,6 @@ class _FaqScreenState extends State<FaqScreen> {
     final hasSupportEmail = _effectiveSupportEmail.isNotEmpty;
 
     return DocScaffold(
-      applyHeaderGradient: true,
       showDockedBanner: true,
       isAdLoaded: true,
       body: SafeArea(

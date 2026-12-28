@@ -64,7 +64,6 @@ class ScanSettingsScreen extends ConsumerWidget {
     );
 
     return DocScaffold(
-      applyHeaderGradient: true,
       showDockedBanner: true,
       isAdLoaded: true,
       appBar: DocSubAppBar(

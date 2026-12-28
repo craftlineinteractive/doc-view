@@ -7,8 +7,8 @@ import 'package:open_filex/open_filex.dart';
 
 import '../../core/constants/file_types.dart';
 import '../../core/extensions/l10n_extension.dart';
-import '../../core/theme/doc_view_tokens.dart';
 import '../../data/models/doc_file.dart';
+import '../../shared/widgets/reader/reader_loading.dart';
 import '../providers/providers.dart';
 import 'image_viewer_screen.dart';
 import 'office_viewer_screen.dart';
@@ -93,20 +93,7 @@ class _ViewerScreenState extends ConsumerState<ViewerScreen> {
     if (_isChecking) {
       content = Scaffold(
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-        body: Center(
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(2),
-            child: SizedBox(
-              width: 140,
-              height: 3,
-              child: LinearProgressIndicator(
-                backgroundColor: context.tokens.hairline,
-                valueColor:
-                    AlwaysStoppedAnimation<Color>(context.tokens.primaryBlue),
-              ),
-            ),
-          ),
-        ),
+        body: const ReaderLoading(),
       );
     } else {
       final lastDot = widget.file.path.lastIndexOf('.');

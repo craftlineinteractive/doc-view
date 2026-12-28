@@ -12,9 +12,9 @@ import '../../core/utils/format_utils.dart';
 import '../../data/models/doc_file.dart';
 import '../../shared/widgets/buttons/doc_buttons.dart';
 import '../../shared/widgets/reader/reader_bottom_row.dart';
+import '../../shared/widgets/reader/reader_loading.dart';
 import '../../shared/widgets/reader/reader_orientation.dart';
 import '../../shared/widgets/reader/reader_search_bar.dart';
-import '../../shared/widgets/skeletons/shimmer.dart';
 import '../providers/providers.dart';
 import 'widgets/office_outline_sheet.dart';
 import 'widgets/viewer_more_sheet.dart';
@@ -47,6 +47,7 @@ class _OfficeViewerScreenState extends ConsumerState<OfficeViewerScreen> {
   bool _dismissedTruncatedBanner = false;
   DocumentInfo? _lastInfo;
   int _lastSearchHits = 0;
+  int? _lastCurrentHit;
 
   @override
   void initState() {
@@ -77,9 +78,11 @@ class _OfficeViewerScreenState extends ConsumerState<OfficeViewerScreen> {
   void _onControllerChanged() {
     if (!mounted) return;
     if (_controller.info != _lastInfo ||
-        _controller.searchHits != _lastSearchHits) {
+        _controller.searchHits != _lastSearchHits ||
+        _controller.currentHit != _lastCurrentHit) {
       _lastInfo = _controller.info;
       _lastSearchHits = _controller.searchHits;
+      _lastCurrentHit = _controller.currentHit;
       setState(() {});
     }
   }
@@ -139,8 +142,10 @@ class _OfficeViewerScreenState extends ConsumerState<OfficeViewerScreen> {
     final ext = widget.file.name.contains('.')
         ? widget.file.name.split('.').last.toLowerCase()
         : '';
-    final isLegacyFormat =
-        ext == 'doc' || ext == 'ppt' || ext == 'xls' || ext == 'rtf';
+    // Formats that are shown without their exact page layout.
+    final isSimplifiedView = const {
+      'doc', 'ppt', 'xls', 'rtf', 'odt', 'ods', 'odp', //
+    }.contains(ext);
 
     // Banner color tokens
     final legacyBg =
@@ -170,8 +175,8 @@ class _OfficeViewerScreenState extends ConsumerState<OfficeViewerScreen> {
                     height: (_showChrome || _isSearching) ? (topInset + 60) : 0,
                   ),
 
-                  // 1. Legacy format banner (doc, ppt, xls, rtf)
-                  if (isLegacyFormat && !_dismissedLegacyBanner)
+                  // 1. Simplified view banner (older and OpenDocument files)
+                  if (isSimplifiedView && !_dismissedLegacyBanner)
                     Container(
                       padding: const EdgeInsets.symmetric(
                         horizontal: 16,
@@ -264,9 +269,7 @@ class _OfficeViewerScreenState extends ConsumerState<OfficeViewerScreen> {
                       source: _source,
                       controller: _controller,
                       onTap: _toggleChrome,
-                      placeholderBuilder: (context) {
-                        return _buildOpeningSkeleton(tokens, l10n);
-                      },
+                      placeholderBuilder: (_) => const ReaderLoading(),
                       errorBuilder: (context, failure) {
                         return _buildErrorState(context, failure, tokens, l10n);
                       },
@@ -293,9 +296,10 @@ class _OfficeViewerScreenState extends ConsumerState<OfficeViewerScreen> {
                       _searchController.clear();
                       _controller.search('');
                     },
-                    currentMatchIndex: null,
+                    currentMatchIndex: _controller.currentHit,
                     totalMatches: _controller.searchHits,
-                    showNavigationChevrons: false,
+                    onPrevMatch: () => _controller.searchStep(-1),
+                    onNextMatch: () => _controller.searchStep(1),
                   )
                 : _buildTopBar(tokens, l10n, isDark, topInset, currentFile, outline, ext),
           ),
@@ -451,97 +455,6 @@ class _OfficeViewerScreenState extends ConsumerState<OfficeViewerScreen> {
                     : null,
               );
             },
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildOpeningSkeleton(DocViewTokens tokens, dynamic l10n) {
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Container(
-            width: 220,
-            height: 280,
-            padding: const EdgeInsets.all(24),
-            decoration: BoxDecoration(
-              color: tokens.surface,
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: tokens.hairline),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Shimmer(
-                  child: Container(
-                    width: 120,
-                    height: 16,
-                    decoration: BoxDecoration(
-                      color: tokens.surfaceHover,
-                      borderRadius: BorderRadius.circular(4),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 16),
-                Shimmer(
-                  child: Container(
-                    width: double.infinity,
-                    height: 10,
-                    decoration: BoxDecoration(
-                      color: tokens.surfaceHover,
-                      borderRadius: BorderRadius.circular(4),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 10),
-                Shimmer(
-                  child: Container(
-                    width: double.infinity,
-                    height: 10,
-                    decoration: BoxDecoration(
-                      color: tokens.surfaceHover,
-                      borderRadius: BorderRadius.circular(4),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 10),
-                Shimmer(
-                  child: Container(
-                    width: 140,
-                    height: 10,
-                    decoration: BoxDecoration(
-                      color: tokens.surfaceHover,
-                      borderRadius: BorderRadius.circular(4),
-                    ),
-                  ),
-                ),
-                const Spacer(),
-                Center(
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(2),
-                    child: SizedBox(
-                      width: 140,
-                      height: 3,
-                      child: LinearProgressIndicator(
-                        backgroundColor: tokens.hairline,
-                        valueColor:
-                            AlwaysStoppedAnimation<Color>(tokens.primaryBlue),
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 20),
-          Text(
-            l10n.viewerOpeningDocument,
-            style: DocViewTypography.bodyMd.copyWith(
-              color: tokens.textSecondary,
-              fontWeight: FontWeight.w500,
-            ),
           ),
         ],
       ),

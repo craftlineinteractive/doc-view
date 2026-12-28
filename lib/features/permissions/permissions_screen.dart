@@ -593,9 +593,7 @@ class _FrameBView extends StatelessWidget {
                     width: 56,
                     height: 48,
                     decoration: BoxDecoration(
-                      gradient: const LinearGradient(
-                        colors: [Color(0xFF2F7BEA), DocViewColors.primaryBlue],
-                      ),
+                      color: DocViewColors.primaryBlue,
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: const Icon(
@@ -896,12 +894,7 @@ class _FrameCView extends StatelessWidget {
                         width: 48,
                         height: 48,
                         decoration: BoxDecoration(
-                          gradient: const LinearGradient(
-                            colors: [
-                              DocViewColors.primaryBlue,
-                              DocViewColors.interactiveBlue,
-                            ],
-                          ),
+                          color: DocViewColors.primaryBlue,
                           borderRadius: BorderRadius.circular(14),
                         ),
                         child: const Icon(

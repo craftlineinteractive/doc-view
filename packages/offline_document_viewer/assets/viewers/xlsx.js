@@ -107,17 +107,16 @@
   });
 
   Bridge.on('search', function (payload) {
-    // Türkçe'de büyük/küçük harf eşlemesi İ/ı yüzünden yerel ayara duyarlı.
-    const query = (payload.query || '').toLocaleLowerCase('tr');
-    let hits = 0;
+    const query = Bridge.fold(payload.query);
+    const matches = [];
     stage.querySelectorAll('td').forEach(function (cell) {
-      cell.classList.remove('hit');
-      if (query && cell.textContent.toLocaleLowerCase('tr').indexOf(query) >= 0) {
-        cell.classList.add('hit');
-        hits++;
+      const isHit = query && Bridge.fold(cell.textContent).indexOf(query) >= 0;
+      cell.classList.toggle('hit', Boolean(isHit));
+      if (isHit) {
+        matches.push(cell);
       }
     });
-    Bridge.send('searchResult', { hits: hits });
+    Bridge.setHits(matches);
   });
 
   Bridge.start(render);

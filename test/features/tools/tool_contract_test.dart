@@ -119,9 +119,9 @@ void main() {
         expect(RegExp(r'^[a-z]+(_[a-z]+)*$').hasMatch(tool.id), isTrue);
         expect(seenIds.add(tool.id), isTrue, reason: 'Duplicate tool id ${tool.id}');
 
-        // Icon and gradient
+        // Icon with enough contrast for a white symbol
         expect(tool.icon, isNotNull);
-        expect(tool.gradient.colors.length, greaterThanOrEqualTo(2));
+        expect(1.05 / (tool.color.computeLuminance() + 0.05), greaterThan(3), reason: tool.id);
 
         // Localization
         final title = tool.title(l10n);

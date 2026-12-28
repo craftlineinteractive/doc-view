@@ -79,18 +79,22 @@ const Map<String, FileCategory> _extensionToCategoryMap = {
   // Word
   'doc': FileCategory.word,
   'docx': FileCategory.word,
+  'docm': FileCategory.word,
   'odt': FileCategory.word,
   'rtf': FileCategory.word,
 
   // Excel
   'xls': FileCategory.excel,
   'xlsx': FileCategory.excel,
+  'xlsm': FileCategory.excel,
   'csv': FileCategory.excel,
+  'tsv': FileCategory.excel,
   'ods': FileCategory.excel,
 
   // PPT
   'ppt': FileCategory.ppt,
   'pptx': FileCategory.ppt,
+  'pptm': FileCategory.ppt,
   'odp': FileCategory.ppt,
 
   // TXT
@@ -125,6 +129,9 @@ const Set<String> officeViewerExtensions = {
   'rtf',
   'doc',
   'ppt',
+  'odt',
+  'ods',
+  'odp',
 };
 
 /// Returns whether [path] has an extension supported by the in-app Office viewer.

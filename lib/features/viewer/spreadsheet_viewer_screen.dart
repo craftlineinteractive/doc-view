@@ -18,6 +18,7 @@ import '../../data/services/spreadsheet_parser_service.dart';
 import '../providers/providers.dart';
 import 'widgets/viewer_more_sheet.dart';
 import '../../shared/widgets/reader/reader_bottom_row.dart';
+import '../../shared/widgets/reader/reader_loading.dart';
 import '../../shared/widgets/reader/reader_orientation.dart';
 import '../../shared/widgets/reader/reader_search_bar.dart';
 import '../../shared/widgets/spreadsheet/formula_bar.dart';
@@ -290,7 +291,13 @@ class _SpreadsheetViewerScreenState
         future: _workbookFuture,
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting && _cachedWorkbook == null) {
-            return _buildSkeletonView(tokens, l10n, isDark, topInset, bottomInset, currentFile);
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _buildTopBar(tokens, l10n, isDark, topInset, currentFile),
+                const Expanded(child: ReaderLoading()),
+              ],
+            );
           }
 
           if (snapshot.hasError && _cachedWorkbook == null) {
@@ -576,42 +583,6 @@ class _SpreadsheetViewerScreenState
           ),
         ],
       ),
-    );
-  }
-
-  Widget _buildSkeletonView(
-    DocViewTokens tokens,
-    dynamic l10n,
-    bool isDark,
-    double topInset,
-    double bottomInset,
-    DocFile currentFile,
-  ) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        _buildTopBar(tokens, l10n, isDark, topInset, currentFile),
-        Expanded(
-          child: SpreadsheetGrid(
-            sheet: const SheetData(
-              name: '',
-              rowCount: 10,
-              columnCount: 6,
-              cells: {},
-            ),
-            selection: const SpreadsheetSelection.none(),
-            onSelectionChanged: (_) {},
-            isLoading: true,
-          ),
-        ),
-        Padding(
-          padding: EdgeInsets.fromLTRB(20, 10, 20, 16 + bottomInset),
-          child: const ReaderBottomRow(
-            isLoading: true,
-            items: [],
-          ),
-        ),
-      ],
     );
   }
 

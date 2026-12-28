@@ -2053,7 +2053,8 @@ class AppLocalizationsGu extends AppLocalizations {
   }
 
   @override
-  String get viewerLegacyFormatBanner => 'જૂનું ફોર્મેટ: ફક્ત ટેક્સ્ટ';
+  String get viewerLegacyFormatBanner =>
+      'સરળ દૃશ્ય: કેટલુંક ફોર્મેટિંગ ન દેખાય';
 
   @override
   String get viewerSpreadsheetTruncatedBanner =>
@@ -2198,9 +2199,6 @@ class AppLocalizationsGu extends AppLocalizations {
 
   @override
   String get imageViewerErrorCorrupt => 'ઇમેજ લોડ કરવામાં અસમર્થ';
-
-  @override
-  String get imageViewerLoading => 'ઇમેજ લોડ થઈ રહી છે…';
 
   @override
   String get viewerDispatcherFileMissing => 'ફાઇલ હવે અસ્તિત્વમાં નથી';

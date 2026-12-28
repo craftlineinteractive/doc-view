@@ -2042,7 +2042,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get viewerLegacyFormatBanner => 'تنسيق قديم: نص فقط';
+  String get viewerLegacyFormatBanner => 'عرض مبسط: قد لا يظهر بعض التنسيق';
 
   @override
   String get viewerSpreadsheetTruncatedBanner =>
@@ -2185,9 +2185,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get imageViewerErrorCorrupt => 'تعذر تحميل الصورة';
-
-  @override
-  String get imageViewerLoading => 'جارٍ تحميل الصورة…';
 
   @override
   String get viewerDispatcherFileMissing => 'لم يعد الملف موجودًا';

@@ -159,6 +159,87 @@
     }
   };
 
+  /* Search, the same for every shell: the shell finds the places, this walks
+     through them and tells Dart which one is shown. */
+  let hits = [];
+  let current = -1;
+
+  function show(index) {
+    if (hits[current]) {
+      hits[current].classList.remove('current');
+    }
+    current = index;
+    const hit = hits[current];
+    if (hit) {
+      hit.classList.add('current');
+      hit.scrollIntoView({ block: 'center', inline: 'nearest' });
+    }
+    toDart('searchResult', { hits: hits.length, current: current });
+  }
+
+  /** Lower case that keeps the length, so positions stay valid. The Turkish
+      dotted I is the one letter that would become two characters. */
+  Bridge.fold = function (text) {
+    return String(text || '').replace(/\u0130/g, 'i').toLowerCase();
+  };
+
+  /** Takes the elements that match the search and shows the first one. */
+  Bridge.setHits = function (elements) {
+    hits.forEach(function (hit) {
+      hit.classList.remove('current');
+    });
+    hits = Array.prototype.slice.call(elements);
+    current = -1;
+    show(hits.length ? 0 : -1);
+  };
+
+  /** Marks every occurrence of [text] inside [root]. */
+  Bridge.searchText = function (root, text) {
+    const query = Bridge.fold(text);
+    root.querySelectorAll('mark.hit').forEach(function (mark) {
+      const parent = mark.parentNode;
+      parent.replaceChild(document.createTextNode(mark.textContent), mark);
+      parent.normalize();
+    });
+
+    const targets = [];
+    if (query) {
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      while (walker.nextNode()) {
+        const parent = walker.currentNode.parentNode;
+        if (!/^(STYLE|SCRIPT)$/i.test(parent.nodeName) &&
+            Bridge.fold(walker.currentNode.nodeValue).indexOf(query) >= 0) {
+          targets.push(walker.currentNode);
+        }
+      }
+    }
+    targets.forEach(function (node) {
+      const value = node.nodeValue;
+      const lower = Bridge.fold(value);
+      const fragment = document.createDocumentFragment();
+      let cursor = 0;
+      let found = lower.indexOf(query, cursor);
+      while (found >= 0) {
+        fragment.appendChild(document.createTextNode(value.slice(cursor, found)));
+        const mark = document.createElement('mark');
+        mark.className = 'hit';
+        mark.textContent = value.slice(found, found + query.length);
+        fragment.appendChild(mark);
+        cursor = found + query.length;
+        found = lower.indexOf(query, cursor);
+      }
+      fragment.appendChild(document.createTextNode(value.slice(cursor)));
+      node.parentNode.replaceChild(fragment, node);
+    });
+    Bridge.setHits(root.querySelectorAll('mark.hit'));
+  };
+
+  Bridge.on('searchStep', function (payload) {
+    if (hits.length) {
+      show((current + payload.delta + hits.length) % hits.length);
+    }
+  });
+
   global.Bridge = Bridge;
   // Dart tarafı bu adı çağırıyor; adı değiştirmek köprüyü kırar.
   global.__evrakReceive = Bridge.receive;

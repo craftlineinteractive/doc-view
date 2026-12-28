@@ -81,8 +81,10 @@ abstract final class DocumentPreflight {
 
       case ContainerKind.unknown:
         // CSV and friends are plain text with no signature; falling back to
-        // the extension is legitimate here.
-        if (FormatDetector.fromExtension(fileName) == DocumentFormat.csv) {
+        // the extension is legitimate here. Banks and web shops also export
+        // HTML tables or tab separated text with the ending `.xls`.
+        final DocumentFormat? named = FormatDetector.fromExtension(fileName);
+        if (named == DocumentFormat.csv || named == DocumentFormat.xls) {
           return const PreflightReport(
             format: DocumentFormat.csv,
             entryCount: 0,
@@ -134,7 +136,8 @@ abstract final class DocumentPreflight {
 
     final DocumentFormat? format = FormatDetector.fromOoxmlParts(
       entries.map((_ZipEntry e) => e.name).toSet(),
-    );
+    ) ??
+        FormatDetector.fromOdfHeader(bytes);
     if (format == null) {
       return CorruptDocumentFailure(
         detail: 'no OOXML main part; extension says ${_extensionOf(fileName)}',

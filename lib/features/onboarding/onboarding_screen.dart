@@ -11,18 +11,11 @@ import '../providers/providers.dart';
 import 'onboarding_art.dart';
 
 /// Colours of one onboarding page: light at the top, deep behind the text.
-class _PageColors {
-  const _PageColors(this.top, this.middle, this.bottom);
-
-  final Color top;
-  final Color middle;
-  final Color bottom;
-}
-
-const List<_PageColors> _pageColors = [
-  _PageColors(Color(0xFF5BA8FF), Color(0xFF1A66E8), Color(0xFF0B3A9E)),
-  _PageColors(Color(0xFFA78BFA), Color(0xFF6D3FE0), Color(0xFF3B1A8F)),
-  _PageColors(Color(0xFFFF9D6C), Color(0xFFE5486F), Color(0xFF8A1550)),
+/// One plain colour for each page. White text is easy to read on all of them.
+const List<Color> _pageColors = [
+  Color(0xFF1A66E8),
+  Color(0xFF6D3FE0),
+  Color(0xFFD23B63),
 ];
 
 /// 3-step onboarding flow presenting Doc View capabilities.
@@ -106,7 +99,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
           if (!didPop) _goToPage(_currentPage - 1);
         },
         child: Scaffold(
-          backgroundColor: _pageColors[_currentPage].bottom,
+          backgroundColor: _pageColors[_currentPage],
           body: Stack(
             children: [
               Positioned.fill(
@@ -230,7 +223,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
                   : () => _goToPage(_currentPage + 1),
               style: FilledButton.styleFrom(
                 backgroundColor: Colors.white,
-                foregroundColor: _pageColors[_currentPage].bottom,
+                foregroundColor: _pageColors[_currentPage],
                 shape: const StadiumBorder(),
               ),
               child: Text(
@@ -240,7 +233,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
                 style: DocViewTypography.labelLg.copyWith(
                   fontSize: 17,
                   fontWeight: FontWeight.w700,
-                  color: _pageColors[_currentPage].bottom,
+                  color: _pageColors[_currentPage],
                 ),
               ),
             ),
@@ -337,7 +330,7 @@ class _OnboardingPage extends StatelessWidget {
   }
 }
 
-/// Gradient that blends from one page's colours into the next while swiping.
+/// Blends from the colour of one page into the next while swiping.
 class _Backdrop extends StatelessWidget {
   const _Backdrop({required this.page});
 
@@ -358,19 +351,8 @@ class _Backdrop extends StatelessWidget {
           ),
         );
 
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          stops: const [0, 0.48, 1],
-          colors: [
-            Color.lerp(from.top, to.top, t)!,
-            Color.lerp(from.middle, to.middle, t)!,
-            Color.lerp(from.bottom, to.bottom, t)!,
-          ],
-        ),
-      ),
+    return ColoredBox(
+      color: Color.lerp(from, to, t)!,
       child: Stack(
         clipBehavior: Clip.hardEdge,
         children: [

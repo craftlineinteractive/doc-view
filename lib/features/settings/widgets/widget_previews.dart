@@ -5,7 +5,7 @@ import '../../../core/theme/app_icons.dart';
 import '../../../core/theme/doc_view_colors.dart';
 import '../../../core/theme/doc_view_tokens.dart';
 import '../../../core/theme/doc_view_typography.dart';
-import '../../../core/theme/tool_gradients.dart';
+import '../../../core/theme/tool_colors.dart';
 import '../../../l10n/app_localizations.dart';
 
 /// A home screen widget the user can add. [id] is the name MainActivity.kt knows.
@@ -70,7 +70,7 @@ class HomeWidgetPreview extends StatelessWidget {
           context,
           child: _files(
             context,
-            _Tile(icon: AppIcons.history, gradient: ToolGradients.mergePdf, size: 28),
+            _Tile(icon: AppIcons.history, color: ToolColors.mergePdf, size: 28),
             l10n.widgetRecentFilesTitle,
             _samples,
           ),
@@ -79,7 +79,7 @@ class HomeWidgetPreview extends StatelessWidget {
           context,
           child: _files(
             context,
-            _Tile(icon: AppIcons.bookmark, gradient: ToolGradients.annotate, size: 28),
+            _Tile(icon: AppIcons.bookmark, color: ToolColors.bookmark, size: 28),
             l10n.tabBookmarks,
             _samples.reversed.toList(),
           ),
@@ -210,16 +210,16 @@ class HomeWidgetPreview extends StatelessWidget {
     final l10n = context.l10n;
     return Row(
       children: [
-        for (final (icon, gradient, label) in [
-          (AppIcons.scanner, ToolGradients.scanToPdf, l10n.notificationActionScan),
-          (AppIcons.image, ToolGradients.imageToPdf, l10n.toolImageToPdf),
-          (AppIcons.search, ToolGradients.managePages, l10n.notificationActionSearch),
-          (Icons.cloud_upload_outlined, ToolGradients.importFiles, l10n.toolImportFiles),
+        for (final (icon, color, label) in [
+          (AppIcons.scanner, ToolColors.scanToPdf, l10n.notificationActionScan),
+          (AppIcons.image, ToolColors.imageToPdf, l10n.toolImageToPdf),
+          (AppIcons.search, ToolColors.managePages, l10n.notificationActionSearch),
+          (Icons.cloud_upload_outlined, ToolColors.importFiles, l10n.toolImportFiles),
         ])
           Expanded(
             child: Column(
               children: [
-                _Tile(icon: icon, gradient: gradient, size: 44),
+                _Tile(icon: icon, color: color, size: 44),
                 const SizedBox(height: 4),
                 Text(
                   label,
@@ -264,7 +264,7 @@ class HomeWidgetPreview extends StatelessWidget {
           if (!onCard)
             const _Tile(
               icon: AppIcons.scanner,
-              gradient: ToolGradients.scanToPdf,
+              color: ToolColors.scanToPdf,
               size: 44,
               radius: 22,
             ),
@@ -278,11 +278,7 @@ class HomeWidgetPreview extends StatelessWidget {
         height: 170,
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          gradient: const LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [Color(0xFF4D94FF), Color(0xFF0F47B8)],
-          ),
+          color: DocViewColors.primaryBlue,
           borderRadius: BorderRadius.circular(24),
         ),
         child: Column(
@@ -338,13 +334,13 @@ class HomeWidgetPreview extends StatelessWidget {
 class _Tile extends StatelessWidget {
   const _Tile({
     required this.icon,
-    required this.gradient,
+    required this.color,
     required this.size,
     this.radius,
   });
 
   final IconData icon;
-  final LinearGradient gradient;
+  final Color color;
   final double size;
   final double? radius;
 
@@ -353,7 +349,7 @@ class _Tile extends StatelessWidget {
         width: size,
         height: size,
         decoration: BoxDecoration(
-          gradient: gradient,
+          color: color,
           borderRadius: BorderRadius.circular(radius ?? size * 0.32),
         ),
         child: Icon(icon, size: size * 0.55, color: Colors.white),

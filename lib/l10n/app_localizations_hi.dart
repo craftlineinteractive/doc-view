@@ -2062,7 +2062,8 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get viewerLegacyFormatBanner => 'पुराना फ़ॉर्मैट: केवल टेक्स्ट';
+  String get viewerLegacyFormatBanner =>
+      'सरल दृश्य: कुछ फ़ॉर्मैटिंग नहीं दिख सकती';
 
   @override
   String get viewerSpreadsheetTruncatedBanner =>
@@ -2207,9 +2208,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get imageViewerErrorCorrupt => 'इमेज लोड करने में असमर्थ';
-
-  @override
-  String get imageViewerLoading => 'इमेज लोड हो रही है…';
 
   @override
   String get viewerDispatcherFileMissing => 'फ़ाइल अब मौजूद नहीं है';

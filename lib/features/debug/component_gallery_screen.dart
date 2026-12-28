@@ -477,7 +477,6 @@ class _ComponentGalleryScreenState extends ConsumerState<ComponentGalleryScreen>
                 final tokens = themedContext.tokens;
 
                 return DocScaffold(
-                  applyHeaderGradient: true,
                   appBar: DocSubAppBar(
                     title: 'Component Gallery',
                     actions: [
@@ -962,9 +961,7 @@ class _ComponentGalleryScreenState extends ConsumerState<ComponentGalleryScreen>
                           title: 'Image to PDF',
                           description: 'Convert JPG, PNG, WEBP into standard PDF',
                           icon: AppIcons.image,
-                          gradient: const LinearGradient(
-                            colors: [Color(0xFF6366F1), Color(0xFF4338CA)],
-                          ),
+                          color: Color(0xFF6366F1),
                           onTap: () {},
                         ),
                         const SizedBox(height: 10),
@@ -972,9 +969,7 @@ class _ComponentGalleryScreenState extends ConsumerState<ComponentGalleryScreen>
                           title: 'Scan to PDF',
                           description: 'Capture documents with edge detection',
                           icon: AppIcons.scanner,
-                          gradient: const LinearGradient(
-                            colors: [Color(0xFF0EA5E9), Color(0xFF0284C7)],
-                          ),
+                          color: Color(0xFF0EA5E9),
                           onTap: () {},
                         ),
                         const SizedBox(height: 10),
@@ -982,9 +977,7 @@ class _ComponentGalleryScreenState extends ConsumerState<ComponentGalleryScreen>
                           title: 'Merge PDF',
                           description: 'Combine multiple documents into one',
                           icon: AppIcons.merge,
-                          gradient: const LinearGradient(
-                            colors: [Color(0xFF1A66E8), Color(0xFF1557C0)],
-                          ),
+                          color: Color(0xFF1A66E8),
                           onTap: () {},
                         ),
                         const SizedBox(height: 10),
@@ -992,9 +985,7 @@ class _ComponentGalleryScreenState extends ConsumerState<ComponentGalleryScreen>
                           title: 'Split PDF',
                           description: 'Extract ranges or divide by page count',
                           icon: AppIcons.split,
-                          gradient: const LinearGradient(
-                            colors: [Color(0xFFF97316), Color(0xFFEA580C)],
-                          ),
+                          color: Color(0xFFF97316),
                           onTap: () {},
                         ),
                         const SizedBox(height: 12),
@@ -1119,11 +1110,6 @@ class _ComponentGalleryScreenState extends ConsumerState<ComponentGalleryScreen>
                               onTap: () {},
                             ),
                           ],
-                        ),
-                        const SizedBox(height: 12),
-                        const ReaderBottomRow(
-                          isLoading: true,
-                          items: [],
                         ),
                       ],
                     ),

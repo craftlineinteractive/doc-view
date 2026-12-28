@@ -2044,7 +2044,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get viewerLegacyFormatBanner => 'Legacy format: text only';
+  String get viewerLegacyFormatBanner =>
+      'Simplified view: some formatting may be missing';
 
   @override
   String get viewerSpreadsheetTruncatedBanner =>
@@ -2190,9 +2191,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get imageViewerErrorCorrupt => 'Unable to load image';
-
-  @override
-  String get imageViewerLoading => 'Loading image…';
 
   @override
   String get viewerDispatcherFileMissing => 'File no longer exists';
@@ -5821,7 +5819,7 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
 
   @override
   String get viewerLegacyFormatBanner =>
-      '[Łéĝàçý ƒôřɱàţ: ţéẋţ ôñłý ẋẋẋẋẋẋẋẋẋẋ]';
+      '[Šîɱþłîƒîéđ ṽîéŵ: šôɱé ƒôřɱàţţîñĝ ɱàý ƀé ɱîššîñĝ ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String get viewerSpreadsheetTruncatedBanner =>
@@ -5972,9 +5970,6 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
 
   @override
   String get imageViewerErrorCorrupt => '[Ûñàƀłé ţô łôàđ îɱàĝé ẋẋẋẋẋẋẋẋ]';
-
-  @override
-  String get imageViewerLoading => '[Łôàđîñĝ îɱàĝé… ẋẋẋẋẋẋ]';
 
   @override
   String get viewerDispatcherFileMissing => '[Ƒîłé ñô łôñĝéř éẋîšţš ẋẋẋẋẋẋẋẋẋ]';

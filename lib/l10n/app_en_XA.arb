@@ -2729,9 +2729,9 @@
       }
     }
   },
-  "viewerLegacyFormatBanner": "[Łéĝàçý ƒôřɱàţ: ţéẋţ ôñłý ẋẋẋẋẋẋẋẋẋẋ]",
+  "viewerLegacyFormatBanner": "[Šîɱþłîƒîéđ ṽîéŵ: šôɱé ƒôřɱàţţîñĝ ɱàý ƀé ɱîššîñĝ ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@viewerLegacyFormatBanner": {
-    "description": "Notice banner for legacy office formats (doc, ppt, xls, rtf)"
+    "description": "Notice banner for older office and OpenDocument files (doc, ppt, xls, rtf, odt, ods, odp)"
   },
   "viewerSpreadsheetTruncatedBanner": "[Łàřĝé ŵôřƙƀôôƙ: šĥôŵîñĝ ƒîřšţ 20,000 řôŵš àñđ 100 çôłûɱñš ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@viewerSpreadsheetTruncatedBanner": {
@@ -2919,10 +2919,6 @@
   "imageViewerErrorCorrupt": "[Ûñàƀłé ţô łôàđ îɱàĝé ẋẋẋẋẋẋẋẋ]",
   "@imageViewerErrorCorrupt": {
     "description": "Error message when image file cannot be decoded"
-  },
-  "imageViewerLoading": "[Łôàđîñĝ îɱàĝé… ẋẋẋẋẋẋ]",
-  "@imageViewerLoading": {
-    "description": "Loading label while decoding image in image viewer"
   },
   "viewerDispatcherFileMissing": "[Ƒîłé ñô łôñĝéř éẋîšţš ẋẋẋẋẋẋẋẋẋ]",
   "@viewerDispatcherFileMissing": {

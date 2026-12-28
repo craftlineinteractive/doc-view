@@ -2073,7 +2073,8 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get viewerLegacyFormatBanner => 'Formato legado: apenas texto';
+  String get viewerLegacyFormatBanner =>
+      'Visualização simplificada: parte da formatação pode faltar';
 
   @override
   String get viewerSpreadsheetTruncatedBanner =>
@@ -2220,9 +2221,6 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get imageViewerErrorCorrupt => 'Não foi possível carregar a imagem';
-
-  @override
-  String get imageViewerLoading => 'Carregando imagem…';
 
   @override
   String get viewerDispatcherFileMissing => 'O arquivo não existe mais';
@@ -5830,7 +5828,8 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   }
 
   @override
-  String get viewerLegacyFormatBanner => 'Formato legado: apenas texto';
+  String get viewerLegacyFormatBanner =>
+      'Visualização simplificada: parte da formatação pode faltar';
 
   @override
   String get viewerSpreadsheetTruncatedBanner =>
@@ -5977,9 +5976,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get imageViewerErrorCorrupt => 'Não foi possível carregar a imagem';
-
-  @override
-  String get imageViewerLoading => 'Carregando imagem…';
 
   @override
   String get viewerDispatcherFileMissing => 'O arquivo não existe mais';

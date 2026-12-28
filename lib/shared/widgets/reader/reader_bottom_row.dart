@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 
 import '../../../core/theme/doc_view_tokens.dart';
 import '../../../core/theme/doc_view_typography.dart';
-import '../skeletons/shimmer.dart';
 
 /// Specification for a single action button inside [ReaderBottomRow].
 class ReaderBottomRowItem {
@@ -35,16 +34,13 @@ class ReaderBottomRowItem {
 /// - 64pt fixed height with translucent blurred backdrop and 24pt radius.
 /// - Outlined icon + label layout with >= 48x48 accessible touch targets.
 /// - Active/selected styling (e.g. for Color Invert toggle).
-/// - Skeleton placeholder state via [isLoading].
 /// - Reduced-motion aware and RTL reading-direction compliant.
 class ReaderBottomRow extends StatelessWidget {
   final List<ReaderBottomRowItem> items;
-  final bool isLoading;
 
   const ReaderBottomRow({
     super.key,
     required this.items,
-    this.isLoading = false,
   });
 
   @override
@@ -79,9 +75,7 @@ class ReaderBottomRow extends StatelessWidget {
               ),
             ],
           ),
-          child: isLoading
-              ? _buildSkeleton(tokens)
-              : Row(
+          child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: items.map((item) {
                     return Expanded(
@@ -97,24 +91,6 @@ class ReaderBottomRow extends StatelessWidget {
     );
   }
 
-  Widget _buildSkeleton(DocViewTokens tokens) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-      children: List.generate(5, (index) {
-        return const Expanded(
-          child: Center(
-            child: Shimmer(
-              child: SkeletonBox(
-                width: 44,
-                height: 44,
-                borderRadius: 12,
-              ),
-            ),
-          ),
-        );
-      }),
-    );
-  }
 }
 
 class _ReaderBottomRowButton extends StatelessWidget {

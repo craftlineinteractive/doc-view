@@ -8,7 +8,7 @@ import '../../core/extensions/l10n_extension.dart';
 import '../../core/theme/doc_view_typography.dart';
 import '../../core/utils/format_utils.dart';
 import '../../data/models/doc_file.dart';
-import '../../shared/widgets/skeletons/shimmer.dart';
+import '../../shared/widgets/reader/reader_loading.dart';
 import '../providers/providers.dart';
 import 'widgets/pdf_more_sheet.dart';
 
@@ -191,7 +191,7 @@ class _ImageViewerScreenState extends ConsumerState<ImageViewerScreen>
                 child: SizedBox.expand(
                   child: Center(
                     child: _isLoading
-                        ? _buildLoadingSkeleton(context)
+                        ? const ReaderLoading(color: Colors.white)
                         : _hasError
                             ? _buildErrorPlaceholder(context)
                             : Image.file(
@@ -384,39 +384,6 @@ class _ImageViewerScreenState extends ConsumerState<ImageViewerScreen>
             ),
           ),
         ],
-      ),
-    );
-  }
-
-  Widget _buildLoadingSkeleton(BuildContext context) {
-    return Container(
-      width: 260,
-      height: 260,
-      decoration: BoxDecoration(
-        color: const Color(0xFF1E2129),
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Shimmer(
-              child: Container(
-                width: 64,
-                height: 64,
-                decoration: BoxDecoration(
-                  color: const Color(0xFF2E3342),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-              ),
-            ),
-            const SizedBox(height: 16),
-            Text(
-              context.l10n.imageViewerLoading,
-              style: const TextStyle(color: Colors.white54, fontSize: 13),
-            ),
-          ],
-        ),
       ),
     );
   }

@@ -16,9 +16,9 @@ import '../../core/utils/format_utils.dart';
 import '../../data/models/doc_file.dart';
 import '../../shared/widgets/buttons/doc_buttons.dart';
 import '../../shared/widgets/reader/reader_bottom_row.dart';
+import '../../shared/widgets/reader/reader_loading.dart';
 import '../../shared/widgets/reader/reader_orientation.dart';
 import '../../shared/widgets/reader/reader_search_bar.dart';
-import '../../shared/widgets/skeletons/shimmer.dart';
 import '../providers/providers.dart';
 import 'widgets/viewer_more_sheet.dart';
 
@@ -563,7 +563,7 @@ class _TxtViewerScreenState extends ConsumerState<TxtViewerScreen> {
                 future: _contentFuture,
                 builder: (context, snapshot) {
                   if (snapshot.connectionState == ConnectionState.waiting) {
-                    return _buildSkeletonBody(tokens, topInset);
+                    return const ReaderLoading();
                   }
 
                   if (snapshot.hasError) {
@@ -924,32 +924,6 @@ class _TxtViewerScreenState extends ConsumerState<TxtViewerScreen> {
               );
             },
           ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildSkeletonBody(DocViewTokens tokens, double topInset) {
-    return Padding(
-      padding: EdgeInsets.fromLTRB(20, topInset + 70, 20, 20),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          for (int i = 0; i < 8; i++) ...[
-            Shimmer(
-              child: Container(
-                width: i % 3 == 0
-                    ? 180
-                    : (i % 2 == 0 ? double.infinity : 280),
-                height: 14,
-                decoration: BoxDecoration(
-                  color: tokens.surface,
-                  borderRadius: BorderRadius.circular(4),
-                ),
-              ),
-            ),
-            const SizedBox(height: 14),
-          ],
         ],
       ),
     );

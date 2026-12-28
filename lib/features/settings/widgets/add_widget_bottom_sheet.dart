@@ -170,11 +170,7 @@ class _AddWidgetBottomSheetState extends ConsumerState<AddWidgetBottomSheet> {
             child: Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [Color(0xFF7FB2FF), Color(0xFF8E7BEF), Color(0xFFE58BB8)],
-                ),
+                color: tokens.blueTint,
                 borderRadius: BorderRadius.circular(24),
               ),
               child: ExcludeSemantics(

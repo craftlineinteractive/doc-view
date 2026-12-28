@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../core/config/feature_flags.dart';
 import '../../core/theme/app_icons.dart';
-import '../../core/theme/tool_gradients.dart';
+import '../../core/theme/tool_colors.dart';
 import '../../l10n/app_localizations.dart';
 
 /// Logical groupings for tools displayed on the Tools tab.
@@ -19,7 +19,7 @@ class ToolDef {
     required this.title,
     required this.subtitle,
     required this.icon,
-    required this.gradient,
+    required this.color,
     this.route,
     this.onTap,
     this.isEnabled = _defaultEnabled,
@@ -42,8 +42,8 @@ class ToolDef {
   /// Icon glyph rendered in the tool tile.
   final IconData icon;
 
-  /// High-contrast background gradient for the tool icon.
-  final LinearGradient gradient;
+  /// Background colour of the tool icon.
+  final Color color;
 
   /// Optional named route or path to navigate to when tapped.
   final String? route;
@@ -73,7 +73,7 @@ final List<ToolDef> toolRegistry = <ToolDef>[
     title: (l10n) => l10n.toolImageToPdf,
     subtitle: (l10n) => l10n.toolImageToPdfSub,
     icon: AppIcons.image,
-    gradient: ToolGradients.imageToPdf,
+    color: ToolColors.imageToPdf,
     route: null, // Handled via picker in screen
     isEnabled: () => true,
   ),
@@ -83,7 +83,7 @@ final List<ToolDef> toolRegistry = <ToolDef>[
     title: (l10n) => l10n.toolScanToPdf,
     subtitle: (l10n) => l10n.toolScanToPdfSub,
     icon: AppIcons.scanner,
-    gradient: ToolGradients.scanToPdf,
+    color: ToolColors.scanToPdf,
     route: null, // Handled via scanner in screen
     isEnabled: () => true,
   ),
@@ -93,7 +93,7 @@ final List<ToolDef> toolRegistry = <ToolDef>[
     title: (l10n) => l10n.toolCreatePdf,
     subtitle: (l10n) => l10n.toolCreatePdfSub,
     icon: Icons.note_add_outlined,
-    gradient: ToolGradients.createPdf,
+    color: ToolColors.createPdf,
     route: '/tools/create-pdf',
     isEnabled: () => createPdfEnabled,
   ),
@@ -103,7 +103,7 @@ final List<ToolDef> toolRegistry = <ToolDef>[
     title: (l10n) => l10n.toolPdfToWord,
     subtitle: (l10n) => l10n.toolPdfToWordSub,
     icon: AppIcons.word,
-    gradient: ToolGradients.wordToPdf,
+    color: ToolColors.pdfToWord,
     route: '/tools/pdf-to-word',
     isEnabled: () => conversionsEnabled,
   ),
@@ -113,7 +113,7 @@ final List<ToolDef> toolRegistry = <ToolDef>[
     title: (l10n) => l10n.toolPdfToImage,
     subtitle: (l10n) => l10n.toolPdfToImageSub,
     icon: Icons.collections_outlined,
-    gradient: ToolGradients.pdfToImage,
+    color: ToolColors.pdfToImage,
     route: '/tools/pdf-to-image',
     isEnabled: () => conversionsEnabled,
   ),
@@ -123,7 +123,7 @@ final List<ToolDef> toolRegistry = <ToolDef>[
     title: (l10n) => l10n.toolPdfToText,
     subtitle: (l10n) => l10n.toolPdfToTextSub,
     icon: Icons.article_outlined,
-    gradient: ToolGradients.pdfToText,
+    color: ToolColors.pdfToText,
     route: '/tools/pdf-to-text',
     isEnabled: () => conversionsEnabled,
   ),
@@ -133,7 +133,7 @@ final List<ToolDef> toolRegistry = <ToolDef>[
     title: (l10n) => l10n.toolTextToPdf,
     subtitle: (l10n) => l10n.toolTextToPdfSub,
     icon: Icons.text_snippet_outlined,
-    gradient: ToolGradients.textToPdf,
+    color: ToolColors.textToPdf,
     route: '/tools/text-to-pdf',
     isEnabled: () => conversionsEnabled,
   ),
@@ -143,7 +143,7 @@ final List<ToolDef> toolRegistry = <ToolDef>[
     title: (l10n) => l10n.toolCsvToPdf,
     subtitle: (l10n) => l10n.toolCsvToPdfSub,
     icon: Icons.table_chart_outlined,
-    gradient: ToolGradients.csvToPdf,
+    color: ToolColors.csvToPdf,
     route: '/tools/csv-to-pdf',
     isEnabled: () => conversionsEnabled,
   ),
@@ -155,7 +155,7 @@ final List<ToolDef> toolRegistry = <ToolDef>[
     title: (l10n) => l10n.toolAddText,
     subtitle: (l10n) => l10n.toolAddTextSub,
     icon: Icons.text_fields_outlined,
-    gradient: ToolGradients.addText,
+    color: ToolColors.addText,
     route: '/tools/add-text',
     isEnabled: () => addTextEnabled,
   ),
@@ -165,7 +165,7 @@ final List<ToolDef> toolRegistry = <ToolDef>[
     title: (l10n) => l10n.toolSign,
     subtitle: (l10n) => l10n.toolSignSub,
     icon: Icons.draw_outlined,
-    gradient: ToolGradients.sign,
+    color: ToolColors.sign,
     route: '/tools/sign',
     isEnabled: () => signEnabled,
   ),
@@ -175,7 +175,7 @@ final List<ToolDef> toolRegistry = <ToolDef>[
     title: (l10n) => l10n.toolManagePages,
     subtitle: (l10n) => l10n.toolManagePagesSub,
     icon: Icons.auto_stories_outlined,
-    gradient: ToolGradients.managePages,
+    color: ToolColors.managePages,
     route: null, // Handled via picker in screen
     isEnabled: () => true,
   ),
@@ -185,7 +185,7 @@ final List<ToolDef> toolRegistry = <ToolDef>[
     title: (l10n) => l10n.toolMergePdf,
     subtitle: (l10n) => l10n.toolMergePdfSub,
     icon: AppIcons.merge,
-    gradient: ToolGradients.mergePdf,
+    color: ToolColors.mergePdf,
     route: null, // Handled via picker in screen
     isEnabled: () => true,
   ),
@@ -195,7 +195,7 @@ final List<ToolDef> toolRegistry = <ToolDef>[
     title: (l10n) => l10n.toolSplitPdf,
     subtitle: (l10n) => l10n.toolSplitPdfSub,
     icon: AppIcons.split,
-    gradient: ToolGradients.splitPdf,
+    color: ToolColors.splitPdf,
     route: null, // Handled via picker in screen
     isEnabled: () => true,
   ),
@@ -207,7 +207,7 @@ final List<ToolDef> toolRegistry = <ToolDef>[
     title: (l10n) => l10n.toolImportFiles,
     subtitle: (l10n) => l10n.toolImportFilesSub,
     icon: Icons.drive_folder_upload_outlined,
-    gradient: ToolGradients.importFiles,
+    color: ToolColors.importFiles,
     route: null, // Handled via ImportService in screen
     isEnabled: () => true,
     countsTowardQuota: false,
@@ -218,7 +218,7 @@ final List<ToolDef> toolRegistry = <ToolDef>[
     title: (l10n) => l10n.toolRecycleBin,
     subtitle: (l10n) => l10n.toolRecycleBinSub,
     icon: Icons.restore_from_trash_outlined,
-    gradient: ToolGradients.recycleBin,
+    color: ToolColors.recycleBin,
     route: '/tools/recycle-bin',
     isEnabled: () => recycleBinEnabled,
     countsTowardQuota: false,
@@ -229,7 +229,7 @@ final List<ToolDef> toolRegistry = <ToolDef>[
     title: (l10n) => l10n.toolPrintPdf,
     subtitle: (l10n) => l10n.toolPrintPdfSub,
     icon: AppIcons.print,
-    gradient: ToolGradients.printPdf,
+    color: ToolColors.printPdf,
     route: null, // Handled via print flow in screen
     isEnabled: () => true,
   ),

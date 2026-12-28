@@ -107,7 +107,11 @@ class _DocumentViewState extends State<DocumentView> {
   @override
   void initState() {
     super.initState();
-    _controller.attach(onSearch: _search, onGoto: _goTo);
+    _controller.attach(
+      onSearch: _search,
+      onSearchStep: _searchStep,
+      onGoto: _goTo,
+    );
     unawaited(_prepare());
   }
 
@@ -257,7 +261,11 @@ class _DocumentViewState extends State<DocumentView> {
         widget.onTap?.call();
 
       case 'searchResult':
-        _controller.reportSearchHits((message.payload['hits'] as int?) ?? 0);
+        final int current = (message.payload['current'] as int?) ?? -1;
+        _controller.reportSearchHits(
+          (message.payload['hits'] as int?) ?? 0,
+          current: current < 0 ? null : current,
+        );
 
       case 'error':
         _fail(
@@ -277,6 +285,17 @@ class _DocumentViewState extends State<DocumentView> {
     await ViewerBridge.send(
       controller,
       BridgeMessage('search', <String, Object?>{'query': query}),
+    );
+  }
+
+  Future<void> _searchStep(int delta) async {
+    final InAppWebViewController? controller = _webView;
+    if (controller == null) {
+      return;
+    }
+    await ViewerBridge.send(
+      controller,
+      BridgeMessage('searchStep', <String, Object?>{'delta': delta}),
     );
   }
 

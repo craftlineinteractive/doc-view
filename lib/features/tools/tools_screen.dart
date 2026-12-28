@@ -381,7 +381,6 @@ class ToolsScreen extends ConsumerWidget {
         context.go('/home');
       },
       child: DocScaffold(
-        applyHeaderGradient: true,
         showDockedBanner: true,
         isAdLoaded: true,
       appBar: AppBar(

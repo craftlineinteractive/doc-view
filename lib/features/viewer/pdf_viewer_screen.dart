@@ -19,9 +19,9 @@ import '../../data/models/doc_file.dart';
 import '../../data/services/billing/billing_providers.dart';
 import '../../shared/widgets/modals/monthly_limit_sheet.dart';
 import '../../shared/widgets/reader/reader_bottom_row.dart';
+import '../../shared/widgets/reader/reader_loading.dart';
 import '../../shared/widgets/reader/reader_orientation.dart';
 import '../../shared/widgets/reader/reader_search_bar.dart';
-import '../../shared/widgets/skeletons/shimmer.dart';
 import '../providers/providers.dart';
 import 'widgets/pdf_goto_page_dialog.dart';
 import 'widgets/pdf_password_dialog.dart';
@@ -438,11 +438,9 @@ class _PdfViewerScreenState extends ConsumerState<PdfViewerScreen> {
             ),
           ),
 
-          // 2. Loading Skeleton Placeholder
+          // 2. Spinning circle while the file opens
           if (_isLoading)
-            Positioned.fill(
-              child: _buildLoadingSkeleton(tokens, isDark),
-            ),
+            const Positioned.fill(child: ReaderLoading()),
 
           // 3. Floating Page Pill (auto-fades after 2.5s idle)
           if (!_isLoading && _pageCount > 0)
@@ -726,85 +724,6 @@ class _PdfViewerScreenState extends ConsumerState<PdfViewerScreen> {
             },
           ),
         ],
-      ),
-    );
-  }
-
-  Widget _buildLoadingSkeleton(DocViewTokens tokens, bool isDark) {
-    return Center(
-      child: Shimmer(
-        child: Container(
-          width: 280,
-          height: 380,
-          margin: const EdgeInsets.all(32),
-          decoration: BoxDecoration(
-            color: isDark ? const Color(0xFF1E2330) : Colors.white,
-            borderRadius: BorderRadius.circular(12),
-            boxShadow: const [
-              BoxShadow(
-                color: Color(0x1A000000),
-                blurRadius: 16,
-                offset: Offset(0, 4),
-              ),
-            ],
-          ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Container(
-                width: 220,
-                height: 12,
-                decoration: BoxDecoration(
-                  color: tokens.shimmerBase,
-                  borderRadius: BorderRadius.circular(6),
-                ),
-              ),
-              const SizedBox(height: 16),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 28),
-                child: Column(
-                  children: [
-                    Container(
-                      width: double.infinity,
-                      height: 8,
-                      decoration: BoxDecoration(
-                        color: tokens.shimmerBase,
-                        borderRadius: BorderRadius.circular(4),
-                      ),
-                    ),
-                    const SizedBox(height: 10),
-                    Container(
-                      width: 200,
-                      height: 8,
-                      decoration: BoxDecoration(
-                        color: tokens.shimmerBase,
-                        borderRadius: BorderRadius.circular(4),
-                      ),
-                    ),
-                    const SizedBox(height: 10),
-                    Container(
-                      width: 170,
-                      height: 8,
-                      decoration: BoxDecoration(
-                        color: tokens.shimmerBase,
-                        borderRadius: BorderRadius.circular(4),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 24),
-              Container(
-                width: 80,
-                height: 28,
-                decoration: BoxDecoration(
-                  color: tokens.shimmerBase,
-                  borderRadius: BorderRadius.circular(14),
-                ),
-              ),
-            ],
-          ),
-        ),
       ),
     );
   }

@@ -245,7 +245,6 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
       },
       child: DocScaffold(
         showDockedBanner: false, // Strictly NO docked banner on Search screen
-        applyHeaderGradient: false,
         appBar: selection.isSelectionMode
             ? DocSelectionAppBar(
                 selectedCount: selection.count,

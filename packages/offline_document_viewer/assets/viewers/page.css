@@ -48,9 +48,8 @@ mark.hit {
   border-radius: 2px;
 }
 
-mark.hit:first-of-type {
-  outline: 2px solid #e0910f;
-  outline-offset: 1px;
+mark.hit.current {
+  background: #ff9f0a;
 }
 
 /* Documents converted on the Dart side reflow instead of paginating: there is
@@ -64,7 +63,19 @@ mark.hit:first-of-type {
   font-size: 16px;
 }
 
+.stage.reflow {
+  overflow-wrap: anywhere;
+}
+
 .stage.reflow p { margin: 0 0 0.85em; }
+.stage.reflow img { max-width: 100%; height: auto; }
+.stage.reflow table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0 0 1em;
+  font-size: 14px;
+}
+.stage.reflow td { border: 1px solid #c9ccd2; padding: 5px 8px; vertical-align: top; }
 .stage.reflow ul { margin: 0 0 0.85em 1.25em; padding: 0; }
 .stage.reflow li { margin: 0 0 0.35em; }
 .stage.reflow .tab { display: inline-block; width: 2em; }

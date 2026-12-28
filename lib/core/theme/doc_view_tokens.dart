@@ -43,8 +43,6 @@ class DocViewTokens extends ThemeExtension<DocViewTokens> {
   final Color readerCanvas;
   final Color shimmerBase;
   final Color shimmerHighlight;
-  final Color headerGradientStart;
-  final Color headerGradientEnd;
 
   // File type semantic mapping
   final FileTypeColors pdf;
@@ -78,8 +76,6 @@ class DocViewTokens extends ThemeExtension<DocViewTokens> {
     required this.readerCanvas,
     required this.shimmerBase,
     required this.shimmerHighlight,
-    required this.headerGradientStart,
-    required this.headerGradientEnd,
     required this.pdf,
     required this.word,
     required this.excel,
@@ -107,8 +103,6 @@ class DocViewTokens extends ThemeExtension<DocViewTokens> {
     readerCanvas: DocViewColors.readerCanvasLight,
     shimmerBase: DocViewColors.skeletonBaseLight,
     shimmerHighlight: DocViewColors.skeletonHighlightLight,
-    headerGradientStart: DocViewColors.headerGradientStartLight,
-    headerGradientEnd: DocViewColors.headerGradientEndLight,
     pdf: FileTypeColors(solid: DocViewColors.pdfSolid, tint: DocViewColors.pdfTintLight),
     word: FileTypeColors(solid: DocViewColors.wordSolid, tint: DocViewColors.wordTintLight),
     excel: FileTypeColors(solid: DocViewColors.excelSolid, tint: DocViewColors.excelTintLight),
@@ -136,8 +130,6 @@ class DocViewTokens extends ThemeExtension<DocViewTokens> {
     readerCanvas: DocViewColors.readerCanvasDark,
     shimmerBase: DocViewColors.skeletonBaseDark,
     shimmerHighlight: DocViewColors.skeletonHighlightDark,
-    headerGradientStart: DocViewColors.headerGradientStartDark,
-    headerGradientEnd: DocViewColors.headerGradientEndDark,
     pdf: FileTypeColors(solid: DocViewColors.pdfSolid, tint: DocViewColors.pdfTintDark),
     word: FileTypeColors(solid: DocViewColors.wordSolid, tint: DocViewColors.wordTintDark),
     excel: FileTypeColors(solid: DocViewColors.excelSolid, tint: DocViewColors.excelTintDark),
@@ -185,8 +177,6 @@ class DocViewTokens extends ThemeExtension<DocViewTokens> {
     Color? readerCanvas,
     Color? shimmerBase,
     Color? shimmerHighlight,
-    Color? headerGradientStart,
-    Color? headerGradientEnd,
     FileTypeColors? pdf,
     FileTypeColors? word,
     FileTypeColors? excel,
@@ -212,8 +202,6 @@ class DocViewTokens extends ThemeExtension<DocViewTokens> {
       readerCanvas: readerCanvas ?? this.readerCanvas,
       shimmerBase: shimmerBase ?? this.shimmerBase,
       shimmerHighlight: shimmerHighlight ?? this.shimmerHighlight,
-      headerGradientStart: headerGradientStart ?? this.headerGradientStart,
-      headerGradientEnd: headerGradientEnd ?? this.headerGradientEnd,
       pdf: pdf ?? this.pdf,
       word: word ?? this.word,
       excel: excel ?? this.excel,
@@ -244,8 +232,6 @@ class DocViewTokens extends ThemeExtension<DocViewTokens> {
       readerCanvas: Color.lerp(readerCanvas, other.readerCanvas, t)!,
       shimmerBase: Color.lerp(shimmerBase, other.shimmerBase, t)!,
       shimmerHighlight: Color.lerp(shimmerHighlight, other.shimmerHighlight, t)!,
-      headerGradientStart: Color.lerp(headerGradientStart, other.headerGradientStart, t)!,
-      headerGradientEnd: Color.lerp(headerGradientEnd, other.headerGradientEnd, t)!,
       pdf: FileTypeColors(
         solid: Color.lerp(pdf.solid, other.pdf.solid, t)!,
         tint: Color.lerp(pdf.tint, other.pdf.tint, t)!,

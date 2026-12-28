@@ -13,6 +13,15 @@ import 'compound_file.dart';
 /// by many different writers, and the only acceptable failure mode is "less
 /// text than hoped", never an exception.
 abstract final class LegacyTextExtractor {
+  /// Separates the cells of a table row inside a line.
+  static const String cellMark = '\x07';
+
+  /// A line that starts a new slide.
+  static const String slideMark = '\x0C';
+
+  /// First character of a line that is the title of a slide.
+  static const String titleMark = '\x01';
+
   /// Extracts paragraphs from a `.doc` (Word 6–2003) file.
   ///
   /// Word stores text either as one contiguous run or, once a document has
@@ -180,14 +189,40 @@ abstract final class LegacyTextExtractor {
 
     final List<String> chunks = <String>[];
     _walkRecords(stream, 0, stream.length, chunks, 0);
-    return chunks
-        .expand(_split)
-        .where((String line) => line.isNotEmpty && !_isInternalMarker(line))
-        .toList();
+    final List<String> lines = <String>[];
+    // A slide can be announced twice, and some slides have no text at all, so a
+    // mark is only written between two texts.
+    bool startsSlide = false;
+    for (final String chunk in chunks) {
+      if (chunk == slideMark) {
+        startsSlide = true;
+        continue;
+      }
+      final bool isTitle = chunk.startsWith(titleMark);
+      final List<String> parts = _split(isTitle ? chunk.substring(1) : chunk)
+          .where((String line) => !_isInternalMarker(line))
+          .toList();
+      if (parts.isEmpty) {
+        continue;
+      }
+      if (startsSlide && lines.isNotEmpty) {
+        lines.add(slideMark);
+      }
+      startsSlide = false;
+      if (isTitle) {
+        lines.add('$titleMark${parts.join(' ')}');
+      } else {
+        lines.addAll(parts);
+      }
+    }
+    return lines;
   }
 
   static const int _textCharsAtom = 0x0FA0; // UTF-16
   static const int _textBytesAtom = 0x0FA8; // 8-bit
+  static const int _textHeaderAtom = 0x0F9F; // says what the next text is
+  static const int _slidePersistAtom = 0x03F3; // starts the texts of a slide
+  static const int _slideContainer = 0x03EE; // holds them in other files
 
   /// Containers whose text is never slide content.
   ///
@@ -216,6 +251,7 @@ abstract final class LegacyTextExtractor {
     }
     final ByteData view = ByteData.sublistView(data);
     int offset = start;
+    bool isTitle = false;
 
     while (offset + 8 <= end) {
       final int versionInstance = view.getUint16(offset, Endian.little);
@@ -230,12 +266,23 @@ abstract final class LegacyTextExtractor {
       // A version nibble of 0xF marks a container record.
       if ((versionInstance & 0x000F) == 0x000F) {
         if (!_skippedContainers.contains(type)) {
+          if (type == _slideContainer) {
+            out.add(slideMark);
+          }
           _walkRecords(data, body, bodyEnd, out, depth + 1);
         }
-      } else if (type == _textCharsAtom) {
-        out.add(_decodeUtf16(data.sublist(body, bodyEnd)));
-      } else if (type == _textBytesAtom) {
-        out.add(_decodeAnsi(data.sublist(body, bodyEnd)));
+      } else if (type == _slidePersistAtom) {
+        out.add(slideMark);
+      } else if (type == _textHeaderAtom && length >= 4) {
+        // 0 is a title and 6 a centred title.
+        final int kind = view.getUint32(body, Endian.little);
+        isTitle = kind == 0 || kind == 6;
+      } else if (type == _textCharsAtom || type == _textBytesAtom) {
+        final Uint8List raw = data.sublist(body, bodyEnd);
+        final String text =
+            type == _textCharsAtom ? _decodeUtf16(raw) : _decodeAnsi(raw);
+        out.add(isTitle ? '$titleMark$text' : text);
+        isTitle = false;
       }
 
       offset = bodyEnd;
@@ -250,6 +297,11 @@ abstract final class LegacyTextExtractor {
   /// Splits on the paragraph marks these formats use and drops control noise.
   static List<String> _split(String raw) {
     return raw
+        // The instruction of a field, such as `HYPERLINK "https://…"`. Only its
+        // result is meant to be read.
+        .replaceAll(RegExp('\x13[^\x13\x14\x15]*(?:\x14|\x15)'), '')
+        // The last cell of a row has a second mark, which ends the row.
+        .replaceAll('$cellMark$cellMark', '\r')
         .split(RegExp(r'[\r\n\x0B\x0C]+'))
         .map(_clean)
         .where((String line) => line.isNotEmpty)
@@ -261,8 +313,8 @@ abstract final class LegacyTextExtractor {
   static String _clean(String line) {
     final StringBuffer buffer = StringBuffer();
     for (final int unit in line.codeUnits) {
-      if (unit == 0x09) {
-        buffer.write('\t');
+      if (unit == 0x09 || unit == 0x07) {
+        buffer.writeCharCode(unit);
       } else if (unit >= 0x20 && unit != 0x7F) {
         buffer.writeCharCode(unit);
       }
