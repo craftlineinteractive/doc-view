@@ -97,6 +97,7 @@ class _SplitPickerScreenState extends ConsumerState<SplitPickerScreen> {
                             border: InputBorder.none,
                             enabledBorder: InputBorder.none,
                             focusedBorder: InputBorder.none,
+                            filled: false,
                           ),
                           onChanged: (val) {
                             setState(

@@ -401,6 +401,7 @@ class _MergeScreenState extends ConsumerState<MergeScreen> {
                             border: InputBorder.none,
                             enabledBorder: InputBorder.none,
                             focusedBorder: InputBorder.none,
+                            filled: false,
                             hintText: context.l10n.mergeScreenDefaultMergedName,
                             hintStyle: DocViewTypography.bodyMedium.copyWith(
                               color: tokens.textSecondary,

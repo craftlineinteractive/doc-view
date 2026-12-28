@@ -136,6 +136,7 @@ class _PdfPasswordDialogState extends State<PdfPasswordDialog> {
                           border: InputBorder.none,
                           enabledBorder: InputBorder.none,
                           focusedBorder: InputBorder.none,
+                          filled: false,
                           isDense: true,
                           contentPadding: EdgeInsets.zero,
                         ),

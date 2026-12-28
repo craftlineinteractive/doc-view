@@ -254,6 +254,7 @@ class _TextBoxOverlayState extends State<TextBoxOverlay> {
                               border: InputBorder.none,
                               enabledBorder: InputBorder.none,
                               focusedBorder: InputBorder.none,
+                              filled: false,
                               isDense: true,
                               contentPadding: EdgeInsets.zero,
                               hintText: context.l10n.addTextPlaceholder,

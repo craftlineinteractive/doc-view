@@ -227,6 +227,7 @@ class _MergePdfPickerScreenState extends ConsumerState<MergePdfPickerScreen> {
                             border: InputBorder.none,
                             enabledBorder: InputBorder.none,
                             focusedBorder: InputBorder.none,
+                            filled: false,
                           ),
                           onChanged: (val) {
                             setState(

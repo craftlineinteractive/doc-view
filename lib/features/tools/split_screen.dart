@@ -519,6 +519,7 @@ class _SplitScreenState extends ConsumerState<SplitScreen> {
                       color: tokens.textSecondary,
                     ),
                     isDense: true,
+                    filled: false,
                   ),
                   onChanged: _onRangeChanged,
                 ),
@@ -866,6 +867,7 @@ class _SplitScreenState extends ConsumerState<SplitScreen> {
     final fileCount = _generatedRanges.length;
 
     return Container(
+      width: double.infinity,
       padding: EdgeInsets.fromLTRB(
         16,
         12,

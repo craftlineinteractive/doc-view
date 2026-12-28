@@ -301,6 +301,7 @@ class _ToolFilePickerScreenState extends ConsumerState<ToolFilePickerScreen> {
                             border: InputBorder.none,
                             enabledBorder: InputBorder.none,
                             focusedBorder: InputBorder.none,
+                            filled: false,
                           ),
                           onChanged: (val) {
                             setState(() {

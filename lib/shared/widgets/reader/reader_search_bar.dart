@@ -206,6 +206,7 @@ class _ReaderSearchBarState extends State<ReaderSearchBar> {
                               border: InputBorder.none,
                               enabledBorder: InputBorder.none,
                               focusedBorder: InputBorder.none,
+                              filled: false,
                               hintText: l10n.readerSearchHint,
                               hintStyle: DocViewTypography.bodyMd.copyWith(
                                 color: tokens.textSecondary.withValues(alpha: 0.7),

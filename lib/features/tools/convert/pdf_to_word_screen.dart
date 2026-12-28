@@ -637,6 +637,7 @@ class _PdfToWordScreenState extends ConsumerState<PdfToWordScreen> {
                           border: InputBorder.none,
                           enabledBorder: InputBorder.none,
                           focusedBorder: InputBorder.none,
+                          filled: false,
                           labelText: l10n.toolsLabelFileName,
                           labelStyle: DocViewTypography.bodySm
                               .copyWith(color: tokens.textSecondary),
