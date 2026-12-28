@@ -594,7 +594,10 @@ Future<String> _runSaveAnnotations(_SaveAnnotationsParams params) async {
 
   // Post-save verification
   try {
-    final verifyDoc = sf.PdfDocument(inputBytes: savedBytes);
+    final verifyDoc = sf.PdfDocument(
+      inputBytes: savedBytes,
+      password: params.password,
+    );
     if (verifyDoc.pages.count != pageCount) {
       verifyDoc.dispose();
       throw const PdfAnnotationException(
@@ -616,7 +619,8 @@ Future<String> _runSaveAnnotations(_SaveAnnotationsParams params) async {
       ? (params.originalPath ?? params.outputPath)
       : params.outputPath;
 
-  final tempFile = File('${params.outputPath}.tmp');
+  // Next to the destination, so the final rename stays on one filesystem and is atomic.
+  final tempFile = File('$finalDestination.tmp');
   if (!tempFile.parent.existsSync()) {
     tempFile.parent.createSync(recursive: true);
   }
@@ -639,16 +643,8 @@ Future<String> _runSaveAnnotations(_SaveAnnotationsParams params) async {
     } else {
       tempFile.writeAsBytesSync(savedBytes, flush: true);
     }
-    try {
-      if (File(finalDestination).existsSync()) {
-        File(finalDestination).deleteSync();
-      }
-      tempFile.renameSync(finalDestination);
-    } catch (_) {
-      // Fallback for cross-filesystem moves
-      tempFile.copySync(finalDestination);
-      tempFile.deleteSync();
-    }
+    // Replaces an existing file in one step; the original is never deleted first.
+    tempFile.renameSync(finalDestination);
     return finalDestination;
   } catch (e) {
     try {

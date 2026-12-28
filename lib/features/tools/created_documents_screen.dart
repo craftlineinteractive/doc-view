@@ -60,24 +60,30 @@ class CreatedDocumentsScreen extends ConsumerWidget {
             itemCount: files.length,
             itemBuilder: (context, index) {
               final file = files[index];
-              return FileRow(
-                title: file.name,
-                metadata: FormatUtils.formatSubtitle(
-                  file.modified,
-                  file.sizeBytes,
+              final isLast = index == files.length - 1;
+              return GroupedListItem(
+                isFirst: index == 0,
+                isLast: isLast,
+                child: FileRow(
+                  showDivider: !isLast,
+                  title: file.name,
+                  metadata: FormatUtils.formatSubtitle(
+                    file.modified,
+                    file.sizeBytes,
+                  ),
+                  category: file.category,
+                  filePath: file.path,
+                  isBookmarked: file.isBookmarked,
+                  onTap: () => openDocument(context, ref, file),
+                  onToggleBookmark: () async {
+                    await ref
+                        .read(fileActionsControllerProvider)
+                        .toggleBookmark(file);
+                  },
+                  onOptions: () {
+                    FileOptionsSheet.show(context, file);
+                  },
                 ),
-                category: file.category,
-                filePath: file.path,
-                isBookmarked: file.isBookmarked,
-                onTap: () => openDocument(context, ref, file),
-                onToggleBookmark: () async {
-                  await ref
-                      .read(fileActionsControllerProvider)
-                      .toggleBookmark(file);
-                },
-                onOptions: () {
-                  FileOptionsSheet.show(context, file);
-                },
               );
             },
           );

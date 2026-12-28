@@ -101,34 +101,36 @@ class SortBottomSheet extends ConsumerWidget {
               const SizedBox(height: 12),
 
               // Ascending / Descending Direction Switch
-              SwitchListTile(
-                contentPadding: EdgeInsets.zero,
-                activeThumbColor: tokens.primaryBlue,
-                title: Text(
-                  context.l10n.sortAscendingOrder,
-                  style: DocViewTypography.titleMd.copyWith(
-                    color: tokens.textPrimary,
-                    fontSize: 15,
+              Material(
+                type: MaterialType.transparency,
+                child: SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(
+                    context.l10n.sortAscendingOrder,
+                    style: DocViewTypography.titleMd.copyWith(
+                      color: tokens.textPrimary,
+                      fontSize: 15,
+                    ),
                   ),
-                ),
-                subtitle: Text(
-                  currentSort.direction == SortDirection.asc
-                      ? context.l10n.sortAscendingSubtitle
-                      : context.l10n.sortDescendingSubtitle,
-                  style: DocViewTypography.bodySm.copyWith(
-                    color: tokens.textSecondary,
+                  subtitle: Text(
+                    currentSort.direction == SortDirection.asc
+                        ? context.l10n.sortAscendingSubtitle
+                        : context.l10n.sortDescendingSubtitle,
+                    style: DocViewTypography.bodySm.copyWith(
+                      color: tokens.textSecondary,
+                    ),
                   ),
+                  value: currentSort.direction == SortDirection.asc,
+                  onChanged: (isAsc) {
+                    ref.read(sortOptionProvider.notifier).setSortOption(
+                          currentSort.copyWith(
+                            direction: isAsc
+                                ? SortDirection.asc
+                                : SortDirection.desc,
+                          ),
+                        );
+                  },
                 ),
-                value: currentSort.direction == SortDirection.asc,
-                onChanged: (isAsc) {
-                  ref.read(sortOptionProvider.notifier).setSortOption(
-                        currentSort.copyWith(
-                          direction: isAsc
-                              ? SortDirection.asc
-                              : SortDirection.desc,
-                        ),
-                      );
-                },
               ),
             ],
           ),

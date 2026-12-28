@@ -4,7 +4,7 @@ import '../../../core/theme/app_icons.dart';
 import '../../../core/theme/doc_view_tokens.dart';
 import '../../../core/theme/doc_view_typography.dart';
 
-/// 3-tab persistent bottom navigation bar matching the 64pt mockup specification.
+/// 3-tab persistent bottom navigation bar with iOS-like proportions.
 class DocBottomNavBar extends StatelessWidget {
   final int currentIndex;
   final ValueChanged<int> onTap;
@@ -25,15 +25,15 @@ class DocBottomNavBar extends StatelessWidget {
 
     return Container(
       decoration: BoxDecoration(
-        color: isDark ? tokens.surface : Colors.white,
+        color: tokens.surface,
         border: Border(
-          top: BorderSide(color: tokens.hairline, width: 1),
+          top: BorderSide(color: tokens.hairline, width: 0.5),
         ),
       ),
       child: SafeArea(
         top: false,
         child: SizedBox(
-          height: 64,
+          height: 58,
           child: Row(
             children: [
               _NavItem(
@@ -116,15 +116,16 @@ class _NavItem extends StatelessWidget {
                 children: [
                   Icon(
                     isSelected ? activeIcon : inactiveIcon,
-                    size: 24,
+                    size: 25,
                     color: color,
                   ),
-                  const SizedBox(height: 3),
+                  const SizedBox(height: 2),
                   Text(
                     label,
                     style: DocViewTypography.labelXs.copyWith(
                       color: color,
-                      fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
+                      letterSpacing: 0,
+                      fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
                     ),
                   ),
                 ],

@@ -777,6 +777,17 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String toolResultFileCreated(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count archivos creados',
+      one: 'Archivo creado',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String toolResultPdfCreated(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -820,7 +831,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get themeModeDark => 'Oscuro';
 
   @override
-  String get themeModeDarkSubtitle => 'Azul marino profundo';
+  String get themeModeDarkSubtitle => 'Negro';
 
   @override
   String get themeActionApply => 'Aplicar tema';
@@ -1386,7 +1397,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get themePreviewLight => 'Claro';
 
   @override
-  String get themePreviewNavy => 'Marino';
+  String get themePreviewBlack => 'Negro';
 
   @override
   String createdByYouItemSemantic(String name, String size, String date) {
@@ -2323,9 +2334,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get viewerSpreadsheetOpenAnotherApp => 'Abrir en otra aplicación';
 
   @override
-  String get toolsWorkspaceOverline => 'ESPACIO DE TRABAJO';
-
-  @override
   String get toolsTitle => 'Herramientas';
 
   @override
@@ -3196,9 +3204,6 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get premiumSaveUnknown => 'Ahorra un -%';
-
-  @override
   String premiumActionStartTrial(int days) {
     return 'Iniciar prueba gratis de $days días';
   }
@@ -3208,11 +3213,12 @@ class AppLocalizationsEs extends AppLocalizations {
       'Las suscripciones estarán disponibles pronto.';
 
   @override
-  String get premiumLoadPlansFailed => 'Could not load plans. Tap to retry';
+  String get premiumLoadPlansFailed =>
+      'No se pudieron cargar los planes. Toca para reintentar';
 
   @override
   String errorCodeLabel(String code) {
-    return 'Error code: $code';
+    return 'Código de error: $code';
   }
 
   @override
@@ -3285,7 +3291,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get faqAnswer8 =>
-      'Doc View Premium desbloquea todas las herramientas avanzadas de edición de documentos, incluidas la reordenación, rotación y eliminación de páginas PDF, la conversión de PDF a Word, las anotaciones, las firmas y la inserción de texto personalizado, además de eliminar por completo todos los anuncios de la aplicación. Todo el procesamiento de documentos sigue realizándose 100 % en tu dispositivo.';
+      'Doc View Premium elimina todos los anuncios y el límite mensual de las herramientas, para que puedas escanear, firmar, combinar, dividir, editar y convertir cuantas veces quieras. Sin Premium, leer documentos siempre es gratis y las herramientas incluyen varios usos gratuitos al mes. Todo el procesamiento se realiza en tu dispositivo.';
 
   @override
   String get faqQuestion9 =>
@@ -3409,13 +3415,13 @@ class AppLocalizationsEs extends AppLocalizations {
       'Los anuncios permiten que Doc View sea gratis. Premium los elimina. Los anuncios los ofrece Google AdMob y nunca ven tus documentos.';
 
   @override
-  String get editorActionHelp => 'Help & guide';
+  String get editorActionHelp => 'Ayuda y guía';
 
   @override
-  String get toolHelpTitle => 'How to use this tool';
+  String get toolHelpTitle => 'Cómo usar esta herramienta';
 
   @override
-  String get toolHelpGotIt => 'Got it';
+  String get toolHelpGotIt => 'Entendido';
 
   @override
   String get toolHelpAnnotateTitle => 'Annotate PDF Guide';
@@ -3455,175 +3461,180 @@ class AppLocalizationsEs extends AppLocalizations {
       'Strikethrough mode: Long-press or drag across any text on the page to strikethrough it. (For scanned documents, use Pen.)';
 
   @override
-  String get toolHelpAddTextTitle => 'Add Text Guide';
+  String get toolHelpAddTextTitle => 'Guía para añadir texto';
 
   @override
-  String get toolHelpAddTextPlaceTitle => 'Place & Edit Text';
+  String get toolHelpAddTextPlaceTitle => 'Colocar y editar texto';
 
   @override
   String get toolHelpAddTextPlaceDesc =>
-      'Tap \'Add\' in the bottom bar, then tap anywhere on the page to place a text box. Tap inside the box to edit text.';
+      'Toca \"Añadir texto\" en la barra inferior y luego cualquier punto de la página para colocar un cuadro de texto. Toca dentro del cuadro para editarlo.';
 
   @override
-  String get toolHelpAddTextMoveRotateTitle => 'Move & Rotate';
+  String get toolHelpAddTextMoveRotateTitle => 'Mover y girar';
 
   @override
   String get toolHelpAddTextMoveRotateDesc =>
-      'Drag the box or the top-left move handle (✢) to position text. Drag the top rotate handle (↻) to rotate to any angle with live degree display.';
+      'Arrastra el cuadro o el control superior izquierdo (✢) para mover el texto. Arrastra el control superior (↻) para girarlo a cualquier ángulo.';
 
   @override
-  String get toolHelpAddTextStyleTitle => 'Style & Resize';
+  String get toolHelpAddTextStyleTitle => 'Estilo y tamaño';
 
   @override
   String get toolHelpAddTextStyleDesc =>
-      'Tap \'Style\' to change font size, color, bold, italic, and alignment. Drag the left and right handles to adjust width.';
+      'Toca \"Estilo\" para cambiar el tamaño, el color, la negrita, la cursiva y la alineación. Arrastra los controles laterales para ajustar el ancho.';
 
   @override
-  String get toolHelpSignTitle => 'Sign PDF Guide';
+  String get toolHelpSignTitle => 'Guía para firmar PDF';
 
   @override
-  String get toolHelpSignCreateTitle => 'Add Signature';
+  String get toolHelpSignCreateTitle => 'Añadir firma';
 
   @override
   String get toolHelpSignCreateDesc =>
-      'Tap \'Add signature\' in the bottom bar to draw or choose a saved signature, then place it on any page.';
+      'Toca \"Firmar\" en la barra inferior para dibujar una firma o elegir una guardada, y colócala en cualquier página.';
 
   @override
-  String get toolHelpSignMoveRotateTitle => 'Move, Rotate & Scale';
+  String get toolHelpSignMoveRotateTitle => 'Mover, girar y escalar';
 
   @override
   String get toolHelpSignMoveRotateDesc =>
-      'Drag the signature or its move handle (✢) to position it. Use the top handle (↻) to rotate or the +90° button. Drag any of the 4 corners to scale.';
+      'Arrastra la firma o su control (✢) para moverla. Usa el control superior (↻) o el botón +90° para girarla. Arrastra una esquina para cambiar el tamaño.';
 
   @override
-  String get toolHelpSignSaveTitle => 'Duplicate & Save';
+  String get toolHelpSignSaveTitle => 'Duplicar y guardar';
 
   @override
   String get toolHelpSignSaveDesc =>
-      'Use the copy icon to duplicate a signature. Tap \'Save\' when finished to apply your signatures permanently.';
+      'Usa el icono de copiar para duplicar una firma. Toca \"Guardar\" al terminar para aplicar las firmas de forma permanente.';
 
   @override
-  String get toolPdfToImage => 'PDF to Image';
+  String get toolPdfToImage => 'PDF a imagen';
 
   @override
-  String get toolPdfToImageSub => 'Save PDF pages as PNG or JPG';
+  String get toolPdfToImageSub => 'Guarda páginas PDF como PNG o JPG';
 
   @override
-  String get toolPdfToText => 'PDF to Text';
+  String get toolPdfToText => 'PDF a texto';
 
   @override
-  String get toolPdfToTextSub => 'Extract PDF content to a TXT file';
+  String get toolPdfToTextSub => 'Extrae el contenido del PDF a un archivo TXT';
 
   @override
-  String get toolTextToPdf => 'Text to PDF';
+  String get toolTextToPdf => 'Texto a PDF';
 
   @override
-  String get toolTextToPdfSub => 'Convert TXT or Markdown to PDF';
+  String get toolTextToPdfSub => 'Convierte TXT o Markdown a PDF';
 
   @override
-  String get toolCsvToPdf => 'CSV to PDF';
+  String get toolCsvToPdf => 'CSV a PDF';
 
   @override
-  String get toolCsvToPdfSub => 'Convert CSV tables into a PDF';
+  String get toolCsvToPdfSub => 'Convierte tablas CSV en un PDF';
 
   @override
   String toolQuotaRemainingBanner(int remaining, int limit) {
-    return '$remaining of $limit free tool uses left this month';
+    return 'Te quedan $remaining de $limit usos gratuitos este mes';
   }
 
   @override
   String get toolQuotaExhaustedBanner =>
-      'Monthly limit reached · Upgrade for unlimited';
+      'Límite mensual alcanzado · Pásate a ilimitado';
 
   @override
-  String get toolQuotaLimitTitle => 'Monthly Free Limit Reached';
+  String get toolQuotaLimitTitle => 'Límite gratuito mensual alcanzado';
 
   @override
   String toolQuotaLimitBody(int limit) {
-    return 'Every tool is free up to $limit uses per month. Upgrade to Doc View Premium for 100% unlimited tools & an ad-free experience, or wait until next month.';
+    return 'Todas las herramientas son gratis hasta $limit usos al mes. Pásate a Doc View Premium para usarlas sin límite y sin anuncios, o espera al próximo mes.';
   }
 
   @override
-  String get toolQuotaUpgradeAction => 'Unlock Unlimited Tools';
+  String get toolQuotaUpgradeAction => 'Desbloquear uso ilimitado';
 
   @override
-  String get convertSelectPdf => 'Select PDF';
+  String get convertSelectPdf => 'Seleccionar PDF';
 
   @override
-  String get convertSelectTextFile => 'Select Text or Markdown File';
+  String get convertSelectTextFile => 'Seleccionar archivo de texto o Markdown';
 
   @override
-  String get convertSelectCsvFile => 'Select CSV or TSV File';
+  String get convertSelectCsvFile => 'Seleccionar archivo CSV o TSV';
 
   @override
-  String get convertOutputFormatLabel => 'Output format';
+  String get convertOutputFormatLabel => 'Formato de salida';
 
   @override
-  String get convertPageRangeLabel => 'Page range (optional)';
+  String get convertPageRangeLabel => 'Intervalo de páginas (opcional)';
 
   @override
-  String get convertPageRangeHint => 'All pages (or e.g. 1-3, 5)';
+  String get convertPageRangeHint => 'Todas las páginas (o p. ej. 1-3, 5)';
 
   @override
-  String get convertIncludePageHeaders => 'Include page headers';
+  String get convertIncludePageHeaders => 'Incluir encabezados de página';
 
   @override
   String get convertIncludePageHeadersSub =>
-      'Add page markers between extracted pages';
+      'Añade marcas entre las páginas extraídas';
 
   @override
-  String get convertOrPasteText => 'Or type / paste text below';
+  String get convertOrPasteText => 'O escribe o pega el texto abajo';
 
   @override
   String get convertPasteTextHint =>
-      'Enter text to convert into a PDF document...';
+      'Escribe el texto que quieres convertir en PDF...';
 
   @override
-  String get convertPageSizeLabel => 'Page size';
+  String get convertPageSizeLabel => 'Tamaño de página';
 
   @override
-  String get convertFontSizeLabel => 'Font size';
+  String get convertFontSizeLabel => 'Tamaño de letra';
 
   @override
-  String get convertOrientationLabel => 'Orientation';
+  String get convertOrientationLabel => 'Orientación';
 
   @override
-  String get convertOrientationLandscape => 'Landscape';
+  String get convertOrientationLandscape => 'Horizontal';
 
   @override
-  String get convertOrientationPortrait => 'Portrait';
+  String get convertOrientationPortrait => 'Vertical';
 
   @override
-  String get convertFontSmall => 'Small';
+  String get convertFontSmall => 'Pequeño';
 
   @override
-  String get convertFontMedium => 'Medium';
+  String get convertFontMedium => 'Mediano';
 
   @override
-  String get convertFontLarge => 'Large';
+  String get convertFontLarge => 'Grande';
 
   @override
-  String get convertActionConvert => 'Convert';
+  String get convertActionConvert => 'Convertir';
 
   @override
-  String get convertConvertingTitle => 'Converting...';
+  String get convertConvertingTitle => 'Convirtiendo...';
 
   @override
-  String get convertSuccessTitle => 'Conversion Complete';
+  String get convertSuccessTitle => 'Conversión completada';
 
   @override
-  String get convertErrorNoText => 'No selectable text was found in this PDF.';
+  String get convertErrorNoText =>
+      'No se encontró texto seleccionable en este PDF.';
 
   @override
   String get convertErrorEmptyInput =>
-      'Please select a file or enter text to convert.';
+      'Selecciona un archivo o escribe el texto que quieres convertir.';
 
   @override
   String get convertErrorInvalidRange =>
-      'Invalid page range. Check total pages and syntax (e.g. 1-3, 5).';
+      'Intervalo de páginas no válido. Revisa el total de páginas y el formato (p. ej. 1-3, 5).';
+
+  @override
+  String get convertErrorUnsupportedLetters =>
+      'Este texto usa letras que la fuente del PDF todavía no puede mostrar, por ejemplo hindi, guyaratí o árabe. Funcionan las letras latinas, griegas y cirílicas.';
 
   @override
   String convertErrorFailed(String details) {
-    return 'Conversion failed: $details';
+    return 'Error de conversión: $details';
   }
 }

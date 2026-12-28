@@ -46,8 +46,14 @@ class PlacedSignatureBox extends StatelessWidget {
     var newTop = signature.bounds.top + details.delta.dy;
 
     // Clamp within page visual bounds
-    newLeft = newLeft.clamp(0.0, (pageSize.width - signature.bounds.width).clamp(0.0, double.infinity));
-    newTop = newTop.clamp(0.0, (pageSize.height - signature.bounds.height).clamp(0.0, double.infinity));
+    newLeft = newLeft.clamp(
+      0.0,
+      (pageSize.width - signature.bounds.width).clamp(0.0, double.infinity),
+    );
+    newTop = newTop.clamp(
+      0.0,
+      (pageSize.height - signature.bounds.height).clamp(0.0, double.infinity),
+    );
 
     final newRect = Rect.fromLTWH(
       newLeft,
@@ -58,7 +64,11 @@ class PlacedSignatureBox extends StatelessWidget {
     onMoved(newRect);
   }
 
-  void _handleResize(DragUpdateDetails details, {required bool isRight, required bool isBottom}) {
+  void _handleResize(
+    DragUpdateDetails details, {
+    required bool isRight,
+    required bool isBottom,
+  }) {
     final maxWidth = pageSize.width * 0.9;
     final aspect = signature.bounds.width / signature.bounds.height;
     final deltaX = details.delta.dx;
@@ -72,8 +82,12 @@ class PlacedSignatureBox extends StatelessWidget {
       newWidth = newHeight * aspect;
     }
 
-    var newLeft = isRight ? signature.bounds.left : signature.bounds.right - newWidth;
-    var newTop = isBottom ? signature.bounds.top : signature.bounds.bottom - newHeight;
+    var newLeft = isRight
+        ? signature.bounds.left
+        : signature.bounds.right - newWidth;
+    var newTop = isBottom
+        ? signature.bounds.top
+        : signature.bounds.bottom - newHeight;
 
     newLeft = newLeft.clamp(0.0, pageSize.width - newWidth);
     newTop = newTop.clamp(0.0, pageSize.height - newHeight);
@@ -120,6 +134,8 @@ class PlacedSignatureBox extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = context.tokens;
     final bounds = signature.bounds;
+    final hasRoomBelow =
+        bounds.bottom + PlacedSignatureBox.handleMargin <= pageSize.height;
 
     return Positioned(
       left: bounds.left - PlacedSignatureBox.handleMargin,
@@ -144,9 +160,13 @@ class PlacedSignatureBox extends StatelessWidget {
                   onPanUpdate: isSelected ? _handlePanUpdate : null,
                   child: Container(
                     decoration: BoxDecoration(
-                      color: isSelected ? tokens.primaryBlue.withValues(alpha: 0.08) : Colors.transparent,
+                      color: isSelected
+                          ? tokens.primaryBlue.withValues(alpha: 0.08)
+                          : Colors.transparent,
                       border: Border.all(
-                        color: isSelected ? tokens.primaryBlue : Colors.transparent,
+                        color: isSelected
+                            ? tokens.primaryBlue
+                            : Colors.transparent,
                         width: isSelected ? 1.5 : 0.0,
                         strokeAlign: BorderSide.strokeAlignOutside,
                       ),
@@ -166,78 +186,142 @@ class PlacedSignatureBox extends StatelessWidget {
 
               // Floating controls & handles when selected
               if (isSelected) ...[
-                // Top action bar (Move, Rotate 90°, Duplicate, Delete, Apply)
+                // Action bar (Move, Rotate 90°, Duplicate, Delete, Apply). It sits below
+                // the signature, clear of the rotate handle, or above that handle when
+                // there is no room left on the page. The scale undoes the page zoom so
+                // the buttons keep a size that a finger can hit.
                 Positioned(
-                  top: PlacedSignatureBox.handleMargin - 46,
-                  left: PlacedSignatureBox.handleMargin,
-                  width: bounds.width,
-                  child: Center(
-                    child: Material(
-                      color: tokens.surface,
-                      elevation: 4,
-                      borderRadius: BorderRadius.circular(16),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          // Move handle icon
-                          GestureDetector(
-                            key: const Key('placed_sig_move_handle'),
-                            behavior: HitTestBehavior.opaque,
-                            onPanUpdate: _handlePanUpdate,
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-                              child: Icon(Icons.open_with, size: 18, color: tokens.textSecondary),
-                            ),
-                          ),
-                          Container(width: 1, height: 18, color: tokens.hairline),
-                          // Quick Rotate +90°
-                          if (onRotated != null) ...[
-                            InkWell(
-                              key: const Key('placed_sig_rotate_90'),
-                              onTap: () {
-                                final nextDeg = (signature.rotationDegrees + 90.0) % 360.0;
-                                onRotated!(nextDeg);
-                              },
+                  top: hasRoomBelow
+                      ? PlacedSignatureBox.handleMargin + bounds.height + 14
+                      : 0,
+                  left: 0,
+                  right: 0,
+                  child: Transform.scale(
+                    scale: (1 / scale).clamp(1.0, hasRoomBelow ? 1.7 : 1.1),
+                    alignment: Alignment.topCenter,
+                    child: Center(
+                      child: Material(
+                        color: tokens.surface,
+                        elevation: 4,
+                        borderRadius: BorderRadius.circular(16),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            // Move handle icon
+                            GestureDetector(
+                              key: const Key('placed_sig_move_handle'),
+                              behavior: HitTestBehavior.opaque,
+                              onPanUpdate: _handlePanUpdate,
                               child: Padding(
-                                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-                                child: Icon(Icons.rotate_90_degrees_cw_outlined, size: 18, color: tokens.primaryBlue),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 10,
+                                  vertical: 8,
+                                ),
+                                child: Icon(
+                                  Icons.open_with,
+                                  size: 18,
+                                  color: tokens.textSecondary,
+                                ),
                               ),
                             ),
-                            Container(width: 1, height: 18, color: tokens.hairline),
-                          ],
-                          // Duplicate button
-                          if (onDuplicate != null) ...[
+                            Container(
+                              width: 1,
+                              height: 18,
+                              color: tokens.hairline,
+                            ),
+                            // Quick Rotate +90°
+                            if (onRotated != null) ...[
+                              InkWell(
+                                key: const Key('placed_sig_rotate_90'),
+                                onTap: () {
+                                  final nextDeg =
+                                      (signature.rotationDegrees + 90.0) %
+                                      360.0;
+                                  onRotated!(nextDeg);
+                                },
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 10,
+                                    vertical: 8,
+                                  ),
+                                  child: Icon(
+                                    Icons.rotate_90_degrees_cw_outlined,
+                                    size: 18,
+                                    color: tokens.primaryBlue,
+                                  ),
+                                ),
+                              ),
+                              Container(
+                                width: 1,
+                                height: 18,
+                                color: tokens.hairline,
+                              ),
+                            ],
+                            // Duplicate button
+                            if (onDuplicate != null) ...[
+                              InkWell(
+                                key: const Key('placed_sig_duplicate'),
+                                onTap: onDuplicate,
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 10,
+                                    vertical: 8,
+                                  ),
+                                  child: Icon(
+                                    Icons.content_copy_outlined,
+                                    size: 18,
+                                    color: tokens.textPrimary,
+                                  ),
+                                ),
+                              ),
+                              Container(
+                                width: 1,
+                                height: 18,
+                                color: tokens.hairline,
+                              ),
+                            ],
+                            // Delete button
                             InkWell(
-                              key: const Key('placed_sig_duplicate'),
-                              onTap: onDuplicate,
+                              key: const Key('placed_sig_delete'),
+                              onTap: onDeleted,
                               child: Padding(
-                                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-                                child: Icon(Icons.content_copy_outlined, size: 18, color: tokens.textPrimary),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 10,
+                                  vertical: 8,
+                                ),
+                                child: Icon(
+                                  Icons.delete_outline,
+                                  size: 18,
+                                  color: tokens.error,
+                                ),
                               ),
                             ),
-                            Container(width: 1, height: 18, color: tokens.hairline),
+                            Container(
+                              width: 1,
+                              height: 18,
+                              color: tokens.hairline,
+                            ),
+                            // Apply button
+                            InkWell(
+                              key: const Key('placed_sig_apply'),
+                              borderRadius: const BorderRadius.horizontal(
+                                right: Radius.circular(16),
+                              ),
+                              onTap: onApplied,
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 10,
+                                  vertical: 8,
+                                ),
+                                child: Icon(
+                                  Icons.check,
+                                  size: 18,
+                                  color: tokens.primaryBlue,
+                                ),
+                              ),
+                            ),
                           ],
-                          // Delete button
-                          InkWell(
-                            key: const Key('placed_sig_delete'),
-                            onTap: onDeleted,
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-                              child: Icon(Icons.delete_outline, size: 18, color: tokens.error),
-                            ),
-                          ),
-                          Container(width: 1, height: 18, color: tokens.hairline),
-                          // Apply button
-                          InkWell(
-                            key: const Key('placed_sig_apply'),
-                            borderRadius: const BorderRadius.horizontal(right: Radius.circular(16)),
-                            onTap: onApplied,
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-                              child: Icon(Icons.check, size: 18, color: tokens.primaryBlue),
-                            ),
-                          ),
-                        ],
+                        ),
                       ),
                     ),
                   ),
@@ -246,7 +330,8 @@ class PlacedSignatureBox extends StatelessWidget {
                 // Rotate stem line
                 Positioned(
                   top: PlacedSignatureBox.handleMargin - 16,
-                  left: PlacedSignatureBox.handleMargin + bounds.width / 2 - 0.75,
+                  left:
+                      PlacedSignatureBox.handleMargin + bounds.width / 2 - 0.75,
                   width: 1.5,
                   height: 16,
                   child: Container(color: tokens.primaryBlue),
@@ -270,7 +355,10 @@ class PlacedSignatureBox extends StatelessWidget {
                         decoration: BoxDecoration(
                           color: tokens.surface,
                           shape: BoxShape.circle,
-                          border: Border.all(color: tokens.primaryBlue, width: 2),
+                          border: Border.all(
+                            color: tokens.primaryBlue,
+                            width: 2,
+                          ),
                           boxShadow: [
                             BoxShadow(
                               color: Colors.black.withValues(alpha: 0.2),
@@ -288,15 +376,17 @@ class PlacedSignatureBox extends StatelessWidget {
                   ),
                 ),
 
-                // Live degree pill badge above rotate button
+                // Live degree pill badge beside the rotate button
                 Positioned(
-                  top: PlacedSignatureBox.handleMargin - 66,
-                  left: PlacedSignatureBox.handleMargin + bounds.width / 2 - 36,
-                  width: 72,
+                  top: PlacedSignatureBox.handleMargin - 26,
+                  left: PlacedSignatureBox.handleMargin + bounds.width / 2 + 18,
                   child: Center(
                     child: Container(
                       key: const Key('placed_sig_degree_badge'),
-                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 6,
+                        vertical: 2,
+                      ),
                       decoration: BoxDecoration(
                         color: tokens.textPrimary.withValues(alpha: 0.85),
                         borderRadius: BorderRadius.circular(10),
@@ -319,31 +409,47 @@ class PlacedSignatureBox extends StatelessWidget {
                   left: PlacedSignatureBox.handleMargin - handleSize / 2,
                   top: PlacedSignatureBox.handleMargin - handleSize / 2,
                   child: _ResizeHandle(
-                    onPanUpdate: (d) => _handleResize(d, isRight: false, isBottom: false),
+                    onPanUpdate: (d) =>
+                        _handleResize(d, isRight: false, isBottom: false),
                   ),
                 ),
                 // Top-Right
                 Positioned(
-                  left: PlacedSignatureBox.handleMargin + bounds.width - handleSize / 2,
+                  left:
+                      PlacedSignatureBox.handleMargin +
+                      bounds.width -
+                      handleSize / 2,
                   top: PlacedSignatureBox.handleMargin - handleSize / 2,
                   child: _ResizeHandle(
-                    onPanUpdate: (d) => _handleResize(d, isRight: true, isBottom: false),
+                    onPanUpdate: (d) =>
+                        _handleResize(d, isRight: true, isBottom: false),
                   ),
                 ),
                 // Bottom-Left
                 Positioned(
                   left: PlacedSignatureBox.handleMargin - handleSize / 2,
-                  top: PlacedSignatureBox.handleMargin + bounds.height - handleSize / 2,
+                  top:
+                      PlacedSignatureBox.handleMargin +
+                      bounds.height -
+                      handleSize / 2,
                   child: _ResizeHandle(
-                    onPanUpdate: (d) => _handleResize(d, isRight: false, isBottom: true),
+                    onPanUpdate: (d) =>
+                        _handleResize(d, isRight: false, isBottom: true),
                   ),
                 ),
                 // Bottom-Right
                 Positioned(
-                  left: PlacedSignatureBox.handleMargin + bounds.width - handleSize / 2,
-                  top: PlacedSignatureBox.handleMargin + bounds.height - handleSize / 2,
+                  left:
+                      PlacedSignatureBox.handleMargin +
+                      bounds.width -
+                      handleSize / 2,
+                  top:
+                      PlacedSignatureBox.handleMargin +
+                      bounds.height -
+                      handleSize / 2,
                   child: _ResizeHandle(
-                    onPanUpdate: (d) => _handleResize(d, isRight: true, isBottom: true),
+                    onPanUpdate: (d) =>
+                        _handleResize(d, isRight: true, isBottom: true),
                   ),
                 ),
               ],
@@ -400,7 +506,9 @@ class _VectorSignatureWidgetPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _VectorSignatureWidgetPainter oldDelegate) =>
-      oldDelegate.strokes != strokes || oldDelegate.color != color || oldDelegate.strokeWidth != strokeWidth;
+      oldDelegate.strokes != strokes ||
+      oldDelegate.color != color ||
+      oldDelegate.strokeWidth != strokeWidth;
 }
 
 class _ResizeHandle extends StatelessWidget {

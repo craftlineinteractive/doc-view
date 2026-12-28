@@ -170,7 +170,6 @@ class ScanSettingsScreen extends ConsumerWidget {
                 Switch.adaptive(
                   key: const Key('switch_include_images'),
                   value: settings.includeImages,
-                  activeTrackColor: tokens.primaryBlue,
                   activeThumbColor: Colors.white,
                   onChanged: (value) {
                     ref

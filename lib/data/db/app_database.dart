@@ -11,7 +11,7 @@ class AppDatabase {
   AppDatabase.withDatabase(Database db) : _database = db;
 
   static const String databaseName = 'doc_reader.db';
-  static const int databaseVersion = 3;
+  static const int databaseVersion = 4;
 
   static const String tableFiles = 'files';
   static const String tableTrash = 'trash';
@@ -67,6 +67,9 @@ class AppDatabase {
     await db.execute(
       'CREATE INDEX IF NOT EXISTS idx_files_last_opened ON $tableFiles (last_opened)',
     );
+    await db.execute(
+      'CREATE INDEX IF NOT EXISTS idx_files_modified ON $tableFiles (modified)',
+    );
 
     await db.execute('''
       CREATE TABLE $tableTrash (
@@ -120,6 +123,11 @@ class AppDatabase {
       ''');
       await db.execute(
         'CREATE INDEX IF NOT EXISTS idx_trash_expires ON $tableTrash (expires_ms)',
+      );
+    }
+    if (oldVersion < 4) {
+      await db.execute(
+        'CREATE INDEX IF NOT EXISTS idx_files_modified ON $tableFiles (modified)',
       );
     }
   }

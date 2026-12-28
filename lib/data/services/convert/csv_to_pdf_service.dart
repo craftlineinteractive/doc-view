@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 import 'dart:isolate';
+import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:csv/csv.dart';
@@ -8,10 +9,13 @@ import 'package:flutter/services.dart' show rootBundle;
 import 'package:pdf/pdf.dart' as pdflib;
 import 'package:pdf/widgets.dart' as pw;
 
+import 'font_coverage.dart';
+
 /// Reasons for CSV to PDF conversion failure.
 enum CsvToPdfErrorReason {
   fileNotFound,
   emptyCsv,
+  unsupportedLetters,
   conversionFailed,
 }
 
@@ -83,8 +87,9 @@ Future<String> _buildCsvPdfWorker(_CsvToPdfParams params) async {
     throw const CsvToPdfException(CsvToPdfErrorReason.emptyCsv);
   }
 
-  const maxRows = 2000;
-  const maxCols = 20;
+  const maxRows = 20000;
+  const maxCols = 200;
+  const colsPerTable = 20;
   final cappedRows = parsedRows.take(maxRows).toList();
   var colCount = 0;
   for (final r in cappedRows) {
@@ -97,6 +102,9 @@ Future<String> _buildCsvPdfWorker(_CsvToPdfParams params) async {
 
   pw.Font? regularFont;
   if (params.regularFontBytes != null && params.regularFontBytes!.isNotEmpty) {
+    if (fontMissesText(params.regularFontBytes!, text)) {
+      throw const CsvToPdfException(CsvToPdfErrorReason.unsupportedLetters);
+    }
     regularFont = pw.Font.ttf(ByteData.sublistView(params.regularFontBytes!));
   }
   pw.Font? boldFont;
@@ -132,65 +140,86 @@ Future<String> _buildCsvPdfWorker(_CsvToPdfParams params) async {
     width: 0.5,
   );
 
-  // Build rows in batches so MultiPage splits seamlessly without height overflows
-  final headerRowValues = List<String>.generate(
-    effectiveCols,
-    (c) => c < cappedRows.first.length ? '${cappedRows.first[c]}' : '',
-  );
-
-  pw.TableRow buildRow(List<dynamic> source, {required bool isHeader, required bool isAlt}) {
-    final bgColor = isHeader
-        ? pdflib.PdfColor.fromInt(0xFF1E3A8A)
-        : (isAlt ? pdflib.PdfColor.fromInt(0xFFF8FAFC) : pdflib.PdfColors.white);
-    return pw.TableRow(
-      decoration: pw.BoxDecoration(color: bgColor),
-      children: List<pw.Widget>.generate(effectiveCols, (c) {
-        final rawVal = c < source.length ? '${source[c]}' : '';
-        return pw.Padding(
-          padding: const pw.EdgeInsets.symmetric(horizontal: 5, vertical: 4),
-          child: pw.Text(
-            rawVal,
-            style: isHeader ? headerStyle : cellStyle,
-          ),
-        );
-      }),
-    );
-  }
-
   final dataRows = cappedRows.skip(1).toList();
   const rowsPerBatch = 35;
   final tables = <pw.Widget>[];
 
-  if (dataRows.isEmpty) {
-    tables.add(
-      pw.Table(
-        border: border,
-        children: [buildRow(headerRowValues, isHeader: true, isAlt: false)],
-      ),
-    );
-  } else {
-    for (var start = 0; start < dataRows.length; start += rowsPerBatch) {
-      final end = (start + rowsPerBatch < dataRows.length)
-          ? start + rowsPerBatch
-          : dataRows.length;
-      final batch = dataRows.sublist(start, end);
+  // Wide files are split into tables of [colsPerTable] columns, one after the
+  // other, so no column is lost.
+  for (var from = 0; from < effectiveCols; from += colsPerTable) {
+    final tableCols = math.min(colsPerTable, effectiveCols - from);
+    if (from > 0) tables.add(pw.NewPage());
+
+    // One set of column widths for every batch, so columns line up across pages.
+    // Cells are cut to about 30 lines: a row must fit on one page.
+    final weights = List<double>.generate(tableCols, (c) {
+      var longest = 4;
+      for (final r in cappedRows) {
+        if (from + c < r.length) {
+          longest = math.max(longest, '${r[from + c]}'.length);
+        }
+      }
+      return math.min(longest, 40).toDouble();
+    });
+    final totalWeight = weights.fold<double>(0, (a, b) => a + b);
+    final usableWidth = pageFormat.width - 56;
+    final maxChars = [
+      for (final w in weights)
+        math.max(1, (usableWidth * w / totalWeight - 10) ~/ 5) * 30,
+    ];
+    final columnWidths = <int, pw.TableColumnWidth>{
+      for (var c = 0; c < tableCols; c++) c: pw.FlexColumnWidth(weights[c]),
+    };
+
+    pw.TableRow buildRow(
+      List<dynamic> source, {
+      bool isHeader = false,
+      bool isAlt = false,
+    }) {
+      final bgColor = isHeader
+          ? pdflib.PdfColor.fromInt(0xFF1E3A8A)
+          : (isAlt
+              ? pdflib.PdfColor.fromInt(0xFFF8FAFC)
+              : pdflib.PdfColors.white);
+      return pw.TableRow(
+        decoration: pw.BoxDecoration(color: bgColor),
+        children: List<pw.Widget>.generate(tableCols, (c) {
+          var rawVal = from + c < source.length ? '${source[from + c]}' : '';
+          if (rawVal.length > maxChars[c]) {
+            rawVal = '${rawVal.substring(0, maxChars[c])}…';
+          }
+          return pw.Padding(
+            padding: const pw.EdgeInsets.symmetric(horizontal: 5, vertical: 4),
+            child: pw.Text(rawVal, style: isHeader ? headerStyle : cellStyle),
+          );
+        }),
+      );
+    }
+
+    // Build rows in batches so MultiPage splits without height overflows.
+    var start = 0;
+    do {
+      final batch = dataRows.skip(start).take(rowsPerBatch).toList();
       tables.add(
         pw.Table(
           border: border,
+          columnWidths: columnWidths,
           children: [
-            if (start == 0) buildRow(headerRowValues, isHeader: true, isAlt: false),
+            if (start == 0) buildRow(cappedRows.first, isHeader: true),
             for (var i = 0; i < batch.length; i++)
-              buildRow(batch[i], isHeader: false, isAlt: (start + i).isOdd),
+              buildRow(batch[i], isAlt: (start + i).isOdd),
           ],
         ),
       );
-    }
+      start += rowsPerBatch;
+    } while (start < dataRows.length);
   }
 
   doc.addPage(
     pw.MultiPage(
       pageFormat: pageFormat,
       margin: const pw.EdgeInsets.all(28),
+      maxPages: 100000,
       header: (pw.Context ctx) => ctx.pageNumber == 1
           ? pw.Padding(
               padding: const pw.EdgeInsets.only(bottom: 10),

@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/theme/app_icons.dart';
 import '../../core/extensions/l10n_extension.dart';
 import '../../core/theme/doc_view_typography.dart';
 import '../../core/utils/format_utils.dart';
@@ -155,11 +156,8 @@ class _ImageViewerScreenState extends ConsumerState<ImageViewerScreen>
   @override
   Widget build(BuildContext context) {
     // Watch filesProvider to reflect bookmark toggles in real-time
-    final filesAsync = ref.watch(filesProvider(null));
-    final currentFile = filesAsync.value
-            ?.where((f) => f.path == widget.file.path)
-            .firstOrNull ??
-        widget.file;
+    final currentFile =
+        ref.watch(fileRecordProvider(widget.file.path)).value ?? widget.file;
 
     final mediaQuery = MediaQuery.of(context);
     final topPadding = mediaQuery.padding.top;
@@ -227,7 +225,7 @@ class _ImageViewerScreenState extends ConsumerState<ImageViewerScreen>
                       constraints:
                           const BoxConstraints(minWidth: 48, minHeight: 48),
                       icon: const Icon(
-                        Icons.arrow_back_rounded,
+                        AppIcons.back,
                         color: Colors.white,
                       ),
                       tooltip: context.l10n.tooltipBack,
@@ -281,7 +279,7 @@ class _ImageViewerScreenState extends ConsumerState<ImageViewerScreen>
                       constraints:
                           const BoxConstraints(minWidth: 48, minHeight: 48),
                       icon: const Icon(
-                        Icons.more_vert_rounded,
+                        AppIcons.moreVert,
                         color: Colors.white,
                       ),
                       tooltip: context.l10n.tooltipMoreActions,

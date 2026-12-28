@@ -558,7 +558,7 @@ class _PagesScreenState extends ConsumerState<PagesScreen> {
               backgroundColor: isDark ? DocViewColors.surfaceDark : Colors.white,
               elevation: 0,
               leading: IconButton(
-                icon: const Icon(Icons.arrow_back_rounded),
+                icon: const Icon(AppIcons.back),
                 tooltip: context.l10n.tooltipBack,
                 onPressed: () async {
                   final shouldPop = await _confirmDiscard();

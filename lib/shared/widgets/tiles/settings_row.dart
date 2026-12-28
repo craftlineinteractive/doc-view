@@ -1,12 +1,10 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_icons.dart';
-import '../../../core/theme/doc_view_colors.dart';
 import '../../../core/theme/doc_view_tokens.dart';
 import '../../../core/theme/doc_view_typography.dart';
 
-/// Card container for a group of settings rows with unified 20pt radius,
-/// surface background, hairline border, and hairline row dividers.
+/// Rounded card for a group of settings rows, with inset row dividers.
 class SettingsGroupCard extends StatelessWidget {
   final List<Widget> children;
 
@@ -29,21 +27,18 @@ class SettingsGroupCard extends StatelessWidget {
       if (i < children.length - 1) {
         dividedChildren.add(
           Divider(
-            height: 1,
-            thickness: 1,
-            indent: 68,
+            height: 0.5,
+            thickness: 0.5,
+            indent: 58,
             color: tokens.hairline,
           ),
         );
       }
     }
 
-    return Container(
-      decoration: BoxDecoration(
-        color: tokens.surface,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: tokens.hairline),
-      ),
+    return Material(
+      color: tokens.surface,
+      borderRadius: BorderRadius.circular(16),
       clipBehavior: Clip.antiAlias,
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -53,9 +48,8 @@ class SettingsGroupCard extends StatelessWidget {
   }
 }
 
-/// Standard Settings Row matching mockups 07_settings/01_settings_tab.
-/// Enforces >=56pt height, 40x40 icon container in blueTint with primaryBlue icon,
-/// SemiBold 16 title, optional Medium 13 secondary subtitle, and trailing chevron.
+/// Settings row: white glyph on a small coloured square, title, optional
+/// subtitle and a trailing chevron. At least 54pt high.
 class SettingsRow extends StatelessWidget {
   final IconData icon;
   final String title;
@@ -81,11 +75,6 @@ class SettingsRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tokens = context.tokens;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    // In dark mode default to neutral surface-on-surface instead of saturated blueTint
-    final resolvedIconColor = iconColor ?? (isDark ? const Color(0xFFE6E8EE) : tokens.primaryBlue);
-    final resolvedIconBg = iconBgColor ?? (isDark ? DocViewColors.surfaceHoverDark : tokens.blueTint);
-
     final effectiveTrailing = trailing ??
         (onTap != null
             ? Icon(
@@ -104,23 +93,23 @@ class SettingsRow extends StatelessWidget {
           onTap: onTap,
           onLongPress: onLongPress,
           child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 58),
+            constraints: const BoxConstraints(minHeight: 54),
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
               child: Row(
                 children: [
                   Container(
-                    width: 40,
-                    height: 40,
+                    width: 30,
+                    height: 30,
                     decoration: BoxDecoration(
-                      color: resolvedIconBg,
-                      borderRadius: BorderRadius.circular(14),
+                      color: iconBgColor ?? tokens.primaryBlue,
+                      borderRadius: BorderRadius.circular(8),
                     ),
                     alignment: Alignment.center,
                     child: Icon(
                       icon,
-                      color: resolvedIconColor,
-                      size: 20,
+                      color: iconColor ?? Colors.white,
+                      size: 19,
                     ),
                   ),
                   const SizedBox(width: 14),
@@ -133,9 +122,10 @@ class SettingsRow extends StatelessWidget {
                           title,
                           style: DocViewTypography.titleMd.copyWith(
                             color: tokens.textPrimary,
-                            fontWeight: FontWeight.w600,
+                            fontWeight: FontWeight.w500,
                             fontSize: 16,
                             height: 1.25,
+                            letterSpacing: -0.2,
                           ),
                         ),
                         if (subtitle != null) ...[
@@ -144,7 +134,6 @@ class SettingsRow extends StatelessWidget {
                             subtitle!,
                             style: DocViewTypography.bodySm.copyWith(
                               color: tokens.textSecondary,
-                              fontWeight: FontWeight.w500,
                               fontSize: 13,
                               height: 1.2,
                             ),
@@ -167,7 +156,7 @@ class SettingsRow extends StatelessWidget {
   }
 }
 
-/// Uppercase section header matching SectionHeader in 07_settings/01_settings_tab.
+/// Small uppercase label above a group card.
 class SettingsSectionHeader extends StatelessWidget {
   final String title;
 
@@ -180,14 +169,11 @@ class SettingsSectionHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = context.tokens;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(4, 16, 4, 8),
+      padding: const EdgeInsets.fromLTRB(14, 14, 14, 7),
       child: Text(
         title.toUpperCase(),
         style: DocViewTypography.sectionHeader.copyWith(
           color: tokens.sectionHeader,
-          fontSize: 14,
-          fontWeight: FontWeight.w600,
-          letterSpacing: 0.8,
         ),
       ),
     );

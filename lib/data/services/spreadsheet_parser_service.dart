@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:isolate';
 import 'dart:ui';
+import 'package:archive/archive.dart';
 import 'package:csv/csv.dart';
 import 'package:excel/excel.dart';
 import '../../core/utils/spreadsheet_helpers.dart';
@@ -185,6 +186,8 @@ WorkbookData _parseExcelWorker({
     }
   }
 
+  final formulaResults = _readFormulaResults(bytes, activeSheetName);
+
   // Sparse cell store
   final cells = <CellCoordinate, SpreadsheetCell>{};
   final sheetRows = sheet.rows;
@@ -204,6 +207,14 @@ WorkbookData _parseExcelWorker({
         type = CellDataType.formula;
         formulaText = val.formula;
         rawString = val.formula;
+        final result =
+            formulaResults[CellIndex.indexByColumnRow(columnIndex: c, rowIndex: r).cellId];
+        if (result != null) {
+          rawString = result;
+          type = num.tryParse(result) != null
+              ? CellDataType.number
+              : CellDataType.text;
+        }
       } else if (val is IntCellValue) {
         type = CellDataType.number;
         rawString = val.value.toString();
@@ -310,6 +321,58 @@ WorkbookData _parseExcelWorker({
   );
 }
 
+/// Reads the saved results of formula cells, keyed by cell name such as "C12".
+///
+/// The excel package keeps only the formula text, so totals would show as
+/// "SUM(A1:A9)" instead of the number.
+Map<String, String> _readFormulaResults(List<int> bytes, String sheetName) {
+  try {
+    final archive = ZipDecoder().decodeBytes(bytes);
+    String read(String name) {
+      final file = archive.findFile(name);
+      return file == null ? '' : utf8.decode(file.content as List<int>);
+    }
+
+    String? attribute(String tag, String name) =>
+        RegExp('\\s$name="([^"]*)"').firstMatch(tag)?.group(1);
+
+    final sheetTag = RegExp(r'<sheet\s[^>]*>')
+        .allMatches(read('xl/workbook.xml'))
+        .map((m) => m.group(0)!)
+        .firstWhere((t) => _unescapeXml(attribute(t, 'name') ?? '') == sheetName);
+    final id = attribute(sheetTag, 'r:id');
+    final target = RegExp(r'<Relationship\s[^>]*>')
+        .allMatches(read('xl/_rels/workbook.xml.rels'))
+        .map((m) => m.group(0)!)
+        .where((t) => attribute(t, 'Id') == id)
+        .map((t) => attribute(t, 'Target')!)
+        .first;
+    final xml = read(target.startsWith('/') ? target.substring(1) : 'xl/$target');
+
+    final results = <String, String>{};
+    final value = RegExp(r'<v[^>]*>([^<]+)</v>');
+    for (final cell
+        in RegExp(r'<c\s([^>]*[^/>])>(.*?)</c>', dotAll: true).allMatches(xml)) {
+      final body = cell.group(2)!;
+      if (!body.contains('<f')) continue;
+      final name = attribute(' ${cell.group(1)}', 'r');
+      final text = value.firstMatch(body)?.group(1);
+      if (name != null && text != null) results[name] = _unescapeXml(text);
+    }
+    return results;
+  } catch (_) {
+    // Unusual package layout: the formula text is shown instead.
+    return const {};
+  }
+}
+
+String _unescapeXml(String text) => text
+    .replaceAll('&lt;', '<')
+    .replaceAll('&gt;', '>')
+    .replaceAll('&quot;', '"')
+    .replaceAll('&apos;', "'")
+    .replaceAll('&amp;', '&');
+
 /// Worker for parsing CSV and TSV files.
 WorkbookData _parseDelimitedWorker({
   required String filePath,
@@ -342,7 +405,8 @@ WorkbookData _parseDelimitedWorker({
   final converter = CsvToListConverter(
     fieldDelimiter: delimiter,
     eol: '\n',
-    shouldParseNumbers: true,
+    // Keep the text as written: "007" and long account numbers must not change.
+    shouldParseNumbers: false,
   );
 
   final List<List<dynamic>> rows;

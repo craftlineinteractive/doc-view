@@ -30,10 +30,9 @@ class DocSearchField extends StatelessWidget {
       height: 48,
       decoration: BoxDecoration(
         color: tokens.surface,
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: tokens.hairline, width: 1),
+        borderRadius: BorderRadius.circular(12),
       ),
-      padding: const EdgeInsets.symmetric(horizontal: 16),
+      padding: const EdgeInsets.symmetric(horizontal: 12),
       child: Row(
         children: [
           Icon(AppIcons.search, size: 20, color: tokens.textSecondary),
@@ -47,7 +46,10 @@ class DocSearchField extends StatelessWidget {
               decoration: InputDecoration(
                 hintText: effectiveHint,
                 hintStyle: DocViewTypography.bodyMd.copyWith(color: tokens.textSecondary),
+                filled: false,
                 border: InputBorder.none,
+                enabledBorder: InputBorder.none,
+                focusedBorder: InputBorder.none,
                 isDense: true,
                 contentPadding: EdgeInsets.zero,
               ),
@@ -168,6 +170,8 @@ class _DocTextFieldState extends State<DocTextField> {
                     hintText: widget.hintText,
                     hintStyle: DocViewTypography.bodyMd.copyWith(color: tokens.textSecondary),
                     border: InputBorder.none,
+                    enabledBorder: InputBorder.none,
+                    focusedBorder: InputBorder.none,
                     isDense: true,
                     contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
                   ),
@@ -418,7 +422,6 @@ class DocSwitch extends StatelessWidget {
       value: value,
       onChanged: onChanged,
       activeThumbColor: Colors.white,
-      activeTrackColor: tokens.primaryBlue,
       inactiveThumbColor: tokens.textSecondary,
       inactiveTrackColor: tokens.hairline,
     );

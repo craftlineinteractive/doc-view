@@ -79,7 +79,7 @@ This end-to-end checklist guides the engineering and release process for launchi
   - Test real Play Billing subscription purchase with test license accounts.
   - Test test-ad display and UMP consent form rendering.
 - [ ] **Closed Testing Track (20 Testers / 14 Days)**:
-  - *Note*: Personal developer accounts created after Nov 13, 2023 require closed testing with at least 20 opted-in testers for 14 continuous days before requesting production access. Verify current account requirements in Play Console.
+  - *Note*: Personal developer accounts created after Nov 13, 2023 require closed testing with at least 12 opted-in testers for 14 continuous days before requesting production access. Verify current account requirements in Play Console.
 - [ ] **Production Rollout**:
   - Request Production access once closed testing criteria are fulfilled.
   - Stage rollout: Start with **10% staged rollout** on Day 1.

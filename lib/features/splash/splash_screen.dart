@@ -9,13 +9,11 @@ import '../../core/theme/doc_view_colors.dart';
 import '../../core/theme/doc_view_tokens.dart';
 import '../../core/theme/doc_view_typography.dart';
 import '../../data/services/ads/ad_service.dart';
-import '../../data/services/ads/consent_gateway.dart';
-import '../files/open_document.dart';
 import '../providers/providers.dart';
 
 /// Splash screen displaying brand mark with floating document sheets,
 /// a 120pt shimmer progress line, and app version.
-/// Displays for a minimum of 1 second while awaiting DB, settings, and onboarding state.
+/// Displays for a minimum of half a second while awaiting DB, settings, and onboarding state.
 class SplashScreen extends ConsumerStatefulWidget {
   const SplashScreen({super.key});
 
@@ -66,7 +64,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
   }
 
   Future<void> _startInitSequence() async {
-    final minDisplayFuture = Future.delayed(const Duration(milliseconds: 1000));
+    final minDisplayFuture = Future.delayed(const Duration(milliseconds: 500));
 
     // Ensure database and settings are initialized
     Future<void> initDb() async {
@@ -97,49 +95,17 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
     if (!mounted) return;
 
     final isOnboardingDone = results[3] as bool? ?? false;
-    final openWithService = ref.read(openWithServiceProvider);
-    final initialFilePath = await openWithService.getInitialFile();
+    // A document opened from another app goes straight to Home; the app widget
+    // imports it and shows the viewer on top.
+    final openedFile = await ref.read(openWithServiceProvider).getInitialFile();
+    if (!mounted) return;
 
-    if (initialFilePath != null) {
-      openWithService.consumeInitialFile();
-      if (!mounted) return;
+    if (isOnboardingDone || openedFile != null) {
+      // Consent and ads load in the background and never delay the app.
+      unawaited(ref.read(adServiceProvider).ensureReady());
       context.go('/home');
-      try {
-        final docFile = await ref
-            .read(importServiceProvider)
-            .importFromPath(initialFilePath);
-        ref.invalidate(categoryCountsProvider);
-        ref.invalidate(filesProvider);
-        if (mounted) {
-          openDocument(context, ref, docFile);
-        }
-      } catch (e) {
-        if (mounted) {
-          final err = context.l10n.errorCouldNotOpenDocument(e.toString());
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(err)),
-          );
-        }
-      }
-      return;
-    }
-
-    if (isOnboardingDone) {
-      // Run UMP consent update and initialize ads if permitted
-      try {
-        final consent = ref.read(consentGatewayProvider);
-        await consent.requestConsentInfoUpdate();
-        await consent.showConsentFormIfRequired();
-        await ref.read(adServiceProvider).initializeSdkIfAllowed();
-      } catch (_) {}
-
-      if (mounted) {
-        context.go('/home');
-      }
     } else {
-      if (mounted) {
-        context.go('/onboarding');
-      }
+      context.go('/onboarding');
     }
   }
 
@@ -275,7 +241,6 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
                         maxLines: 1,
                         softWrap: false,
                         style: DocViewTypography.headlineXl.copyWith(
-                          fontFamily: 'SpaceGrotesk',
                           fontSize: 32,
                           fontWeight: FontWeight.w800,
                           color: tokens.textPrimary,

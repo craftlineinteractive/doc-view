@@ -12,12 +12,18 @@ import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 import java.io.File
 import java.io.FileOutputStream
+import java.util.concurrent.Executors
 
 class MainActivity : FlutterActivity() {
     private val openWithChannelName = "com.craftlineinteractive.docview/open_with"
     private val fileManagerChannelName = "com.craftlineinteractive.docview/file_manager"
     private val widgetChannelName = "com.craftlineinteractive.docview/widgets"
     private var initialFilePath: String? = null
+    private val extraFilePaths = mutableListOf<String>()
+
+    // Copies run here, one at a time, so a large file cannot freeze the screen.
+    // Requests from Dart use the same queue and therefore see finished copies.
+    private val copyExecutor = Executors.newSingleThreadExecutor()
     private var methodChannel: MethodChannel? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -42,16 +48,27 @@ class MainActivity : FlutterActivity() {
             setMethodCallHandler { call, result ->
                 when (call.method) {
                     "getInitialFile" -> {
-                        val path = initialFilePath
-                        initialFilePath = null
-                        result.success(path)
+                        copyExecutor.execute {
+                            val path = initialFilePath
+                            initialFilePath = null
+                            runOnUiThread { result.success(path) }
+                        }
+                    }
+                    "takeExtraFiles" -> {
+                        copyExecutor.execute {
+                            val paths = extraFilePaths.toList()
+                            extraFilePaths.clear()
+                            runOnUiThread { result.success(paths) }
+                        }
                     }
                     "copyUri" -> {
                         val uriStr = call.argument<String>("uri")
                         if (uriStr != null) {
                             val uri = Uri.parse(uriStr)
-                            val path = copyUriToInternalStorage(uri)
-                            result.success(path)
+                            copyExecutor.execute {
+                                val path = copyUriToInternalStorage(uri)
+                                runOnUiThread { result.success(path) }
+                            }
                         } else {
                             result.error("INVALID_URI", "URI cannot be null", null)
                         }
@@ -106,6 +123,11 @@ class MainActivity : FlutterActivity() {
         }
     }
 
+    override fun onDestroy() {
+        copyExecutor.shutdown()
+        super.onDestroy()
+    }
+
     private fun openSystemFileManager(): Boolean {
         val downloadDocsUri = Uri.parse(
             "content://com.android.externalstorage.documents/document/primary%3ADownload"
@@ -151,8 +173,8 @@ class MainActivity : FlutterActivity() {
 
     private fun handleIntent(intent: Intent, isInitial: Boolean) {
         val action = intent.action
-        val uri: Uri? = when (action) {
-            Intent.ACTION_VIEW -> intent.data
+        val uris: List<Uri> = when (action) {
+            Intent.ACTION_VIEW -> listOfNotNull(intent.data)
             Intent.ACTION_SEND -> {
                 val streamUri = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                     intent.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java)
@@ -160,7 +182,7 @@ class MainActivity : FlutterActivity() {
                     @Suppress("DEPRECATION")
                     intent.getParcelableExtra<Uri>(Intent.EXTRA_STREAM)
                 }
-                streamUri ?: intent.clipData?.let { if (it.itemCount > 0) it.getItemAt(0).uri else null }
+                listOfNotNull(streamUri).ifEmpty { clipUris(intent) }
             }
             Intent.ACTION_SEND_MULTIPLE -> {
                 val list = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -169,27 +191,32 @@ class MainActivity : FlutterActivity() {
                     @Suppress("DEPRECATION")
                     intent.getParcelableArrayListExtra<Uri>(Intent.EXTRA_STREAM)
                 }
-                list?.firstOrNull() ?: intent.clipData?.let { if (it.itemCount > 0) it.getItemAt(0).uri else null }
+                list.orEmpty().ifEmpty { clipUris(intent) }
             }
-            else -> null
+            else -> emptyList()
         }
 
-        if (uri != null) {
-            if (uri.scheme == "docview") {
-                // Do not intercept or clear widget / deep link URIs
-                return
-            }
-            val copiedPath = copyUriToInternalStorage(uri)
-            // Prevent Flutter's deep linking engine from attempting to parse file:// or content:// as an app route
-            intent.data = null
-            if (copiedPath != null) {
-                if (isInitial) {
-                    initialFilePath = copiedPath
-                } else {
-                    methodChannel?.invokeMethod("onFileReceived", copiedPath)
-                }
+        // Do not intercept or clear widget / deep link URIs
+        if (uris.isEmpty() || uris.any { it.scheme == "docview" }) return
+
+        // Prevent Flutter's deep linking engine from attempting to parse file:// or content:// as an app route
+        intent.data = null
+        copyExecutor.execute {
+            val paths = uris.mapNotNull { copyUriToInternalStorage(it) }
+            val first = paths.firstOrNull() ?: return@execute
+            // The first file is opened; the others are imported next to it.
+            extraFilePaths.addAll(paths.drop(1))
+            if (isInitial) {
+                initialFilePath = first
+            } else {
+                runOnUiThread { methodChannel?.invokeMethod("onFileReceived", first) }
             }
         }
+    }
+
+    private fun clipUris(intent: Intent): List<Uri> {
+        val clip = intent.clipData ?: return emptyList()
+        return (0 until clip.itemCount).mapNotNull { clip.getItemAt(it).uri }
     }
 
     private fun copyUriToInternalStorage(uri: Uri): String? {
@@ -217,9 +244,10 @@ class MainActivity : FlutterActivity() {
                     fileName = "$fileName.$ext"
                 }
             }
-            val tempDir = File(cacheDir, "opened_with")
-            if (!tempDir.exists()) tempDir.mkdirs()
-            val targetFile = File(tempDir, "${System.currentTimeMillis()}_$fileName")
+            // A folder per file keeps the real file name, which users see in the app.
+            val tempDir = File(cacheDir, "opened_with/${System.nanoTime()}")
+            tempDir.mkdirs()
+            val targetFile = File(tempDir, fileName)
 
             val stream = if (uri.scheme == "file") {
                 val f = File(uri.path ?: "")
@@ -228,7 +256,8 @@ class MainActivity : FlutterActivity() {
                 contentResolver.openInputStream(uri)
             }
 
-            stream?.use { inputStream ->
+            if (stream == null) return null
+            stream.use { inputStream ->
                 FileOutputStream(targetFile).use { outputStream ->
                     inputStream.copyTo(outputStream)
                 }

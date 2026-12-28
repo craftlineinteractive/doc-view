@@ -249,7 +249,6 @@ class _MergeScreenState extends ConsumerState<MergeScreen> {
     final canMerge = _files.length >= 2 && !hasErrors && isNameValid && !_isMerging;
 
     return Scaffold(
-      backgroundColor: tokens.surface,
       appBar: PreferredSize(
         preferredSize: const Size.fromHeight(56),
         child: SafeArea(
@@ -257,7 +256,6 @@ class _MergeScreenState extends ConsumerState<MergeScreen> {
             height: 56,
             padding: const EdgeInsets.symmetric(horizontal: 8),
             decoration: BoxDecoration(
-              color: tokens.surface,
               border: Border(
                 bottom: BorderSide(color: tokens.hairline, width: 1),
               ),
@@ -401,6 +399,8 @@ class _MergeScreenState extends ConsumerState<MergeScreen> {
                           ),
                           decoration: InputDecoration(
                             border: InputBorder.none,
+                            enabledBorder: InputBorder.none,
+                            focusedBorder: InputBorder.none,
                             hintText: context.l10n.mergeScreenDefaultMergedName,
                             hintStyle: DocViewTypography.bodyMedium.copyWith(
                               color: tokens.textSecondary,

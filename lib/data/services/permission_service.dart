@@ -3,6 +3,8 @@ import 'dart:io';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:permission_handler/permission_handler.dart';
 
+import '../../core/utils/external_activity_guard.dart';
+
 /// Service managing storage and document access permissions across Android and iOS.
 class PermissionService {
   PermissionService({
@@ -72,17 +74,12 @@ class PermissionService {
     try {
       final sdkInt = await _getAndroidSdkInt();
       if (sdkInt >= 30) {
-        var status = await Permission.manageExternalStorage.request();
-        if (status.isGranted) {
-          return true;
-        }
-
-        // On Android 11+ (API 30+), if not granted, prompt opening app settings
-        if (status.isPermanentlyDenied || status.isDenied) {
-          await openAppSettings();
-        }
-
-        return await Permission.manageExternalStorage.isGranted;
+        // This already opens the system "All files access" page and returns when
+        // the user comes back, so do not send them to Settings a second time.
+        final status = await ExternalActivityGuard.guard(
+          () => Permission.manageExternalStorage.request(),
+        );
+        return status.isGranted;
       } else {
         final status = await Permission.storage.request();
         if (status.isPermanentlyDenied) {

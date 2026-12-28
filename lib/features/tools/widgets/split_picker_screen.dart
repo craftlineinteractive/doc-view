@@ -56,7 +56,6 @@ class _SplitPickerScreenState extends ConsumerState<SplitPickerScreen> {
     final pdfsAsync = ref.watch(filesProvider(FileCategory.pdf));
 
     return Scaffold(
-      backgroundColor: tokens.surface,
       appBar: PreferredSize(
         preferredSize: const Size.fromHeight(56),
         child: SafeArea(
@@ -64,7 +63,6 @@ class _SplitPickerScreenState extends ConsumerState<SplitPickerScreen> {
             height: 56,
             padding: const EdgeInsets.symmetric(horizontal: 8),
             decoration: BoxDecoration(
-              color: tokens.surface,
               border: Border(
                 bottom: BorderSide(color: tokens.hairline, width: 1),
               ),
@@ -97,6 +95,8 @@ class _SplitPickerScreenState extends ConsumerState<SplitPickerScreen> {
                               color: tokens.textSecondary,
                             ),
                             border: InputBorder.none,
+                            enabledBorder: InputBorder.none,
+                            focusedBorder: InputBorder.none,
                           ),
                           onChanged: (val) {
                             setState(
@@ -184,7 +184,6 @@ class _SplitPickerScreenState extends ConsumerState<SplitPickerScreen> {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                 decoration: BoxDecoration(
-                  color: tokens.surface,
                   border: Border(
                     bottom: BorderSide(color: tokens.hairline, width: 1),
                   ),
@@ -243,7 +242,6 @@ class _SplitPickerScreenState extends ConsumerState<SplitPickerScreen> {
           children: [
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-              color: tokens.surface,
               child: const Row(
                 children: [
                   Shimmer(

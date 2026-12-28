@@ -361,6 +361,7 @@ class FilesScreen extends ConsumerWidget {
                   showAds ? _totalItemCount(files.length) : files.length;
 
               return ListView.builder(
+                padding: const EdgeInsets.only(top: 8, bottom: 24),
                 physics: const AlwaysScrollableScrollPhysics(),
                 itemCount: totalCount,
                 itemBuilder: (context, index) {
@@ -380,33 +381,39 @@ class FilesScreen extends ConsumerWidget {
                   final file = files[fileIndex];
                   final isSelected = selection.isSelected(file.path);
 
-                  return FileRow(
-                    title: file.name,
-                    metadata: FormatUtils.formatSubtitle(
-                      file.modified,
-                      file.sizeBytes,
+                  final isLast = fileIndex == files.length - 1;
+                  return GroupedListItem(
+                    isFirst: fileIndex == 0,
+                    isLast: isLast,
+                    child: FileRow(
+                      showDivider: !isLast,
+                      title: file.name,
+                      metadata: FormatUtils.formatSubtitle(
+                        file.modified,
+                        file.sizeBytes,
+                      ),
+                      category: file.category,
+                      filePath: file.path,
+                      isBookmarked: file.isBookmarked,
+                      isSelectionMode: selection.isSelectionMode,
+                      isSelected: isSelected,
+                      onTap: () {
+                        if (selection.isSelectionMode) {
+                          selectionNotifier.toggle(file.path);
+                        } else {
+                          openDocument(context, ref, file);
+                        }
+                      },
+                      onLongPress: () {
+                        if (!selection.isSelectionMode) {
+                          selectionNotifier.startSelection(file.path);
+                        }
+                      },
+                      onToggleBookmark: () => ref
+                          .read(fileActionsControllerProvider)
+                          .toggleBookmark(file),
+                      onOptions: () => FileOptionsSheet.show(context, file),
                     ),
-                    category: file.category,
-                    filePath: file.path,
-                    isBookmarked: file.isBookmarked,
-                    isSelectionMode: selection.isSelectionMode,
-                    isSelected: isSelected,
-                    onTap: () {
-                      if (selection.isSelectionMode) {
-                        selectionNotifier.toggle(file.path);
-                      } else {
-                        openDocument(context, ref, file);
-                      }
-                    },
-                    onLongPress: () {
-                      if (!selection.isSelectionMode) {
-                        selectionNotifier.startSelection(file.path);
-                      }
-                    },
-                    onToggleBookmark: () => ref
-                        .read(fileActionsControllerProvider)
-                        .toggleBookmark(file),
-                    onOptions: () => FileOptionsSheet.show(context, file),
                   );
                 },
               );

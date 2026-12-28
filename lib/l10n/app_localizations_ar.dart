@@ -764,6 +764,17 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String toolResultFileCreated(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تم إنشاء $count ملفات',
+      one: 'تم إنشاء الملف',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String toolResultPdfCreated(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -805,7 +816,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get themeModeDark => 'داكن';
 
   @override
-  String get themeModeDarkSubtitle => 'كحلي داكن';
+  String get themeModeDarkSubtitle => 'أسود';
 
   @override
   String get themeActionApply => 'تطبيق المظهر';
@@ -1358,7 +1369,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get themePreviewLight => 'فاتح';
 
   @override
-  String get themePreviewNavy => 'كحلي';
+  String get themePreviewBlack => 'أسود';
 
   @override
   String createdByYouItemSemantic(String name, String size, String date) {
@@ -2279,9 +2290,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get viewerSpreadsheetOpenAnotherApp => 'فتح في تطبيق آخر';
 
   @override
-  String get toolsWorkspaceOverline => 'مساحة العمل';
-
-  @override
   String get toolsTitle => 'الأدوات';
 
   @override
@@ -3130,9 +3138,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get premiumSaveUnknown => 'وفّر -%';
-
-  @override
   String premiumActionStartTrial(int days) {
     return 'ابدأ تجربة مجانية لمدة $days أيام';
   }
@@ -3141,11 +3146,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get premiumSubscriptionsAvailableSoon => 'ستتوفر الاشتراكات قريبًا.';
 
   @override
-  String get premiumLoadPlansFailed => 'Could not load plans. Tap to retry';
+  String get premiumLoadPlansFailed =>
+      'تعذّر تحميل الخطط. انقر لإعادة المحاولة';
 
   @override
   String errorCodeLabel(String code) {
-    return 'Error code: $code';
+    return 'رمز الخطأ: $code';
   }
 
   @override
@@ -3218,7 +3224,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get faqAnswer8 =>
-      'يفتح اشتراك Doc View Premium جميع أدوات تحرير المستندات المتقدمة، بما في ذلك إعادة ترتيب صفحات PDF وتدويرها وحذفها، وتحويل PDF إلى Word، والتعليقات التوضيحية، والتوقيعات، وإدراج النصوص المخصصة، مع إزالة جميع الإعلانات تمامًا في كافة أنحاء التطبيق. وتظل جميع عمليات معالجة المستندات على جهازك بنسبة 100%.';
+      'يزيل Doc View Premium جميع الإعلانات والحد الشهري للأدوات، فيمكنك المسح والتوقيع والدمج والتقسيم والتعديل والتحويل كما تشاء. من دون Premium تبقى قراءة المستندات مجانية دائمًا، وتتضمن الأدوات عددًا من الاستخدامات المجانية كل شهر. تتم معالجة جميع المستندات على جهازك.';
 
   @override
   String get faqQuestion9 =>
@@ -3336,13 +3342,13 @@ class AppLocalizationsAr extends AppLocalizations {
       'تُبقي الإعلانات تطبيق Doc View مجانيًا، بينما يزيلها اشتراك Premium. تُقدّم الإعلانات عبر Google AdMob ولا تطلع أبدًا على مستنداتك.';
 
   @override
-  String get editorActionHelp => 'Help & guide';
+  String get editorActionHelp => 'المساعدة والدليل';
 
   @override
-  String get toolHelpTitle => 'How to use this tool';
+  String get toolHelpTitle => 'كيفية استخدام هذه الأداة';
 
   @override
-  String get toolHelpGotIt => 'Got it';
+  String get toolHelpGotIt => 'فهمت';
 
   @override
   String get toolHelpAnnotateTitle => 'Annotate PDF Guide';
@@ -3382,175 +3388,178 @@ class AppLocalizationsAr extends AppLocalizations {
       'Strikethrough mode: Long-press or drag across any text on the page to strikethrough it. (For scanned documents, use Pen.)';
 
   @override
-  String get toolHelpAddTextTitle => 'Add Text Guide';
+  String get toolHelpAddTextTitle => 'دليل إضافة نص';
 
   @override
-  String get toolHelpAddTextPlaceTitle => 'Place & Edit Text';
+  String get toolHelpAddTextPlaceTitle => 'وضع النص وتعديله';
 
   @override
   String get toolHelpAddTextPlaceDesc =>
-      'Tap \'Add\' in the bottom bar, then tap anywhere on the page to place a text box. Tap inside the box to edit text.';
+      'انقر على \"إضافة نص\" في الشريط السفلي، ثم انقر على أي مكان في الصفحة لوضع مربع نص. انقر داخل المربع لتعديل النص.';
 
   @override
-  String get toolHelpAddTextMoveRotateTitle => 'Move & Rotate';
+  String get toolHelpAddTextMoveRotateTitle => 'النقل والتدوير';
 
   @override
   String get toolHelpAddTextMoveRotateDesc =>
-      'Drag the box or the top-left move handle (✢) to position text. Drag the top rotate handle (↻) to rotate to any angle with live degree display.';
+      'اسحب المربع أو المقبض العلوي الأيسر (✢) لنقل النص. اسحب المقبض العلوي (↻) لتدويره بأي زاوية.';
 
   @override
-  String get toolHelpAddTextStyleTitle => 'Style & Resize';
+  String get toolHelpAddTextStyleTitle => 'النمط والحجم';
 
   @override
   String get toolHelpAddTextStyleDesc =>
-      'Tap \'Style\' to change font size, color, bold, italic, and alignment. Drag the left and right handles to adjust width.';
+      'انقر على \"النمط\" لتغيير الحجم واللون والخط العريض والمائل والمحاذاة. اسحب المقبضين الجانبيين لضبط العرض.';
 
   @override
-  String get toolHelpSignTitle => 'Sign PDF Guide';
+  String get toolHelpSignTitle => 'دليل توقيع PDF';
 
   @override
-  String get toolHelpSignCreateTitle => 'Add Signature';
+  String get toolHelpSignCreateTitle => 'إضافة توقيع';
 
   @override
   String get toolHelpSignCreateDesc =>
-      'Tap \'Add signature\' in the bottom bar to draw or choose a saved signature, then place it on any page.';
+      'انقر على \"توقيع\" في الشريط السفلي لرسم توقيع أو اختيار توقيع محفوظ، ثم ضعه على أي صفحة.';
 
   @override
-  String get toolHelpSignMoveRotateTitle => 'Move, Rotate & Scale';
+  String get toolHelpSignMoveRotateTitle => 'النقل والتدوير وتغيير الحجم';
 
   @override
   String get toolHelpSignMoveRotateDesc =>
-      'Drag the signature or its move handle (✢) to position it. Use the top handle (↻) to rotate or the +90° button. Drag any of the 4 corners to scale.';
+      'اسحب التوقيع أو مقبضه (✢) لنقله. استخدم المقبض العلوي (↻) أو زر +90° لتدويره. اسحب أي زاوية لتغيير الحجم.';
 
   @override
-  String get toolHelpSignSaveTitle => 'Duplicate & Save';
+  String get toolHelpSignSaveTitle => 'النسخ والحفظ';
 
   @override
   String get toolHelpSignSaveDesc =>
-      'Use the copy icon to duplicate a signature. Tap \'Save\' when finished to apply your signatures permanently.';
+      'استخدم رمز النسخ لتكرار التوقيع. انقر على \"حفظ\" عند الانتهاء لتثبيت التوقيعات نهائيًا.';
 
   @override
-  String get toolPdfToImage => 'PDF to Image';
+  String get toolPdfToImage => 'PDF إلى صورة';
 
   @override
-  String get toolPdfToImageSub => 'Save PDF pages as PNG or JPG';
+  String get toolPdfToImageSub => 'حفظ صفحات PDF بصيغة PNG أو JPG';
 
   @override
-  String get toolPdfToText => 'PDF to Text';
+  String get toolPdfToText => 'PDF إلى نص';
 
   @override
-  String get toolPdfToTextSub => 'Extract PDF content to a TXT file';
+  String get toolPdfToTextSub => 'استخراج محتوى PDF إلى ملف TXT';
 
   @override
-  String get toolTextToPdf => 'Text to PDF';
+  String get toolTextToPdf => 'نص إلى PDF';
 
   @override
-  String get toolTextToPdfSub => 'Convert TXT or Markdown to PDF';
+  String get toolTextToPdfSub => 'تحويل TXT أو Markdown إلى PDF';
 
   @override
-  String get toolCsvToPdf => 'CSV to PDF';
+  String get toolCsvToPdf => 'CSV إلى PDF';
 
   @override
-  String get toolCsvToPdfSub => 'Convert CSV tables into a PDF';
+  String get toolCsvToPdfSub => 'تحويل جداول CSV إلى PDF';
 
   @override
   String toolQuotaRemainingBanner(int remaining, int limit) {
-    return '$remaining of $limit free tool uses left this month';
+    return 'الاستخدامات المجانية المتبقية هذا الشهر: $remaining من $limit';
   }
 
   @override
   String get toolQuotaExhaustedBanner =>
-      'Monthly limit reached · Upgrade for unlimited';
+      'تم بلوغ الحد الشهري · رقِّ الاشتراك لاستخدام غير محدود';
 
   @override
-  String get toolQuotaLimitTitle => 'Monthly Free Limit Reached';
+  String get toolQuotaLimitTitle => 'تم بلوغ الحد المجاني الشهري';
 
   @override
   String toolQuotaLimitBody(int limit) {
-    return 'Every tool is free up to $limit uses per month. Upgrade to Doc View Premium for 100% unlimited tools & an ad-free experience, or wait until next month.';
+    return 'الأدوات مجانية حتى $limit استخدامًا في الشهر. اشترك في Doc View Premium لاستخدام غير محدود ومن دون إعلانات، أو انتظر حتى الشهر القادم.';
   }
 
   @override
-  String get toolQuotaUpgradeAction => 'Unlock Unlimited Tools';
+  String get toolQuotaUpgradeAction => 'فتح الأدوات بلا حدود';
 
   @override
-  String get convertSelectPdf => 'Select PDF';
+  String get convertSelectPdf => 'اختيار PDF';
 
   @override
-  String get convertSelectTextFile => 'Select Text or Markdown File';
+  String get convertSelectTextFile => 'اختيار ملف نصي أو Markdown';
 
   @override
-  String get convertSelectCsvFile => 'Select CSV or TSV File';
+  String get convertSelectCsvFile => 'اختيار ملف CSV أو TSV';
 
   @override
-  String get convertOutputFormatLabel => 'Output format';
+  String get convertOutputFormatLabel => 'صيغة الناتج';
 
   @override
-  String get convertPageRangeLabel => 'Page range (optional)';
+  String get convertPageRangeLabel => 'نطاق الصفحات (اختياري)';
 
   @override
-  String get convertPageRangeHint => 'All pages (or e.g. 1-3, 5)';
+  String get convertPageRangeHint => 'كل الصفحات (أو مثلًا 1-3, 5)';
 
   @override
-  String get convertIncludePageHeaders => 'Include page headers';
+  String get convertIncludePageHeaders => 'تضمين عناوين الصفحات';
 
   @override
   String get convertIncludePageHeadersSub =>
-      'Add page markers between extracted pages';
+      'إضافة علامات بين الصفحات المستخرجة';
 
   @override
-  String get convertOrPasteText => 'Or type / paste text below';
+  String get convertOrPasteText => 'أو اكتب النص أو الصقه أدناه';
 
   @override
-  String get convertPasteTextHint =>
-      'Enter text to convert into a PDF document...';
+  String get convertPasteTextHint => 'أدخل النص لتحويله إلى مستند PDF...';
 
   @override
-  String get convertPageSizeLabel => 'Page size';
+  String get convertPageSizeLabel => 'حجم الصفحة';
 
   @override
-  String get convertFontSizeLabel => 'Font size';
+  String get convertFontSizeLabel => 'حجم الخط';
 
   @override
-  String get convertOrientationLabel => 'Orientation';
+  String get convertOrientationLabel => 'الاتجاه';
 
   @override
-  String get convertOrientationLandscape => 'Landscape';
+  String get convertOrientationLandscape => 'أفقي';
 
   @override
-  String get convertOrientationPortrait => 'Portrait';
+  String get convertOrientationPortrait => 'عمودي';
 
   @override
-  String get convertFontSmall => 'Small';
+  String get convertFontSmall => 'صغير';
 
   @override
-  String get convertFontMedium => 'Medium';
+  String get convertFontMedium => 'متوسط';
 
   @override
-  String get convertFontLarge => 'Large';
+  String get convertFontLarge => 'كبير';
 
   @override
-  String get convertActionConvert => 'Convert';
+  String get convertActionConvert => 'تحويل';
 
   @override
-  String get convertConvertingTitle => 'Converting...';
+  String get convertConvertingTitle => 'جارٍ التحويل...';
 
   @override
-  String get convertSuccessTitle => 'Conversion Complete';
+  String get convertSuccessTitle => 'اكتمل التحويل';
 
   @override
-  String get convertErrorNoText => 'No selectable text was found in this PDF.';
+  String get convertErrorNoText =>
+      'لم يتم العثور على نص قابل للتحديد في ملف PDF هذا.';
 
   @override
-  String get convertErrorEmptyInput =>
-      'Please select a file or enter text to convert.';
+  String get convertErrorEmptyInput => 'يرجى اختيار ملف أو إدخال نص للتحويل.';
 
   @override
   String get convertErrorInvalidRange =>
-      'Invalid page range. Check total pages and syntax (e.g. 1-3, 5).';
+      'نطاق الصفحات غير صالح. تحقق من عدد الصفحات والصيغة (مثلًا 1-3, 5).';
+
+  @override
+  String get convertErrorUnsupportedLetters =>
+      'يستخدم هذا النص حروفًا لا يستطيع خط PDF عرضها بعد، مثل الهندية أو الغوجاراتية أو العربية. الحروف اللاتينية واليونانية والسيريلية مدعومة.';
 
   @override
   String convertErrorFailed(String details) {
-    return 'Conversion failed: $details';
+    return 'فشل التحويل: $details';
   }
 }

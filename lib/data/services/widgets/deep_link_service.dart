@@ -1,9 +1,11 @@
 import 'dart:async';
+import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:home_widget/home_widget.dart';
 
 import '../../repositories/file_repository.dart';
+import '../../../core/router/app_router.dart';
 import '../../../features/providers/providers.dart';
 
 class DeepLinkService {
@@ -40,7 +42,7 @@ class DeepLinkService {
 
     HomeWidget.initiallyLaunchedFromHomeWidget().then((uri) {
       if (uri != null) {
-        handleUri(uri);
+        runAfterStartup(router, () => handleUri(uri));
       }
     });
   }
@@ -61,7 +63,7 @@ class DeepLinkService {
       return;
     }
 
-    if (host == 'gallery' || path == '/gallery') {
+    if (!kReleaseMode && (host == 'gallery' || path == '/gallery')) {
       router.push('/debug/gallery');
       return;
     }

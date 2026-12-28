@@ -292,13 +292,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                                 height: 48,
                                 decoration: BoxDecoration(
                                   color: tokens.surface,
-                                  borderRadius: BorderRadius.circular(24),
-                                  border: Border.all(
-                                    color: isTyping
-                                        ? tokens.primaryBlue
-                                        : tokens.hairline,
-                                    width: isTyping ? 1.5 : 1.0,
-                                  ),
+                                  borderRadius: BorderRadius.circular(12),
                                 ),
                                 child: Row(
                                   children: [
@@ -327,7 +321,10 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                                               .copyWith(
                                             color: tokens.textSecondary,
                                           ),
+                                          filled: false,
                                           border: InputBorder.none,
+                                          enabledBorder: InputBorder.none,
+                                          focusedBorder: InputBorder.none,
                                           isDense: true,
                                           contentPadding: EdgeInsets.zero,
                                         ),
@@ -502,6 +499,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                 final totalItems = files.length + (hasAd ? 1 : 0);
 
                 return ListView.builder(
+                  padding: const EdgeInsets.only(top: 8, bottom: 24),
                   itemCount: totalItems,
                   itemBuilder: (context, index) {
                     if (hasAd && index == 5) {
@@ -519,35 +517,41 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                     final file = files[fileIndex];
                     final isSelected = selection.isSelected(file.path);
 
-                    return FileRow(
-                      title: file.name,
-                      highlightQuery: query, // Bold primary blue matching
-                      metadata: FormatUtils.formatSubtitle(
-                        file.modified,
-                        file.sizeBytes,
+                    final isLast = fileIndex == files.length - 1;
+                    return GroupedListItem(
+                      isFirst: fileIndex == 0,
+                      isLast: isLast,
+                      child: FileRow(
+                        showDivider: !isLast,
+                        title: file.name,
+                        highlightQuery: query, // Bold primary blue matching
+                        metadata: FormatUtils.formatSubtitle(
+                          file.modified,
+                          file.sizeBytes,
+                        ),
+                        category: file.category,
+                        filePath: file.path,
+                        isBookmarked: file.isBookmarked,
+                        isSelectionMode: selection.isSelectionMode,
+                        isSelected: isSelected,
+                        onTap: () {
+                          if (selection.isSelectionMode) {
+                            selectionNotifier.toggle(file.path);
+                          } else {
+                            _submitSearch(query);
+                            openDocument(context, ref, file);
+                          }
+                        },
+                        onLongPress: () {
+                          if (!selection.isSelectionMode) {
+                            selectionNotifier.startSelection(file.path);
+                          }
+                        },
+                        onToggleBookmark: () => ref
+                            .read(fileActionsControllerProvider)
+                            .toggleBookmark(file),
+                        onOptions: () => FileOptionsSheet.show(context, file),
                       ),
-                      category: file.category,
-                      filePath: file.path,
-                      isBookmarked: file.isBookmarked,
-                      isSelectionMode: selection.isSelectionMode,
-                      isSelected: isSelected,
-                      onTap: () {
-                        if (selection.isSelectionMode) {
-                          selectionNotifier.toggle(file.path);
-                        } else {
-                          _submitSearch(query);
-                          openDocument(context, ref, file);
-                        }
-                      },
-                      onLongPress: () {
-                        if (!selection.isSelectionMode) {
-                          selectionNotifier.startSelection(file.path);
-                        }
-                      },
-                      onToggleBookmark: () => ref
-                          .read(fileActionsControllerProvider)
-                          .toggleBookmark(file),
-                      onOptions: () => FileOptionsSheet.show(context, file),
                     );
                   },
                 );

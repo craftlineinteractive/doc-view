@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../extensions/l10n_extension.dart';
+import '../utils/app_log.dart';
 
 import '../../core/constants/file_types.dart';
 import '../../data/models/doc_file.dart';
@@ -30,15 +31,12 @@ import '../../features/tools/convert/pdf_to_text_screen.dart';
 import '../../features/tools/convert/pdf_to_word_screen.dart';
 import '../../features/tools/convert/text_to_pdf_screen.dart';
 import '../../features/tools/created_documents_screen.dart';
-import '../../features/tools/image_list_editor_screen.dart';
 import '../../features/tools/recycle_bin/recycle_bin_screen.dart';
 import '../../features/tools/tools_screen.dart';
 import '../../features/tools/widgets/tool_file_picker_screen.dart';
 import '../../features/viewer/pages_screen.dart';
 import '../../features/viewer/viewer_screen.dart';
 import '../../features/providers/providers.dart';
-import 'package:cunning_document_scanner/cunning_document_scanner.dart';
-import 'package:file_picker/file_picker.dart';
 
 /// Root navigator key shared across the application and router.
 final GlobalKey<NavigatorState> rootNavigatorKey =
@@ -66,6 +64,29 @@ final routerInitialLocationProvider = Provider<String>((ref) {
   }
   return '/splash';
 });
+
+/// Runs [action] once splash, onboarding and permissions are finished. Splash
+/// replaces the whole stack when it ends, so anything opened earlier is lost.
+void runAfterStartup(GoRouter router, void Function() action) {
+  bool isStarting() {
+    final path = router.routerDelegate.currentConfiguration.uri.path;
+    return path.isEmpty ||
+        const {'/', '/splash', '/onboarding', '/permissions'}.contains(path);
+  }
+
+  if (!isStarting()) {
+    action();
+    return;
+  }
+  late final VoidCallback listener;
+  listener = () {
+    if (isStarting()) return;
+    router.routerDelegate.removeListener(listener);
+    WidgetsBinding.instance.addPostFrameCallback((_) => action());
+    WidgetsBinding.instance.ensureVisualUpdate();
+  };
+  router.routerDelegate.addListener(listener);
+}
 
 /// Provider for application routing configured with GoRouter and StatefulShellRoute.
 final routerProvider = Provider<GoRouter>((ref) {
@@ -230,20 +251,32 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/tools/scan',
         name: 'tools-scan',
         parentNavigatorKey: rootNavigatorKey,
-        builder: (context, state) => const ToolScanLauncher(),
+        builder: (context, state) => ToolLauncher(
+          run: (context, ref) => ToolsScreen.scanToPdf(context),
+        ),
       ),
       GoRoute(
         path: '/tools/image-to-pdf',
         name: 'tools-image-to-pdf',
         parentNavigatorKey: rootNavigatorKey,
-        builder: (context, state) => const ToolImageToPdfLauncher(),
+        builder: (context, state) => ToolLauncher(
+          run: (context, ref) => ToolsScreen.imageToPdf(context),
+        ),
       ),
       GoRoute(
         path: '/tools/import',
         name: 'tools-import',
         parentNavigatorKey: rootNavigatorKey,
-        builder: (context, state) => const ToolFilePickerScreen(
-          title: 'Import files',
+        builder: (context, state) => ToolLauncher(
+          run: (context, ref) async {
+            final count = await ref.read(importServiceProvider).importFiles();
+            if (count == 0 || !context.mounted) return;
+            ref.read(fileActionsControllerProvider).invalidateAll();
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text(context.l10n.filesImportedSuccess(count))),
+            );
+          },
+          doneRoute: '/home',
         ),
       ),
       GoRoute(
@@ -376,7 +409,9 @@ final routerProvider = Provider<GoRouter>((ref) {
           return PagesScreen(file: file, initialPage: initialPage);
         },
       ),
-      GoRoute(
+      // The gallery can switch Premium on, so it must not exist in a release.
+      if (!kReleaseMode)
+        GoRoute(
         path: '/debug/gallery',
         name: 'debug-gallery',
         parentNavigatorKey: rootNavigatorKey,
@@ -439,14 +474,18 @@ class _FileOpenScreenState extends ConsumerState<FileOpenScreen> {
   }
 }
 
-class ToolScanLauncher extends StatefulWidget {
-  const ToolScanLauncher({super.key});
+/// Starts a tool from a widget or notification and leaves [doneRoute] below it.
+class ToolLauncher extends ConsumerStatefulWidget {
+  const ToolLauncher({super.key, required this.run, this.doneRoute = '/tools'});
+
+  final Future<void> Function(BuildContext context, WidgetRef ref) run;
+  final String doneRoute;
 
   @override
-  State<ToolScanLauncher> createState() => _ToolScanLauncherState();
+  ConsumerState<ToolLauncher> createState() => _ToolLauncherState();
 }
 
-class _ToolScanLauncherState extends State<ToolScanLauncher> {
+class _ToolLauncherState extends ConsumerState<ToolLauncher> {
   @override
   void initState() {
     super.initState();
@@ -455,24 +494,16 @@ class _ToolScanLauncherState extends State<ToolScanLauncher> {
 
   Future<void> _launch() async {
     try {
-      // ignore: deprecated_member_use
-      final scans = await CunningDocumentScanner.getPictures();
-      if (scans != null && scans.isNotEmpty && mounted) {
-        Navigator.of(context).pushReplacement(
-          MaterialPageRoute(
-            builder: (context) => ImageListEditorScreen(
-              initialImagePaths: scans,
-              defaultNamePrefix: 'Scan',
-              isScannerSource: true,
-            ),
-          ),
+      await widget.run(context, ref);
+    } catch (e, st) {
+      AppLog.e('ToolLauncher', 'launch_failed', e, st);
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(context.l10n.importFailedError)),
         );
-        return;
       }
-    } catch (_) {}
-    if (mounted) {
-      context.go('/tools');
     }
+    if (mounted) context.go(widget.doneRoute);
   }
 
   @override
@@ -482,55 +513,3 @@ class _ToolScanLauncherState extends State<ToolScanLauncher> {
     );
   }
 }
-
-class ToolImageToPdfLauncher extends StatefulWidget {
-  const ToolImageToPdfLauncher({super.key});
-
-  @override
-  State<ToolImageToPdfLauncher> createState() => _ToolImageToPdfLauncherState();
-}
-
-class _ToolImageToPdfLauncherState extends State<ToolImageToPdfLauncher> {
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) => _launch());
-  }
-
-  Future<void> _launch() async {
-    try {
-      final pickedFiles = await FilePicker.pickFiles(type: FileType.image);
-      if (pickedFiles.isNotEmpty && mounted) {
-        final paths = pickedFiles
-            .map((f) => f.path)
-            .whereType<String>()
-            .where((p) => p.isNotEmpty)
-            .toList();
-        if (paths.isNotEmpty) {
-          Navigator.of(context).pushReplacement(
-            MaterialPageRoute(
-              builder: (context) => ImageListEditorScreen(
-                initialImagePaths: paths,
-                defaultNamePrefix: 'Images',
-                isScannerSource: false,
-              ),
-            ),
-          );
-          return;
-        }
-      }
-    } catch (_) {}
-    if (mounted) {
-      context.go('/tools');
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return const Scaffold(
-      body: Center(child: CircularProgressIndicator()),
-    );
-  }
-}
-
-

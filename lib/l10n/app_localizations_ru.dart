@@ -772,6 +772,17 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String toolResultFileCreated(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Создано файлов: $count',
+      one: 'Файл создан',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String toolResultPdfCreated(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -814,7 +825,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get themeModeDark => 'Тёмная';
 
   @override
-  String get themeModeDarkSubtitle => 'Глубокий тёмно-синий';
+  String get themeModeDarkSubtitle => 'Чёрная';
 
   @override
   String get themeActionApply => 'Применить тему';
@@ -1375,7 +1386,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get themePreviewLight => 'Светлая';
 
   @override
-  String get themePreviewNavy => 'Тёмно-синяя';
+  String get themePreviewBlack => 'Чёрная';
 
   @override
   String createdByYouItemSemantic(String name, String size, String date) {
@@ -2307,9 +2318,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get viewerSpreadsheetOpenAnotherApp => 'Открыть в другом приложении';
 
   @override
-  String get toolsWorkspaceOverline => 'РАБОЧАЯ ОБЛАСТЬ';
-
-  @override
   String get toolsTitle => 'Инструменты';
 
   @override
@@ -3169,9 +3177,6 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get premiumSaveUnknown => 'Выгода -%';
-
-  @override
   String premiumActionStartTrial(int days) {
     return 'Попробовать $days дн. бесплатно';
   }
@@ -3181,11 +3186,12 @@ class AppLocalizationsRu extends AppLocalizations {
       'Подписки скоро станут доступны.';
 
   @override
-  String get premiumLoadPlansFailed => 'Could not load plans. Tap to retry';
+  String get premiumLoadPlansFailed =>
+      'Не удалось загрузить тарифы. Нажмите, чтобы повторить';
 
   @override
   String errorCodeLabel(String code) {
-    return 'Error code: $code';
+    return 'Код ошибки: $code';
   }
 
   @override
@@ -3258,7 +3264,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get faqAnswer8 =>
-      'Doc View Premium открывает все расширенные инструменты редактирования: изменение порядка, поворот и удаление страниц PDF, конвертацию PDF в Word, аннотации, подписи и вставку текста, а также полностью отключает всю рекламу в приложении. Обработка документов по-прежнему происходит на 100% локально.';
+      'Doc View Premium убирает всю рекламу и месячный лимит на инструменты: сканируйте, подписывайте, объединяйте, разделяйте, редактируйте и конвертируйте сколько угодно. Без Premium чтение документов всегда бесплатно, а инструменты можно использовать бесплатно несколько раз в месяц. Вся обработка документов выполняется на вашем устройстве.';
 
   @override
   String get faqQuestion9 =>
@@ -3376,13 +3382,13 @@ class AppLocalizationsRu extends AppLocalizations {
       'Реклама позволяет сохранять Doc View бесплатным. Подписка Premium отключает её. Объявления предоставляются Google AdMob и не имеют доступа к вашим документам.';
 
   @override
-  String get editorActionHelp => 'Help & guide';
+  String get editorActionHelp => 'Справка и инструкция';
 
   @override
-  String get toolHelpTitle => 'How to use this tool';
+  String get toolHelpTitle => 'Как пользоваться инструментом';
 
   @override
-  String get toolHelpGotIt => 'Got it';
+  String get toolHelpGotIt => 'Понятно';
 
   @override
   String get toolHelpAnnotateTitle => 'Annotate PDF Guide';
@@ -3422,175 +3428,180 @@ class AppLocalizationsRu extends AppLocalizations {
       'Strikethrough mode: Long-press or drag across any text on the page to strikethrough it. (For scanned documents, use Pen.)';
 
   @override
-  String get toolHelpAddTextTitle => 'Add Text Guide';
+  String get toolHelpAddTextTitle => 'Как добавить текст';
 
   @override
-  String get toolHelpAddTextPlaceTitle => 'Place & Edit Text';
+  String get toolHelpAddTextPlaceTitle => 'Размещение и правка текста';
 
   @override
   String get toolHelpAddTextPlaceDesc =>
-      'Tap \'Add\' in the bottom bar, then tap anywhere on the page to place a text box. Tap inside the box to edit text.';
+      'Нажмите «Добавить текст» на нижней панели, затем место на странице, чтобы поставить текстовое поле. Нажмите внутри поля, чтобы изменить текст.';
 
   @override
-  String get toolHelpAddTextMoveRotateTitle => 'Move & Rotate';
+  String get toolHelpAddTextMoveRotateTitle => 'Перемещение и поворот';
 
   @override
   String get toolHelpAddTextMoveRotateDesc =>
-      'Drag the box or the top-left move handle (✢) to position text. Drag the top rotate handle (↻) to rotate to any angle with live degree display.';
+      'Перетащите поле или левый верхний маркер (✢), чтобы переместить текст. Потяните верхний маркер (↻), чтобы повернуть его на любой угол.';
 
   @override
-  String get toolHelpAddTextStyleTitle => 'Style & Resize';
+  String get toolHelpAddTextStyleTitle => 'Стиль и размер';
 
   @override
   String get toolHelpAddTextStyleDesc =>
-      'Tap \'Style\' to change font size, color, bold, italic, and alignment. Drag the left and right handles to adjust width.';
+      'Нажмите «Стиль», чтобы изменить размер, цвет, начертание и выравнивание. Потяните боковые маркеры, чтобы настроить ширину.';
 
   @override
-  String get toolHelpSignTitle => 'Sign PDF Guide';
+  String get toolHelpSignTitle => 'Как подписать PDF';
 
   @override
-  String get toolHelpSignCreateTitle => 'Add Signature';
+  String get toolHelpSignCreateTitle => 'Добавление подписи';
 
   @override
   String get toolHelpSignCreateDesc =>
-      'Tap \'Add signature\' in the bottom bar to draw or choose a saved signature, then place it on any page.';
+      'Нажмите «Подпись» на нижней панели, нарисуйте подпись или выберите сохранённую и поставьте её на нужную страницу.';
 
   @override
-  String get toolHelpSignMoveRotateTitle => 'Move, Rotate & Scale';
+  String get toolHelpSignMoveRotateTitle => 'Перемещение, поворот и размер';
 
   @override
   String get toolHelpSignMoveRotateDesc =>
-      'Drag the signature or its move handle (✢) to position it. Use the top handle (↻) to rotate or the +90° button. Drag any of the 4 corners to scale.';
+      'Перетащите подпись или её маркер (✢), чтобы переместить. Поверните верхним маркером (↻) или кнопкой +90°. Потяните за угол, чтобы изменить размер.';
 
   @override
-  String get toolHelpSignSaveTitle => 'Duplicate & Save';
+  String get toolHelpSignSaveTitle => 'Копирование и сохранение';
 
   @override
   String get toolHelpSignSaveDesc =>
-      'Use the copy icon to duplicate a signature. Tap \'Save\' when finished to apply your signatures permanently.';
+      'Значок копирования создаёт копию подписи. В конце нажмите «Сохранить», чтобы закрепить подписи в документе.';
 
   @override
-  String get toolPdfToImage => 'PDF to Image';
+  String get toolPdfToImage => 'PDF в изображение';
 
   @override
-  String get toolPdfToImageSub => 'Save PDF pages as PNG or JPG';
+  String get toolPdfToImageSub => 'Сохранить страницы PDF как PNG или JPG';
 
   @override
-  String get toolPdfToText => 'PDF to Text';
+  String get toolPdfToText => 'PDF в текст';
 
   @override
-  String get toolPdfToTextSub => 'Extract PDF content to a TXT file';
+  String get toolPdfToTextSub => 'Извлечь содержимое PDF в файл TXT';
 
   @override
-  String get toolTextToPdf => 'Text to PDF';
+  String get toolTextToPdf => 'Текст в PDF';
 
   @override
-  String get toolTextToPdfSub => 'Convert TXT or Markdown to PDF';
+  String get toolTextToPdfSub => 'Преобразовать TXT или Markdown в PDF';
 
   @override
-  String get toolCsvToPdf => 'CSV to PDF';
+  String get toolCsvToPdf => 'CSV в PDF';
 
   @override
-  String get toolCsvToPdfSub => 'Convert CSV tables into a PDF';
+  String get toolCsvToPdfSub => 'Преобразовать таблицы CSV в PDF';
 
   @override
   String toolQuotaRemainingBanner(int remaining, int limit) {
-    return '$remaining of $limit free tool uses left this month';
+    return 'Осталось бесплатных использований в этом месяце: $remaining из $limit';
   }
 
   @override
   String get toolQuotaExhaustedBanner =>
-      'Monthly limit reached · Upgrade for unlimited';
+      'Месячный лимит исчерпан · Перейти на безлимит';
 
   @override
-  String get toolQuotaLimitTitle => 'Monthly Free Limit Reached';
+  String get toolQuotaLimitTitle => 'Бесплатный месячный лимит исчерпан';
 
   @override
   String toolQuotaLimitBody(int limit) {
-    return 'Every tool is free up to $limit uses per month. Upgrade to Doc View Premium for 100% unlimited tools & an ad-free experience, or wait until next month.';
+    return 'Инструменты бесплатны до $limit использований в месяц. Оформите Doc View Premium, чтобы пользоваться без лимита и рекламы, или подождите до следующего месяца.';
   }
 
   @override
-  String get toolQuotaUpgradeAction => 'Unlock Unlimited Tools';
+  String get toolQuotaUpgradeAction => 'Открыть безлимит';
 
   @override
-  String get convertSelectPdf => 'Select PDF';
+  String get convertSelectPdf => 'Выбрать PDF';
 
   @override
-  String get convertSelectTextFile => 'Select Text or Markdown File';
+  String get convertSelectTextFile => 'Выбрать текстовый файл или Markdown';
 
   @override
-  String get convertSelectCsvFile => 'Select CSV or TSV File';
+  String get convertSelectCsvFile => 'Выбрать файл CSV или TSV';
 
   @override
-  String get convertOutputFormatLabel => 'Output format';
+  String get convertOutputFormatLabel => 'Формат результата';
 
   @override
-  String get convertPageRangeLabel => 'Page range (optional)';
+  String get convertPageRangeLabel => 'Диапазон страниц (необязательно)';
 
   @override
-  String get convertPageRangeHint => 'All pages (or e.g. 1-3, 5)';
+  String get convertPageRangeHint => 'Все страницы (или, например, 1-3, 5)';
 
   @override
-  String get convertIncludePageHeaders => 'Include page headers';
+  String get convertIncludePageHeaders => 'Добавлять заголовки страниц';
 
   @override
   String get convertIncludePageHeadersSub =>
-      'Add page markers between extracted pages';
+      'Метки между извлечёнными страницами';
 
   @override
-  String get convertOrPasteText => 'Or type / paste text below';
+  String get convertOrPasteText => 'Или введите или вставьте текст ниже';
 
   @override
   String get convertPasteTextHint =>
-      'Enter text to convert into a PDF document...';
+      'Введите текст, который нужно преобразовать в PDF...';
 
   @override
-  String get convertPageSizeLabel => 'Page size';
+  String get convertPageSizeLabel => 'Размер страницы';
 
   @override
-  String get convertFontSizeLabel => 'Font size';
+  String get convertFontSizeLabel => 'Размер шрифта';
 
   @override
-  String get convertOrientationLabel => 'Orientation';
+  String get convertOrientationLabel => 'Ориентация';
 
   @override
-  String get convertOrientationLandscape => 'Landscape';
+  String get convertOrientationLandscape => 'Альбомная';
 
   @override
-  String get convertOrientationPortrait => 'Portrait';
+  String get convertOrientationPortrait => 'Книжная';
 
   @override
-  String get convertFontSmall => 'Small';
+  String get convertFontSmall => 'Мелкий';
 
   @override
-  String get convertFontMedium => 'Medium';
+  String get convertFontMedium => 'Средний';
 
   @override
-  String get convertFontLarge => 'Large';
+  String get convertFontLarge => 'Крупный';
 
   @override
-  String get convertActionConvert => 'Convert';
+  String get convertActionConvert => 'Преобразовать';
 
   @override
-  String get convertConvertingTitle => 'Converting...';
+  String get convertConvertingTitle => 'Преобразование...';
 
   @override
-  String get convertSuccessTitle => 'Conversion Complete';
+  String get convertSuccessTitle => 'Преобразование завершено';
 
   @override
-  String get convertErrorNoText => 'No selectable text was found in this PDF.';
+  String get convertErrorNoText =>
+      'В этом PDF нет текста, который можно выделить.';
 
   @override
   String get convertErrorEmptyInput =>
-      'Please select a file or enter text to convert.';
+      'Выберите файл или введите текст для преобразования.';
 
   @override
   String get convertErrorInvalidRange =>
-      'Invalid page range. Check total pages and syntax (e.g. 1-3, 5).';
+      'Неверный диапазон страниц. Проверьте число страниц и формат (например, 1-3, 5).';
+
+  @override
+  String get convertErrorUnsupportedLetters =>
+      'В тексте есть буквы, которые шрифт PDF пока не может показать, например хинди, гуджарати или арабские. Латинские, греческие и кириллические буквы работают.';
 
   @override
   String convertErrorFailed(String details) {
-    return 'Conversion failed: $details';
+    return 'Не удалось преобразовать: $details';
   }
 }

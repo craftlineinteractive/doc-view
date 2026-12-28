@@ -1370,6 +1370,12 @@ abstract class AppLocalizations {
   /// **'Failed to load created files: {error}'**
   String errorLoadingCreatedFiles(String error);
 
+  /// No description provided for @toolResultFileCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{File Created} other{{count} Files Created}}'**
+  String toolResultFileCreated(int count);
+
   /// Success headline in tool result bottom sheet
   ///
   /// In en, this message translates to:
@@ -1439,7 +1445,7 @@ abstract class AppLocalizations {
   /// Subtitle for dark theme mode option
   ///
   /// In en, this message translates to:
-  /// **'Deep navy'**
+  /// **'Black'**
   String get themeModeDarkSubtitle;
 
   /// Button label to confirm and apply selected theme mode
@@ -2354,11 +2360,11 @@ abstract class AppLocalizations {
   /// **'Light'**
   String get themePreviewLight;
 
-  /// Mini preview label for dark navy theme in theme picker
+  /// Mini preview label for the black dark theme in theme picker
   ///
   /// In en, this message translates to:
-  /// **'Navy'**
-  String get themePreviewNavy;
+  /// **'Black'**
+  String get themePreviewBlack;
 
   /// Accessibility label for a document card in the Created by you carousel
   ///
@@ -3794,12 +3800,6 @@ abstract class AppLocalizations {
   /// **'Open in another app'**
   String get viewerSpreadsheetOpenAnotherApp;
 
-  /// Overline category title on the Tools screen
-  ///
-  /// In en, this message translates to:
-  /// **'WORKSPACE'**
-  String get toolsWorkspaceOverline;
-
   /// Main screen title on the Tools tab
   ///
   /// In en, this message translates to:
@@ -5216,12 +5216,6 @@ abstract class AppLocalizations {
   /// **'Save {percent}%'**
   String premiumSavePercent(int percent);
 
-  /// Savings badge on annual plan when savings percentage is calculating
-  ///
-  /// In en, this message translates to:
-  /// **'Save -%'**
-  String get premiumSaveUnknown;
-
   /// Primary button for plan trial
   ///
   /// In en, this message translates to:
@@ -5375,7 +5369,7 @@ abstract class AppLocalizations {
   /// FAQ answer 8 about Doc View Premium
   ///
   /// In en, this message translates to:
-  /// **'Doc View Premium unlocks all advanced document editing tools, including PDF page reordering, rotation, deletion, PDF-to-Word conversion, annotations, signatures, and custom text insertion, while completely eliminating all advertisements throughout the app. All document processing remains 100% on-device.'**
+  /// **'Doc View Premium removes all ads and the monthly limit on tools, so you can scan, sign, merge, split, edit and convert as often as you like. Without Premium, reading documents is always free and tools include a number of free uses each month. All document processing stays on your device.'**
   String get faqAnswer8;
 
   /// FAQ question 9 about offline grace period
@@ -5681,7 +5675,7 @@ abstract class AppLocalizations {
   /// Description of placing and editing text
   ///
   /// In en, this message translates to:
-  /// **'Tap \'Add\' in the bottom bar, then tap anywhere on the page to place a text box. Tap inside the box to edit text.'**
+  /// **'Tap \'Add text\' in the bottom bar, then tap anywhere on the page to place a text box. Tap inside the box to edit text.'**
   String get toolHelpAddTextPlaceDesc;
 
   /// Section title for moving and rotating text
@@ -5723,7 +5717,7 @@ abstract class AppLocalizations {
   /// Description of creating signature
   ///
   /// In en, this message translates to:
-  /// **'Tap \'Add signature\' in the bottom bar to draw or choose a saved signature, then place it on any page.'**
+  /// **'Tap \'Sign\' in the bottom bar to draw or choose a saved signature, then place it on any page.'**
   String get toolHelpSignCreateDesc;
 
   /// Section title for transforming signature
@@ -5971,6 +5965,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Invalid page range. Check total pages and syntax (e.g. 1-3, 5).'**
   String get convertErrorInvalidRange;
+
+  /// No description provided for @convertErrorUnsupportedLetters.
+  ///
+  /// In en, this message translates to:
+  /// **'This text uses letters that the PDF font cannot show yet, for example Hindi, Gujarati or Arabic. Latin, Greek and Cyrillic letters work.'**
+  String get convertErrorUnsupportedLetters;
 
   /// Generic conversion failure message
   ///

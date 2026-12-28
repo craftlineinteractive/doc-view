@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:path/path.dart' as p;
 
+import '../../../core/theme/app_icons.dart';
 import '../../../core/extensions/l10n_extension.dart';
 import '../../../core/theme/doc_view_tokens.dart';
 import '../../../core/theme/doc_view_typography.dart';
@@ -153,7 +154,7 @@ class PdfEditorShell extends StatelessWidget {
             scrolledUnderElevation: 0,
             leading: IconButton(
               key: const Key('annotate_back_button'),
-              icon: const Icon(Icons.arrow_back),
+              icon: const Icon(AppIcons.back),
               tooltip: context.l10n.tooltipBack,
               onPressed: () async {
                 if (isDirty) {

@@ -5,9 +5,8 @@ import '../../../core/theme/doc_view_tokens.dart';
 import '../../../core/theme/doc_view_typography.dart';
 import 'doc_folded_icon.dart';
 
-/// 4-column category grid item on the Home screen matching the design system.
-/// Features a 20pt rounded container with cardBackground (#F3F5FA light, #232838 dark),
-/// vibrant document icon with folded top-right corner, category label, and document count.
+/// 4-column category grid item on the Home screen: coloured document icon,
+/// category label, and document count.
 class CategoryTile extends StatelessWidget {
   final FileCategory? category;
   final String label;

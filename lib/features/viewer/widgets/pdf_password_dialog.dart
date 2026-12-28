@@ -58,7 +58,7 @@ class _PdfPasswordDialogState extends State<PdfPasswordDialog> {
     return BackdropFilter(
       filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
       child: Dialog(
-        backgroundColor: isDark ? DocViewColors.backgroundDark : Colors.white,
+        backgroundColor: isDark ? DocViewColors.sheetDark : DocViewColors.sheetLight,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
         insetPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
         child: SingleChildScrollView(
@@ -134,6 +134,8 @@ class _PdfPasswordDialogState extends State<PdfPasswordDialog> {
                             fontSize: 14,
                           ),
                           border: InputBorder.none,
+                          enabledBorder: InputBorder.none,
+                          focusedBorder: InputBorder.none,
                           isDense: true,
                           contentPadding: EdgeInsets.zero,
                         ),

@@ -6,6 +6,9 @@ import 'package:go_router/go_router.dart';
 import 'package:open_filex/open_filex.dart';
 import 'package:path/path.dart' as p;
 
+import '../../../core/theme/doc_view_colors.dart';
+import '../../../shared/widgets/tiles/settings_row.dart';
+import '../../../core/theme/app_icons.dart';
 import '../../../core/config/feature_flags.dart';
 import '../../../core/constants/app_constants.dart';
 import '../../../core/constants/file_types.dart';
@@ -106,94 +109,100 @@ class FileOptionsSheet extends ConsumerWidget {
                 ],
               ),
             ),
-            const Divider(height: 16),
+            const SizedBox(height: 8),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+              child: SettingsGroupCard(
+                children: [
+                  // Action: Open
+                  _ActionTile(
+                    icon: Icons.visibility_outlined,
+                    label: context.l10n.actionOpen,
+                    onTap: () {
+                      Navigator.of(context).pop();
+                      openDocument(targetContext, ref, file);
+                    },
+                  ),
 
-            // Action: Open
-            _ActionTile(
-              icon: Icons.visibility_outlined,
-              label: context.l10n.actionOpen,
-              onTap: () {
-                Navigator.of(context).pop();
-                openDocument(targetContext, ref, file);
-              },
-            ),
+                  // Action: Share
+                  _ActionTile(
+                    icon: AppIcons.share,
+                    label: context.l10n.actionShare,
+                    onTap: () {
+                      final actionsController = ref.read(fileActionsControllerProvider);
+                      Navigator.of(context).pop();
+                      actionsController.shareFiles([file]);
+                    },
+                  ),
 
-            // Action: Share
-            _ActionTile(
-              icon: Icons.share_outlined,
-              label: context.l10n.actionShare,
-              onTap: () {
-                final actionsController = ref.read(fileActionsControllerProvider);
-                Navigator.of(context).pop();
-                actionsController.shareFiles([file]);
-              },
-            ),
+                  // Action: Rename
+                  _ActionTile(
+                    icon: Icons.drive_file_rename_outline,
+                    label: context.l10n.actionRename,
+                    onTap: () {
+                      Navigator.of(context).pop();
+                      _showRenameDialog(targetContext, file);
+                    },
+                  ),
 
-            // Action: Rename
-            _ActionTile(
-              icon: Icons.drive_file_rename_outline,
-              label: context.l10n.actionRename,
-              onTap: () {
-                Navigator.of(context).pop();
-                _showRenameDialog(targetContext, file);
-              },
-            ),
+                  // Action: Bookmark toggle
+                  _ActionTile(
+                    icon: file.isBookmarked ? AppIcons.bookmark : AppIcons.bookmarkOutline,
+                    iconColor: file.isBookmarked ? DocViewColors.warning : null,
+                    label: file.isBookmarked
+                        ? context.l10n.actionRemoveBookmark
+                        : context.l10n.actionBookmark,
+                    onTap: () {
+                      final actionsController = ref.read(fileActionsControllerProvider);
+                      Navigator.of(context).pop();
+                      actionsController.toggleBookmark(file);
+                    },
+                  ),
 
-            // Action: Bookmark toggle
-            _ActionTile(
-              icon: file.isBookmarked ? Icons.bookmark : Icons.bookmark_border,
-              iconColor: file.isBookmarked ? colorScheme.primary : null,
-              label: file.isBookmarked
-                  ? context.l10n.actionRemoveBookmark
-                  : context.l10n.actionBookmark,
-              onTap: () {
-                final actionsController = ref.read(fileActionsControllerProvider);
-                Navigator.of(context).pop();
-                actionsController.toggleBookmark(file);
-              },
-            ),
+                  // Action: Open in another app
+                  _ActionTile(
+                    icon: Icons.launch_outlined,
+                    label: context.l10n.actionOpenInAnotherApp,
+                    onTap: () async {
+                      Navigator.of(context).pop();
+                      final result = await OpenFilex.open(file.path);
+                      if (result.type != ResultType.done && targetContext.mounted) {
+                        ScaffoldMessenger.of(targetContext).showSnackBar(
+                          SnackBar(
+                            content: Text(
+                              result.message.isNotEmpty
+                                  ? result.message
+                                  : targetContext.l10n.errorCouldNotOpenDocument(file.name),
+                            ),
+                          ),
+                        );
+                      }
+                    },
+                  ),
 
-            // Action: Open in another app
-            _ActionTile(
-              icon: Icons.launch_outlined,
-              label: context.l10n.actionOpenInAnotherApp,
-              onTap: () async {
-                Navigator.of(context).pop();
-                final result = await OpenFilex.open(file.path);
-                if (result.type != ResultType.done && targetContext.mounted) {
-                  ScaffoldMessenger.of(targetContext).showSnackBar(
-                    SnackBar(
-                      content: Text(
-                        result.message.isNotEmpty
-                            ? result.message
-                            : targetContext.l10n.errorCouldNotOpenDocument(file.name),
-                      ),
-                    ),
-                  );
-                }
-              },
-            ),
+                  // Action: Details
+                  _ActionTile(
+                    icon: Icons.info_outline,
+                    label: context.l10n.actionDetails,
+                    onTap: () {
+                      Navigator.of(context).pop();
+                      FileDetailsSheet.show(targetContext, file);
+                    },
+                  ),
 
-            // Action: Details
-            _ActionTile(
-              icon: Icons.info_outline,
-              label: context.l10n.actionDetails,
-              onTap: () {
-                Navigator.of(context).pop();
-                FileDetailsSheet.show(targetContext, file);
-              },
-            ),
-
-            // Action: Delete
-            _ActionTile(
-              icon: Icons.delete_outline,
-              label: context.l10n.actionDelete,
-              textColor: colorScheme.error,
-              iconColor: colorScheme.error,
-              onTap: () {
-                Navigator.of(context).pop();
-                _showDeleteConfirmDialog(targetContext, file);
-              },
+                  // Action: Delete
+                  _ActionTile(
+                    icon: Icons.delete_outline,
+                    label: context.l10n.actionDelete,
+                    textColor: colorScheme.error,
+                    iconColor: colorScheme.error,
+                    onTap: () {
+                      Navigator.of(context).pop();
+                      _showDeleteConfirmDialog(targetContext, file);
+                    },
+                  ),
+                ],
+              ),
             ),
           ],
         ),
@@ -580,7 +589,7 @@ class _ActionTile extends StatelessWidget {
       child: ConstrainedBox(
         constraints: const BoxConstraints(minHeight: 48),
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           child: Row(
             children: [
               Icon(

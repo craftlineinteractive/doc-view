@@ -974,6 +974,8 @@
       }
     }
   },
+  "toolResultFileCreated": "{count, plural, =1{[Ƒîļé Çřéàţéđ ẋẋẋẋẋ]} other{[{count} Ƒîļéš Çřéàţéđ ẋẋẋẋẋẋẋẋ]}}",
+  "@toolResultFileCreated": {"placeholders": {"count": {"type": "int"}}},
   "toolResultPdfCreated": "{count, plural, =1{[ÞÐƑ Çřéàţéđ ẋẋẋẋẋ]} other{[{count} ÞÐƑš Çřéàţéđ ẋẋẋẋẋẋẋẋ]}}",
   "@toolResultPdfCreated": {
     "description": "Success headline in tool result bottom sheet",
@@ -1023,7 +1025,7 @@
   "@themeModeDark": {
     "description": "Label for dark theme mode option"
   },
-  "themeModeDarkSubtitle": "[Ðééþ ñàṽý ẋẋẋẋ]",
+  "themeModeDarkSubtitle": "[Ɓļàçķ ẋẋ]",
   "@themeModeDarkSubtitle": {
     "description": "Subtitle for dark theme mode option"
   },
@@ -1797,9 +1799,9 @@
   "@themePreviewLight": {
     "description": "Mini preview label for light theme in theme picker"
   },
-  "themePreviewNavy": "[Ñàṽý ẋẋ]",
-  "@themePreviewNavy": {
-    "description": "Mini preview label for dark navy theme in theme picker"
+  "themePreviewBlack": "[Ɓļàçķ ẋẋ]",
+  "@themePreviewBlack": {
+    "description": "Mini preview label for the black dark theme in theme picker"
   },
   "createdByYouItemSemantic": "[{name}, {size}, çřéàţéđ {date} ẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@createdByYouItemSemantic": {
@@ -3051,10 +3053,6 @@
   "@viewerSpreadsheetOpenAnotherApp": {
     "description": "Button to open the document using an external application intent"
   },
-  "toolsWorkspaceOverline": "[ŴÖŘĶŠÞÅÇÉ ẋẋẋẋ]",
-  "@toolsWorkspaceOverline": {
-    "description": "Overline category title on the Tools screen"
-  },
   "toolsTitle": "[Ťôôłš ẋẋ]",
   "@toolsTitle": {
     "description": "Main screen title on the Tools tab"
@@ -4142,10 +4140,6 @@
       }
     }
   },
-  "premiumSaveUnknown": "[Šàṽé -% ẋẋẋ]",
-  "@premiumSaveUnknown": {
-    "description": "Savings badge on annual plan when savings percentage is calculating"
-  },
   "premiumActionStartTrial": "[Šţàřţ {days}-Ðàý Ƒřéé Ťřîàł ẋẋẋẋẋẋẋẋẋẋẋ]",
   "@premiumActionStartTrial": {
     "description": "Primary button for plan trial",
@@ -4256,7 +4250,7 @@
   "@faqQuestion8": {
     "description": "FAQ question 8 about Doc View Premium features"
   },
-  "faqAnswer8": "[Ðôç Ṽîéŵ Þřéɱîûɱ ûñłôçƙš àłł àđṽàñçéđ đôçûɱéñţ éđîţîñĝ ţôôłš, îñçłûđîñĝ ÞÐƑ þàĝé řéôřđéřîñĝ, řôţàţîôñ, đéłéţîôñ, ÞÐƑ-ţô-Ŵôřđ çôñṽéřšîôñ, àññôţàţîôñš, šîĝñàţûřéš, àñđ çûšţôɱ ţéẋţ îñšéřţîôñ, ŵĥîłé çôɱþłéţéłý éłîɱîñàţîñĝ àłł àđṽéřţîšéɱéñţš ţĥřôûĝĥôûţ ţĥé àþþ. Åłł đôçûɱéñţ þřôçéššîñĝ řéɱàîñš 100% ôñ-đéṽîçé. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "faqAnswer8": "[Ðôç Ṽîéŵ Þřéɱîûɱ řéɱôṽéš àłł àđš àñđ ţĥé ɱôñţĥłý łîɱîţ ôñ ţôôłš, šô ýôû çàñ šçàñ, šîĝñ, ɱéřĝé, šþłîţ, éđîţ àñđ çôñṽéřţ àš ôƒţéñ àš ýôû łîķé. Ŵîţĥôûţ Þřéɱîûɱ, řéàđîñĝ đôçûɱéñţš îš àłŵàýš ƒřéé àñđ ţôôłš îñçłûđé à ñûɱƀéř ôƒ ƒřéé ûšéš éàçĥ ɱôñţĥ. Åłł đôçûɱéñţ þřôçéššîñĝ šţàýš ôñ ýôûř đéṽîçé. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@faqAnswer8": {
     "description": "FAQ answer 8 about Doc View Premium"
   },
@@ -4488,7 +4482,7 @@
   "@toolHelpSignCreateTitle": {
     "description": "Section title for creating signature"
   },
-  "toolHelpSignCreateDesc": "[Ťàþ 'Åđđ šîĝñàţûřé' îñ ţĥé ƀôţţôɱ ƀàř ţô đřàŵ ôř çĥôôšé à šàṽéđ šîĝñàţûřé, ţĥéñ þłàçé îţ ôñ àñý þàĝé. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "toolHelpSignCreateDesc": "[Ťàþ '[Šîĝñ ẋẋ]' îñ ţĥé ƀôţţôɱ ƀàř ţô đřàŵ ôř çĥôôšé à šàṽéđ šîĝñàţûřé, ţĥéñ þłàçé îţ ôñ àñý þàĝé. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@toolHelpSignCreateDesc": {
     "description": "Description of creating signature"
   },
@@ -4669,6 +4663,7 @@
   "@convertErrorInvalidRange": {
     "description": "Error shown when page range is invalid"
   },
+  "convertErrorUnsupportedLetters": "[Thîs téxt ûsés léttérs thàt thé PDF fônt cànnôt shôw yét, fôr éxàmplé Hîndî, Gûjàràtî ôr Åràbîc. Làtîn, Gréék ànd Cyrîllîc léttérs wôrk. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "convertErrorFailed": "[Çôñṽéřšîôñ ƒàîłéđ: {details} ẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@convertErrorFailed": {
     "description": "Generic conversion failure message",

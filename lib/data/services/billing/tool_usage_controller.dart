@@ -62,7 +62,7 @@ class ToolUsageController extends ValueNotifier<ToolUsageState> {
   }
 
   /// Monthly free tool operations allowed across tools before requiring Premium.
-  static const int defaultMonthlyFreeLimit = 5;
+  static const int defaultMonthlyFreeLimit = 30;
 
   static const String prefKeyUsageMonth = 'tool_usage_month';
   static const String prefKeyUsageCount = 'tool_usage_count';

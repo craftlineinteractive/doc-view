@@ -245,14 +245,14 @@ void main() {
     });
 
     // 9. Underline Tabs Switching
-    testWidgets('DocUnderlineTabs displays badges and triggers selection', (tester) async {
+    testWidgets('DocSegmentedTabs displays badges and triggers selection', (tester) async {
       int selected = 0;
 
       await tester.pumpWidget(
         _wrap(
           StatefulBuilder(
             builder: (context, setState) {
-              return DocUnderlineTabs(
+              return DocSegmentedTabs(
                 selectedIndex: selected,
                 recentCount: 12,
                 bookmarksCount: 4,

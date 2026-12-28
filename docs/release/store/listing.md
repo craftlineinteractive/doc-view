@@ -7,56 +7,75 @@
 ---
 
 ## 2. Short Description
-**Fast, clean document reader for PDF, Word, Excel, PowerPoint, and TXT files.**
-*(79 characters / 80 max)*
+**PDF reader and office viewer: open Word, Excel, PPT. Scan, sign, merge PDF.**
+*(75 characters / 80 max)*
 
 ---
 
 ## 3. Full Description
-Doc View is a fast, clean document manager and reader designed for Android. Open, read, and manage PDF, Word (DOCX), Excel (XLSX), PowerPoint (PPTX), TXT files, and images directly on your device.
+Doc View is a fast, simple document reader and PDF toolkit for Android. Open PDF, Word, Excel, PowerPoint and text files in one app, find any document on your phone in seconds, and scan, sign, merge or convert PDFs without uploading anything.
 
-Key Features:
+ALL DOCUMENT READER
+• PDF reader: smooth scrolling, pinch to zoom, search inside the document, go to page, password protected PDFs
+• Word viewer: open DOC and DOCX files
+• Excel viewer: open XLS, XLSX and CSV sheets in a clear grid with sheet tabs and search
+• PowerPoint viewer: open PPT and PPTX slides
+• Text reader: open TXT files and change the text size
+• Image viewer for photos and scanned pages
 
-DOCUMENT READING & VIEWING
-- High-performance PDF reader with smooth vertical scrolling, multi-touch pinch zoom, and fast full-text keyword search.
-- Clean Office document viewing for Word (DOCX), Excel spreadsheets (XLSX grid viewer), and PowerPoint presentations (PPTX).
-- Clean text viewer for TXT files and full-screen image inspection.
-- System light and dark theme support with true dark backgrounds.
+FIND YOUR FILES QUICKLY
+• Doc View lists the documents on your phone and sorts them by type: PDF, Word, Excel, PPT, TXT and images
+• Search by file name across all folders
+• Recent files and bookmarks keep important documents close
+• Browse folders, rename, share and sort files
+• Recycle bin keeps deleted files for 30 days, so you can restore them
 
-AUTOMATIC ORGANIZATION & MANAGEMENT
-- Automatic document indexing across your device storage to find documents instantly.
-- Folder browser (Directories) to navigate files by storage paths.
-- Built-in Recycle Bin: safely store deleted files for 30 days before permanent deletion, with one-tap restore.
-- File management: rename files, view detailed file info, add bookmarks, and share via system share sheets.
-- Recents list for quick access to your recently viewed files.
+PDF TOOLS
+• Scan to PDF: turn paper documents, notes and receipts into PDF with your camera
+• Image to PDF: combine photos into one PDF file
+• Sign PDF: draw your signature, save it and place it on any page
+• Add text to PDF: write on forms and documents, choose size and color
+• Merge PDF: join several PDF files into one
+• Split PDF: take out the pages you need
+• Manage pages: reorder, rotate and delete PDF pages
+• Create PDF: start with blank, lined, notebook, grid or graph paper
+• Print PDF from your phone
 
-PRODUCTIVITY & PDF TOOLS
-- Scan to PDF: capture paper documents with your camera and convert them into clean multi-page PDFs.
-- Image to PDF: select multiple photos and convert them into a single PDF document.
-- Create PDF: start a new blank or lined document with custom page layouts.
-- Merge PDF: combine multiple PDF files into one structured document.
-- Split PDF: extract custom page ranges or separate individual pages.
-- Manage Pages: reorder, rotate, or delete pages in any PDF file.
-- Annotate & Draw: highlight key passages, underline, add freehand ink drawings, and save annotations.
-- Add Text: type custom text notes onto any PDF page with customizable fonts, colors, and sizing.
-- Sign Documents: draw and store reusable signatures and place them anywhere on your documents.
-- PDF to Word: extract text content from PDF files into standard DOCX format.
-- Print: print documents directly to any Wi-Fi or cloud-connected printer.
+PDF CONVERTER
+• PDF to Word: get the text of a PDF as a DOCX file you can edit
+• PDF to Image: save PDF pages as pictures
+• PDF to Text: copy the text out of a PDF
+• Text to PDF: turn notes and TXT files into a PDF
+• CSV to PDF: turn table data into a clean PDF
 
-HOME SCREEN WIDGETS & NOTIFICATION
-- Recent Files home screen widget (4x2): glance at your latest documents and open them with one tap.
-- Quick Tools widget (4x1): quick shortcuts to Scan, Image to PDF, Search, and Import right from your home screen.
-- Optional Quick Access notification: persistent shortcuts in your notification tray (disabled by default, easy toggle in Settings).
+WIDGETS AND SHORTCUTS
+• Recent files widget: open your latest documents from the home screen
+• Quick tools widget: scan, convert, search or import with one tap
+• Optional quick access notification that you can turn on or off in Settings
 
-PREMIUM SUBSCRIPTION
-Doc View is free to use with optional non-intrusive ads. Upgrade to Doc View Premium to remove all ads and unlock advanced tools:
-- Ad-free reading across all screens
-- Advanced PDF tools: Manage Pages, Annotate, Add Text, Sign, and PDF to Word
-- Flexible subscription plans with eligible free trial periods managed directly through Google Play. Cancel anytime in your Google Play subscriptions settings.
+PRIVATE BY DESIGN
+Your documents are read and converted on your phone. Doc View does not upload your files, and you do not need an account. Reading and converting files works offline too.
 
-PRIVACY & DATA INTEGRITY
-Doc View processes all documents locally on your device. Your file contents, personal documents, and signatures remain strictly private and are never uploaded to any remote server or cloud service.
-*(3,088 characters / 4,000 max, plain text, no emoji spam, no price claims)*
+EASY ON THE EYES
+Clean design with light and dark theme. Available in English, Hindi, Gujarati, Spanish, Portuguese, French, German, Arabic, Indonesian and Russian.
+
+WHY DOC VIEW NEEDS FILE ACCESS
+Android asks you to allow access to all files so that Doc View can find and list the documents saved on your phone. You can also skip this and import only the files you choose.
+
+DOC VIEW PREMIUM
+Reading documents is free and supported by ads. PDF and converter tools include a number of free uses every month. Doc View Premium removes ads and the monthly limit on tools. Subscriptions renew automatically, and you can cancel at any time in Google Play.
+
+HOW PEOPLE USE DOC VIEW
+• Students: read lecture notes, open slides and turn handwritten pages into PDF
+• Office work: check Excel sheets, open Word files and sign documents on the go
+• Everyday life: keep bills, tickets, forms and receipts in one place
+
+QUESTIONS OR IDEAS?
+Write to craftlineinteractive@gmail.com and tell us which document or tool you would like to see improved.
+
+Install Doc View to read, scan, sign and convert your documents in one simple app.
+
+*(3321 characters / 4,000 max)*
 
 ---
 
@@ -65,7 +84,7 @@ Doc View processes all documents locally on your device. Your file contents, per
 2. Document viewer
 3. Word Excel viewer
 4. Sign PDF
-5. Annotate PDF
+5. PDF converter
 6. Merge PDF
 7. Scan to PDF
 8. Image to PDF
@@ -74,13 +93,13 @@ Doc View processes all documents locally on your device. Your file contents, per
 
 ---
 
-## 5. What's New (Version 1.0.0)
-Initial release of Doc View:
-- Fast reading for PDF, Word (DOCX), Excel (XLSX), and PowerPoint (PPTX)
-- Comprehensive PDF tool suite: Scan to PDF, Image to PDF, Merge, Split, Pages, Sign, and Annotate
-- Built-in Recycle Bin with 30-day recovery
-- Android Home Screen widgets (Recent Files & Quick Tools)
-- Light and Dark theme support
+## 5. What's New (Version 1.1.0)
+• New cleaner design with a better dark theme
+• Faster start, and files opened from other apps open right away
+• Signatures now stay on the page you choose
+• Sign and Add Text work with password protected PDFs
+• Excel files show formula results
+• Many fixes for widgets, notifications and the recycle bin
 
 ---
 
@@ -88,7 +107,7 @@ Initial release of Doc View:
 1. **Screen 1 (Home - All Files)**: "All your documents organized in one place." Shows All Files grid with PDF, DOCX, XLSX badges, search bar, and clean layout.
 2. **Screen 2 (PDF Reader)**: "Fast, smooth reading with instant search." Shows PDF document with keyword search highlights and bottom navigation bar.
 3. **Screen 3 (Excel & Word Viewer)**: "View Word, Excel, and PowerPoint files." Shows Excel spreadsheet grid and Word document rendering.
-4. **Screen 4 (Sign & Annotate)**: "Sign contracts and annotate PDFs easily." Shows document with digital signature placement and ink annotations.
+4. **Screen 4 (Sign & Add Text)**: "Sign PDFs and add text easily." Shows a document with a signature being placed.
 5. **Screen 5 (Tools Tab)**: "Complete PDF toolbox at your fingertips." Shows Tools grid: Scan to PDF, Image to PDF, Merge, Split, Manage Pages.
 6. **Screen 6 (Recycle Bin)**: "Recycle Bin with 30-day safe recovery." Shows trash list with restoration badge and days remaining.
 7. **Screen 7 (Home Screen Widgets)**: "Quick access widgets right on your home screen." Shows 4x2 Recent Files and 4x1 Quick Tools on phone launcher.
@@ -98,6 +117,6 @@ Initial release of Doc View:
 
 ## 7. Feature Graphic Brief (1024 x 500)
 - **Background**: Modern deep navy-blue gradient (`#0F172A` to `#1E293B`) with subtle geometric document contour lines.
-- **Left/Center**: Crisp 3D perspective mockup of Doc View running on a modern bezel-less phone displaying the PDF Reader with an open annotation toolbar.
+- **Left/Center**: Crisp 3D perspective mockup of Doc View running on a modern bezel-less phone displaying the PDF Reader with a document open.
 - **Right**: Floating clean document type badges (`PDF`, `DOCX`, `XLSX`, `PPTX`) with subtle drop shadows and brand blue accents (`#2563EB`).
-- **Typography**: "Doc View" in bold white Space Grotesk, with subtext "Read. Organize. Sign." in clean cool grey.
+- **Typography**: "Doc View" in bold white Inter, with subtext "Read. Organize. Sign." in clean cool grey.

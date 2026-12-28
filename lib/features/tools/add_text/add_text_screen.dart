@@ -17,6 +17,7 @@ import '../../providers/providers.dart';
 import '../../../shared/widgets/modals/monthly_limit_sheet.dart';
 import '../../../shared/widgets/reader/reader_bottom_row.dart';
 import '../widgets/editor_session.dart';
+import '../../viewer/widgets/pdf_password_dialog.dart';
 import '../widgets/pdf_editor_shell.dart';
 import '../widgets/tool_file_picker_screen.dart';
 import '../widgets/tool_help_sheet.dart';
@@ -45,7 +46,14 @@ class AddTextScreen extends ConsumerStatefulWidget {
 }
 
 class _AddTextScreenState extends ConsumerState<AddTextScreen> {
+  /// Password that opened a protected document; needed again when saving.
+  String? _password;
+
+  /// Working copy in the cache that the editor renders and reads from.
   String? _filePath;
+
+  /// The user's own file, which "Replace original" must write to.
+  String? _originalPath;
   PdfDocumentInfo? _documentInfo;
   bool _isLoadingInfo = true;
   String? _loadError;
@@ -123,6 +131,8 @@ class _AddTextScreenState extends ConsumerState<AddTextScreen> {
     try {
       final safeFile = await FileIngestHelper.ingestToCache(path, subDir: 'add_text_inputs');
       _filePath = safeFile.path;
+      _originalPath = path;
+      _password = password;
       final info = await ref
           .read(pdfAnnotationServiceProvider)
           .getDocumentInfo(safeFile.path, password: password);
@@ -137,7 +147,7 @@ class _AddTextScreenState extends ConsumerState<AddTextScreen> {
       if (!mounted) return;
       final errStr = e.toString().toLowerCase();
       if (errStr.contains('password') || errStr.contains('encrypt')) {
-        _showPasswordDialog(path);
+        await _askPassword(path, isRetry: password != null);
       } else {
         setState(() {
           _loadError = context.l10n.annotateErrorCorrupt;
@@ -147,36 +157,12 @@ class _AddTextScreenState extends ConsumerState<AddTextScreen> {
     }
   }
 
-  Future<void> _showPasswordDialog(String path) async {
-    final controller = TextEditingController();
-    final password = await showDialog<String>(
-      context: context,
-      barrierDismissible: false,
-      builder: (ctx) => AlertDialog(
-        title: Text(context.l10n.pdfPasswordTitle),
-        content: TextField(
-          controller: controller,
-          obscureText: true,
-          decoration: InputDecoration(
-            hintText: context.l10n.pdfPasswordHint,
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(null),
-            child: Text(context.l10n.actionCancel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.of(ctx).pop(controller.text),
-            child: Text(context.l10n.pdfPasswordActionUnlock),
-          ),
-        ],
-      ),
-    );
-
-    if (password != null && mounted) {
-      _loadDocumentInfo(path, password: password);
-    } else if (mounted) {
+  Future<void> _askPassword(String path, {required bool isRetry}) async {
+    final password = await PdfPasswordDialog.show(context, isRetry: isRetry);
+    if (!mounted) return;
+    if (password != null) {
+      await _loadDocumentInfo(path, password: password);
+    } else {
       context.pop();
     }
   }
@@ -458,6 +444,7 @@ class _AddTextScreenState extends ConsumerState<AddTextScreen> {
     if (!allowed || !mounted) return;
 
     final sourcePath = _filePath!;
+    final originalPath = _originalPath ?? sourcePath;
 
     showDialog(
       context: context,
@@ -472,9 +459,9 @@ class _AddTextScreenState extends ConsumerState<AddTextScreen> {
       String targetOutputPath;
 
       if (replaceOriginal) {
-        targetOutputPath = sourcePath;
+        targetOutputPath = originalPath;
       } else {
-        final baseName = p.basenameWithoutExtension(sourcePath);
+        final baseName = p.basenameWithoutExtension(originalPath);
         final unique = await ref
             .read(pdfOutputServiceProvider)
             .uniqueFile('${baseName}_edited');
@@ -488,7 +475,8 @@ class _AddTextScreenState extends ConsumerState<AddTextScreen> {
             outputPath: targetOutputPath,
             textBoxes: _textBoxes,
             replaceOriginal: replaceOriginal,
-            originalPath: sourcePath,
+            originalPath: originalPath,
+            password: _password,
           );
 
       if (!replaceOriginal) {
@@ -691,6 +679,8 @@ class _AddTextScreenState extends ConsumerState<AddTextScreen> {
               ? widget.viewerBuilder!(context, (pageIdx, pageSize) => _buildPageOverlays(pageIdx, pageSize, 1.0))
               : PdfViewer.file(
                   _filePath!,
+                  passwordProvider:
+                      _password == null ? null : () => _password,
                   params: PdfViewerParams(
                     pageOverlaysBuilder: (context, pageRect, page) {
                       final scale = page.width > 0 ? pageRect.width / page.width : 1.0;

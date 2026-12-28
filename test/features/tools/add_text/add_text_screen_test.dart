@@ -110,14 +110,25 @@ void main() {
     );
   }
 
+  Future<void> pumpLoaded(WidgetTester tester, Widget widget) async {
+    await tester.pumpWidget(widget);
+    // The document is copied with real file I/O, which fake time does not run.
+    for (var i = 0; i < 10; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 10)),
+      );
+      await tester.pump();
+    }
+    await tester.pumpAndSettle();
+  }
+
   group('AddTextScreen Widget Tests', () {
     testWidgets('Renders screen with initial bottom actions', (tester) async {
       tester.view.physicalSize = const Size(800, 1200);
       tester.view.devicePixelRatio = 1.0;
       addTearDown(tester.view.resetPhysicalSize);
 
-      await tester.pumpWidget(createTestWidget());
-      await tester.pumpAndSettle();
+      await pumpLoaded(tester, createTestWidget());
 
       expect(find.byKey(const Key('add_text_action_add')), findsOneWidget);
       expect(find.byKey(const Key('add_text_action_style')), findsOneWidget);
@@ -129,8 +140,7 @@ void main() {
       tester.view.devicePixelRatio = 1.0;
       addTearDown(tester.view.resetPhysicalSize);
 
-      await tester.pumpWidget(createTestWidget());
-      await tester.pumpAndSettle();
+      await pumpLoaded(tester, createTestWidget());
 
       // Tap "Add text"
       await tester.tap(find.byKey(const Key('add_text_action_add')));
@@ -150,8 +160,7 @@ void main() {
       tester.view.devicePixelRatio = 1.0;
       addTearDown(tester.view.resetPhysicalSize);
 
-      await tester.pumpWidget(createTestWidget());
-      await tester.pumpAndSettle();
+      await pumpLoaded(tester, createTestWidget());
 
       // Enable placement mode
       await tester.tap(find.byKey(const Key('add_text_action_add')));
@@ -201,8 +210,7 @@ void main() {
       tester.view.devicePixelRatio = 1.0;
       addTearDown(tester.view.resetPhysicalSize);
 
-      await tester.pumpWidget(createTestWidget());
-      await tester.pumpAndSettle();
+      await pumpLoaded(tester, createTestWidget());
 
       await tester.tap(find.byKey(const Key('add_text_action_add')));
       await tester.pumpAndSettle();
@@ -225,8 +233,7 @@ void main() {
       tester.view.devicePixelRatio = 1.0;
       addTearDown(tester.view.resetPhysicalSize);
 
-      await tester.pumpWidget(createTestWidget());
-      await tester.pumpAndSettle();
+      await pumpLoaded(tester, createTestWidget());
 
       // Add a box
       await tester.tap(find.byKey(const Key('add_text_action_add')));
@@ -260,8 +267,7 @@ void main() {
       tester.view.devicePixelRatio = 1.0;
       addTearDown(tester.view.resetPhysicalSize);
 
-      await tester.pumpWidget(createTestWidget());
-      await tester.pumpAndSettle();
+      await pumpLoaded(tester, createTestWidget());
 
       // Add a Hindi text box
       await tester.tap(find.byKey(const Key('add_text_action_add')));
@@ -298,8 +304,7 @@ void main() {
         ),
       );
 
-      await tester.pumpWidget(createTestWidget(initialTextBoxes: fullBoxes));
-      await tester.pumpAndSettle();
+      await pumpLoaded(tester, createTestWidget(initialTextBoxes: fullBoxes));
 
       // Attempt to enter placement mode and tap
       await tester.tap(find.byKey(const Key('add_text_action_add')));
@@ -316,13 +321,13 @@ void main() {
       tester.view.devicePixelRatio = 1.0;
       addTearDown(tester.view.resetPhysicalSize);
 
-      await tester.pumpWidget(
+      await pumpLoaded(
+        tester,
         createTestWidget(
           locale: const Locale('en', 'XA'),
           textScaleFactor: 2.0,
         ),
       );
-      await tester.pumpAndSettle();
 
       expect(tester.takeException(), isNull);
     });

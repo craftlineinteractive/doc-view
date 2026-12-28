@@ -142,10 +142,32 @@ void main() {
       await Future<void>.delayed(const Duration(milliseconds: 50));
       expect(controller.state.isPremium, isFalse);
 
+      fakeGateway.ownsSubscription = true;
       await controller.restorePurchases();
       await Future<void>.delayed(const Duration(milliseconds: 50));
 
       expect(controller.state.isPremium, isTrue);
+      expect(controller.state.activeProductId, IapConfig.subscriptionProductId);
+    });
+
+    test('Start re-verifies an owned subscription, so it outlives 7 days without Restore', () async {
+      final now = DateTime(2026, 11, 24, 12);
+      SharedPreferences.setMockInitialValues({
+        IapConfig.prefKeyPremiumActive: true,
+        IapConfig.prefKeyPremiumVerifiedAtMs:
+            now.subtract(const Duration(days: 8)).millisecondsSinceEpoch,
+        IapConfig.prefKeyPurchaseToken: 'opaque-token',
+      });
+      fakeGateway.ownsSubscription = true;
+      final controller = PremiumController(
+        gateway: fakeGateway,
+        prefs: await SharedPreferences.getInstance(),
+        nowProvider: () => now,
+      );
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+
+      expect(controller.state.isPremium, isTrue);
+      expect(controller.state.verifiedAt, now);
       expect(controller.state.activeProductId, IapConfig.subscriptionProductId);
     });
 

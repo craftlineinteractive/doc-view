@@ -1,3 +1,4 @@
+import 'package:docview/core/theme/app_icons.dart';
 import 'package:docview/core/constants/file_types.dart';
 import 'package:docview/data/models/doc_file.dart';
 import 'package:docview/features/viewer/widgets/viewer_more_sheet.dart';
@@ -41,7 +42,7 @@ void main() {
       expect(find.text('sample.pdf'), findsOneWidget);
 
       // Check common actions
-      expect(find.byIcon(Icons.share_outlined), findsOneWidget);
+      expect(find.byIcon(AppIcons.share), findsOneWidget);
       expect(find.byIcon(Icons.launch_outlined), findsOneWidget);
       expect(find.byIcon(Icons.info_outline_rounded), findsOneWidget);
       expect(find.byIcon(Icons.bookmark_border_rounded), findsOneWidget);

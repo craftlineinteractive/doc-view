@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import '../../../core/constants/ad_config.dart';
@@ -30,6 +31,12 @@ class AdPlaceholderModel {
     this.rating = 4.8,
   });
 }
+
+/// Waits for consent and the ads SDK. Never requests an ad on its own.
+Future<bool> _adsReady(BuildContext context) =>
+    ProviderScope.containerOf(context, listen: false)
+        .read(adServiceProvider)
+        .ensureReady();
 
 /// Docked 60pt adaptive banner slot.
 /// Automatically collapses to 0 height with smooth animation when empty, failed, or premium.
@@ -85,7 +92,7 @@ class _AdBannerSlotState extends State<AdBannerSlot> {
     if (!mounted) return;
 
     try {
-      await MobileAds.instance.initialize();
+      if (!await _adsReady(context) || !mounted) return;
       _bannerAd = BannerAd(
         adUnitId: adUnitId,
         size: adSize,
@@ -325,7 +332,7 @@ class _NativeAdRowState extends State<NativeAdRow> {
     final adUnitId = AdConfig.getAdUnitId(AdType.native);
 
     try {
-      await MobileAds.instance.initialize();
+      if (!await _adsReady(context) || !mounted) return;
       _nativeAd = NativeAd(
         adUnitId: adUnitId,
         request: const AdRequest(),

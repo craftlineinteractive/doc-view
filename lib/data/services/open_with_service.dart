@@ -35,14 +35,31 @@ class OpenWithService {
   /// Retrieves initial file path that launched the app (cold start), if any.
   Future<String?> getInitialFile() async {
     if (_checkedInitial) return _cachedInitialFile;
+    // Splash and the app widget both ask at startup, and the native side hands
+    // the path out only once, so they share the same request.
+    await (_initialRequest ??= _fetchInitialFile());
+    return _cachedInitialFile;
+  }
+
+  Future<void>? _initialRequest;
+
+  Future<void> _fetchInitialFile() async {
     try {
       final path = await _channel.invokeMethod<String>('getInitialFile');
-      _checkedInitial = true;
       _cachedInitialFile = (path != null && path.isNotEmpty) ? path : null;
-      return _cachedInitialFile;
     } catch (_) {
-      _checkedInitial = true;
-      return null;
+      _cachedInitialFile = null;
+    }
+    _checkedInitial = true;
+  }
+
+  /// Files shared together with the opened one. They are imported, not opened.
+  Future<List<String>> takeExtraFiles() async {
+    try {
+      return await _channel.invokeListMethod<String>('takeExtraFiles') ??
+          const [];
+    } catch (_) {
+      return const [];
     }
   }
 

@@ -44,8 +44,8 @@ class DocBottomSheet extends StatelessWidget {
 
     return Container(
       decoration: BoxDecoration(
-        color: isDark ? tokens.surface : Colors.white,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
+        color: isDark ? DocViewColors.sheetDark : DocViewColors.sheetLight,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
       ),
       padding: EdgeInsets.only(
         bottom: MediaQuery.of(context).viewInsets.bottom,
@@ -225,7 +225,7 @@ class DocDialog extends StatelessWidget {
     final effectiveCancel = cancelLabel ?? context.l10n.actionCancel;
 
     return Dialog(
-      backgroundColor: isDark ? tokens.surface : Colors.white,
+      backgroundColor: isDark ? DocViewColors.sheetDark : DocViewColors.sheetLight,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(24),
       ),

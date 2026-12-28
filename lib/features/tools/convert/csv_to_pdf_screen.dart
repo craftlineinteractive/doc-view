@@ -15,6 +15,7 @@ import '../../../data/services/ads/ad_service.dart';
 import '../../../shared/widgets/ads/ad_placeholders.dart';
 import '../../../shared/widgets/modals/doc_modals.dart';
 import '../../../shared/widgets/modals/monthly_limit_sheet.dart';
+import '../../../data/services/convert/csv_to_pdf_service.dart';
 import '../../providers/providers.dart';
 import '../widgets/tool_error_sheet.dart';
 import '../widgets/tool_file_picker_screen.dart';
@@ -147,7 +148,11 @@ class _CsvToPdfScreenState extends ConsumerState<CsvToPdfScreen> {
       await ToolErrorSheet.show(
         context,
         title: l10n.toolCsvToPdf,
-        errorMessage: l10n.convertErrorFailed(e.toString()),
+        errorMessage: switch (e) {
+          CsvToPdfException(reason: CsvToPdfErrorReason.unsupportedLetters) =>
+            l10n.convertErrorUnsupportedLetters,
+          _ => l10n.convertErrorFailed(e.toString()),
+        },
         errorCode: 'CSV_TO_PDF_FAILED',
         onRetry: _convert,
       );

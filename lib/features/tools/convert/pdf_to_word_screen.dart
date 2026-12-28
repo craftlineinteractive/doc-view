@@ -418,11 +418,10 @@ class _PdfToWordScreenState extends ConsumerState<PdfToWordScreen> {
           }
         },
         child: Scaffold(
-          backgroundColor: tokens.surfaceAlt,
           appBar: AppBar(
             title: Text(l10n.pdfToWordScreenTitle),
             elevation: 0,
-            backgroundColor: tokens.surface,
+            backgroundColor: Colors.transparent,
             foregroundColor: tokens.textPrimary,
             leading: DocIconButton(
               icon: AppIcons.back,
@@ -453,11 +452,10 @@ class _PdfToWordScreenState extends ConsumerState<PdfToWordScreen> {
         }
       },
       child: Scaffold(
-        backgroundColor: tokens.surfaceAlt,
         appBar: AppBar(
           title: Text(l10n.pdfToWordScreenTitle),
           elevation: 0,
-          backgroundColor: tokens.surface,
+          backgroundColor: Colors.transparent,
           foregroundColor: tokens.textPrimary,
           centerTitle: false,
           leading: DocIconButton(
@@ -636,6 +634,8 @@ class _PdfToWordScreenState extends ConsumerState<PdfToWordScreen> {
                         controller: _fileNameController,
                         decoration: InputDecoration(
                           border: InputBorder.none,
+                          enabledBorder: InputBorder.none,
+                          focusedBorder: InputBorder.none,
                           labelText: l10n.toolsLabelFileName,
                           labelStyle: DocViewTypography.bodySm
                               .copyWith(color: tokens.textSecondary),

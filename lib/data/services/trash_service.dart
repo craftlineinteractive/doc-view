@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:sqflite/sqflite.dart' show ConflictAlgorithm;
 
 import '../../core/constants/app_constants.dart';
 import '../../core/errors/app_errors.dart';
@@ -182,6 +183,21 @@ class TrashService {
   /// copy exists in the bin and the database transaction records it. If unlinking the original fails,
   /// the entire transaction is rolled back and the original remains intact.
   Future<TrashItem> moveSingleToTrash(DocFile file, {DateTime? now}) async {
+    _activeMoves++;
+    try {
+      return await _moveSingleToTrash(file, now: now);
+    } finally {
+      _activeMoves--;
+    }
+  }
+
+  static int _activeMoves = 0;
+
+  /// True while a file is being copied into the bin. Cleanup must not delete
+  /// "unknown" bin files then, because the database row is written last.
+  static bool get hasActiveMoves => _activeMoves > 0;
+
+  Future<TrashItem> _moveSingleToTrash(DocFile file, {DateTime? now}) async {
     final originalFile = File(file.path);
     if (!await originalFile.exists()) {
       throw const TrashException(TrashErrorReason.fileMissing);
@@ -531,6 +547,8 @@ class TrashService {
           'last_opened': restoredDoc.lastOpened?.millisecondsSinceEpoch,
           'is_imported': restoredDoc.isImported ? 1 : 0,
         },
+        // A stale row for the same path must not make a finished restore fail.
+        conflictAlgorithm: ConflictAlgorithm.replace,
       );
     });
 

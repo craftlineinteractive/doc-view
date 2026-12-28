@@ -15,6 +15,7 @@ import '../../providers/providers.dart';
 import '../../../shared/widgets/modals/monthly_limit_sheet.dart';
 import '../../../shared/widgets/reader/reader_bottom_row.dart';
 import '../widgets/editor_session.dart';
+import '../../viewer/widgets/pdf_password_dialog.dart';
 import '../widgets/pdf_editor_shell.dart';
 import '../widgets/tool_file_picker_screen.dart';
 import '../widgets/tool_help_sheet.dart';
@@ -37,7 +38,14 @@ class SignScreen extends ConsumerStatefulWidget {
 }
 
 class _SignScreenState extends ConsumerState<SignScreen> {
+  /// Password that opened a protected document; needed again when saving.
+  String? _password;
+
+  /// Working copy in the cache that the editor renders and reads from.
   String? _filePath;
+
+  /// The user's own file, which "Replace original" must write to.
+  String? _originalPath;
   PdfDocumentInfo? _documentInfo;
   bool _isLoadingInfo = true;
   String? _loadError;
@@ -82,7 +90,7 @@ class _SignScreenState extends ConsumerState<SignScreen> {
     }
   }
 
-  Future<void> _loadDocumentInfo(String path) async {
+  Future<void> _loadDocumentInfo(String path, {String? password}) async {
     setState(() {
       _isLoadingInfo = true;
       _loadError = null;
@@ -91,8 +99,10 @@ class _SignScreenState extends ConsumerState<SignScreen> {
     try {
       final safeFile = await FileIngestHelper.ingestToCache(path, subDir: 'sign_inputs');
       _filePath = safeFile.path;
+      _originalPath = path;
+      _password = password;
       final service = ref.read(pdfAnnotationServiceProvider);
-      final info = await service.getDocumentInfo(safeFile.path);
+      final info = await service.getDocumentInfo(safeFile.path, password: password);
       if (!mounted) return;
 
       setState(() {
@@ -102,10 +112,25 @@ class _SignScreenState extends ConsumerState<SignScreen> {
     } catch (e, st) {
       AppLog.e('Sign', 'load_document_failed', e, st);
       if (!mounted) return;
+      final message = e.toString().toLowerCase();
+      if (message.contains('password') || message.contains('encrypt')) {
+        await _askPassword(path, isRetry: password != null);
+        return;
+      }
       setState(() {
         _isLoadingInfo = false;
-        _loadError = e.toString();
+        _loadError = context.l10n.annotateErrorCorrupt;
       });
+    }
+  }
+
+  Future<void> _askPassword(String path, {required bool isRetry}) async {
+    final password = await PdfPasswordDialog.show(context, isRetry: isRetry);
+    if (!mounted) return;
+    if (password != null) {
+      await _loadDocumentInfo(path, password: password);
+    } else if (context.canPop()) {
+      context.pop();
     }
   }
 
@@ -263,6 +288,7 @@ class _SignScreenState extends ConsumerState<SignScreen> {
     if (!allowed || !mounted) return;
 
     final sourcePath = _filePath!;
+    final originalPath = _originalPath ?? sourcePath;
 
     showDialog(
       context: context,
@@ -277,9 +303,9 @@ class _SignScreenState extends ConsumerState<SignScreen> {
       String targetOutputPath;
 
       if (replaceOriginal) {
-        targetOutputPath = sourcePath;
+        targetOutputPath = originalPath;
       } else {
-        final baseName = p.basenameWithoutExtension(sourcePath);
+        final baseName = p.basenameWithoutExtension(originalPath);
         final unique = await ref.read(pdfOutputServiceProvider).uniqueFile('${baseName}_signed');
         targetOutputPath = unique.path;
       }
@@ -289,7 +315,8 @@ class _SignScreenState extends ConsumerState<SignScreen> {
         outputPath: targetOutputPath,
         signatures: _signatures,
         replaceOriginal: replaceOriginal,
-        originalPath: sourcePath,
+        originalPath: originalPath,
+        password: _password,
       );
 
       if (!replaceOriginal) {
@@ -399,9 +426,11 @@ class _SignScreenState extends ConsumerState<SignScreen> {
 
     return PdfViewer.file(
       _filePath!,
+      passwordProvider: _password == null ? null : () => _password,
       params: PdfViewerParams(
-        onViewerReady: (document, controller) {
-          // ready
+        // New signatures go on the page the user is looking at.
+        onPageChanged: (pageNumber) {
+          if (pageNumber != null) _currentPageIndex = pageNumber - 1;
         },
         pageOverlaysBuilder: (context, pageRect, page) {
           final pageIdx = page.pageNumber - 1;

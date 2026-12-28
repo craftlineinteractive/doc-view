@@ -5,9 +5,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+import 'package:permission_handler/permission_handler.dart' show openAppSettings;
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../core/theme/doc_view_colors.dart';
+import '../../core/theme/app_icons.dart';
 import '../../core/config/feature_flags.dart';
 import '../../core/constants/app_constants.dart';
 import '../../core/extensions/l10n_extension.dart';
@@ -106,17 +109,17 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           ),
         );
         if (proceed != true) return;
-        await service.requestPermission();
+        if (!await service.requestPermission()) {
+          // Android stops asking after two refusals; only Settings can turn it on.
+          await openAppSettings();
+          return;
+        }
       }
     }
     if (!mounted) return;
     await service.setEnabled(
       enabled,
-      title: context.l10n.notificationTitle,
-      body: context.l10n.notificationBody,
-      scanLabel: context.l10n.notificationActionScan,
-      imageToPdfLabel: context.l10n.notificationActionImageToPdf,
-      searchLabel: context.l10n.notificationActionSearch,
+      labels: QuickAccessLabels.of(context.l10n),
     );
     if (mounted) {
       setState(() => _isQuickAccessNotificationEnabled = enabled);
@@ -204,15 +207,14 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
 
   Widget _buildSkeleton(DocViewTokens tokens) {
     return ListView(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       children: [
         Shimmer(
           child: Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
               color: tokens.surface,
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: tokens.hairline),
+              borderRadius: BorderRadius.circular(16),
             ),
             child: const Column(
               children: [
@@ -229,8 +231,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
               color: tokens.surface,
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: tokens.hairline),
+              borderRadius: BorderRadius.circular(16),
             ),
             child: const Column(
               children: [
@@ -274,6 +275,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         SettingsRow(
           key: const Key('settings_add_widget'),
           icon: Icons.widgets_outlined,
+          iconBgColor: DocViewColors.accentIndigo,
           title: context.l10n.settingsAddWidgetTitle,
           subtitle: context.l10n.settingsAddWidgetSubtitle,
           onTap: () => AddWidgetBottomSheet.show(context),
@@ -282,6 +284,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         SettingsRow(
           key: const Key('settings_terms_of_use'),
           icon: Icons.article_outlined,
+          iconBgColor: DocViewColors.accentGray,
           title: context.l10n.settingsTermsTitle,
           subtitle: context.l10n.settingsTermsSubtitle,
           onTap: () => _openExternalUrl(_effectiveTermsUrl),
@@ -290,6 +293,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         SettingsRow(
           key: const Key('settings_privacy_policy'),
           icon: Icons.shield_outlined,
+          iconBgColor: DocViewColors.primaryBlue,
           title: context.l10n.settingsPrivacyTitle,
           subtitle: context.l10n.settingsPrivacySubtitle,
           onTap: () => _openExternalUrl(_effectivePrivacyUrl),
@@ -298,6 +302,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         SettingsRow(
           key: const Key('settings_manage_subscriptions'),
           icon: Icons.subscriptions_outlined,
+          iconBgColor: DocViewColors.accentPurple,
           title: context.l10n.settingsManageSubscriptionsTitle,
           subtitle: context.l10n.settingsManageSubscriptionsSubtitle,
           onTap: _openManageSubscriptions,
@@ -307,6 +312,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         SettingsRow(
           key: const Key('settings_ad_choices'),
           icon: Icons.ads_click_outlined,
+          iconBgColor: DocViewColors.accentOrange,
           title: context.l10n.settingsAdChoicesTitle,
           subtitle: context.l10n.settingsAdChoicesSubtitle,
           onTap: () async {
@@ -332,21 +338,14 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           children: [
             // Header
             Container(
-              padding: const EdgeInsetsDirectional.fromSTEB(20, 16, 20, 16),
+              padding: const EdgeInsetsDirectional.fromSTEB(20, 12, 20, 8),
               alignment: AlignmentDirectional.centerStart,
               child: Text(
                 context.l10n.settingsTitle,
-                style: DocViewTypography.headlineLg.copyWith(
+                style: DocViewTypography.largeTitle.copyWith(
                   color: tokens.textPrimary,
-                  fontWeight: FontWeight.bold,
-                  fontSize: 22,
                 ),
               ),
-            ),
-            Divider(
-              height: 1,
-              thickness: 1,
-              color: tokens.hairline,
             ),
             // Body
             Expanded(
@@ -354,8 +353,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   ? _buildSkeleton(tokens)
                   : ListView(
                       padding: const EdgeInsets.symmetric(
-                        horizontal: 20,
-                        vertical: 16,
+                        horizontal: 16,
+                        vertical: 8,
                       ),
                       children: [
                         // 1. TOP GROUP: File manager, FAQ, Share
@@ -371,6 +370,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                             SettingsRow(
                               key: const Key('settings_faq'),
                               icon: Icons.help_outline_rounded,
+                              iconBgColor: DocViewColors.accentGreen,
                               title: context.l10n.settingsFaqTitle,
                               subtitle: context.l10n.settingsFaqSubtitle,
                               onTap: () => context.push('/faq'),
@@ -378,7 +378,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                             if (hasShare)
                               SettingsRow(
                                 key: const Key('settings_share_app'),
-                                icon: Icons.share_outlined,
+                                icon: AppIcons.share,
+                                iconBgColor: DocViewColors.accentPink,
                                 title: context.l10n.settingsShareTitle,
                                 subtitle: context.l10n.settingsShareSubtitle,
                                 onTap: _shareApp,
@@ -396,6 +397,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                             SettingsRow(
                               key: const Key('settings_scan_settings'),
                               icon: Icons.filter_center_focus_rounded,
+                              iconBgColor: DocViewColors.accentTeal,
                               title: context.l10n.settingsScanSettingsTitle,
                               subtitle:
                                   settings.autoScanMode == AutoScanMode.onOpen
@@ -407,6 +409,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                             SettingsRow(
                               key: const Key('settings_app_theme'),
                               icon: Icons.wb_sunny_outlined,
+                              iconBgColor: DocViewColors.accentOrange,
                               title: context.l10n.settingsAppThemeTitle,
                               subtitle:
                                   _themeModeLabel(context, settings.themeMode),
@@ -416,6 +419,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                               SettingsRow(
                                 key: const Key('settings_language'),
                                 icon: Icons.language_rounded,
+                                iconBgColor: DocViewColors.primaryBlue,
                                 title: context.l10n.settingsLanguageTitle,
                                 subtitle: LanguageCatalog.displayNameForCode(
                                   context,
@@ -427,6 +431,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                               SettingsRow(
                                 key: const Key('settings_quick_access_notification'),
                                 icon: Icons.notifications_active_outlined,
+                                iconBgColor: DocViewColors.error,
                                 title: context.l10n.settingsQuickAccessNotificationTitle,
                                 subtitle: context.l10n.settingsQuickAccessNotificationSubtitle,
                                 trailing: Semantics(
@@ -442,6 +447,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                             SettingsRow(
                               key: const Key('settings_rate_us'),
                               icon: Icons.star_outline_rounded,
+                              iconBgColor: DocViewColors.warning,
                               title: context.l10n.settingsRateUsTitle,
                               subtitle: context.l10n.settingsRateUsSubtitle,
                               onTap: () => RateUsSheet.show(

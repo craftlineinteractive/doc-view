@@ -3,8 +3,8 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   group('AppDatabase v3 Schema & Migration Contract Tests', () {
-    test('databaseVersion is bumped to 3 and tableTrash constant exists', () {
-      expect(AppDatabase.databaseVersion, 3);
+    test('databaseVersion is bumped to 4 and tableTrash constant exists', () {
+      expect(AppDatabase.databaseVersion, 4);
       expect(AppDatabase.tableTrash, 'trash');
       expect(AppDatabase.tableFiles, 'files');
     });

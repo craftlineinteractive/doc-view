@@ -4,6 +4,32 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../../l10n/app_localizations.dart';
+
+/// Texts shown in the quick access notification.
+class QuickAccessLabels {
+  const QuickAccessLabels({
+    this.title = 'Doc View Quick Tools',
+    this.body = 'Scan, convert, or search documents',
+    this.scan = 'Scan',
+    this.imageToPdf = 'Image to PDF',
+    this.search = 'Search',
+  });
+
+  QuickAccessLabels.of(AppLocalizations l10n)
+      : title = l10n.notificationTitle,
+        body = l10n.notificationBody,
+        scan = l10n.notificationActionScan,
+        imageToPdf = l10n.notificationActionImageToPdf,
+        search = l10n.notificationActionSearch;
+
+  final String title;
+  final String body;
+  final String scan;
+  final String imageToPdf;
+  final String search;
+}
+
 class QuickAccessNotificationService {
   static const int notificationId = 1001;
   static const String channelId = 'docview_quick_access';
@@ -22,32 +48,38 @@ class QuickAccessNotificationService {
   final FlutterLocalNotificationsPlugin _plugin;
   void Function(String route)? onNavigate;
 
-  Future<void> init({void Function(String route)? onNavigate}) async {
+  Future<void> init({
+    void Function(String route)? onNavigate,
+    QuickAccessLabels? labels,
+  }) async {
     this.onNavigate = onNavigate;
     const androidInit = AndroidInitializationSettings('@mipmap/ic_launcher');
     const initSettings = InitializationSettings(android: androidInit);
 
     await _plugin.initialize(
       settings: initSettings,
-      onDidReceiveNotificationResponse: (NotificationResponse response) {
-        final actionId = response.actionId;
-        if (actionId == actionScan) {
-          this.onNavigate?.call('/tools/scan');
-        } else if (actionId == actionImageToPdf) {
-          this.onNavigate?.call('/tools/image-to-pdf');
-        } else if (actionId == actionSearch) {
-          this.onNavigate?.call('/search');
-        } else {
-          this.onNavigate?.call('/home');
-        }
-      },
+      onDidReceiveNotificationResponse: _handleResponse,
     );
 
-    final prefs = await SharedPreferences.getInstance();
-    final isEnabled = prefs.getBool(prefKeyEnabled) ?? false;
-    if (isEnabled && Platform.isAndroid) {
-      await showNotification();
+    // A tap that started the app is not sent to the callback above.
+    final launch = await _plugin.getNotificationAppLaunchDetails();
+    final response = launch?.notificationResponse;
+    if ((launch?.didNotificationLaunchApp ?? false) && response != null) {
+      _handleResponse(response);
     }
+
+    if (await isEnabled()) {
+      await showNotification(labels ?? const QuickAccessLabels());
+    }
+  }
+
+  void _handleResponse(NotificationResponse response) {
+    onNavigate?.call(switch (response.actionId) {
+      actionScan => '/tools/scan',
+      actionImageToPdf => '/tools/image-to-pdf',
+      actionSearch => '/search',
+      _ => '/home',
+    });
   }
 
   Future<bool> isEnabled() async {
@@ -66,34 +98,18 @@ class QuickAccessNotificationService {
 
   Future<void> setEnabled(
     bool enabled, {
-    String title = 'Doc View Quick Tools',
-    String body = 'Scan, convert, or search documents',
-    String scanLabel = 'Scan',
-    String imageToPdfLabel = 'Image to PDF',
-    String searchLabel = 'Search',
+    QuickAccessLabels labels = const QuickAccessLabels(),
   }) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(prefKeyEnabled, enabled);
     if (enabled) {
-      await showNotification(
-        title: title,
-        body: body,
-        scanLabel: scanLabel,
-        imageToPdfLabel: imageToPdfLabel,
-        searchLabel: searchLabel,
-      );
+      await showNotification(labels);
     } else {
       await cancelNotification();
     }
   }
 
-  Future<void> showNotification({
-    String title = 'Doc View Quick Tools',
-    String body = 'Scan, convert, or search documents',
-    String scanLabel = 'Scan',
-    String imageToPdfLabel = 'Image to PDF',
-    String searchLabel = 'Search',
-  }) async {
+  Future<void> showNotification(QuickAccessLabels labels) async {
     if (!Platform.isAndroid) return;
 
     final androidDetails = AndroidNotificationDetails(
@@ -108,17 +124,17 @@ class QuickAccessNotificationService {
       actions: <AndroidNotificationAction>[
         AndroidNotificationAction(
           actionScan,
-          scanLabel,
+          labels.scan,
           showsUserInterface: true,
         ),
         AndroidNotificationAction(
           actionImageToPdf,
-          imageToPdfLabel,
+          labels.imageToPdf,
           showsUserInterface: true,
         ),
         AndroidNotificationAction(
           actionSearch,
-          searchLabel,
+          labels.search,
           showsUserInterface: true,
         ),
       ],
@@ -127,8 +143,8 @@ class QuickAccessNotificationService {
     final details = NotificationDetails(android: androidDetails);
     await _plugin.show(
       id: notificationId,
-      title: title,
-      body: body,
+      title: labels.title,
+      body: labels.body,
       notificationDetails: details,
     );
   }

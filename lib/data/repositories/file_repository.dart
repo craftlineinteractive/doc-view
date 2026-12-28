@@ -234,7 +234,7 @@ class FileRepository {
       '''
       SELECT * FROM ${AppDatabase.tableFiles}
       WHERE (path LIKE '%/created/%' OR path LIKE '%\\\\created\\\\%')
-        AND LOWER(extension) = 'pdf'
+        AND category != 'image'
       ORDER BY modified DESC
       LIMIT ? OFFSET ?
       ''',

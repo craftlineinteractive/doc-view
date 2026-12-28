@@ -224,7 +224,7 @@ class _SystemPreview extends StatelessWidget {
       height: 96,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFE6E9F0)),
+        border: Border.all(color: const Color(0xFFE2E2E8)),
       ),
       clipBehavior: Clip.antiAlias,
       child: Stack(
@@ -243,7 +243,7 @@ class _SystemPreview extends StatelessWidget {
                         height: 6,
                         width: double.infinity,
                         decoration: BoxDecoration(
-                          color: const Color(0xFFE9F2FF),
+                          color: const Color(0xFFF2F2F7),
                           borderRadius: BorderRadius.circular(4),
                         ),
                       ),
@@ -252,7 +252,7 @@ class _SystemPreview extends StatelessWidget {
                         height: 4,
                         width: 24,
                         decoration: BoxDecoration(
-                          color: const Color(0xFFF3F5FA),
+                          color: const Color(0xFFF2F2F7),
                           borderRadius: BorderRadius.circular(2),
                         ),
                       ),
@@ -261,7 +261,7 @@ class _SystemPreview extends StatelessWidget {
                         height: 16,
                         width: double.infinity,
                         decoration: BoxDecoration(
-                          color: const Color(0xFFF3F5FA),
+                          color: const Color(0xFFF2F2F7),
                           borderRadius: BorderRadius.circular(4),
                         ),
                       ),
@@ -272,7 +272,7 @@ class _SystemPreview extends StatelessWidget {
               // Dark half
               Expanded(
                 child: Container(
-                  color: const Color(0xFF1A1D29),
+                  color: const Color(0xFF000000),
                   padding: const EdgeInsets.all(5),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -281,7 +281,7 @@ class _SystemPreview extends StatelessWidget {
                         height: 6,
                         width: double.infinity,
                         decoration: BoxDecoration(
-                          color: const Color(0xFF2A3042),
+                          color: const Color(0xFF2C2C2E),
                           borderRadius: BorderRadius.circular(4),
                         ),
                       ),
@@ -290,7 +290,7 @@ class _SystemPreview extends StatelessWidget {
                         height: 4,
                         width: 24,
                         decoration: BoxDecoration(
-                          color: const Color(0xFF232838),
+                          color: const Color(0xFF1C1C1E),
                           borderRadius: BorderRadius.circular(2),
                         ),
                       ),
@@ -299,7 +299,7 @@ class _SystemPreview extends StatelessWidget {
                         height: 16,
                         width: double.infinity,
                         decoration: BoxDecoration(
-                          color: const Color(0xFF232838),
+                          color: const Color(0xFF1C1C1E),
                           borderRadius: BorderRadius.circular(4),
                         ),
                       ),
@@ -348,7 +348,7 @@ class _LightPreview extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFE6E9F0)),
+        border: Border.all(color: const Color(0xFFE2E2E8)),
       ),
       padding: const EdgeInsets.all(5),
       child: Column(
@@ -359,7 +359,7 @@ class _LightPreview extends StatelessWidget {
             width: double.infinity,
             decoration: BoxDecoration(
               gradient: const LinearGradient(
-                colors: [Color(0xFFE9F2FF), Colors.white],
+                colors: [Color(0xFFF2F2F7), Colors.white],
               ),
               borderRadius: BorderRadius.circular(4),
             ),
@@ -369,7 +369,7 @@ class _LightPreview extends StatelessWidget {
             height: 10,
             width: double.infinity,
             decoration: BoxDecoration(
-              color: const Color(0xFFF3F5FA),
+              color: const Color(0xFFF2F2F7),
               borderRadius: BorderRadius.circular(4),
             ),
           ),
@@ -378,7 +378,7 @@ class _LightPreview extends StatelessWidget {
             height: 10,
             width: double.infinity,
             decoration: BoxDecoration(
-              color: const Color(0xFFF3F5FA),
+              color: const Color(0xFFF2F2F7),
               borderRadius: BorderRadius.circular(4),
             ),
           ),
@@ -387,7 +387,7 @@ class _LightPreview extends StatelessWidget {
             height: 10,
             width: double.infinity,
             decoration: BoxDecoration(
-              color: const Color(0xFFF3F5FA),
+              color: const Color(0xFFF2F2F7),
               borderRadius: BorderRadius.circular(4),
             ),
           ),
@@ -425,9 +425,9 @@ class _DarkPreview extends StatelessWidget {
     return Container(
       height: 96,
       decoration: BoxDecoration(
-        color: const Color(0xFF1A1D29),
+        color: const Color(0xFF000000),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFF2A3042)),
+        border: Border.all(color: const Color(0xFF2C2C2E)),
       ),
       padding: const EdgeInsets.all(5),
       child: Column(
@@ -437,7 +437,7 @@ class _DarkPreview extends StatelessWidget {
             height: 6,
             width: double.infinity,
             decoration: BoxDecoration(
-              color: const Color(0xFF232838),
+              color: const Color(0xFF1C1C1E),
               borderRadius: BorderRadius.circular(4),
             ),
           ),
@@ -446,7 +446,7 @@ class _DarkPreview extends StatelessWidget {
             height: 10,
             width: double.infinity,
             decoration: BoxDecoration(
-              color: const Color(0xFF232838),
+              color: const Color(0xFF1C1C1E),
               borderRadius: BorderRadius.circular(4),
             ),
           ),
@@ -455,7 +455,7 @@ class _DarkPreview extends StatelessWidget {
             height: 10,
             width: double.infinity,
             decoration: BoxDecoration(
-              color: const Color(0xFF232838),
+              color: const Color(0xFF1C1C1E),
               borderRadius: BorderRadius.circular(4),
             ),
           ),
@@ -464,7 +464,7 @@ class _DarkPreview extends StatelessWidget {
             height: 10,
             width: double.infinity,
             decoration: BoxDecoration(
-              color: const Color(0xFF232838),
+              color: const Color(0xFF1C1C1E),
               borderRadius: BorderRadius.circular(4),
             ),
           ),
@@ -478,7 +478,7 @@ class _DarkPreview extends StatelessWidget {
             ),
             alignment: Alignment.center,
             child: Text(
-              context.l10n.themePreviewNavy,
+              context.l10n.themePreviewBlack,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: const TextStyle(

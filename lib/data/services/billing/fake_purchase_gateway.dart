@@ -26,6 +26,9 @@ class FakePurchaseGateway implements PurchaseGateway {
   // Test hooks
   bool simulatePurchaseFailure = false;
   bool simulateUserCancel = false;
+
+  /// Whether the simulated store account owns the subscription.
+  bool ownsSubscription = false;
   Duration delay = Duration.zero;
 
   void setAvailable(bool available) {
@@ -112,6 +115,7 @@ class FakePurchaseGateway implements PurchaseGateway {
         source: 'fake_store',
       ),
     );
+    ownsSubscription = true;
     _purchaseController.add([purchased]);
     return true;
   }
@@ -121,7 +125,7 @@ class FakePurchaseGateway implements PurchaseGateway {
     if (delay > Duration.zero) await Future.delayed(delay);
     if (!isAvailableMock) return;
 
-    if (_products.isNotEmpty) {
+    if (ownsSubscription && _products.isNotEmpty) {
       final restored = _createPurchaseDetails(
         productId: _products.first.id,
         status: PurchaseStatus.restored,

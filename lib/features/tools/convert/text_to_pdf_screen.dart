@@ -171,9 +171,13 @@ class _TextToPdfScreenState extends ConsumerState<TextToPdfScreen> {
       if (!mounted) return;
       setState(() => _isConverting = false);
 
-      final msg = (e is TextToPdfException && e.reason == TextToPdfErrorReason.emptyContent)
-          ? l10n.convertErrorEmptyInput
-          : l10n.convertErrorFailed(e.toString());
+      final msg = switch (e) {
+        TextToPdfException(reason: TextToPdfErrorReason.emptyContent) =>
+          l10n.convertErrorEmptyInput,
+        TextToPdfException(reason: TextToPdfErrorReason.unsupportedLetters) =>
+          l10n.convertErrorUnsupportedLetters,
+        _ => l10n.convertErrorFailed(e.toString()),
+      };
 
       await ToolErrorSheet.show(
         context,

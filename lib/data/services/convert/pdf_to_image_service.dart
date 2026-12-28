@@ -46,8 +46,9 @@ Future<Uint8List> _encodeJpgFromPngBytes(Uint8List pngBytes) async {
       format: CompressFormat.jpeg,
       quality: 92,
     );
-  } catch (_) {
-    return pngBytes;
+  } catch (e) {
+    // Never save PNG data under a .jpg name.
+    throw PdfToImageException(PdfToImageErrorReason.renderFailed, e.toString());
   }
 }
 
@@ -57,7 +58,7 @@ class PdfToImageService {
 
   final PdfOutputService outputService;
 
-  static const int maxPagesPerExport = 100;
+  static const int maxPagesPerExport = 500;
 
   /// Converts selected or all pages of [sourcePath] into image files.
   ///

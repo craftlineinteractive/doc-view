@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -45,10 +46,11 @@ class FaqScreen extends StatefulWidget {
           question: context.l10n.faqQuestion1,
           answer: context.l10n.faqAnswer1,
         ),
-        FaqItem(
-          question: context.l10n.faqQuestion2,
-          answer: context.l10n.faqAnswer2,
-        ),
+        if (!Platform.isAndroid) // iPhone storage rules
+          FaqItem(
+            question: context.l10n.faqQuestion2,
+            answer: context.l10n.faqAnswer2,
+          ),
         FaqItem(
           question: context.l10n.faqQuestion3,
           answer: context.l10n.faqAnswer3,

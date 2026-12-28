@@ -82,4 +82,68 @@ void main() {
       doc.dispose();
     }
   });
+
+  test('TextToPdfService keeps every word of very long paragraphs and long files', () async {
+    final text = [
+      List.generate(9000, (i) => 'word$i').join(' '),
+      for (var i = 0; i < 3000; i++) 'Line number $i',
+      'THE END',
+    ].join('\n');
+    final out = p.join(tempDir.path, 'long.pdf');
+    await const TextToPdfService().convertStringToPdf(text: text, outputPath: out);
+
+    final doc = PdfDocument(inputBytes: await File(out).readAsBytes());
+    addTearDown(doc.dispose);
+    expect(doc.pages.count, greaterThan(21));
+    final extractor = PdfTextExtractor(doc);
+    final last = extractor.extractText(startPageIndex: doc.pages.count - 1);
+    expect(last.replaceAll(RegExp(r'\s+'), ''), contains('THEEND'));
+  });
+
+  test('CsvToPdfService keeps columns after number 20', () async {
+    final csv = File(p.join(tempDir.path, 'wide.csv'));
+    await csv.writeAsString([
+      List.generate(45, (c) => 'Head$c').join(','),
+      List.generate(45, (c) => 'val$c').join(','),
+    ].join('\n'));
+    final out = p.join(tempDir.path, 'wide.pdf');
+    await const CsvToPdfService()
+        .convertCsvToPdf(sourcePath: csv.path, outputPath: out, landscape: true);
+    final doc = PdfDocument(inputBytes: await File(out).readAsBytes());
+    final text = PdfTextExtractor(doc).extractText().replaceAll(RegExp(r'\s+'), '');
+    expect(text, contains('Head44'));
+    expect(text, contains('val44'));
+    doc.dispose();
+  });
+
+  test('Text and CSV with letters the font does not have fail with a reason', () async {
+    final out = p.join(tempDir.path, 'hindi.pdf');
+    await expectLater(
+      const TextToPdfService().convertStringToPdf(text: 'नमस्ते दुनिया', outputPath: out),
+      throwsA(isA<TextToPdfException>().having(
+          (e) => e.reason, 'reason', TextToPdfErrorReason.unsupportedLetters)),
+    );
+    // One emoji in normal text, Russian and accents are fine.
+    await const TextToPdfService().convertStringToPdf(
+        text: 'Привет, café. A longer line with one emoji 😀 is fine.', outputPath: out);
+    expect(File(out).existsSync(), isTrue);
+  });
+
+  test('CsvToPdfService handles many rows, uneven columns and huge cells', () async {
+    final csv = File(p.join(tempDir.path, 'big.csv'));
+    await csv.writeAsString([
+      List.generate(20, (c) => 'Col$c').join(','),
+      List.generate(20, (c) => c == 3 ? 'x ' * 5000 : 'v$c').join(','),
+      for (var r = 0; r < 2500; r++) List.generate(20, (c) => 'r$r').join(','),
+    ].join('\n'));
+    for (final landscape in [true, false]) {
+      final out = p.join(tempDir.path, 'big_$landscape.pdf');
+      await const CsvToPdfService()
+          .convertCsvToPdf(sourcePath: csv.path, outputPath: out, landscape: landscape);
+      final doc = PdfDocument(inputBytes: await File(out).readAsBytes());
+      final last = PdfTextExtractor(doc).extractText(startPageIndex: doc.pages.count - 1);
+      expect(last.replaceAll(RegExp(r'\s+'), ''), contains('r2499'));
+      doc.dispose();
+    }
+  });
 }

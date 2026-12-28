@@ -7,21 +7,19 @@ import '../../../core/theme/doc_view_typography.dart';
 import '../buttons/doc_icon_button.dart';
 
 /// Top App Bar for the Home screen.
-/// Features "Doc View" brand headline, Search action button, and Multi-select trigger.
+/// Large "Doc View" title with rescan and multi-select actions.
 class DocHomeAppBar extends StatelessWidget implements PreferredSizeWidget {
-  final VoidCallback onSearchTap;
   final VoidCallback onSelectTap;
   final VoidCallback? onScanTap;
 
   const DocHomeAppBar({
     super.key,
-    required this.onSearchTap,
     required this.onSelectTap,
     this.onScanTap,
   });
 
   @override
-  Size get preferredSize => const Size.fromHeight(52);
+  Size get preferredSize => const Size.fromHeight(56);
 
   @override
   Widget build(BuildContext context) {
@@ -31,10 +29,10 @@ class DocHomeAppBar extends StatelessWidget implements PreferredSizeWidget {
       backgroundColor: Colors.transparent,
       elevation: 0,
       scrolledUnderElevation: 0,
-      titleSpacing: 16,
+      titleSpacing: 20,
       title: Text(
         'Doc View',
-        style: DocViewTypography.headlineLg.copyWith(
+        style: DocViewTypography.largeTitle.copyWith(
           color: tokens.textPrimary,
         ),
       ),
@@ -46,17 +44,60 @@ class DocHomeAppBar extends StatelessWidget implements PreferredSizeWidget {
             onPressed: onScanTap,
           ),
         DocIconButton(
-          icon: AppIcons.search,
-          tooltip: context.l10n.tooltipSearch,
-          onPressed: onSearchTap,
-        ),
-        DocIconButton(
           icon: AppIcons.selectAll,
           tooltip: context.l10n.tooltipSelectFiles,
           onPressed: onSelectTap,
         ),
         const SizedBox(width: 8),
       ],
+    );
+  }
+}
+
+/// Looks like a search field and opens the search screen when tapped.
+class HomeSearchBar extends StatelessWidget {
+  final VoidCallback onTap;
+
+  const HomeSearchBar({super.key, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = context.tokens;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
+    return Tooltip(
+      message: context.l10n.tooltipSearch,
+      child: Material(
+        color: isDark ? tokens.surface : tokens.hairline,
+        borderRadius: BorderRadius.circular(12),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 48),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              child: Row(
+                children: [
+                  Icon(AppIcons.search, size: 21, color: tokens.textSecondary),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      context.l10n.searchHint,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: DocViewTypography.bodyLg.copyWith(
+                        color: tokens.textSecondary,
+                        fontWeight: FontWeight.w400,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }
@@ -217,8 +258,7 @@ class DocSearchAppBar extends StatelessWidget implements PreferredSizeWidget {
           height: 44,
           decoration: BoxDecoration(
             color: tokens.surface,
-            borderRadius: BorderRadius.circular(22),
-            border: Border.all(color: tokens.hairline, width: 1),
+            borderRadius: BorderRadius.circular(12),
           ),
           child: TextField(
             controller: controller,
@@ -239,7 +279,10 @@ class DocSearchAppBar extends StatelessWidget implements PreferredSizeWidget {
                       },
                     )
                   : null,
+              filled: false,
               border: InputBorder.none,
+              enabledBorder: InputBorder.none,
+              focusedBorder: InputBorder.none,
               contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
             ),
           ),

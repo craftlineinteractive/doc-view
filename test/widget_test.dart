@@ -214,7 +214,7 @@ void main() {
     expect(find.byKey(const Key('settings_version')), findsOneWidget);
 
     // Conditional rows whose constants are empty ('') or flags are off MUST NOT appear
-    expect(AppConstants.supportEmail, isEmpty);
+    expect(AppConstants.supportEmail, isNotEmpty);
 
     expect(find.byKey(const Key('settings_share_app')), findsNothing);
     expect(find.byKey(const Key('settings_terms_of_use')), findsNothing);

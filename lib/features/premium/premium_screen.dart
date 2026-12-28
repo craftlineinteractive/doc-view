@@ -168,17 +168,9 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen>
   ) async {
     if (selectedPlan == null) return;
     try {
-      final success = await controller.buyPlan(selectedPlan);
-      if (!mounted) return;
-
-      if (success) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(context.l10n.premiumActiveStatus),
-            backgroundColor: DocViewColors.success,
-          ),
-        );
-      }
+      // This only opens the Google Play sheet. The build method reports success
+      // once the store confirms the purchase.
+      await controller.buyPlan(selectedPlan);
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
@@ -193,6 +185,12 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen>
   Future<void> _handleRestore(PremiumController controller) async {
     try {
       await controller.restorePurchases();
+      // Owned purchases arrive on the purchase stream just after the call returns.
+      if (!controller.state.isPremium) {
+        await controller.stateStream
+            .firstWhere((s) => s.isPremium)
+            .timeout(const Duration(seconds: 2), onTimeout: () => controller.state);
+      }
       if (!mounted) return;
 
       final state = controller.state;
@@ -236,6 +234,16 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen>
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final controller = ref.watch(premiumControllerProvider);
     final asyncState = ref.watch(premiumStateStreamProvider);
+    ref.listen<bool>(isPremiumProvider, (wasPremium, isPremium) {
+      if (isPremium && wasPremium == false && !controller.state.isRestoring) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(l10n.premiumActiveStatus),
+            backgroundColor: DocViewColors.success,
+          ),
+        );
+      }
+    });
     final premiumState = asyncState.asData?.value ?? controller.state;
     final isAlreadyPremium = premiumState.isPremium && !premiumState.isGracePeriod;
     final isGracePeriod = premiumState.isGracePeriod;
@@ -269,9 +277,8 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen>
       }
     }
 
-    final String? savingsBadgeText = (yearlyPlan != null && monthlyPlan != null)
-        ? (savingsPercent != null ? l10n.premiumSavePercent(savingsPercent) : l10n.premiumSaveUnknown)
-        : null;
+    final String? savingsBadgeText =
+        savingsPercent != null ? l10n.premiumSavePercent(savingsPercent) : null;
 
     final String yearlySubtitle = (yearlyPlan?.hasFreeTrial ?? false) && (yearlyPlan?.trialDays != null && yearlyPlan!.trialDays! > 0)
         ? l10n.premiumPlanYearlyTrial(yearlyPlan.trialDays!, yearlyPrice)
@@ -414,7 +421,6 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen>
                             l10n.premiumTitle,
                             textAlign: TextAlign.center,
                             style: DocViewTypography.headlineLg.copyWith(
-                              fontFamily: 'SpaceGrotesk',
                               fontWeight: FontWeight.w800,
                               fontSize: 26,
                               color: tokens.textPrimary,

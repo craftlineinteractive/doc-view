@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:offline_document_viewer/offline_document_viewer.dart';
 import 'package:open_filex/open_filex.dart';
 
+import '../../core/theme/app_icons.dart';
 import '../../core/extensions/l10n_extension.dart';
 import '../../core/theme/doc_view_colors.dart';
 import '../../core/theme/doc_view_tokens.dart';
@@ -129,11 +130,8 @@ class _OfficeViewerScreenState extends ConsumerState<OfficeViewerScreen> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     // Watch filesProvider to reflect bookmark state in real-time
-    final filesAsync = ref.watch(filesProvider(null));
-    final currentFile = filesAsync.value
-            ?.where((f) => f.path == widget.file.path)
-            .firstOrNull ??
-        widget.file;
+    final currentFile =
+        ref.watch(fileRecordProvider(widget.file.path)).value ?? widget.file;
 
     final outline = _controller.info?.outline ?? const <String>[];
     final isTruncated = _controller.info?.truncated ?? false;
@@ -327,7 +325,7 @@ class _OfficeViewerScreenState extends ConsumerState<OfficeViewerScreen> {
                 ),
                 // 3. Share
                 ReaderBottomRowItem(
-                  icon: Icons.share_outlined,
+                  icon: AppIcons.share,
                   label: l10n.readerActionShare,
                   tooltip: l10n.readerActionShare,
                   onTap: () {
@@ -383,7 +381,7 @@ class _OfficeViewerScreenState extends ConsumerState<OfficeViewerScreen> {
         children: [
           IconButton(
             icon: Icon(
-              Icons.arrow_back_rounded,
+              AppIcons.back,
               color: tokens.textPrimary,
             ),
             tooltip: l10n.tooltipBack,
@@ -440,7 +438,7 @@ class _OfficeViewerScreenState extends ConsumerState<OfficeViewerScreen> {
           // 3-dot popup menu
           IconButton(
             key: const Key('office_top_menu_button'),
-            icon: Icon(Icons.more_vert_rounded, color: tokens.textPrimary),
+            icon: Icon(AppIcons.moreVert, color: tokens.textPrimary),
             tooltip: l10n.tooltipMoreActions,
             constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
             onPressed: () {

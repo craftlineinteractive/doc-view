@@ -9,7 +9,39 @@ import '../buttons/doc_icon_button.dart';
 import 'file_thumbnail.dart';
 import 'pdf_thumbnail_source.dart';
 
-/// 68pt document row matching the precision mockup layout.
+/// Places a lazily built list row inside a rounded card with side margins.
+/// Only the first and last row round (and clip) their corners.
+class GroupedListItem extends StatelessWidget {
+  final bool isFirst;
+  final bool isLast;
+  final Widget child;
+
+  const GroupedListItem({
+    super.key,
+    required this.isFirst,
+    required this.isLast,
+    required this.child,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    const radius = Radius.circular(16);
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Material(
+        color: context.tokens.surface,
+        borderRadius: BorderRadius.vertical(
+          top: isFirst ? radius : Radius.zero,
+          bottom: isLast ? radius : Radius.zero,
+        ),
+        clipBehavior: isFirst || isLast ? Clip.antiAlias : Clip.none,
+        child: child,
+      ),
+    );
+  }
+}
+
+/// 68pt document row.
 /// Supports default, bookmarked, and multi-selection states.
 class FileRow extends StatelessWidget {
   final String title;
@@ -22,6 +54,9 @@ class FileRow extends StatelessWidget {
   final bool isSelectionMode;
   final String? highlightQuery;
   final Widget? trailing;
+
+  /// The last row of a card has no line under it.
+  final bool showDivider;
   final VoidCallback onTap;
   final VoidCallback? onLongPress;
   final VoidCallback? onToggleBookmark;
@@ -39,6 +74,7 @@ class FileRow extends StatelessWidget {
     this.isSelectionMode = false,
     this.highlightQuery,
     this.trailing,
+    this.showDivider = true,
     required this.onTap,
     this.onLongPress,
     this.onToggleBookmark,
@@ -53,6 +89,8 @@ class FileRow extends StatelessWidget {
         overflow: TextOverflow.ellipsis,
         style: DocViewTypography.titleMd.copyWith(
           fontSize: 15,
+          fontWeight: FontWeight.w600,
+          letterSpacing: -0.2,
           color: tokens.textPrimary,
         ),
       );
@@ -67,6 +105,8 @@ class FileRow extends StatelessWidget {
         overflow: TextOverflow.ellipsis,
         style: DocViewTypography.titleMd.copyWith(
           fontSize: 15,
+          fontWeight: FontWeight.w600,
+          letterSpacing: -0.2,
           color: tokens.textPrimary,
         ),
       );
@@ -132,12 +172,14 @@ class FileRow extends StatelessWidget {
           onLongPress: onLongPress,
           child: Container(
             constraints: const BoxConstraints(minHeight: 68),
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-            decoration: BoxDecoration(
-              border: Border(
-                bottom: BorderSide(color: tokens.hairline, width: 0.5),
-              ),
-            ),
+            padding: const EdgeInsetsDirectional.fromSTEB(12, 6, 4, 6),
+            decoration: showDivider
+                ? BoxDecoration(
+                    border: Border(
+                      bottom: BorderSide(color: tokens.hairline, width: 0.5),
+                    ),
+                  )
+                : null,
             child: Row(
               children: [
                 // Leading: selection checkbox OR thumbnail
@@ -196,7 +238,10 @@ class FileRow extends StatelessWidget {
                 // Trailing actions (custom trailing or bookmark & options) - suppressed in selection mode
                 if (!isSelectionMode) ...[
                   if (trailing != null)
-                    trailing!
+                    Padding(
+                      padding: const EdgeInsetsDirectional.only(end: 8),
+                      child: trailing!,
+                    )
                   else ...[
                     DocIconButton(
                       icon: isBookmarked ? AppIcons.bookmark : AppIcons.bookmarkOutline,

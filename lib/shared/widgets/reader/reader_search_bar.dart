@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../../../core/theme/app_icons.dart';
 import '../../../core/extensions/l10n_extension.dart';
 import '../../../core/theme/doc_view_colors.dart';
 import '../../../core/theme/doc_view_tokens.dart';
@@ -158,7 +159,7 @@ class _ReaderSearchBarState extends State<ReaderSearchBar> {
                 IconButton(
                   key: const Key('reader_search_close_button'),
                   icon: Icon(
-                    Icons.arrow_back_rounded,
+                    AppIcons.back,
                     color: tokens.textPrimary,
                   ),
                   tooltip: l10n.tooltipCloseSearch,
@@ -203,6 +204,8 @@ class _ReaderSearchBarState extends State<ReaderSearchBar> {
                               isDense: true,
                               contentPadding: EdgeInsets.zero,
                               border: InputBorder.none,
+                              enabledBorder: InputBorder.none,
+                              focusedBorder: InputBorder.none,
                               hintText: l10n.readerSearchHint,
                               hintStyle: DocViewTypography.bodyMd.copyWith(
                                 color: tokens.textSecondary.withValues(alpha: 0.7),
@@ -232,7 +235,6 @@ class _ReaderSearchBarState extends State<ReaderSearchBar> {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
-                                fontFamily: 'SpaceGrotesk',
                                 fontFeatures: const [FontFeature.tabularFigures()],
                                 color: tokens.textSecondary,
                                 fontSize: 11,

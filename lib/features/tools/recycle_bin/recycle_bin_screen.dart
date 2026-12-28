@@ -419,15 +419,9 @@ class _RecycleBinScreenState extends ConsumerState<RecycleBinScreen> {
                         title: l10n.trashEmptyTitle,
                         message: l10n.trashEmptySubtitle,
                       )
-                    : ListView.separated(
+                    : ListView.builder(
                         padding: const EdgeInsets.symmetric(vertical: 8),
                         itemCount: items.length,
-                        separatorBuilder: (context, index) => Divider(
-                          height: 1,
-                          thickness: 1,
-                          indent: 78,
-                          color: tokens.hairline,
-                        ),
                         itemBuilder: (context, index) {
                           final item = items[index];
                           final deletedDate = DateTime.fromMillisecondsSinceEpoch(
@@ -438,36 +432,42 @@ class _RecycleBinScreenState extends ConsumerState<RecycleBinScreen> {
                             FormatUtils.formatFileSize(item.sizeBytes),
                           );
 
-                          return FileRow(
-                            key: ValueKey('trash_item_${item.id}'),
-                            title: item.originalName,
-                            metadata: metadata,
-                            category: item.category,
-                            filePath: item.trashPath,
-                            isSelectionMode: _isSelectionMode,
-                            isSelected: _selectedIds.contains(item.id),
-                            trailing: _buildDaysLeftBadge(context, item),
-                            onTap: () {
-                              if (_isSelectionMode) {
-                                setState(() {
-                                  if (_selectedIds.contains(item.id)) {
-                                    _selectedIds.remove(item.id);
-                                  } else {
+                          final isLast = index == items.length - 1;
+                          return GroupedListItem(
+                            isFirst: index == 0,
+                            isLast: isLast,
+                            child: FileRow(
+                              showDivider: !isLast,
+                              key: ValueKey('trash_item_${item.id}'),
+                              title: item.originalName,
+                              metadata: metadata,
+                              category: item.category,
+                              filePath: item.trashPath,
+                              isSelectionMode: _isSelectionMode,
+                              isSelected: _selectedIds.contains(item.id),
+                              trailing: _buildDaysLeftBadge(context, item),
+                              onTap: () {
+                                if (_isSelectionMode) {
+                                  setState(() {
+                                    if (_selectedIds.contains(item.id)) {
+                                      _selectedIds.remove(item.id);
+                                    } else {
+                                      _selectedIds.add(item.id);
+                                    }
+                                  });
+                                } else {
+                                  TrashOptionsSheet.show(context, item);
+                                }
+                              },
+                              onLongPress: () {
+                                if (!_isSelectionMode) {
+                                  setState(() {
+                                    _isSelectionMode = true;
                                     _selectedIds.add(item.id);
-                                  }
-                                });
-                              } else {
-                                TrashOptionsSheet.show(context, item);
-                              }
-                            },
-                            onLongPress: () {
-                              if (!_isSelectionMode) {
-                                setState(() {
-                                  _isSelectionMode = true;
-                                  _selectedIds.add(item.id);
-                                });
-                              }
-                            },
+                                  });
+                                }
+                              },
+                            ),
                           );
                         },
                       ),

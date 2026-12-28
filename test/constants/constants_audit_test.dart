@@ -29,8 +29,8 @@ void main() {
         }
       });
 
-      // supportEmail stays empty unless provided by owner (tracked in constants_to_fill.md)
-      expect(emptyConstants, contains('supportEmail'));
+      // Feedback is hidden from users when this is empty
+      expect(populatedConstants, contains('supportEmail'));
       // Owner constants are now populated with public URLs
       expect(populatedConstants, contains('privacyPolicyUrl'));
       expect(populatedConstants, contains('termsOfUseUrl'));

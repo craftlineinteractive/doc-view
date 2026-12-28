@@ -76,12 +76,12 @@ String formatCellDisplayValue(SpreadsheetCell cell, Locale locale) {
     case CellDataType.number:
       final numValue = num.tryParse(raw);
       if (numValue != null) {
-        // Standard formatted number based on current locale
-        try {
-          return NumberFormat.decimalPattern(locale.toString()).format(numValue);
-        } catch (_) {
-          return NumberFormat.decimalPattern().format(numValue);
-        }
+        return _formatNumber(
+          numValue,
+          raw,
+          cell.style?.numberFormat ?? '',
+          locale.toString(),
+        );
       }
       return raw;
 
@@ -109,4 +109,42 @@ String formatCellDisplayValue(SpreadsheetCell cell, Locale locale) {
     case CellDataType.empty:
       return raw;
   }
+}
+
+/// Shows [value] the way the spreadsheet's own number format asks for. Without a
+/// format the digits stay as they are, so years, IDs and phone numbers do not get
+/// thousands separators.
+String _formatNumber(num value, String raw, String format, String locale) {
+  // Only the first section applies to positive numbers; quoted text and colour or
+  // locale tags are not digits.
+  final pattern = format
+      .split(';')
+      .first
+      .replaceAll(RegExp(r'"[^"]*"|\[[^\]]*\]|\\.'), '');
+  final lower = pattern.toLowerCase();
+
+  if (lower.isEmpty || lower == 'general' || lower == '@') {
+    if (!raw.contains('.')) return raw;
+    if (value == value.roundToDouble() && value.abs() < 1e15) {
+      return value.toInt().toString();
+    }
+    // 0.1 + 0.2 is stored as 0.30000000000000004; spreadsheets keep 15 digits.
+    return num.parse(value.toStringAsPrecision(15)).toString();
+  }
+
+  if (RegExp(r'[dy]').hasMatch(lower)) {
+    // Excel counts days from 1899-12-30.
+    final date = DateTime.utc(1899, 12, 30)
+        .add(Duration(seconds: (value * Duration.secondsPerDay).round()));
+    return DateFormat.yMd(locale).format(date);
+  }
+
+  final decimals = RegExp(r'\.([0#?]+)').firstMatch(pattern)?.group(1)?.length ?? 0;
+  final isPercent = pattern.contains('%');
+  final digits = NumberFormat.decimalPattern(locale)
+    ..minimumFractionDigits = decimals
+    ..maximumFractionDigits = decimals;
+  if (!pattern.contains(',')) digits.turnOffGrouping();
+  final text = digits.format(isPercent ? value * 100 : value);
+  return isPercent ? '$text%' : text;
 }

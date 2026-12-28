@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import 'package:open_filex/open_filex.dart';
 import 'package:pdfrx/pdfrx.dart';
 
+import '../../core/theme/app_icons.dart';
 import '../../core/config/feature_flags.dart';
 import '../../core/extensions/l10n_extension.dart';
 import '../../core/theme/doc_view_colors.dart';
@@ -308,11 +309,8 @@ class _PdfViewerScreenState extends ConsumerState<PdfViewerScreen> {
         : DocViewColors.readerCanvasLight;
 
     // Watch live file state
-    final filesAsync = ref.watch(filesProvider(null));
-    final liveFile = filesAsync.value
-            ?.where((f) => f.path == widget.file.path)
-            .firstOrNull ??
-        widget.file;
+    final liveFile =
+        ref.watch(fileRecordProvider(widget.file.path)).value ?? widget.file;
 
     if (_isMissing) {
       return _buildMissingScreen(tokens, isDark);
@@ -475,7 +473,6 @@ class _PdfViewerScreenState extends ConsumerState<PdfViewerScreen> {
                           child: Text(
                             '$_currentPage / $_pageCount',
                             style: const TextStyle(
-                              fontFamily: 'SpaceGrotesk',
                               fontFeatures: [FontFeature.tabularFigures()],
                               color: Colors.white,
                               fontSize: 13,
@@ -569,7 +566,7 @@ class _PdfViewerScreenState extends ConsumerState<PdfViewerScreen> {
                 ),
                 // 5. Share
                 ReaderBottomRowItem(
-                  icon: Icons.share_outlined,
+                  icon: AppIcons.share,
                   label: l10n.readerActionShare,
                   tooltip: l10n.readerActionShare,
                   onTap: () {
@@ -625,7 +622,7 @@ class _PdfViewerScreenState extends ConsumerState<PdfViewerScreen> {
           // Back button
           IconButton(
             icon: Icon(
-              Icons.arrow_back_rounded,
+              AppIcons.back,
               color: tokens.textPrimary,
             ),
             tooltip: l10n.tooltipBack,
@@ -714,7 +711,7 @@ class _PdfViewerScreenState extends ConsumerState<PdfViewerScreen> {
           IconButton(
             key: const Key('reader_top_menu_button'),
             icon: Icon(
-              Icons.more_vert_rounded,
+              AppIcons.moreVert,
               color: tokens.textPrimary,
             ),
             tooltip: l10n.tooltipMoreActions,

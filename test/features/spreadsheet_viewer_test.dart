@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:docview/core/theme/app_icons.dart';
 import 'package:docview/core/constants/file_types.dart';
 import 'package:docview/core/theme/app_theme.dart';
 import 'package:docview/data/models/doc_file.dart';
@@ -201,8 +202,8 @@ void main() {
 
       // Top bar title & back button
       expect(find.text('quarterly_data.csv'), findsOneWidget);
-      expect(find.byIcon(Icons.arrow_back_rounded), findsOneWidget);
-      expect(find.byIcon(Icons.more_vert_rounded), findsOneWidget);
+      expect(find.byIcon(AppIcons.back), findsOneWidget);
+      expect(find.byIcon(AppIcons.moreVert), findsOneWidget);
 
       // Formula Bar
       expect(find.byType(FormulaBar), findsOneWidget);
@@ -250,7 +251,7 @@ void main() {
       expect(find.text('1 of 1'), findsOneWidget);
 
       // Tap close button in search bar
-      await tester.tap(find.byIcon(Icons.arrow_back_rounded));
+      await tester.tap(find.byIcon(AppIcons.back));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 50));
 

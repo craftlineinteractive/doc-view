@@ -47,7 +47,7 @@ class PdfPagesSheet extends StatelessWidget {
     return Container(
       constraints: BoxConstraints(maxHeight: maxHeight),
       decoration: BoxDecoration(
-        color: isDark ? DocViewColors.backgroundDark : Colors.white,
+        color: isDark ? DocViewColors.sheetDark : DocViewColors.sheetLight,
         borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
       ),
       child: MediaQuery.withClampedTextScaling(
@@ -152,7 +152,6 @@ class PdfPagesSheet extends StatelessWidget {
                         child: Text(
                           '$pageNum',
                           style: TextStyle(
-                            fontFamily: 'SpaceGrotesk',
                             fontSize: 16,
                             fontWeight: isCurrent
                                 ? FontWeight.w800

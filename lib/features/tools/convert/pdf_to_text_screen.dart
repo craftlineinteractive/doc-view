@@ -216,12 +216,15 @@ class _PdfToTextScreenState extends ConsumerState<PdfToTextScreen> {
             borderRadius: BorderRadius.circular(12),
             border: Border.all(color: tokens.hairline),
           ),
-          child: SwitchListTile(
-            key: const Key('pdf_to_text_headers_switch'),
-            title: Text(l10n.convertIncludePageHeaders),
-            subtitle: Text(l10n.convertIncludePageHeadersSub),
-            value: _includePageHeaders,
-            onChanged: (v) => setState(() => _includePageHeaders = v),
+          child: Material(
+            type: MaterialType.transparency,
+            child: SwitchListTile(
+              key: const Key('pdf_to_text_headers_switch'),
+              title: Text(l10n.convertIncludePageHeaders),
+              subtitle: Text(l10n.convertIncludePageHeadersSub),
+              value: _includePageHeaders,
+              onChanged: (v) => setState(() => _includePageHeaders = v),
+            ),
           ),
         ),
         const SizedBox(height: 16),

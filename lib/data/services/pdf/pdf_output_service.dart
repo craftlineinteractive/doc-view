@@ -111,7 +111,13 @@ class PdfOutputService {
           if (!await publicDir.exists()) {
             await publicDir.create(recursive: true);
           }
-          final publicFile = File(p.join(publicDir.path, fileName));
+          // Never overwrite: after a reinstall this folder can still hold the
+          // user's earlier documents with the same name.
+          final publicFile = uniqueFileWithExtensionInDir(
+            publicDir,
+            p.basenameWithoutExtension(fileName),
+            extension,
+          );
           await file.copy(publicFile.path);
         }
       } catch (e, st) {

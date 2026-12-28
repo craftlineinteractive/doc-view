@@ -162,6 +162,22 @@ class PremiumController extends ValueNotifier<PremiumState> {
 
     // 3. Query product catalog from store in background
     await loadProducts();
+
+    // 4. Re-verify an existing subscription with the store. Without this the
+    // 7-day offline grace period ran out for paying users who never pressed Restore.
+    await _refreshEntitlement();
+  }
+
+  /// Silently asks the store for owned purchases. Results arrive on the purchase
+  /// stream and renew the verification timestamp. Failures keep the cached state.
+  Future<void> _refreshEntitlement() async {
+    if (_isDisposed) return;
+    try {
+      if (!await gateway.isAvailable()) return;
+      await gateway.restorePurchases();
+    } catch (e, st) {
+      AppLog.e('Billing', 'refresh_entitlement_failed', e, st);
+    }
   }
 
   void _loadCachedPlans() {
@@ -188,7 +204,6 @@ class PremiumController extends ValueNotifier<PremiumState> {
   void _checkOfflineGraceEntitlement() {
     final cachedActive = prefs?.getBool(IapConfig.prefKeyPremiumActive) ?? false;
     final verifiedAtMs = prefs?.getInt(IapConfig.prefKeyPremiumVerifiedAtMs);
-    final cachedProduct = prefs?.getString(IapConfig.prefKeyPurchaseToken);
     final cachedBasePlan = prefs?.getString(IapConfig.prefKeyActiveBasePlan);
 
     if (cachedActive && verifiedAtMs != null) {
@@ -200,7 +215,7 @@ class PremiumController extends ValueNotifier<PremiumState> {
         state = state.copyWith(
           isPremium: true,
           isGracePeriod: elapsed.inDays > 1,
-          activeProductId: cachedProduct ?? IapConfig.subscriptionProductId,
+          activeProductId: IapConfig.subscriptionProductId,
           activeBasePlanId: cachedBasePlan ?? IapConfig.yearlyBasePlanId,
           verifiedAt: verifiedDate,
         );
@@ -254,9 +269,13 @@ class PremiumController extends ValueNotifier<PremiumState> {
       SubscriptionPlan? monthlyPlan;
 
       for (final plan in fetchedPlans) {
-        if (plan.billingPeriod == IapConfig.periodYearly && yearlyPlan == null) {
+        // The store lists the plain plan and the free-trial offer separately and in
+        // no fixed order, so prefer the one that carries the trial.
+        if (plan.billingPeriod == IapConfig.periodYearly &&
+            (yearlyPlan == null || (plan.hasFreeTrial && !yearlyPlan.hasFreeTrial))) {
           yearlyPlan = plan;
-        } else if (plan.billingPeriod == IapConfig.periodMonthly && monthlyPlan == null) {
+        } else if (plan.billingPeriod == IapConfig.periodMonthly &&
+            (monthlyPlan == null || (plan.hasFreeTrial && !monthlyPlan.hasFreeTrial))) {
           monthlyPlan = plan;
         }
         // Any extra plans (e.g. quarterly) are intentionally omitted
@@ -339,8 +358,11 @@ class PremiumController extends ValueNotifier<PremiumState> {
   /// Restores existing purchases from Google Play.
   Future<void> restorePurchases() async {
     state = state.copyWith(isRestoring: true, clearError: true);
-    await gateway.restorePurchases();
-    state = state.copyWith(isRestoring: false);
+    try {
+      await gateway.restorePurchases();
+    } finally {
+      state = state.copyWith(isRestoring: false);
+    }
   }
 
   Future<void> _handlePurchaseUpdates(List<PurchaseDetails> purchases) async {

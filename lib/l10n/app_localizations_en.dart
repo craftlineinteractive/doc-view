@@ -765,6 +765,17 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String toolResultFileCreated(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Files Created',
+      one: 'File Created',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String toolResultPdfCreated(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -807,7 +818,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get themeModeDark => 'Dark';
 
   @override
-  String get themeModeDarkSubtitle => 'Deep navy';
+  String get themeModeDarkSubtitle => 'Black';
 
   @override
   String get themeActionApply => 'Apply theme';
@@ -1359,7 +1370,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get themePreviewLight => 'Light';
 
   @override
-  String get themePreviewNavy => 'Navy';
+  String get themePreviewBlack => 'Black';
 
   @override
   String createdByYouItemSemantic(String name, String size, String date) {
@@ -2283,9 +2294,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get viewerSpreadsheetOpenAnotherApp => 'Open in another app';
 
   @override
-  String get toolsWorkspaceOverline => 'WORKSPACE';
-
-  @override
   String get toolsTitle => 'Tools';
 
   @override
@@ -3136,9 +3144,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get premiumSaveUnknown => 'Save -%';
-
-  @override
   String premiumActionStartTrial(int days) {
     return 'Start $days-Day Free Trial';
   }
@@ -3225,7 +3230,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqAnswer8 =>
-      'Doc View Premium unlocks all advanced document editing tools, including PDF page reordering, rotation, deletion, PDF-to-Word conversion, annotations, signatures, and custom text insertion, while completely eliminating all advertisements throughout the app. All document processing remains 100% on-device.';
+      'Doc View Premium removes all ads and the monthly limit on tools, so you can scan, sign, merge, split, edit and convert as often as you like. Without Premium, reading documents is always free and tools include a number of free uses each month. All document processing stays on your device.';
 
   @override
   String get faqQuestion9 =>
@@ -3397,7 +3402,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get toolHelpAddTextPlaceDesc =>
-      'Tap \'Add\' in the bottom bar, then tap anywhere on the page to place a text box. Tap inside the box to edit text.';
+      'Tap \'Add text\' in the bottom bar, then tap anywhere on the page to place a text box. Tap inside the box to edit text.';
 
   @override
   String get toolHelpAddTextMoveRotateTitle => 'Move & Rotate';
@@ -3421,7 +3426,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get toolHelpSignCreateDesc =>
-      'Tap \'Add signature\' in the bottom bar to draw or choose a saved signature, then place it on any page.';
+      'Tap \'Sign\' in the bottom bar to draw or choose a saved signature, then place it on any page.';
 
   @override
   String get toolHelpSignMoveRotateTitle => 'Move, Rotate & Scale';
@@ -3556,6 +3561,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get convertErrorInvalidRange =>
       'Invalid page range. Check total pages and syntax (e.g. 1-3, 5).';
+
+  @override
+  String get convertErrorUnsupportedLetters =>
+      'This text uses letters that the PDF font cannot show yet, for example Hindi, Gujarati or Arabic. Latin, Greek and Cyrillic letters work.';
 
   @override
   String convertErrorFailed(String details) {
@@ -4344,6 +4353,17 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
   }
 
   @override
+  String toolResultFileCreated(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '[$count Ƒîļéš Çřéàţéđ ẋẋẋẋẋẋẋẋ]',
+      one: '[Ƒîļé Çřéàţéđ ẋẋẋẋẋ]',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String toolResultPdfCreated(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -4388,7 +4408,7 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
   String get themeModeDark => '[Ðàřƙ ẋẋ]';
 
   @override
-  String get themeModeDarkSubtitle => '[Ðééþ ñàṽý ẋẋẋẋ]';
+  String get themeModeDarkSubtitle => '[Ɓļàçķ ẋẋ]';
 
   @override
   String get themeActionApply => '[Åþþłý ţĥéɱé ẋẋẋẋẋ]';
@@ -4966,7 +4986,7 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
   String get themePreviewLight => '[Łîĝĥţ ẋẋ]';
 
   @override
-  String get themePreviewNavy => '[Ñàṽý ẋẋ]';
+  String get themePreviewBlack => '[Ɓļàçķ ẋẋ]';
 
   @override
   String createdByYouItemSemantic(String name, String size, String date) {
@@ -5922,9 +5942,6 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
       '[Öþéñ îñ àñôţĥéř àþþ ẋẋẋẋẋẋẋẋ]';
 
   @override
-  String get toolsWorkspaceOverline => '[ŴÖŘĶŠÞÅÇÉ ẋẋẋẋ]';
-
-  @override
   String get toolsTitle => '[Ťôôłš ẋẋ]';
 
   @override
@@ -6801,9 +6818,6 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
   }
 
   @override
-  String get premiumSaveUnknown => '[Šàṽé -% ẋẋẋ]';
-
-  @override
   String premiumActionStartTrial(int days) {
     return '[Šţàřţ $days-Ðàý Ƒřéé Ťřîàł ẋẋẋẋẋẋẋẋẋẋẋ]';
   }
@@ -6895,7 +6909,7 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
 
   @override
   String get faqAnswer8 =>
-      '[Ðôç Ṽîéŵ Þřéɱîûɱ ûñłôçƙš àłł àđṽàñçéđ đôçûɱéñţ éđîţîñĝ ţôôłš, îñçłûđîñĝ ÞÐƑ þàĝé řéôřđéřîñĝ, řôţàţîôñ, đéłéţîôñ, ÞÐƑ-ţô-Ŵôřđ çôñṽéřšîôñ, àññôţàţîôñš, šîĝñàţûřéš, àñđ çûšţôɱ ţéẋţ îñšéřţîôñ, ŵĥîłé çôɱþłéţéłý éłîɱîñàţîñĝ àłł àđṽéřţîšéɱéñţš ţĥřôûĝĥôûţ ţĥé àþþ. Åłł đôçûɱéñţ þřôçéššîñĝ řéɱàîñš 100% ôñ-đéṽîçé. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+      '[Ðôç Ṽîéŵ Þřéɱîûɱ řéɱôṽéš àłł àđš àñđ ţĥé ɱôñţĥłý łîɱîţ ôñ ţôôłš, šô ýôû çàñ šçàñ, šîĝñ, ɱéřĝé, šþłîţ, éđîţ àñđ çôñṽéřţ àš ôƒţéñ àš ýôû łîķé. Ŵîţĥôûţ Þřéɱîûɱ, řéàđîñĝ đôçûɱéñţš îš àłŵàýš ƒřéé àñđ ţôôłš îñçłûđé à ñûɱƀéř ôƒ ƒřéé ûšéš éàçĥ ɱôñţĥ. Åłł đôçûɱéñţ þřôçéššîñĝ šţàýš ôñ ýôûř đéṽîçé. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String get faqQuestion9 =>
@@ -7098,7 +7112,7 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
 
   @override
   String get toolHelpSignCreateDesc =>
-      '[Ťàþ \'Åđđ šîĝñàţûřé\' îñ ţĥé ƀôţţôɱ ƀàř ţô đřàŵ ôř çĥôôšé à šàṽéđ šîĝñàţûřé, ţĥéñ þłàçé îţ ôñ àñý þàĝé. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+      '[Ťàþ \'[Šîĝñ ẋẋ]\' îñ ţĥé ƀôţţôɱ ƀàř ţô đřàŵ ôř çĥôôšé à šàṽéđ šîĝñàţûřé, ţĥéñ þłàçé îţ ôñ àñý þàĝé. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String get toolHelpSignMoveRotateTitle => '[Ṁôṽé, Řôţàţé & Šçàłé ẋẋẋẋẋẋẋẋ]';
@@ -7237,6 +7251,10 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
   @override
   String get convertErrorInvalidRange =>
       '[Îñṽàłîđ þàĝé řàñĝé. Çĥéçƙ ţôţàł þàĝéš àñđ šýñţàẋ (é.ĝ. 1-3, 5). ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get convertErrorUnsupportedLetters =>
+      '[Thîs téxt ûsés léttérs thàt thé PDF fônt cànnôt shôw yét, fôr éxàmplé Hîndî, Gûjàràtî ôr Åràbîc. Làtîn, Gréék ànd Cyrîllîc léttérs wôrk. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String convertErrorFailed(String details) {

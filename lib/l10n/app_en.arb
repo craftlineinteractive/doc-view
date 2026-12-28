@@ -978,6 +978,8 @@
       }
     }
   },
+  "toolResultFileCreated": "{count, plural, =1{File Created} other{{count} Files Created}}",
+  "@toolResultFileCreated": {"placeholders": {"count": {"type": "int"}}},
   "toolResultPdfCreated": "{count, plural, =1{PDF Created} other{{count} PDFs Created}}",
   "@toolResultPdfCreated": {
     "description": "Success headline in tool result bottom sheet",
@@ -1027,7 +1029,7 @@
   "@themeModeDark": {
     "description": "Label for dark theme mode option"
   },
-  "themeModeDarkSubtitle": "Deep navy",
+  "themeModeDarkSubtitle": "Black",
   "@themeModeDarkSubtitle": {
     "description": "Subtitle for dark theme mode option"
   },
@@ -1813,9 +1815,9 @@
   "@themePreviewLight": {
     "description": "Mini preview label for light theme in theme picker"
   },
-  "themePreviewNavy": "Navy",
-  "@themePreviewNavy": {
-    "description": "Mini preview label for dark navy theme in theme picker"
+  "themePreviewBlack": "Black",
+  "@themePreviewBlack": {
+    "description": "Mini preview label for the black dark theme in theme picker"
   },
   "createdByYouItemSemantic": "{name}, {size}, created {date}",
   "@createdByYouItemSemantic": {
@@ -3021,10 +3023,6 @@
   "@viewerSpreadsheetOpenAnotherApp": {
     "description": "Button to open the document using an external application intent"
   },
-  "toolsWorkspaceOverline": "WORKSPACE",
-  "@toolsWorkspaceOverline": {
-    "description": "Overline category title on the Tools screen"
-  },
   "toolsTitle": "Tools",
   "@toolsTitle": {
     "description": "Main screen title on the Tools tab"
@@ -4112,10 +4110,6 @@
       }
     }
   },
-  "premiumSaveUnknown": "Save -%",
-  "@premiumSaveUnknown": {
-    "description": "Savings badge on annual plan when savings percentage is calculating"
-  },
   "premiumActionStartTrial": "Start {days}-Day Free Trial",
   "@premiumActionStartTrial": {
     "description": "Primary button for plan trial",
@@ -4226,7 +4220,7 @@
   "@faqQuestion8": {
     "description": "FAQ question 8 about Doc View Premium features"
   },
-  "faqAnswer8": "Doc View Premium unlocks all advanced document editing tools, including PDF page reordering, rotation, deletion, PDF-to-Word conversion, annotations, signatures, and custom text insertion, while completely eliminating all advertisements throughout the app. All document processing remains 100% on-device.",
+  "faqAnswer8": "Doc View Premium removes all ads and the monthly limit on tools, so you can scan, sign, merge, split, edit and convert as often as you like. Without Premium, reading documents is always free and tools include a number of free uses each month. All document processing stays on your device.",
   "@faqAnswer8": {
     "description": "FAQ answer 8 about Doc View Premium"
   },
@@ -4430,7 +4424,7 @@
   "@toolHelpAddTextPlaceTitle": {
     "description": "Section title for placing text in add text guide"
   },
-  "toolHelpAddTextPlaceDesc": "Tap 'Add' in the bottom bar, then tap anywhere on the page to place a text box. Tap inside the box to edit text.",
+  "toolHelpAddTextPlaceDesc": "Tap 'Add text' in the bottom bar, then tap anywhere on the page to place a text box. Tap inside the box to edit text.",
   "@toolHelpAddTextPlaceDesc": {
     "description": "Description of placing and editing text"
   },
@@ -4458,7 +4452,7 @@
   "@toolHelpSignCreateTitle": {
     "description": "Section title for creating signature"
   },
-  "toolHelpSignCreateDesc": "Tap 'Add signature' in the bottom bar to draw or choose a saved signature, then place it on any page.",
+  "toolHelpSignCreateDesc": "Tap 'Sign' in the bottom bar to draw or choose a saved signature, then place it on any page.",
   "@toolHelpSignCreateDesc": {
     "description": "Description of creating signature"
   },
@@ -4639,6 +4633,7 @@
   "@convertErrorInvalidRange": {
     "description": "Error shown when page range is invalid"
   },
+  "convertErrorUnsupportedLetters": "This text uses letters that the PDF font cannot show yet, for example Hindi, Gujarati or Arabic. Latin, Greek and Cyrillic letters work.",
   "convertErrorFailed": "Conversion failed: {details}",
   "@convertErrorFailed": {
     "description": "Generic conversion failure message",

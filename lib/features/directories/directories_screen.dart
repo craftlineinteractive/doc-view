@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path/path.dart' as p;
 
+import '../../core/theme/app_icons.dart';
 import '../../core/constants/file_types.dart';
 import '../../core/extensions/l10n_extension.dart';
 import '../../core/utils/root_path_resolver.dart';
@@ -230,7 +231,7 @@ class _DirectoriesScreenState extends ConsumerState<DirectoriesScreen> {
         appBar: AppBar(
           leading: IconButton(
             constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
-            icon: const Icon(Icons.arrow_back),
+            icon: const Icon(AppIcons.back),
             tooltip: _isAtRoot ? context.l10n.actionBack : context.l10n.directoriesTooltipUp,
             onPressed: () {
               if (!_navigateUp()) {
@@ -357,7 +358,7 @@ class _DirectoriesScreenState extends ConsumerState<DirectoriesScreen> {
                 height: 48,
                 child: ElevatedButton.icon(
                   onPressed: _navigateUp,
-                  icon: const Icon(Icons.arrow_back),
+                  icon: const Icon(AppIcons.back),
                   label: Text(context.l10n.directoriesGoBack),
                 ),
               ),

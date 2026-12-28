@@ -6,6 +6,7 @@ import 'package:docview/data/services/pdf/pdf_annotation_service.dart';
 import 'package:docview/features/tools/sign/sign_screen.dart';
 import 'package:docview/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -20,6 +21,11 @@ void main() {
   setUp(() async {
     SharedPreferences.setMockInitialValues({});
     tempDir = Directory.systemTemp.createTempSync('sign_screen_test_');
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(
+      const MethodChannel('plugins.flutter.io/path_provider'),
+      (call) async => tempDir.path,
+    );
 
     // Create a simple test PDF
     final doc = sf.PdfDocument();
@@ -81,6 +87,10 @@ void main() {
 
   Future<void> pumpUntilLoaded(WidgetTester tester) async {
     for (var i = 0; i < 10; i++) {
+      // The document is copied with real file I/O, which fake time does not run.
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 10)),
+      );
       await tester.pump(const Duration(milliseconds: 100));
     }
   }

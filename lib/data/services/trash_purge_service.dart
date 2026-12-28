@@ -92,6 +92,7 @@ class TrashPurgeService {
     }
 
     // Rule 2: Clean files in bin directory not tracked by DB (orphans > 24h old or any .part)
+    if (TrashService.hasActiveMoves) return;
     try {
       final binDir = await trashService.getTrashDirectory();
       if (await binDir.exists()) {
@@ -100,7 +101,19 @@ class TrashPurgeService {
         for (final entity in entities) {
           if (entity is File) {
             final isPart = entity.path.endsWith('.part');
-            final isTracked = knownTrashPaths.contains(entity.path);
+            var isTracked = knownTrashPaths.contains(entity.path);
+            if (!isTracked) {
+              // Bin copies keep the original's old modified time, so re-check the
+              // database: the row may have been added after the list was read.
+              if (TrashService.hasActiveMoves) return;
+              final rows = await db.query(
+                AppDatabase.tableTrash,
+                where: 'trash_path = ?',
+                whereArgs: [entity.path],
+                limit: 1,
+              );
+              isTracked = rows.isNotEmpty;
+            }
 
             if (!isTracked) {
               if (isPart) {

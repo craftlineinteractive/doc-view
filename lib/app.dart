@@ -12,6 +12,7 @@ import 'core/constants/app_constants.dart';
 import 'core/extensions/l10n_extension.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
+import 'core/utils/file_ingest_helper.dart';
 import 'data/models/app_settings.dart';
 import 'data/services/ads/ad_service.dart';
 import 'data/services/billing/billing_providers.dart';
@@ -71,9 +72,7 @@ class _DocReaderAppState extends ConsumerState<DocReaderApp>
       _runStartupLogic();
       _initOpenWithListener();
       _initWidgetAndNotificationServices();
-      unawaited(
-        ref.read(trashPurgeServiceProvider).runAutoPurgeIfDue().catchError((_) => false),
-      );
+      unawaited(FileIngestHelper.cleanStaleCopies());
       // Pre-warm billing controller on startup for instant plan and price availability
       ref.read(premiumControllerProvider);
     });
@@ -93,7 +92,11 @@ class _DocReaderAppState extends ConsumerState<DocReaderApp>
     // Cold start check
     openWithService.getInitialFile().then((initialPath) {
       if (initialPath != null && mounted) {
-        _handleOpenedFile(initialPath);
+        final router = ref.read(routerProvider);
+        runAfterStartup(router, () {
+          openWithService.consumeInitialFile();
+          if (mounted) _handleOpenedFile(initialPath);
+        });
       }
     });
 
@@ -116,26 +119,35 @@ class _DocReaderAppState extends ConsumerState<DocReaderApp>
       deepLinkService.init();
 
       final notifService = ref.read(quickAccessNotificationServiceProvider);
-      notifService.init(onNavigate: (route) {
-        if (mounted) {
-          router.push(route);
-        }
-      });
+      final l10n = rootNavigatorKey.currentContext?.l10n;
+      notifService.init(
+        onNavigate: (route) => runAfterStartup(router, () {
+          if (!mounted) return;
+          // The tabs live in the shell, so they are switched to, not pushed.
+          route == '/home' ? router.go(route) : router.push(route);
+        }),
+        labels: l10n == null ? null : QuickAccessLabels.of(l10n),
+      );
     } catch (_) {}
   }
 
   Future<void> _handleOpenedFile(String filePath) async {
-    final context = rootNavigatorKey.currentContext;
+    final importService = ref.read(importServiceProvider);
     try {
-      final docFile =
-          await ref.read(importServiceProvider).importFromPath(filePath);
+      final docFile = await importService.importFromPath(filePath);
+      for (final extra
+          in await ref.read(openWithServiceProvider).takeExtraFiles()) {
+        await importService.importFromPath(extra);
+      }
       ref.invalidate(categoryCountsProvider);
       ref.invalidate(filesProvider);
 
+      final context = rootNavigatorKey.currentContext;
       if (context != null && context.mounted) {
         openDocument(context, ref, docFile);
       }
     } catch (e) {
+      final context = rootNavigatorKey.currentContext;
       if (context != null && context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(context.l10n.errorCouldNotOpenDocument(e.toString()))),
@@ -151,7 +163,11 @@ class _DocReaderAppState extends ConsumerState<DocReaderApp>
       unawaited(
         ref.read(trashPurgeServiceProvider).runAutoPurgeIfDue().catchError((_) => false),
       );
-      ref.read(adServiceProvider).showAppOpenAdIfEligible();
+      // Only on a plain tab: never over an open document, a sheet or an editor,
+      // where the user may be coming back from Share, Print or a file picker.
+      if (!(rootNavigatorKey.currentState?.canPop() ?? true)) {
+        ref.read(adServiceProvider).showAppOpenAdIfEligible();
+      }
     }
   }
 
@@ -175,7 +191,15 @@ class _DocReaderAppState extends ConsumerState<DocReaderApp>
           ref.read(scanStateProvider.notifier).startScan();
         }
       } else {
-        _showStoragePermissionDialog();
+        // First run explains access on its own screen; asking on top of the splash
+        // only flashed a dialog that vanished with it.
+        final onboarded = await ref
+            .read(settingsRepositoryProvider)
+            .isOnboardingCompleted();
+        if (!onboarded || !mounted) return;
+        runAfterStartup(ref.read(routerProvider), () {
+          if (mounted) _showStoragePermissionDialog();
+        });
       }
     }
   }

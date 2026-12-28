@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../shared/widgets/tiles/settings_row.dart';
 import '../../core/config/feature_flags.dart';
 import '../../core/errors/app_errors.dart';
 import '../../core/extensions/l10n_extension.dart';
@@ -11,6 +12,7 @@ import '../../core/theme/doc_view_tokens.dart';
 import '../../core/theme/doc_view_typography.dart';
 import '../../core/utils/app_log.dart';
 import '../../core/utils/document_scanner_facade.dart';
+import '../../core/utils/external_activity_guard.dart';
 import '../../core/utils/file_ingest_helper.dart';
 import '../../data/models/doc_file.dart';
 import '../../data/services/billing/billing_providers.dart';
@@ -46,9 +48,9 @@ class ToolsScreen extends ConsumerWidget {
     return 4;
   }
 
-  Future<void> _onImageToPdf(BuildContext context) async {
-    final pickedFiles = await FilePicker.pickFiles(
-      type: FileType.image,
+  static Future<void> imageToPdf(BuildContext context) async {
+    final pickedFiles = await ExternalActivityGuard.guard(
+      () => FilePicker.pickFiles(type: FileType.image),
     );
 
     if (pickedFiles.isNotEmpty && context.mounted) {
@@ -60,7 +62,7 @@ class ToolsScreen extends ConsumerWidget {
       if (paths.isNotEmpty) {
         final ingested = await FileIngestHelper.ingestAll(paths, subDir: 'images');
         if (ingested.isNotEmpty && context.mounted) {
-          Navigator.of(context).push(
+          await Navigator.of(context).push(
             MaterialPageRoute(
               builder: (context) => ImageListEditorScreen(
                 initialImagePaths: ingested,
@@ -74,13 +76,13 @@ class ToolsScreen extends ConsumerWidget {
     }
   }
 
-  Future<void> _onScanToPdf(BuildContext context) async {
+  static Future<void> scanToPdf(BuildContext context) async {
     try {
       final scans = await DocumentScannerFacade.getPictures();
       if (scans != null && scans.isNotEmpty && context.mounted) {
         final ingested = await FileIngestHelper.ingestAll(scans, subDir: 'scans');
         if (ingested.isNotEmpty && context.mounted) {
-          Navigator.of(context).push(
+          await Navigator.of(context).push(
             MaterialPageRoute(
               builder: (context) => ImageListEditorScreen(
                 initialImagePaths: ingested,
@@ -284,10 +286,10 @@ class ToolsScreen extends ConsumerWidget {
 
     switch (tool.id) {
       case 'image_to_pdf':
-        await _onImageToPdf(context);
+        await imageToPdf(context);
         break;
       case 'scan_to_pdf':
-        await _onScanToPdf(context);
+        await scanToPdf(context);
         break;
       case 'add_text':
         await _onAddText(context);
@@ -326,14 +328,21 @@ class ToolsScreen extends ConsumerWidget {
   ) {
     if (tools.isEmpty) return const SizedBox.shrink();
 
-    return LayoutBuilder(
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(6, 10, 6, 8),
+      decoration: BoxDecoration(
+        color: context.tokens.surface,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: LayoutBuilder(
       builder: (context, constraints) {
-        final totalSpacing = (columnCount - 1) * 8.0;
+        final totalSpacing = (columnCount - 1) * 4.0;
         final itemWidth = (constraints.maxWidth - totalSpacing) / columnCount;
 
         return Wrap(
-          spacing: 8,
-          runSpacing: 12,
+          spacing: 4,
+          runSpacing: 8,
           children: tools.map((tool) {
             return SizedBox(
               width: itemWidth,
@@ -346,15 +355,13 @@ class ToolsScreen extends ConsumerWidget {
           }).toList(),
         );
       },
+      ),
     );
   }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final tokens = context.tokens;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final overlineColor = isDark ? tokens.interactiveBlue : tokens.primaryBlue;
-    final sectionColor = isDark ? tokens.sectionHeader : const Color(0xFF5A6275);
     final columnCount = _calculateColumnCount(context);
 
     final convertTools = getToolsForSection(ToolSection.convertAndCreate);
@@ -382,30 +389,11 @@ class ToolsScreen extends ConsumerWidget {
         scrolledUnderElevation: 0,
         titleSpacing: 20,
         toolbarHeight: (kToolbarHeight * MediaQuery.textScalerOf(context).scale(1.0)).clamp(56.0, 96.0),
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              context.l10n.toolsWorkspaceOverline,
-              style: DocViewTypography.captionXs.copyWith(
-                color: overlineColor,
-                fontWeight: FontWeight.bold,
-                letterSpacing: 1.2,
-                fontSize: 11,
-              ),
-            ),
-            const SizedBox(height: 2),
-            Text(
-              context.l10n.toolsTitle,
-              style: DocViewTypography.headlineLg.copyWith(
-                fontFamily: 'SpaceGrotesk',
-                fontWeight: FontWeight.bold,
-                fontSize: 24,
-                color: tokens.textPrimary,
-              ),
-            ),
-          ],
+        title: Text(
+          context.l10n.toolsTitle,
+          style: DocViewTypography.largeTitle.copyWith(
+            color: tokens.textPrimary,
+          ),
         ),
         actions: [
           if (premiumEnabled)
@@ -437,55 +425,20 @@ class ToolsScreen extends ConsumerWidget {
               ),
               const SizedBox(height: 16),
             ],
-            // Section 1: Convert & Create
-            if (convertTools.isNotEmpty) ...[
-              Text(
-                getSectionHeaderTitle(ToolSection.convertAndCreate, context.l10n),
-                style: DocViewTypography.captionXs.copyWith(
-                  color: sectionColor,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 1.0,
-                  fontSize: 12,
+            for (final (section, tools) in [
+              (ToolSection.convertAndCreate, convertTools),
+              (ToolSection.editAndManage, editTools),
+              (ToolSection.others, otherTools),
+            ])
+              if (tools.isNotEmpty) ...[
+                SettingsSectionHeader(
+                  title: getSectionHeaderTitle(section, context.l10n),
                 ),
-              ),
-              const SizedBox(height: 10),
-              _buildSectionGrid(context, ref, convertTools, columnCount),
-              const SizedBox(height: 24),
-            ],
+                _buildSectionGrid(context, ref, tools, columnCount),
+              ],
+            const SizedBox(height: 24),
 
-            // Section 2: Edit & Manage
-            if (editTools.isNotEmpty) ...[
-              Text(
-                getSectionHeaderTitle(ToolSection.editAndManage, context.l10n),
-                style: DocViewTypography.captionXs.copyWith(
-                  color: sectionColor,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 1.0,
-                  fontSize: 12,
-                ),
-              ),
-              const SizedBox(height: 10),
-              _buildSectionGrid(context, ref, editTools, columnCount),
-              const SizedBox(height: 24),
-            ],
-
-            // Section 3: Others
-            if (otherTools.isNotEmpty) ...[
-              Text(
-                getSectionHeaderTitle(ToolSection.others, context.l10n),
-                style: DocViewTypography.captionXs.copyWith(
-                  color: sectionColor,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 1.0,
-                  fontSize: 12,
-                ),
-              ),
-              const SizedBox(height: 10),
-              _buildSectionGrid(context, ref, otherTools, columnCount),
-              const SizedBox(height: 28),
-            ],
-
-            // Section 4: Created by you
+            // Created by you
             CreatedByYouSection(
               onSeeAll: () => context.push('/tools/created'),
             ),

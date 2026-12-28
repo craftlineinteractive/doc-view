@@ -99,7 +99,6 @@ class DocFoldedIcon extends StatelessWidget {
           label ?? 'PDF',
           textScaler: TextScaler.noScaling,
           style: TextStyle(
-            fontFamily: 'SpaceGrotesk',
             fontSize: fontSize ?? (width * 0.32),
             fontWeight: FontWeight.w800,
             color: Colors.white,
@@ -111,7 +110,6 @@ class DocFoldedIcon extends StatelessWidget {
           label ?? 'W',
           textScaler: TextScaler.noScaling,
           style: TextStyle(
-            fontFamily: 'SpaceGrotesk',
             fontSize: fontSize ?? (width * 0.44),
             fontWeight: FontWeight.w800,
             color: Colors.white,
@@ -122,7 +120,6 @@ class DocFoldedIcon extends StatelessWidget {
           label ?? 'X',
           textScaler: TextScaler.noScaling,
           style: TextStyle(
-            fontFamily: 'SpaceGrotesk',
             fontSize: fontSize ?? (width * 0.44),
             fontWeight: FontWeight.w800,
             color: Colors.white,
@@ -133,7 +130,6 @@ class DocFoldedIcon extends StatelessWidget {
           label ?? 'PPT',
           textScaler: TextScaler.noScaling,
           style: TextStyle(
-            fontFamily: 'SpaceGrotesk',
             fontSize: fontSize ?? (width * 0.30),
             fontWeight: FontWeight.w800,
             color: Colors.white,
@@ -145,7 +141,6 @@ class DocFoldedIcon extends StatelessWidget {
           label ?? 'TXT',
           textScaler: TextScaler.noScaling,
           style: TextStyle(
-            fontFamily: 'SpaceGrotesk',
             fontSize: fontSize ?? (width * 0.28),
             fontWeight: FontWeight.w800,
             color: Colors.white,

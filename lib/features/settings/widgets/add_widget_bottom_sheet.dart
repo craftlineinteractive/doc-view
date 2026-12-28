@@ -167,7 +167,7 @@ class _AddWidgetBottomSheetState extends ConsumerState<AddWidgetBottomSheet> {
       margin: const EdgeInsets.symmetric(horizontal: 4),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF1E2333) : const Color(0xFFF3F5FA),
+        color: isDark ? const Color(0xFF1C1C1E) : const Color(0xFFFFFFFF),
         borderRadius: BorderRadius.circular(20),
         border: Border.all(color: tokens.hairline),
       ),
@@ -246,7 +246,7 @@ class _AddWidgetBottomSheetState extends ConsumerState<AddWidgetBottomSheet> {
       margin: const EdgeInsets.symmetric(horizontal: 4),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF1E2333) : const Color(0xFFF3F5FA),
+        color: isDark ? const Color(0xFF1C1C1E) : const Color(0xFFFFFFFF),
         borderRadius: BorderRadius.circular(20),
         border: Border.all(color: tokens.hairline),
       ),

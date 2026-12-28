@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart' show CupertinoPageTransitionsBuilder;
 import 'package:flutter/services.dart';
 import 'doc_view_colors.dart';
 import 'doc_view_tokens.dart';
 import 'doc_view_typography.dart';
 
-/// App theme configurations for Material 3 light and dark themes (Doc View precision system).
+/// App theme configurations for Material 3 light and dark themes (grouped cards on a soft gray page).
 class AppTheme {
   const AppTheme._();
 
@@ -29,6 +30,24 @@ class AppTheme {
     );
   }
 
+  /// Pages slide in from the side and can be swiped back from the edge.
+  static const PageTransitionsTheme _pageTransitions = PageTransitionsTheme(
+    builders: {
+      TargetPlatform.android: CupertinoPageTransitionsBuilder(),
+      TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
+    },
+  );
+
+  static SwitchThemeData _switchTheme(Color offTrack) => SwitchThemeData(
+        thumbColor: const WidgetStatePropertyAll(Colors.white),
+        trackColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? DocViewColors.accentGreen
+              : offTrack,
+        ),
+        trackOutlineColor: const WidgetStatePropertyAll(Colors.transparent),
+      );
+
   /// Light theme definition (Material 3)
   static ThemeData get lightTheme {
     final colorScheme = ColorScheme.fromSeed(
@@ -48,6 +67,10 @@ class AppTheme {
       colorScheme: colorScheme,
       scaffoldBackgroundColor: lightScaffoldBackground,
       extensions: const [DocViewTokens.light],
+      pageTransitionsTheme: _pageTransitions,
+      splashFactory: NoSplash.splashFactory,
+      highlightColor: const Color(0x14000000),
+      switchTheme: _switchTheme(const Color(0xFFE2E2E8)),
       appBarTheme: const AppBarTheme(
         backgroundColor: Colors.transparent,
         foregroundColor: DocViewColors.textPrimaryLight,
@@ -63,8 +86,7 @@ class AppTheme {
         color: DocViewColors.surfaceLight,
         elevation: 0,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.all(Radius.circular(20)),
-          side: BorderSide(color: DocViewColors.hairlineLight, width: 1),
+          borderRadius: BorderRadius.all(Radius.circular(16)),
         ),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
@@ -121,18 +143,20 @@ class AppTheme {
         ),
       ),
       bottomSheetTheme: const BottomSheetThemeData(
-        backgroundColor: DocViewColors.backgroundLight,
-        modalBackgroundColor: DocViewColors.backgroundLight,
+        backgroundColor: DocViewColors.sheetLight,
+        modalBackgroundColor: DocViewColors.sheetLight,
+        dragHandleColor: Color(0xFFC6C6CC),
+        dragHandleSize: Size(36, 5),
         elevation: 0,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+          borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
         ),
       ),
       dialogTheme: const DialogThemeData(
-        backgroundColor: DocViewColors.backgroundLight,
+        backgroundColor: DocViewColors.sheetLight,
         elevation: 0,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.all(Radius.circular(24)),
+          borderRadius: BorderRadius.all(Radius.circular(20)),
         ),
       ),
       snackBarTheme: const SnackBarThemeData(
@@ -197,7 +221,7 @@ class AppTheme {
     );
   }
 
-  /// Dark theme definition (Material 3 - Deep Navy)
+  /// Dark theme definition (Material 3, black page with gray cards)
   static ThemeData get darkTheme {
     final colorScheme = ColorScheme.fromSeed(
       seedColor: primaryBlue,
@@ -216,6 +240,10 @@ class AppTheme {
       colorScheme: colorScheme,
       scaffoldBackgroundColor: darkScaffoldBackground,
       extensions: const [DocViewTokens.dark],
+      pageTransitionsTheme: _pageTransitions,
+      splashFactory: NoSplash.splashFactory,
+      highlightColor: const Color(0x1FFFFFFF),
+      switchTheme: _switchTheme(const Color(0xFF39393D)),
       appBarTheme: const AppBarTheme(
         backgroundColor: Colors.transparent,
         foregroundColor: DocViewColors.textPrimaryDark,
@@ -231,8 +259,7 @@ class AppTheme {
         color: DocViewColors.surfaceDark,
         elevation: 0,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.all(Radius.circular(20)),
-          side: BorderSide(color: DocViewColors.hairlineDark, width: 1),
+          borderRadius: BorderRadius.all(Radius.circular(16)),
         ),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
@@ -289,22 +316,24 @@ class AppTheme {
         ),
       ),
       bottomSheetTheme: const BottomSheetThemeData(
-        backgroundColor: DocViewColors.surfaceDark,
-        modalBackgroundColor: DocViewColors.surfaceDark,
+        backgroundColor: DocViewColors.sheetDark,
+        modalBackgroundColor: DocViewColors.sheetDark,
+        dragHandleColor: Color(0xFF48484A),
+        dragHandleSize: Size(36, 5),
         elevation: 0,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+          borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
         ),
       ),
       dialogTheme: const DialogThemeData(
-        backgroundColor: DocViewColors.surfaceDark,
+        backgroundColor: DocViewColors.sheetDark,
         elevation: 0,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.all(Radius.circular(24)),
+          borderRadius: BorderRadius.all(Radius.circular(20)),
         ),
       ),
       snackBarTheme: const SnackBarThemeData(
-        backgroundColor: DocViewColors.surfaceDark,
+        backgroundColor: DocViewColors.surfaceHoverDark,
         contentTextStyle: TextStyle(
           color: DocViewColors.textPrimaryDark,
           fontFamily: DocViewTypography.fontInter,

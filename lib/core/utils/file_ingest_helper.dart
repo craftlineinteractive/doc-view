@@ -82,11 +82,11 @@ class FileIngestHelper {
         return sourceFile;
       }
 
-      final baseName = p.basename(cleanPath);
-      final targetPath = p.join(targetDir.path, baseName);
-
-      if (sourceFile.existsSync()) {
-        return sourceFile.copySync(targetPath);
+      if (await sourceFile.exists()) {
+        // One folder per copy: two different files that share a name (for
+        // example "invoice.pdf" from two folders) must not overwrite each other.
+        final slot = await targetDir.createTemp('in_');
+        return await sourceFile.copy(p.join(slot.path, p.basename(cleanPath)));
       } else {
         // Source file might be virtual or inaccessible via File.exists; return sourceFile
         return sourceFile;
@@ -94,6 +94,30 @@ class FileIngestHelper {
     } catch (e, st) {
       AppLog.e('FileIngest', 'cache_copy_failed', e, st);
       return sourceFile;
+    }
+  }
+
+  /// Deletes working copies older than [maxAge] so the cache does not grow forever.
+  static Future<void> cleanStaleCopies({
+    Duration maxAge = const Duration(hours: 24),
+  }) async {
+    try {
+      final root = tempDirOverride ?? await getTemporaryDirectory();
+      final cutoff = DateTime.now().subtract(maxAge);
+      await for (final dir in root.list()) {
+        if (dir is! Directory) continue;
+        final name = p.basename(dir.path);
+        final isOurs = name.endsWith('_inputs') ||
+            const {'images', 'scans', 'opened_with'}.contains(name);
+        if (!isOurs) continue;
+        await for (final entry in dir.list()) {
+          if ((await entry.stat()).changed.isBefore(cutoff)) {
+            await entry.delete(recursive: true);
+          }
+        }
+      }
+    } catch (_) {
+      // Best effort only.
     }
   }
 

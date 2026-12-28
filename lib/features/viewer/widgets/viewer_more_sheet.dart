@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:open_filex/open_filex.dart';
 
+import '../../../core/theme/app_icons.dart';
 import '../../../core/extensions/l10n_extension.dart';
 import '../../../core/theme/doc_view_colors.dart';
 import '../../../core/theme/doc_view_tokens.dart';
@@ -58,15 +59,12 @@ class ViewerMoreSheet extends ConsumerWidget {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     // Watch filesProvider for live bookmark state
-    final filesAsync = ref.watch(filesProvider(null));
-    final liveFile = filesAsync.value
-            ?.where((f) => f.path == file.path)
-            .firstOrNull ??
-        file;
+    final liveFile =
+        ref.watch(fileRecordProvider(file.path)).value ?? file;
 
     return Container(
       decoration: BoxDecoration(
-        color: isDark ? DocViewColors.backgroundDark : Colors.white,
+        color: isDark ? DocViewColors.sheetDark : DocViewColors.sheetLight,
         borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
       ),
       child: SafeArea(
@@ -154,7 +152,7 @@ class ViewerMoreSheet extends ConsumerWidget {
 
               // 1. Share
               _MoreOptionTile(
-                icon: Icons.share_outlined,
+                icon: AppIcons.share,
                 label: context.l10n.readerActionShare,
                 onTap: () {
                   Navigator.of(context).pop();

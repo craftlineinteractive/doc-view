@@ -1,7 +1,9 @@
+import 'dart:convert';
 import 'dart:io';
 import 'dart:ui';
 import 'package:excel/excel.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:archive/archive.dart';
 import 'package:docview/core/utils/spreadsheet_helpers.dart';
 import 'package:docview/data/models/spreadsheet_data.dart';
 import 'package:docview/data/services/spreadsheet_parser_service.dart';
@@ -99,8 +101,23 @@ void main() {
         rawValue: '1234567.89',
         type: CellDataType.number,
       );
-      final formattedNum = formatCellDisplayValue(numCell, const Locale('en', 'US'));
-      expect(formattedNum, equals('1,234,567.89'));
+      expect(formatCellDisplayValue(numCell, const Locale('en', 'US')), '1234567.89');
+
+      String show(String raw, String format) => formatCellDisplayValue(
+            SpreadsheetCell(
+              rawValue: raw,
+              type: CellDataType.number,
+              style: CellStyleData(numberFormat: format),
+            ),
+            const Locale('en', 'US'),
+          );
+      expect(show('1234567.891', '#,##0.00'), '1,234,567.89');
+      expect(show('0.256', '0.0%'), '25.6%');
+      expect(show('5', '0.00'), '5.00');
+      expect(show('2026', 'General'), '2026');
+      expect(show('0.30000000000000004', 'General'), '0.3');
+      expect(show('46000', 'yyyy-mm-dd'), '12/9/2025');
+      expect(show('1500', r'[$₹-4009]#,##0;[Red]-#,##0'), '1,500');
 
       const dateCell = SpreadsheetCell(
         rawValue: '2026-11-19',
@@ -130,6 +147,48 @@ void main() {
       if (tempDir.existsSync()) {
         tempDir.deleteSync(recursive: true);
       }
+    });
+
+    test('Shows saved formula results and keeps the formula for the formula bar', () async {
+      final excel = Excel.createExcel();
+      final name = excel.getDefaultSheet()!;
+      excel[name]
+        ..cell(CellIndex.indexByString('A1')).value = const IntCellValue(2)
+        ..cell(CellIndex.indexByString('B1')).value = const FormulaCellValue('SUM(A1:A1)')
+        ..cell(CellIndex.indexByString('C1')).value = const FormulaCellValue('A1&"x"');
+      final archive = ZipDecoder().decodeBytes(excel.encode()!);
+      final edited = Archive();
+      for (final file in archive) {
+        var bytes = file.content as List<int>;
+        if (file.name.startsWith('xl/worksheets/sheet')) {
+          final xml = utf8.decode(bytes);
+          var n = 0;
+          bytes = utf8.encode(xml.replaceAllMapped(
+            RegExp(r'</f>(<v>[^<]*</v>|<v\s*/>)?'),
+            (_) => n++ == 0 ? '</f><v>1234.5</v>' : '</f><v>a &amp; b</v>',
+          ));
+          expect(n, 2, reason: xml);
+        }
+        edited.addFile(ArchiveFile(file.name, bytes.length, bytes));
+      }
+      final file = File('${tempDir.path}/totals.xlsx')
+        ..writeAsBytesSync(ZipEncoder().encode(edited)!);
+
+      final sheet = (await parser.parseWorkbook(filePath: file.path)).activeSheet;
+
+      expect(sheet.cellAt(0, 1)!.rawValue, '1234.5');
+      expect(sheet.cellAt(0, 1)!.type, CellDataType.number);
+      expect(sheet.cellAt(0, 1)!.formula, contains('SUM(A1:A1)'));
+      expect(sheet.cellAt(0, 2)!.rawValue, 'a & b');
+    });
+
+    test('CSV keeps leading zeros and long numbers', () async {
+      final file = File('${tempDir.path}/ids.csv')
+        ..writeAsStringSync('id,account\n007,12345678901234567890\n');
+      final sheet = (await parser.parseWorkbook(filePath: file.path)).activeSheet;
+      String show(int c) => formatCellDisplayValue(sheet.cellAt(1, c)!, const Locale('en'));
+      expect(show(0), '007');
+      expect(show(1), '12345678901234567890');
     });
 
     test('Parses generated XLSX with formulas, formats, and merged ranges', () async {

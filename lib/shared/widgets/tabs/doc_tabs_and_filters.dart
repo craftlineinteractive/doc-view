@@ -5,140 +5,118 @@ import '../../../core/theme/app_icons.dart';
 import '../../../core/theme/doc_view_tokens.dart';
 import '../../../core/theme/doc_view_typography.dart';
 
-/// Underline tab bar for switching between "Recent" and "Bookmarks"
-/// with a 3pt active pill indicator and item count badges.
-class DocUnderlineTabs extends StatelessWidget {
+/// Segmented control for switching between "Recent" and "Bookmarks",
+/// with the item count next to each label.
+class DocSegmentedTabs extends StatelessWidget {
   final int selectedIndex;
   final int recentCount;
   final int bookmarksCount;
   final ValueChanged<int> onTabSelected;
-  final Widget? trailing;
 
-  const DocUnderlineTabs({
+  const DocSegmentedTabs({
     super.key,
     required this.selectedIndex,
     required this.recentCount,
     required this.bookmarksCount,
     required this.onTabSelected,
-    this.trailing,
   });
 
   @override
   Widget build(BuildContext context) {
     final tokens = context.tokens;
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final activeColor = isDark ? tokens.interactiveBlue : tokens.primaryBlue;
 
     return Container(
-      constraints: const BoxConstraints(minHeight: 48),
+      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+      padding: const EdgeInsets.all(2),
       decoration: BoxDecoration(
-        border: Border(
-          bottom: BorderSide(color: tokens.hairline, width: 1),
-        ),
+        color: isDark ? tokens.surface : tokens.hairline,
+        borderRadius: BorderRadius.circular(10),
       ),
       child: Row(
         children: [
-          _TabItem(
+          _Segment(
             label: context.l10n.tabRecent,
             count: recentCount,
             isSelected: selectedIndex == 0,
-            activeColor: activeColor,
             onTap: () => onTabSelected(0),
           ),
-          _TabItem(
+          _Segment(
             label: context.l10n.tabBookmarks,
             count: bookmarksCount,
             isSelected: selectedIndex == 1,
-            activeColor: activeColor,
             onTap: () => onTabSelected(1),
           ),
-          if (trailing != null) ...[
-            Padding(
-              padding: const EdgeInsetsDirectional.only(end: 8.0),
-              child: trailing!,
-            ),
-          ],
         ],
       ),
     );
   }
 }
 
-class _TabItem extends StatelessWidget {
+class _Segment extends StatelessWidget {
   final String label;
   final int count;
   final bool isSelected;
-  final Color activeColor;
   final VoidCallback onTap;
 
-  const _TabItem({
+  const _Segment({
     required this.label,
     required this.count,
     required this.isSelected,
-    required this.activeColor,
     required this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
     final tokens = context.tokens;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Expanded(
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
+      child: Semantics(
+        button: true,
+        selected: isSelected,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
           onTap: onTap,
-          child: ConstrainedBox(
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 180),
             constraints: const BoxConstraints(minHeight: 48),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            alignment: Alignment.center,
+            padding: const EdgeInsets.symmetric(horizontal: 8),
+            decoration: BoxDecoration(
+              color: isSelected
+                  ? (isDark ? const Color(0xFF636366) : tokens.surface)
+                  : Colors.transparent,
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Padding(
-                  padding: const EdgeInsets.only(top: 13, bottom: 9),
-                  child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Flexible(
-                      child: Text(
-                        label,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: DocViewTypography.titleMd.copyWith(
-                          fontSize: 15,
-                          color: isSelected ? activeColor : tokens.textSecondary,
-                          fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-                        ),
-                      ),
+                Flexible(
+                  child: Text(
+                    label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: DocViewTypography.labelLg.copyWith(
+                      fontSize: 14,
+                      color: tokens.textPrimary,
+                      fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
                     ),
-                    const SizedBox(width: 6),
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                      decoration: BoxDecoration(
-                        color: isSelected ? tokens.blueTint : tokens.surface,
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      child: Text(
-                        '$count',
-                        style: DocViewTypography.labelXs.copyWith(
-                          color: isSelected ? activeColor : tokens.textSecondary,
-                        ),
-                      ),
-                    ),
-                  ],
+                  ),
                 ),
-              ),
-              Container(
-                height: 3,
-                decoration: BoxDecoration(
-                  color: isSelected ? activeColor : Colors.transparent,
-                  borderRadius: const BorderRadius.vertical(top: Radius.circular(3)),
+                const SizedBox(width: 6),
+                Text(
+                  '$count',
+                  style: DocViewTypography.bodyMd.copyWith(
+                    color: isSelected && isDark
+                        ? tokens.textPrimary
+                        : tokens.textSecondary,
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
-      ),
       ),
     );
   }
@@ -198,10 +176,6 @@ class DocFilterChipRow extends StatelessWidget {
               decoration: BoxDecoration(
                 color: isSelected ? tokens.primaryBlue : tokens.surface,
                 borderRadius: BorderRadius.circular(16),
-                border: Border.all(
-                  color: isSelected ? tokens.primaryBlue : tokens.hairline,
-                  width: 1,
-                ),
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,

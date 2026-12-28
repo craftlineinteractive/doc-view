@@ -207,6 +207,7 @@ void main() {
       expect(restoreBtn, findsOneWidget);
 
       await tester.tap(restoreBtn);
+      await tester.pump(const Duration(seconds: 2));
       await tester.pumpAndSettle();
 
       // Free user has no active purchases to restore

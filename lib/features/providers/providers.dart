@@ -447,6 +447,13 @@ final filesProvider =
   );
 });
 
+/// The stored record of one file. Viewers use it for the live bookmark state
+/// instead of loading the whole library.
+final fileRecordProvider =
+    FutureProvider.autoDispose.family<DocFile?, String>((ref, path) {
+  return ref.watch(fileRepositoryProvider).getFileByPath(path);
+});
+
 /// Provider fetching all bookmarked files.
 final bookmarksProvider = FutureProvider<List<DocFile>>((ref) async {
   final repository = ref.watch(fileRepositoryProvider);
@@ -535,7 +542,9 @@ class FileActionsController {
     if (file.id == null) return;
     final repository = _ref.read(fileRepositoryProvider);
     await repository.markOpened(file.id!);
-    invalidateAll();
+    // Only the "last opened" time changed, so leave the other lists alone.
+    _ref.invalidate(recentsProvider);
+    _ref.invalidate(fileRecordProvider);
     _updateWidgetRecents();
   }
 
@@ -660,6 +669,7 @@ class FileActionsController {
     _ref.invalidate(recentsProvider);
     _ref.invalidate(createdFilesProvider);
     _ref.invalidate(filesProvider);
+    _ref.invalidate(fileRecordProvider);
     _ref.invalidate(categoryCountsProvider);
     _ref.invalidate(searchResultsProvider);
   }

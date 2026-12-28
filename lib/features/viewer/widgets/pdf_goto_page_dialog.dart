@@ -76,7 +76,7 @@ class _PdfGoToPageDialogState extends State<PdfGoToPageDialog> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Dialog(
-      backgroundColor: isDark ? DocViewColors.backgroundDark : Colors.white,
+      backgroundColor: isDark ? DocViewColors.sheetDark : DocViewColors.sheetLight,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
       insetPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
       child: SingleChildScrollView(
@@ -155,6 +155,8 @@ class _PdfGoToPageDialogState extends State<PdfGoToPageDialog> {
                     fontSize: 13,
                   ),
                   border: InputBorder.none,
+                  enabledBorder: InputBorder.none,
+                  focusedBorder: InputBorder.none,
                   isDense: true,
                   contentPadding: EdgeInsets.zero,
                 ),

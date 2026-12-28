@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:open_filex/open_filex.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../core/theme/app_icons.dart';
 import '../../core/extensions/l10n_extension.dart';
 import '../../core/theme/doc_view_colors.dart';
 import '../../core/theme/doc_view_tokens.dart';
@@ -69,9 +70,25 @@ TxtContent readTxtFileWorker(String filePath) {
     bytes = file.readAsBytesSync();
   }
 
-  final decoded = utf8.decode(bytes, allowMalformed: true);
+  final decoded = decodeTextBytes(bytes);
   final lines = const LineSplitter().convert(decoded);
   return TxtContent(lines: lines, isTruncated: isTruncated);
+}
+
+/// Decodes UTF-8 and the UTF-16 files that Windows Notepad saves as "Unicode".
+String decodeTextBytes(List<int> bytes) {
+  final littleEndian =
+      bytes.length >= 2 && bytes[0] == 0xFF && bytes[1] == 0xFE;
+  final bigEndian = bytes.length >= 2 && bytes[0] == 0xFE && bytes[1] == 0xFF;
+  if (littleEndian || bigEndian) {
+    return String.fromCharCodes([
+      for (var i = 2; i + 1 < bytes.length; i += 2)
+        littleEndian
+            ? bytes[i] | bytes[i + 1] << 8
+            : bytes[i] << 8 | bytes[i + 1],
+    ]);
+  }
+  return utf8.decode(bytes, allowMalformed: true);
 }
 
 /// Dispatches [readTxtFileWorker] in a background isolate via [Isolate.run].
@@ -263,7 +280,8 @@ class _TxtViewerScreenState extends ConsumerState<TxtViewerScreen> {
     final lines = _cachedLines;
     final found = await computeTxtMatches(lines, trimmed);
 
-    if (!mounted) return;
+    // A slower search for an earlier query must not replace the newer one.
+    if (!mounted || _searchController.text.trim() != trimmed) return;
 
     final byLine = <int, List<TxtMatch>>{};
     for (final m in found) {
@@ -426,27 +444,29 @@ class _TxtViewerScreenState extends ConsumerState<TxtViewerScreen> {
                     const SizedBox(height: 12),
 
                     // Monospace toggle
-                    SwitchListTile.adaptive(
-                      contentPadding: EdgeInsets.zero,
-                      title: Text(
-                        l10n.txtViewerMonospaceLabel,
-                        style: DocViewTypography.bodyMd.copyWith(
-                          color: tokens.textPrimary,
-                          fontWeight: FontWeight.w600,
+                    Material(
+                      type: MaterialType.transparency,
+                      child: SwitchListTile.adaptive(
+                        contentPadding: EdgeInsets.zero,
+                        title: Text(
+                          l10n.txtViewerMonospaceLabel,
+                          style: DocViewTypography.bodyMd.copyWith(
+                            color: tokens.textPrimary,
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
-                      ),
-                      subtitle: Text(
-                        l10n.txtViewerMonospaceSubtitle,
-                        style: DocViewTypography.captionXs.copyWith(
-                          color: tokens.textSecondary,
+                        subtitle: Text(
+                          l10n.txtViewerMonospaceSubtitle,
+                          style: DocViewTypography.captionXs.copyWith(
+                            color: tokens.textSecondary,
+                          ),
                         ),
+                        value: _isMonospace,
+                        onChanged: (val) {
+                          setSheetState(() {});
+                          _toggleMonospace();
+                        },
                       ),
-                      value: _isMonospace,
-                      activeThumbColor: tokens.primaryBlue,
-                      onChanged: (val) {
-                        setSheetState(() {});
-                        _toggleMonospace();
-                      },
                     ),
                     const SizedBox(height: 16),
 
@@ -495,11 +515,8 @@ class _TxtViewerScreenState extends ConsumerState<TxtViewerScreen> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     // Watch filesProvider to reflect bookmark toggles in real-time
-    final filesAsync = ref.watch(filesProvider(null));
-    final currentFile = filesAsync.value
-            ?.where((f) => f.path == widget.file.path)
-            .firstOrNull ??
-        widget.file;
+    final currentFile =
+        ref.watch(fileRecordProvider(widget.file.path)).value ?? widget.file;
 
     final topInset = MediaQuery.paddingOf(context).top;
     final bottomInset = MediaQuery.paddingOf(context).bottom;
@@ -705,7 +722,7 @@ class _TxtViewerScreenState extends ConsumerState<TxtViewerScreen> {
                 ),
                 // 4. Share
                 ReaderBottomRowItem(
-                  icon: Icons.share_outlined,
+                  icon: AppIcons.share,
                   label: l10n.readerActionShare,
                   tooltip: l10n.readerActionShare,
                   onTap: () {
@@ -829,7 +846,7 @@ class _TxtViewerScreenState extends ConsumerState<TxtViewerScreen> {
         children: [
           IconButton(
             icon: Icon(
-              Icons.arrow_back_rounded,
+              AppIcons.back,
               color: tokens.textPrimary,
             ),
             tooltip: l10n.tooltipBack,
@@ -897,7 +914,7 @@ class _TxtViewerScreenState extends ConsumerState<TxtViewerScreen> {
           // 3-dot popup menu
           IconButton(
             key: const Key('txt_top_menu_button'),
-            icon: Icon(Icons.more_vert_rounded, color: tokens.textPrimary),
+            icon: Icon(AppIcons.moreVert, color: tokens.textPrimary),
             tooltip: l10n.tooltipMoreActions,
             constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
             onPressed: () {

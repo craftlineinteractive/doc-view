@@ -352,7 +352,6 @@ class _OnboardingPageOne extends StatelessWidget {
                                     child: const Text(
                                       'PDF',
                                       style: TextStyle(
-                                        fontFamily: 'SpaceGrotesk',
                                         fontSize: 9,
                                         fontWeight: FontWeight.bold,
                                         color: Colors.white,

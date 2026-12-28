@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../../core/theme/app_icons.dart';
 import '../../../core/constants/file_types.dart';
 import '../../../core/extensions/l10n_extension.dart';
 import '../../../core/theme/doc_view_tokens.dart';
@@ -97,7 +98,9 @@ class ToolResultSheet extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      context.l10n.toolResultPdfCreated(files.length),
+                      files.every((f) => f.category == FileCategory.pdf)
+                          ? context.l10n.toolResultPdfCreated(files.length)
+                          : context.l10n.toolResultFileCreated(files.length),
                       style: DocViewTypography.headlineSm.copyWith(
                         fontSize: 20,
                         fontWeight: FontWeight.bold,
@@ -158,7 +161,7 @@ class ToolResultSheet extends ConsumerWidget {
                 Expanded(
                   child: DocSecondaryButton(
                     label: context.l10n.actionShare,
-                    icon: Icon(Icons.share_outlined, size: 20, color: tokens.textPrimary),
+                    icon: Icon(AppIcons.share, size: 20, color: tokens.textPrimary),
                     onPressed: () {
                       final xFiles = [XFile(files.first.path)];
                       SharePlus.instance.share(ShareParams(files: xFiles));
@@ -181,7 +184,7 @@ class ToolResultSheet extends ConsumerWidget {
                 Expanded(
                   child: DocSecondaryButton(
                     label: context.l10n.actionShareAll,
-                    icon: Icon(Icons.share_outlined, size: 20, color: tokens.textPrimary),
+                    icon: Icon(AppIcons.share, size: 20, color: tokens.textPrimary),
                     onPressed: () {
                       final xFiles = files.map((f) => XFile(f.path)).toList();
                       SharePlus.instance.share(ShareParams(files: xFiles));
@@ -231,8 +234,8 @@ class _SingleFilePreviewCard extends StatelessWidget {
       ),
       child: Row(
         children: [
-          const DocFoldedIcon(
-            category: FileCategory.pdf,
+          DocFoldedIcon(
+            category: file.category,
             width: 36,
             height: 42,
           ),

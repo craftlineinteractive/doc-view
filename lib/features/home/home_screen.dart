@@ -11,7 +11,6 @@ import '../../core/theme/doc_view_typography.dart';
 import '../../core/utils/format_utils.dart';
 import '../../data/models/doc_file.dart';
 import '../../shared/widgets/ads/ad_placeholders.dart';
-import '../../shared/widgets/buttons/doc_icon_button.dart';
 import '../../shared/widgets/navigation/doc_app_bar.dart';
 import '../../shared/widgets/navigation/doc_scaffold.dart';
 import '../../shared/widgets/skeletons/skeleton_variants.dart';
@@ -41,7 +40,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       ref.invalidate(categoryCountsProvider);
       ref.invalidate(filesProvider);
 
-      if (mounted) {
+      if (mounted && count > 0) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(context.l10n.filesImportedSuccess(count))),
         );
@@ -90,7 +89,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       showDockedBanner: true,
       isAdLoaded: true,
       appBar: DocHomeAppBar(
-        onSearchTap: () => context.push('/search'),
         onSelectTap: () => context.push('/files?category=all'),
         onScanTap: () => handlePullToRefreshScan(context, ref),
       ),
@@ -98,8 +96,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         onPressed: _handleImportFiles,
         backgroundColor: tokens.primaryBlue,
         foregroundColor: Colors.white,
-        elevation: 4,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        elevation: 3,
+        shape: const CircleBorder(),
         tooltip: context.l10n.tooltipImportDocuments,
         child: const Icon(Icons.add, size: 28),
       ),
@@ -150,10 +148,22 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 ),
               ),
 
-            // 2. 4x2 Category Grid (or Skeleton during initial load)
             SliverToBoxAdapter(
               child: Padding(
-                padding: const EdgeInsetsDirectional.fromSTEB(16, 4, 16, 6),
+                padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
+                child: HomeSearchBar(onTap: () => context.push('/search')),
+              ),
+            ),
+
+            // 2. 4x2 Category Grid (or Skeleton during initial load)
+            SliverToBoxAdapter(
+              child: Container(
+                margin: const EdgeInsets.symmetric(horizontal: 16),
+                padding: const EdgeInsets.fromLTRB(8, 10, 8, 8),
+                decoration: BoxDecoration(
+                  color: tokens.surface,
+                  borderRadius: BorderRadius.circular(16),
+                ),
                 child: countsAsync.isLoading
                     ? const SkeletonTileGrid(itemCount: 8)
                     : Builder(
@@ -249,38 +259,24 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               ),
             ),
 
-            // 3. 6pt Divider Band
-            SliverToBoxAdapter(
-              child: Container(
-                height: 6,
-                color: tokens.dividerBand,
-              ),
-            ),
-
-            // 4. Pinned Underline Tabs (Recent / Bookmarks)
+            // 3. Pinned segmented control (Recent / Bookmarks)
             SliverPersistentHeader(
               pinned: true,
               delegate: _DocTabsHeaderDelegate(
                 backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-                extent: (49.0 * MediaQuery.textScalerOf(context).scale(1.0)).clamp(49.0, 72.0),
-                child: DocUnderlineTabs(
+                extent: (64.0 * MediaQuery.textScalerOf(context).scale(1.0)).clamp(64.0, 80.0),
+                child: DocSegmentedTabs(
                   selectedIndex: _selectedTabIndex,
                   recentCount: recentFiles.length,
                   bookmarksCount: bookmarkedFiles.length,
                   onTabSelected: (index) {
                     setState(() => _selectedTabIndex = index);
                   },
-                  trailing: DocIconButton(
-                    icon: AppIcons.selectAll,
-                    tooltip: context.l10n.tooltipSelectFiles,
-                    color: tokens.textSecondary,
-                    onPressed: () => context.push('/files?category=all'),
-                  ),
                 ),
               ),
             ),
 
-            // 5. State Handling: Permission Gate, Skeletons, Empty States, or Populated Rows
+            // 4. State Handling: Permission Gate, Skeletons, Empty States, or Populated Rows
             if (isPermissionDenied &&
                 recentFiles.isEmpty &&
                 bookmarkedFiles.isEmpty)
@@ -337,20 +333,26 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         final fileIndex = (hasAd && index > 4) ? index - 1 : index;
                         final file = files[fileIndex];
 
-                        return FileRow(
-                          title: file.name,
-                          metadata: FormatUtils.formatSubtitle(
-                            file.modified,
-                            file.sizeBytes,
+                        final isLast = fileIndex == files.length - 1;
+                        return GroupedListItem(
+                          isFirst: fileIndex == 0,
+                          isLast: isLast,
+                          child: FileRow(
+                            showDivider: !isLast,
+                            title: file.name,
+                            metadata: FormatUtils.formatSubtitle(
+                              file.modified,
+                              file.sizeBytes,
+                            ),
+                            category: file.category,
+                            filePath: file.path,
+                            isBookmarked: file.isBookmarked,
+                            onTap: () => openDocument(context, ref, file),
+                            onToggleBookmark: () => ref
+                                .read(fileActionsControllerProvider)
+                                .toggleBookmark(file),
+                            onOptions: () => FileOptionsSheet.show(context, file),
                           ),
-                          category: file.category,
-                          filePath: file.path,
-                          isBookmarked: file.isBookmarked,
-                          onTap: () => openDocument(context, ref, file),
-                          onToggleBookmark: () => ref
-                              .read(fileActionsControllerProvider)
-                              .toggleBookmark(file),
-                          onOptions: () => FileOptionsSheet.show(context, file),
                         );
                       },
                       childCount: itemCount,
@@ -385,20 +387,26 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     delegate: SliverChildBuilderDelegate(
                       (context, index) {
                         final file = files[index];
-                        return FileRow(
-                          title: file.name,
-                          metadata: FormatUtils.formatSubtitle(
-                            file.modified,
-                            file.sizeBytes,
+                        final isLast = index == files.length - 1;
+                        return GroupedListItem(
+                          isFirst: index == 0,
+                          isLast: isLast,
+                          child: FileRow(
+                            showDivider: !isLast,
+                            title: file.name,
+                            metadata: FormatUtils.formatSubtitle(
+                              file.modified,
+                              file.sizeBytes,
+                            ),
+                            category: file.category,
+                            filePath: file.path,
+                            isBookmarked: true,
+                            onTap: () => openDocument(context, ref, file),
+                            onToggleBookmark: () => ref
+                                .read(fileActionsControllerProvider)
+                                .toggleBookmark(file),
+                            onOptions: () => FileOptionsSheet.show(context, file),
                           ),
-                          category: file.category,
-                          filePath: file.path,
-                          isBookmarked: true,
-                          onTap: () => openDocument(context, ref, file),
-                          onToggleBookmark: () => ref
-                              .read(fileActionsControllerProvider)
-                              .toggleBookmark(file),
-                          onOptions: () => FileOptionsSheet.show(context, file),
                         );
                       },
                       childCount: files.length,

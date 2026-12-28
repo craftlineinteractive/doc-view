@@ -119,7 +119,7 @@ class DocViewTokens extends ThemeExtension<DocViewTokens> {
     other: FileTypeColors(solid: DocViewColors.txtSolid, tint: DocViewColors.txtTintLight),
   );
 
-  /// Dark theme preset tokens (Deep Navy).
+  /// Dark theme preset tokens (black page, gray cards).
   static const DocViewTokens dark = DocViewTokens(
     surface: DocViewColors.surfaceDark,
     surfaceHover: DocViewColors.surfaceHoverDark,

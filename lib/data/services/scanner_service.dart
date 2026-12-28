@@ -83,8 +83,20 @@ class ScannerService {
       return;
     }
 
+    try {
+      // Listing fails when storage access was revoked. Stop here, because an empty
+      // scan would drop every indexed file together with its bookmark.
+      rootDir.listSync(followLinks: false);
+    } on FileSystemException {
+      _progressController.add(
+        const ScanProgress(isScanning: false, filesFound: 0, isDone: true),
+      );
+      return;
+    }
+
     _isScanning = true;
     int totalFilesFound = 0;
+    final hiddenCopies = <String>{};
 
     _progressController.add(
       const ScanProgress(isScanning: true, filesFound: 0, isDone: false),
@@ -94,6 +106,12 @@ class ScannerService {
     Isolate? isolate;
 
     try {
+      // Tool results are kept in the app and copied to Documents/DocView. List
+      // each document once, not both copies.
+      final created = <String>{
+        for (final f in await _repository.getCreatedFiles(limit: 100000))
+          '${f.name}|${f.sizeBytes}',
+      };
       isolate = await Isolate.spawn(
         _scannerIsolateEntryPoint,
         _IsolateConfig(
@@ -110,7 +128,13 @@ class ScannerService {
           if (type == 'batch') {
             final rawFiles = (message['files'] as List)
                 .cast<Map<String, dynamic>>();
-            final docFiles = rawFiles.map(DocFile.fromMap).toList();
+            final docFiles = rawFiles.map(DocFile.fromMap).toList()
+              ..removeWhere((f) {
+                final isCopy = f.path.contains('/Documents/DocView/') &&
+                    created.contains('${f.name}|${f.sizeBytes}');
+                if (isCopy) hiddenCopies.add(f.path);
+                return isCopy;
+              });
 
             await _repository.upsertBatch(docFiles);
             totalFilesFound += docFiles.length;
@@ -124,7 +148,7 @@ class ScannerService {
             );
           } else if (type == 'done') {
             final seenList = (message['seenPaths'] as List).cast<String>();
-            final seenPaths = seenList.toSet();
+            final seenPaths = seenList.toSet()..removeAll(hiddenCopies);
 
             await _repository.removeMissing(seenPaths, onlyScanned: true);
 

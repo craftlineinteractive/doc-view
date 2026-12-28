@@ -771,6 +771,17 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String toolResultFileCreated(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count File Dibuat',
+      one: 'File Dibuat',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String toolResultPdfCreated(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -813,7 +824,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get themeModeDark => 'Gelap';
 
   @override
-  String get themeModeDarkSubtitle => 'Biru dongker pekat';
+  String get themeModeDarkSubtitle => 'Hitam';
 
   @override
   String get themeActionApply => 'Terapkan tema';
@@ -1374,7 +1385,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get themePreviewLight => 'Terang';
 
   @override
-  String get themePreviewNavy => 'Navy';
+  String get themePreviewBlack => 'Hitam';
 
   @override
   String createdByYouItemSemantic(String name, String size, String date) {
@@ -2304,9 +2315,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get viewerSpreadsheetOpenAnotherApp => 'Buka di aplikasi lain';
 
   @override
-  String get toolsWorkspaceOverline => 'RUANG KERJA';
-
-  @override
   String get toolsTitle => 'Alat';
 
   @override
@@ -3164,9 +3172,6 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get premiumSaveUnknown => 'Hemat -%';
-
-  @override
   String premiumActionStartTrial(int days) {
     return 'Mulai Uji Coba Gratis $days Hari';
   }
@@ -3176,11 +3181,12 @@ class AppLocalizationsId extends AppLocalizations {
       'Langganan akan segera tersedia.';
 
   @override
-  String get premiumLoadPlansFailed => 'Could not load plans. Tap to retry';
+  String get premiumLoadPlansFailed =>
+      'Paket tidak dapat dimuat. Ketuk untuk mencoba lagi';
 
   @override
   String errorCodeLabel(String code) {
-    return 'Error code: $code';
+    return 'Kode kesalahan: $code';
   }
 
   @override
@@ -3253,7 +3259,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get faqAnswer8 =>
-      'Doc View Premium membuka semua alat pengeditan dokumen lanjutan, termasuk penyusunan ulang, pemutaran, penghapusan halaman PDF, konversi PDF ke Word, anotasi, tanda tangan, dan penyisipan teks kustom, sekaligus menghilangkan semua iklan di seluruh aplikasi. Semua pemrosesan dokumen tetap 100% di perangkat.';
+      'Doc View Premium menghapus semua iklan dan batas bulanan alat, sehingga Anda bisa memindai, menandatangani, menggabungkan, membagi, mengedit, dan mengonversi sesering yang Anda mau. Tanpa Premium, membaca dokumen selalu gratis dan alat menyertakan sejumlah penggunaan gratis setiap bulan. Semua pemrosesan dokumen tetap di perangkat Anda.';
 
   @override
   String get faqQuestion9 =>
@@ -3372,13 +3378,13 @@ class AppLocalizationsId extends AppLocalizations {
       'Iklan membuat Doc View tetap gratis. Premium menghilangkannya. Iklan disajikan oleh Google AdMob dan tidak pernah melihat dokumen Anda.';
 
   @override
-  String get editorActionHelp => 'Help & guide';
+  String get editorActionHelp => 'Bantuan dan panduan';
 
   @override
-  String get toolHelpTitle => 'How to use this tool';
+  String get toolHelpTitle => 'Cara memakai alat ini';
 
   @override
-  String get toolHelpGotIt => 'Got it';
+  String get toolHelpGotIt => 'Mengerti';
 
   @override
   String get toolHelpAnnotateTitle => 'Annotate PDF Guide';
@@ -3418,175 +3424,180 @@ class AppLocalizationsId extends AppLocalizations {
       'Strikethrough mode: Long-press or drag across any text on the page to strikethrough it. (For scanned documents, use Pen.)';
 
   @override
-  String get toolHelpAddTextTitle => 'Add Text Guide';
+  String get toolHelpAddTextTitle => 'Panduan Tambah Teks';
 
   @override
-  String get toolHelpAddTextPlaceTitle => 'Place & Edit Text';
+  String get toolHelpAddTextPlaceTitle => 'Menaruh dan mengedit teks';
 
   @override
   String get toolHelpAddTextPlaceDesc =>
-      'Tap \'Add\' in the bottom bar, then tap anywhere on the page to place a text box. Tap inside the box to edit text.';
+      'Ketuk \"Tambah teks\" di bilah bawah, lalu ketuk halaman untuk menaruh kotak teks. Ketuk bagian dalam kotak untuk mengedit teks.';
 
   @override
-  String get toolHelpAddTextMoveRotateTitle => 'Move & Rotate';
+  String get toolHelpAddTextMoveRotateTitle => 'Geser dan putar';
 
   @override
   String get toolHelpAddTextMoveRotateDesc =>
-      'Drag the box or the top-left move handle (✢) to position text. Drag the top rotate handle (↻) to rotate to any angle with live degree display.';
+      'Seret kotak atau gagang kiri atas (✢) untuk memindahkan teks. Seret gagang atas (↻) untuk memutarnya ke sudut mana pun.';
 
   @override
-  String get toolHelpAddTextStyleTitle => 'Style & Resize';
+  String get toolHelpAddTextStyleTitle => 'Gaya dan ukuran';
 
   @override
   String get toolHelpAddTextStyleDesc =>
-      'Tap \'Style\' to change font size, color, bold, italic, and alignment. Drag the left and right handles to adjust width.';
+      'Ketuk \"Gaya\" untuk mengubah ukuran, warna, tebal, miring, dan perataan. Seret gagang kiri dan kanan untuk mengatur lebar.';
 
   @override
-  String get toolHelpSignTitle => 'Sign PDF Guide';
+  String get toolHelpSignTitle => 'Panduan Tanda Tangan PDF';
 
   @override
-  String get toolHelpSignCreateTitle => 'Add Signature';
+  String get toolHelpSignCreateTitle => 'Tambah tanda tangan';
 
   @override
   String get toolHelpSignCreateDesc =>
-      'Tap \'Add signature\' in the bottom bar to draw or choose a saved signature, then place it on any page.';
+      'Ketuk \"Tanda tangan\" di bilah bawah untuk menggambar atau memilih tanda tangan tersimpan, lalu taruh di halaman mana pun.';
 
   @override
-  String get toolHelpSignMoveRotateTitle => 'Move, Rotate & Scale';
+  String get toolHelpSignMoveRotateTitle => 'Geser, putar, dan ubah ukuran';
 
   @override
   String get toolHelpSignMoveRotateDesc =>
-      'Drag the signature or its move handle (✢) to position it. Use the top handle (↻) to rotate or the +90° button. Drag any of the 4 corners to scale.';
+      'Seret tanda tangan atau gagangnya (✢) untuk memindahkannya. Pakai gagang atas (↻) atau tombol +90° untuk memutar. Seret salah satu sudut untuk mengubah ukuran.';
 
   @override
-  String get toolHelpSignSaveTitle => 'Duplicate & Save';
+  String get toolHelpSignSaveTitle => 'Duplikat dan simpan';
 
   @override
   String get toolHelpSignSaveDesc =>
-      'Use the copy icon to duplicate a signature. Tap \'Save\' when finished to apply your signatures permanently.';
+      'Pakai ikon salin untuk menggandakan tanda tangan. Ketuk \"Simpan\" setelah selesai untuk menerapkan tanda tangan secara permanen.';
 
   @override
-  String get toolPdfToImage => 'PDF to Image';
+  String get toolPdfToImage => 'PDF ke Gambar';
 
   @override
-  String get toolPdfToImageSub => 'Save PDF pages as PNG or JPG';
+  String get toolPdfToImageSub => 'Simpan halaman PDF sebagai PNG atau JPG';
 
   @override
-  String get toolPdfToText => 'PDF to Text';
+  String get toolPdfToText => 'PDF ke Teks';
 
   @override
-  String get toolPdfToTextSub => 'Extract PDF content to a TXT file';
+  String get toolPdfToTextSub => 'Ambil isi PDF ke file TXT';
 
   @override
-  String get toolTextToPdf => 'Text to PDF';
+  String get toolTextToPdf => 'Teks ke PDF';
 
   @override
-  String get toolTextToPdfSub => 'Convert TXT or Markdown to PDF';
+  String get toolTextToPdfSub => 'Ubah TXT atau Markdown menjadi PDF';
 
   @override
-  String get toolCsvToPdf => 'CSV to PDF';
+  String get toolCsvToPdf => 'CSV ke PDF';
 
   @override
-  String get toolCsvToPdfSub => 'Convert CSV tables into a PDF';
+  String get toolCsvToPdfSub => 'Ubah tabel CSV menjadi PDF';
 
   @override
   String toolQuotaRemainingBanner(int remaining, int limit) {
-    return '$remaining of $limit free tool uses left this month';
+    return 'Sisa $remaining dari $limit penggunaan gratis bulan ini';
   }
 
   @override
   String get toolQuotaExhaustedBanner =>
-      'Monthly limit reached · Upgrade for unlimited';
+      'Batas bulanan tercapai · Upgrade agar tanpa batas';
 
   @override
-  String get toolQuotaLimitTitle => 'Monthly Free Limit Reached';
+  String get toolQuotaLimitTitle => 'Batas Gratis Bulanan Tercapai';
 
   @override
   String toolQuotaLimitBody(int limit) {
-    return 'Every tool is free up to $limit uses per month. Upgrade to Doc View Premium for 100% unlimited tools & an ad-free experience, or wait until next month.';
+    return 'Setiap alat gratis hingga $limit penggunaan per bulan. Upgrade ke Doc View Premium untuk alat tanpa batas dan tanpa iklan, atau tunggu bulan depan.';
   }
 
   @override
-  String get toolQuotaUpgradeAction => 'Unlock Unlimited Tools';
+  String get toolQuotaUpgradeAction => 'Buka Alat Tanpa Batas';
 
   @override
-  String get convertSelectPdf => 'Select PDF';
+  String get convertSelectPdf => 'Pilih PDF';
 
   @override
-  String get convertSelectTextFile => 'Select Text or Markdown File';
+  String get convertSelectTextFile => 'Pilih file teks atau Markdown';
 
   @override
-  String get convertSelectCsvFile => 'Select CSV or TSV File';
+  String get convertSelectCsvFile => 'Pilih file CSV atau TSV';
 
   @override
-  String get convertOutputFormatLabel => 'Output format';
+  String get convertOutputFormatLabel => 'Format hasil';
 
   @override
-  String get convertPageRangeLabel => 'Page range (optional)';
+  String get convertPageRangeLabel => 'Rentang halaman (opsional)';
 
   @override
-  String get convertPageRangeHint => 'All pages (or e.g. 1-3, 5)';
+  String get convertPageRangeHint => 'Semua halaman (atau mis. 1-3, 5)';
 
   @override
-  String get convertIncludePageHeaders => 'Include page headers';
+  String get convertIncludePageHeaders => 'Sertakan judul halaman';
 
   @override
   String get convertIncludePageHeadersSub =>
-      'Add page markers between extracted pages';
+      'Tambahkan penanda di antara halaman';
 
   @override
-  String get convertOrPasteText => 'Or type / paste text below';
+  String get convertOrPasteText => 'Atau ketik / tempel teks di bawah';
 
   @override
   String get convertPasteTextHint =>
-      'Enter text to convert into a PDF document...';
+      'Masukkan teks untuk diubah menjadi PDF...';
 
   @override
-  String get convertPageSizeLabel => 'Page size';
+  String get convertPageSizeLabel => 'Ukuran halaman';
 
   @override
-  String get convertFontSizeLabel => 'Font size';
+  String get convertFontSizeLabel => 'Ukuran huruf';
 
   @override
-  String get convertOrientationLabel => 'Orientation';
+  String get convertOrientationLabel => 'Orientasi';
 
   @override
-  String get convertOrientationLandscape => 'Landscape';
+  String get convertOrientationLandscape => 'Lanskap';
 
   @override
-  String get convertOrientationPortrait => 'Portrait';
+  String get convertOrientationPortrait => 'Potret';
 
   @override
-  String get convertFontSmall => 'Small';
+  String get convertFontSmall => 'Kecil';
 
   @override
-  String get convertFontMedium => 'Medium';
+  String get convertFontMedium => 'Sedang';
 
   @override
-  String get convertFontLarge => 'Large';
+  String get convertFontLarge => 'Besar';
 
   @override
-  String get convertActionConvert => 'Convert';
+  String get convertActionConvert => 'Konversi';
 
   @override
-  String get convertConvertingTitle => 'Converting...';
+  String get convertConvertingTitle => 'Mengonversi...';
 
   @override
-  String get convertSuccessTitle => 'Conversion Complete';
+  String get convertSuccessTitle => 'Konversi Selesai';
 
   @override
-  String get convertErrorNoText => 'No selectable text was found in this PDF.';
+  String get convertErrorNoText =>
+      'Tidak ada teks yang dapat dipilih di PDF ini.';
 
   @override
   String get convertErrorEmptyInput =>
-      'Please select a file or enter text to convert.';
+      'Pilih file atau masukkan teks untuk dikonversi.';
 
   @override
   String get convertErrorInvalidRange =>
-      'Invalid page range. Check total pages and syntax (e.g. 1-3, 5).';
+      'Rentang halaman tidak valid. Periksa jumlah halaman dan penulisannya (mis. 1-3, 5).';
+
+  @override
+  String get convertErrorUnsupportedLetters =>
+      'Teks ini memakai huruf yang belum bisa ditampilkan oleh font PDF, misalnya Hindi, Gujarati, atau Arab. Huruf Latin, Yunani, dan Kiril bisa dipakai.';
 
   @override
   String convertErrorFailed(String details) {
-    return 'Conversion failed: $details';
+    return 'Konversi gagal: $details';
   }
 }

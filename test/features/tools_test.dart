@@ -82,7 +82,6 @@ void main() {
       expect(find.byKey(const Key('tool_print_pdf')), findsOneWidget);
 
       // Section titles
-      expect(find.text('WORKSPACE'), findsOneWidget);
       expect(find.text('Tools'), findsOneWidget);
       expect(find.text('CONVERT & CREATE'), findsOneWidget);
       expect(find.text('EDIT & MANAGE'), findsOneWidget);

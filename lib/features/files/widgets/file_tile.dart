@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/theme/app_icons.dart';
 import '../../../core/constants/file_types.dart';
 import '../../../core/extensions/l10n_extension.dart';
 import '../../../core/theme/doc_view_tokens.dart';
@@ -176,7 +177,7 @@ class FileTile extends ConsumerWidget {
                     constraints:
                         const BoxConstraints(minWidth: 48, minHeight: 48),
                     icon: Icon(
-                      Icons.more_vert,
+                      AppIcons.moreVert,
                       size: 20,
                       color: theme.iconTheme.color?.withValues(alpha: 0.6),
                     ),

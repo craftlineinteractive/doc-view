@@ -5,7 +5,7 @@ class AppConstants {
   static const String appName = 'Doc View';
 
   /// Support email for feedback. Hidden in UI if empty.
-  static const String supportEmail = '';
+  static const String supportEmail = 'craftlineinteractive@gmail.com';
 
   /// URL pointing to the hosted Terms of Use document. Hidden in settings if empty.
   static const String termsOfUseUrl =

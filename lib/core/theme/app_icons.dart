@@ -6,16 +6,16 @@ abstract final class AppIcons {
   // --- Navigation & Chrome ---
   static const IconData allFilesActive = Icons.folder;
   static const IconData allFilesInactive = Icons.folder_outlined;
-  static const IconData toolsActive = Icons.construction;
-  static const IconData toolsInactive = Icons.construction_outlined;
+  static const IconData toolsActive = Icons.grid_view_rounded;
+  static const IconData toolsInactive = Icons.grid_view_outlined;
   static const IconData settingsActive = Icons.settings;
   static const IconData settingsInactive = Icons.settings_outlined;
 
   // --- Actions & Controls ---
   static const IconData search = Icons.search_outlined;
-  static const IconData back = Icons.arrow_back;
+  static const IconData back = Icons.arrow_back_ios_new_rounded;
   static const IconData close = Icons.close;
-  static const IconData moreVert = Icons.more_vert;
+  static const IconData moreVert = Icons.more_horiz_rounded;
   static const IconData moreHoriz = Icons.more_horiz;
   static const IconData check = Icons.check;
   static const IconData checkCircle = Icons.check_circle;
@@ -26,7 +26,7 @@ abstract final class AppIcons {
   static const IconData filter = Icons.tune_outlined;
   static const IconData sort = Icons.sort_outlined;
   static const IconData refresh = Icons.refresh;
-  static const IconData share = Icons.share_outlined;
+  static const IconData share = Icons.ios_share_rounded;
   static const IconData delete = Icons.delete_outline;
   static const IconData edit = Icons.edit_outlined;
   static const IconData rename = Icons.drive_file_rename_outline;

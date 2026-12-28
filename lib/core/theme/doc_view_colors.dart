@@ -3,47 +3,60 @@ import 'package:flutter/material.dart';
 /// Exact color tokens defined in docs/redesign/01_design_tokens.md
 abstract final class DocViewColors {
   // --- Light Palette ---
-  static const Color backgroundLight = Color(0xFFFFFFFF);
-  static const Color headerGradientStartLight = Color(0xFFE9F2FF);
-  static const Color headerGradientEndLight = Color(0xFFFFFFFF);
-  static const Color surfaceLight = Color(0xFFF3F5FA);
-  static const Color surfaceHoverLight = Color(0xFFE9EDF6);
-  static const Color surfaceAltLight = Color(0xFFF8FAFD);
-  static const Color dividerBandLight = Color(0xFFF1F3F8);
-  static const Color hairlineLight = Color(0xFFE6E9F0);
-  static const Color textPrimaryLight = Color(0xFF11141C);
-  static const Color textSecondaryLight = Color(0xFF656B7B);
-  static const Color sectionHeaderLight = Color(0xFF5E6780);
+  static const Color backgroundLight = Color(0xFFF2F2F7);
+  static const Color headerGradientStartLight = Color(0xFFF2F2F7);
+  static const Color headerGradientEndLight = Color(0xFFF2F2F7);
+  static const Color surfaceLight = Color(0xFFFFFFFF);
+  static const Color surfaceHoverLight = Color(0xFFE9E9EE);
+  static const Color surfaceAltLight = Color(0xFFF9F9FB);
+  static const Color dividerBandLight = Color(0xFFE9E9EE);
+  static const Color hairlineLight = Color(0xFFE2E2E8);
+  static const Color textPrimaryLight = Color(0xFF111114);
+  static const Color textSecondaryLight = Color(0xFF63636B);
+  static const Color sectionHeaderLight = Color(0xFF63636B);
   static const Color primaryBlue = Color(0xFF1A66E8);
   static const Color interactiveBlue = Color(0xFF2F7BEA);
-  static const Color blueTintLight = Color(0xFFE8F0FE);
+  static const Color blueTintLight = Color(0xFFE5EEFD);
   static const Color sheetScrimLight = Color(0x7311141C); // rgba(17, 20, 28, 0.45)
-  static const Color readerCanvasLight = Color(0xFFEEF0F5);
-  static const Color skeletonBaseLight = Color(0xFFE9EDF5);
-  static const Color skeletonHighlightLight = Color(0xFFF5F7FB);
+  static const Color readerCanvasLight = Color(0xFFE9E9EE);
+  static const Color skeletonBaseLight = Color(0xFFE4E4EA);
+  static const Color skeletonHighlightLight = Color(0xFFF1F1F5);
 
-  // --- Dark Palette (Deep Navy) ---
-  static const Color backgroundDark = Color(0xFF1A1D29);
-  static const Color headerGradientStartDark = Color(0xFF1E2333);
-  static const Color headerGradientEndDark = Color(0xFF1A1D29);
-  static const Color surfaceDark = Color(0xFF232838);
-  static const Color surfaceHoverDark = Color(0xFF2B3144);
-  static const Color surfaceAltDark = Color(0xFF1E2333);
-  static const Color dividerBandDark = Color(0xFF141722);
+  /// Bottom sheets and dialogs. In dark mode one step above the black page, so
+  /// cards inside a sheet still stand out.
+  static const Color sheetLight = backgroundLight;
+  static const Color sheetDark = Color(0xFF141416);
+
+  // --- Accents for the small rounded icons in Settings ---
+  static const Color accentGreen = Color(0xFF34C759);
+  static const Color accentOrange = Color(0xFFFF9500);
+  static const Color accentPink = Color(0xFFFF2D55);
+  static const Color accentPurple = Color(0xFFAF52DE);
+  static const Color accentIndigo = Color(0xFF5856D6);
+  static const Color accentTeal = Color(0xFF30B0C7);
+  static const Color accentGray = Color(0xFF8E8E93);
+
+  // --- Dark Palette (black with neutral grays) ---
+  static const Color backgroundDark = Color(0xFF000000);
+  static const Color headerGradientStartDark = Color(0xFF000000);
+  static const Color headerGradientEndDark = Color(0xFF000000);
+  static const Color surfaceDark = Color(0xFF1C1C1E);
+  static const Color surfaceHoverDark = Color(0xFF2C2C2E);
+  static const Color surfaceAltDark = Color(0xFF242426);
+  static const Color dividerBandDark = Color(0xFF1C1C1E);
   /// Neutral hairline: 12 % white over dark background, no blue cast.
   static const Color hairlineDark = Color(0x1FFFFFFF);
   static const Color textPrimaryDark = Color(0xFFFFFFFF);
-  /// Neutral secondary text – slightly warmer than the old blue-tinted #9EA5B7.
-  static const Color textSecondaryDark = Color(0xFFA8ADB7);
+  static const Color textSecondaryDark = Color(0xFFA1A1A8);
   /// Neutral section header – same hue as textSecondaryDark, slightly lighter.
-  static const Color sectionHeaderDark = Color(0xFFA8ADB7);
+  static const Color sectionHeaderDark = Color(0xFFA1A1A8);
   static const Color primaryButtonDark = Color(0xFF1A66E8);
   static const Color activeBlueDark = Color(0xFF4D8FF7);
-  static const Color blueTintDark = Color(0xFF1E2A45);
+  static const Color blueTintDark = Color(0xFF1B2F55);
   static const Color sheetScrimDark = Color(0xA60A0C12); // rgba(10, 12, 18, 0.65)
-  static const Color readerCanvasDark = Color(0xFF11131B);
-  static const Color skeletonBaseDark = Color(0xFF262B3A);
-  static const Color skeletonHighlightDark = Color(0xFF30364A);
+  static const Color readerCanvasDark = Color(0xFF0A0A0B);
+  static const Color skeletonBaseDark = Color(0xFF2C2C2E);
+  static const Color skeletonHighlightDark = Color(0xFF3A3A3C);
 
   // --- File Type Signifiers ---
   static const Color pdfSolid = Color(0xFFE02B2B);

@@ -183,7 +183,6 @@ class _MergePdfPickerScreenState extends ConsumerState<MergePdfPickerScreen> {
     final effectiveTitle = widget.title ?? context.l10n.mergePickerDefaultTitle;
 
     return Scaffold(
-      backgroundColor: tokens.surface,
       appBar: PreferredSize(
         preferredSize: const Size.fromHeight(56),
         child: SafeArea(
@@ -191,7 +190,6 @@ class _MergePdfPickerScreenState extends ConsumerState<MergePdfPickerScreen> {
             height: 56,
             padding: const EdgeInsets.symmetric(horizontal: 8),
             decoration: BoxDecoration(
-              color: tokens.surface,
               border: Border(
                 bottom: BorderSide(color: tokens.hairline, width: 1),
               ),
@@ -224,6 +222,8 @@ class _MergePdfPickerScreenState extends ConsumerState<MergePdfPickerScreen> {
                               color: tokens.textSecondary,
                             ),
                             border: InputBorder.none,
+                            enabledBorder: InputBorder.none,
+                            focusedBorder: InputBorder.none,
                           ),
                           onChanged: (val) {
                             setState(
@@ -362,7 +362,6 @@ class _MergePdfPickerScreenState extends ConsumerState<MergePdfPickerScreen> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
       decoration: BoxDecoration(
-        color: tokens.surface,
         border: Border(
           bottom: BorderSide(color: tokens.hairline, width: 1),
         ),

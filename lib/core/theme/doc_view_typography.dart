@@ -1,34 +1,42 @@
 import 'package:flutter/material.dart';
 
 /// Exact typography styles defined in docs/redesign/01_design_tokens.md.
-/// Space Grotesk for headings; Inter for metadata, labels, and body copy.
+/// Inter everywhere; headings are bold with tight letter spacing.
 abstract final class DocViewTypography {
-  static const String fontSpaceGrotesk = 'Space Grotesk';
   static const String fontInter = 'Inter';
 
-  // --- Space Grotesk (Headings) ---
+  // --- Headings ---
+  /// Page title of the three main tabs.
+  static const TextStyle largeTitle = TextStyle(
+    fontFamily: fontInter,
+    fontSize: 30,
+    fontWeight: FontWeight.w700,
+    height: 36 / 30,
+    letterSpacing: -0.8,
+  );
+
   static const TextStyle headlineXl = TextStyle(
-    fontFamily: fontSpaceGrotesk,
+    fontFamily: fontInter,
     fontSize: 32,
     fontWeight: FontWeight.w700,
     height: 38 / 32,
-    letterSpacing: -0.5,
+    letterSpacing: -0.8,
   );
 
   static const TextStyle headlineLg = TextStyle(
-    fontFamily: fontSpaceGrotesk,
+    fontFamily: fontInter,
     fontSize: 24,
     fontWeight: FontWeight.w700,
     height: 30 / 24,
-    letterSpacing: -0.25,
+    letterSpacing: -0.6,
   );
 
   static const TextStyle headlineSm = TextStyle(
-    fontFamily: fontSpaceGrotesk,
+    fontFamily: fontInter,
     fontSize: 18,
     fontWeight: FontWeight.w600,
     height: 24 / 18,
-    letterSpacing: 0.0,
+    letterSpacing: -0.3,
   );
 
   // --- Inter (Titles, Labels, Body) ---
@@ -76,9 +84,9 @@ abstract final class DocViewTypography {
 
   static const TextStyle sectionHeader = TextStyle(
     fontFamily: fontInter,
-    fontSize: 14,
-    fontWeight: FontWeight.w600,
-    letterSpacing: 0.8,
+    fontSize: 13,
+    fontWeight: FontWeight.w500,
+    letterSpacing: 0.2,
   );
 
   static const TextStyle bodyLg = TextStyle(

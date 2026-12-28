@@ -448,7 +448,7 @@ void main() {
         const exactRequiredPrivacyAnswer =
             'Your documents never leave your device. Doc View opens, converts and stores files locally. The app shows ads served by Google AdMob, which can use limited device data as described in our Privacy Policy.';
         expect(find.text(exactRequiredPrivacyAnswer), findsOneWidget);
-        expect(find.byKey(const Key('btn_faq_feedback')), findsNothing);
+        expect(find.byKey(const Key('btn_faq_feedback')), findsOneWidget);
       },
     );
 
@@ -468,6 +468,14 @@ void main() {
           findsOneWidget,
         );
         // Hidden when supportEmail is empty
+        await tester.pumpApp(
+          const FaqScreen(
+            key: ValueKey('no_email'),
+            fromRating: true,
+            supportEmailOverride: '',
+          ),
+        );
+        await tester.pumpAndSettle();
         expect(find.byKey(const Key('btn_faq_contact_us')), findsNothing);
 
         // Visible when supportEmail is provided

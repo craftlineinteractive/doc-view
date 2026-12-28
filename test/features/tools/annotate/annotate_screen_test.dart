@@ -89,6 +89,10 @@ void main() {
 
   Future<void> pumpUntilLoaded(WidgetTester tester) async {
     for (var i = 0; i < 10; i++) {
+      // The document is copied with real file I/O, which fake time does not run.
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 10)),
+      );
       await tester.pump(const Duration(milliseconds: 100));
     }
   }

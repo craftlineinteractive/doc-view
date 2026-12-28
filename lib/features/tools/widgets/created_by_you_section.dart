@@ -127,7 +127,7 @@ class _CreatedFileCard extends ConsumerWidget {
       button: true,
       label: context.l10n.createdByYouItemSemantic(file.name, sizeStr, dateStr),
       child: Material(
-        color: tokens.surfaceAlt,
+        color: tokens.surface,
         borderRadius: BorderRadius.circular(16),
         child: InkWell(
           onTap: () => openDocument(context, ref, file),
@@ -137,7 +137,6 @@ class _CreatedFileCard extends ConsumerWidget {
             width: 148,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: tokens.hairline, width: 1),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -199,9 +198,8 @@ class _EmptyCreatedCard extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
       decoration: BoxDecoration(
-        color: tokens.surfaceAlt,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: tokens.hairline, width: 1),
+        color: tokens.surface,
+        borderRadius: BorderRadius.circular(16),
       ),
       child: Row(
         children: [
@@ -209,9 +207,8 @@ class _EmptyCreatedCard extends StatelessWidget {
             width: 48,
             height: 48,
             decoration: BoxDecoration(
-              color: tokens.surface,
+              color: tokens.blueTint,
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: tokens.hairline, width: 1),
             ),
             child: Icon(
               Icons.note_add_outlined,

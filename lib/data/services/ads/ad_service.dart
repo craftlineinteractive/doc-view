@@ -32,6 +32,11 @@ class AdService {
   /// Minimum interval between interstitial ad impressions (3 minutes).
   static const Duration minInterstitialInterval = Duration(minutes: 3);
 
+  /// Minimum time between two App Open ads.
+  static const Duration minAppOpenInterval = Duration(minutes: 30);
+
+  static const String _keyLastAppOpenTime = 'ad_app_open_last_time_ms';
+
   /// Maximum interstitial ads permitted per calendar day.
   static const int maxInterstitialsPerDay = 3;
 
@@ -49,6 +54,30 @@ class AdService {
 
   /// Whether the Google Mobile Ads SDK has been initialized.
   bool get isSdkInitialized => _isSdkInitialized;
+
+  Future<bool>? _ensureReady;
+
+  /// Asks for consent when it is needed, then starts the ads SDK. Every ad
+  /// placement waits for this, so no request goes out before the user's choice.
+  /// Calls made while it runs share one attempt; a failed attempt can be retried.
+  Future<bool> ensureReady() {
+    if (_isSdkInitialized) return Future.value(true);
+    return _ensureReady ??= _prepare().whenComplete(() => _ensureReady = null);
+  }
+
+  Future<bool> _prepare() async {
+    if (!_ref.read(adsAllowedProvider)) return false;
+    try {
+      final consent = _ref.read(consentGatewayProvider);
+      await consent.requestConsentInfoUpdate();
+      await consent.showConsentFormIfRequired();
+      _ref.invalidate(isPrivacyOptionsRequiredProvider);
+      await initializeSdkIfAllowed();
+    } catch (_) {
+      // No network or no Play services: the app simply runs without ads.
+    }
+    return _isSdkInitialized;
+  }
 
   /// Initializes the Mobile Ads SDK ONLY if ads are allowed (non-premium)
   /// and Google UMP consent permits ad requests (`canRequestAds == true`).
@@ -133,8 +162,7 @@ class AdService {
     }
 
     if (!_isSdkInitialized) {
-      await initializeSdkIfAllowed();
-      if (!_isSdkInitialized) return;
+      if (!await ensureReady()) return;
     }
     if (!AdConfig.enablePlatformChannelRequests) return;
 
@@ -268,8 +296,7 @@ class AdService {
     if (_isLoadingAppOpenAd || isAppOpenAdAvailable) return;
 
     if (!_isSdkInitialized) {
-      await initializeSdkIfAllowed();
-      if (!_isSdkInitialized) return;
+      if (!await ensureReady()) return;
     }
     if (!AdConfig.enablePlatformChannelRequests) return;
 
@@ -308,10 +335,16 @@ class AdService {
       return;
     }
 
+    final prefs = await SharedPreferences.getInstance();
+    final now = DateTime.now().millisecondsSinceEpoch;
+    final last = prefs.getInt(_keyLastAppOpenTime) ?? 0;
+    if (now - last < minAppOpenInterval.inMilliseconds) return;
+
     final ad = _appOpenAd;
-    if (ad == null) return;
+    if (ad == null || _isShowingAppOpenAd) return;
 
     _isShowingAppOpenAd = true;
+    await prefs.setInt(_keyLastAppOpenTime, now);
     _appOpenAd = null;
 
     ad.fullScreenContentCallback = FullScreenContentCallback(

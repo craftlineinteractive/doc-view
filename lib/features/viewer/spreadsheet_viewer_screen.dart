@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:open_filex/open_filex.dart';
 
+import '../../core/theme/app_icons.dart';
 import '../../core/extensions/l10n_extension.dart';
 import '../../core/theme/doc_view_colors.dart';
 import '../../core/theme/doc_view_tokens.dart';
@@ -201,7 +202,8 @@ class _SpreadsheetViewerScreenState
       locale,
     );
 
-    if (!mounted) return;
+    // A slower search for an earlier query must not replace the newer one.
+    if (!mounted || _searchController.text.trim() != trimmed) return;
 
     setState(() {
       _matches = found;
@@ -276,11 +278,8 @@ class _SpreadsheetViewerScreenState
     final l10n = context.l10n;
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
-    final filesAsync = ref.watch(filesProvider(null));
-    final currentFile = filesAsync.value
-            ?.where((f) => f.path == widget.file.path)
-            .firstOrNull ??
-        widget.file;
+    final currentFile =
+        ref.watch(fileRecordProvider(widget.file.path)).value ?? widget.file;
 
     final topInset = MediaQuery.paddingOf(context).top;
     final bottomInset = MediaQuery.paddingOf(context).bottom;
@@ -459,7 +458,7 @@ class _SpreadsheetViewerScreenState
                     ),
                     // 4. Share
                     ReaderBottomRowItem(
-                      icon: Icons.share_outlined,
+                      icon: AppIcons.share,
                       label: l10n.readerActionShare,
                       tooltip: l10n.readerActionShare,
                       onTap: () {
@@ -508,7 +507,7 @@ class _SpreadsheetViewerScreenState
         children: [
           IconButton(
             icon: Icon(
-              Icons.arrow_back_rounded,
+              AppIcons.back,
               color: tokens.textPrimary,
             ),
             tooltip: l10n.tooltipBack,
@@ -565,7 +564,7 @@ class _SpreadsheetViewerScreenState
           // 3-dot popup menu
           IconButton(
             key: const Key('spreadsheet_top_menu_button'),
-            icon: Icon(Icons.more_vert_rounded, color: tokens.textPrimary),
+            icon: Icon(AppIcons.moreVert, color: tokens.textPrimary),
             tooltip: l10n.tooltipMoreActions,
             constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
             onPressed: () {

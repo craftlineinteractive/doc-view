@@ -7,10 +7,13 @@ import 'package:flutter/services.dart' show rootBundle;
 import 'package:pdf/pdf.dart' as pdflib;
 import 'package:pdf/widgets.dart' as pw;
 
+import 'font_coverage.dart';
+
 /// Reasons for Text to PDF conversion failure.
 enum TextToPdfErrorReason {
   emptyContent,
   fileNotFound,
+  unsupportedLetters,
   conversionFailed,
 }
 
@@ -67,6 +70,9 @@ Future<String> _buildTextPdfWorker(_TextToPdfParams params) async {
 
   pw.Font? ttf;
   if (params.fontBytes != null && params.fontBytes!.isNotEmpty) {
+    if (fontMissesText(params.fontBytes!, normalized)) {
+      throw const TextToPdfException(TextToPdfErrorReason.unsupportedLetters);
+    }
     ttf = pw.Font.ttf(ByteData.sublistView(params.fontBytes!));
   }
 
@@ -100,6 +106,8 @@ Future<String> _buildTextPdfWorker(_TextToPdfParams params) async {
     pw.MultiPage(
       pageFormat: pageFormat,
       margin: const pw.EdgeInsets.all(42),
+      // The default of 20 makes one very long paragraph fail.
+      maxPages: 100000,
       footer: (pw.Context ctx) => pw.Align(
         alignment: pw.Alignment.centerRight,
         child: pw.Text(
@@ -113,9 +121,11 @@ Future<String> _buildTextPdfWorker(_TextToPdfParams params) async {
       ),
       build: (pw.Context ctx) => chunks
           .map(
-            (chunk) => pw.Padding(
-              padding: const pw.EdgeInsets.only(bottom: 6),
-              child: pw.Text(chunk, style: baseStyle),
+            // Span lets a paragraph taller than a page continue on the next one.
+            (chunk) => pw.Text(
+              chunk,
+              style: baseStyle,
+              overflow: pw.TextOverflow.span,
             ),
           )
           .toList(),

@@ -252,6 +252,8 @@ class _TextBoxOverlayState extends State<TextBoxOverlay> {
                             buildCounter: (_, {required currentLength, required isFocused, maxLength}) => null,
                             decoration: InputDecoration(
                               border: InputBorder.none,
+                              enabledBorder: InputBorder.none,
+                              focusedBorder: InputBorder.none,
                               isDense: true,
                               contentPadding: EdgeInsets.zero,
                               hintText: context.l10n.addTextPlaceholder,

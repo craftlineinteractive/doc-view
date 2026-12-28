@@ -699,11 +699,11 @@ class _ComponentGalleryScreenState extends ConsumerState<ComponentGalleryScreen>
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Space Grotesk Headline XL', style: DocViewTypography.headlineXl.copyWith(color: tokens.textPrimary)),
+                        Text('Headline XL', style: DocViewTypography.headlineXl.copyWith(color: tokens.textPrimary)),
                         const SizedBox(height: 4),
-                        Text('Space Grotesk Headline LG', style: DocViewTypography.headlineLg.copyWith(color: tokens.textPrimary)),
+                        Text('Headline LG', style: DocViewTypography.headlineLg.copyWith(color: tokens.textPrimary)),
                         const SizedBox(height: 4),
-                        Text('Space Grotesk Headline SM', style: DocViewTypography.headlineSm.copyWith(color: tokens.textPrimary)),
+                        Text('Headline SM', style: DocViewTypography.headlineSm.copyWith(color: tokens.textPrimary)),
                         const SizedBox(height: 4),
                         Text('Inter Title MD (Bold)', style: DocViewTypography.titleMd.copyWith(color: tokens.textPrimary)),
                         const SizedBox(height: 4),
@@ -809,7 +809,7 @@ class _ComponentGalleryScreenState extends ConsumerState<ComponentGalleryScreen>
 
                   // --- Section 4: Tabs, Filters, Breadcrumbs ---
                   const SectionHeader(title: '4. Tabs & Navigation Primitives'),
-                  DocUnderlineTabs(
+                  DocSegmentedTabs(
                     selectedIndex: _selectedUnderlineTab,
                     recentCount: 14,
                     bookmarksCount: 3,
@@ -1114,7 +1114,7 @@ class _ComponentGalleryScreenState extends ConsumerState<ComponentGalleryScreen>
                               onTap: () {},
                             ),
                             ReaderBottomRowItem(
-                              icon: Icons.share_outlined,
+                              icon: AppIcons.share,
                               label: 'Share',
                               onTap: () {},
                             ),
