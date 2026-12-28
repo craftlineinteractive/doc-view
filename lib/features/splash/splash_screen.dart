@@ -24,8 +24,6 @@ class SplashScreen extends ConsumerStatefulWidget {
 
 class _SplashScreenState extends ConsumerState<SplashScreen>
     with SingleTickerProviderStateMixin {
-  static const double _iconSize = 112;
-
   late final AnimationController _controller;
   String _versionNumber = '1.0.0';
 
@@ -66,7 +64,13 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
     }
   }
 
+  /// How long the splash may stay in all while an App Open ad loads.
+  static const _maxWaitForAd = Duration(seconds: 3);
+
   Future<void> _startInitSequence() async {
+    final sinceStart = Stopwatch()..start();
+    final ads = ref.read(adServiceProvider);
+    final mayHaveAd = ads.countStart();
     final minDisplayFuture = Future.delayed(const Duration(milliseconds: 500));
 
     // Ensure database and settings are initialized
@@ -79,6 +83,12 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
     final settingsFuture = ref.read(settingsRepositoryProvider).loadSettings();
     final onboardingFuture =
         ref.read(settingsRepositoryProvider).isOnboardingCompleted();
+    // Consent and ads load in the background, so an ad may be ready in time.
+    unawaited(
+      onboardingFuture.then<void>((done) {
+        if (done) unawaited(ads.ensureReady());
+      }),
+    );
     final purgeService = ref.read(trashPurgeServiceProvider);
 
     final results = await Future.wait([
@@ -111,13 +121,33 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
     if (!mounted) return;
 
     if (isOnboardingDone || openedFile != null) {
-      // Consent and ads load in the background and never delay the app.
-      unawaited(ref.read(adServiceProvider).ensureReady());
-      context.go('/home');
+      if (!isOnboardingDone) unawaited(ads.ensureReady());
+      final openedByLink = ref.read(openWithServiceProvider).takeOpenedByLink;
+      if (!await openedByLink() && openedFile == null && await mayHaveAd) {
+        await ads.showAppOpenAdAtStart(
+          maxWait: _maxWaitForAd - sinceStart.elapsed,
+          mayStillShow: () async => mounted && !await openedByLink(),
+        );
+      }
+      if (mounted) context.go('/home');
     } else {
       context.go('/onboarding');
     }
   }
+
+  @override
+  Widget build(BuildContext context) =>
+      SplashView(animation: _controller, version: _versionNumber);
+}
+
+/// The look of the splash. Also covers the tabs while an App Open ad is on its way.
+class SplashView extends StatelessWidget {
+  const SplashView({required this.animation, this.version, super.key});
+
+  static const double _iconSize = 112;
+
+  final Animation<double> animation;
+  final String? version;
 
   @override
   Widget build(BuildContext context) {
@@ -186,10 +216,10 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
               bottom: MediaQuery.paddingOf(context).bottom + 48,
               child: Column(
                 children: [
-                  _LoadingBlocks(animation: _controller),
+                  _LoadingBlocks(animation: animation),
                   const SizedBox(height: 20),
                   Text(
-                    context.l10n.appVersion(_versionNumber),
+                    version == null ? '' : context.l10n.appVersion(version!),
                     style: DocViewTypography.labelXs.copyWith(
                       color: tokens.textSecondary,
                       fontSize: 12,

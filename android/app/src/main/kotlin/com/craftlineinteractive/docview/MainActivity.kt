@@ -22,6 +22,9 @@ class MainActivity : FlutterActivity() {
     private val widgetChannelName = "com.craftlineinteractive.docview/widgets"
     private val quickPanelChannelName = "com.craftlineinteractive.docview/quick_panel"
     private var initialFilePath: String? = null
+
+    // Set by documents, widgets, the quick panel and reminders; no ad may follow them.
+    private var openedByLink = false
     private val extraFilePaths = mutableListOf<String>()
 
     // Copies run here, one at a time, so a large file cannot freeze the screen.
@@ -40,13 +43,21 @@ class MainActivity : FlutterActivity() {
         // which the permission to read the file is gone.
         val isRepeated = savedInstanceState != null ||
             (intent?.flags ?: 0) and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0
-        if (!isRepeated) intent?.let { handleIntent(it, isInitial = true) }
+        if (!isRepeated) intent?.let {
+            noteLink(it)
+            handleIntent(it, isInitial = true)
+        }
     }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
+        noteLink(intent)
         handleIntent(intent, isInitial = false)
+    }
+
+    private fun noteLink(intent: Intent) {
+        if (intent.action != null && intent.action != Intent.ACTION_MAIN) openedByLink = true
     }
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
@@ -60,6 +71,10 @@ class MainActivity : FlutterActivity() {
                             initialFilePath = null
                             runOnUiThread { result.success(path) }
                         }
+                    }
+                    "takeOpenedByLink" -> {
+                        result.success(openedByLink)
+                        openedByLink = false
                     }
                     "takeExtraFiles" -> {
                         copyExecutor.execute {

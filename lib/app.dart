@@ -17,6 +17,7 @@ import 'core/utils/external_activity_guard.dart';
 import 'core/utils/file_ingest_helper.dart';
 import 'data/models/app_settings.dart';
 import 'data/models/doc_file.dart';
+import 'data/services/ads/ad_service.dart';
 import 'data/services/billing/billing_providers.dart';
 import 'data/services/notifications/document_reminder_service.dart';
 import 'data/services/notifications/quick_access_notification_service.dart';
@@ -24,6 +25,7 @@ import 'data/services/widgets/deep_link_service.dart';
 import 'features/files/external_open.dart';
 import 'features/files/open_document.dart';
 import 'features/providers/providers.dart';
+import 'features/splash/app_open_ad_cover.dart';
 import 'l10n/app_localizations.dart';
 
 /// Root application widget configuring themes, routing, and lifecycle-driven startup scanning.
@@ -194,12 +196,21 @@ class _DocReaderAppState extends ConsumerState<DocReaderApp>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.paused) unawaited(_planReminders());
+    if (state == AppLifecycleState.paused) {
+      ref.read(adServiceProvider).appLeft();
+      unawaited(_planReminders());
+    }
     if (state == AppLifecycleState.resumed) {
       _checkAndStartScanOnResume();
       unawaited(_showQuickPanel());
       unawaited(
         ref.read(trashPurgeServiceProvider).runAutoPurgeIfDue().catchError((_) => false),
+      );
+      unawaited(
+        ref.read(adServiceProvider).appReturned(
+              isPlainTab: () => mounted && isPlainTab(ref.read(routerProvider)),
+              openedByLink: ref.read(openWithServiceProvider).takeOpenedByLink,
+            ),
       );
     }
   }
@@ -352,7 +363,7 @@ class _DocReaderAppState extends ConsumerState<DocReaderApp>
       builder: (context, child) {
         final isDark = Theme.of(context).brightness == Brightness.dark;
         AppTheme.configureSystemUI(isDark ? Brightness.dark : Brightness.light);
-        final content = child ?? const SizedBox.shrink();
+        final content = AppOpenAdCover(child: child ?? const SizedBox.shrink());
         if (!kReleaseMode && debugForceRtl) {
           return Directionality(
             textDirection: TextDirection.rtl,

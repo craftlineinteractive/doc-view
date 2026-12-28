@@ -90,6 +90,12 @@ void runAfterStartup(GoRouter router, void Function() action) {
   router.routerDelegate.addListener(listener);
 }
 
+/// Whether one of the main tabs is visible with no page, sheet or dialog on top.
+bool isPlainTab(GoRouter router) =>
+    const {'/home', '/tools', '/settings'}
+        .contains(router.routerDelegate.currentConfiguration.uri.path) &&
+    !router.canPop();
+
 /// Provider for application routing configured with GoRouter and StatefulShellRoute.
 final routerProvider = Provider<GoRouter>((ref) {
   final initialLocation = ref.watch(routerInitialLocationProvider);

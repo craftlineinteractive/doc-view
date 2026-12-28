@@ -68,6 +68,16 @@ class OpenWithService {
     _checkedInitial = true;
   }
 
+  /// Whether a document, a widget, the quick panel or a reminder brought the app
+  /// to the front since the last question, instead of the user just returning.
+  Future<bool> takeOpenedByLink() async {
+    try {
+      return await _channel.invokeMethod<bool>('takeOpenedByLink') ?? false;
+    } catch (_) {
+      return false;
+    }
+  }
+
   /// Files shared together with the opened one. They are imported, not opened.
   Future<List<String>> takeExtraFiles() async {
     try {
