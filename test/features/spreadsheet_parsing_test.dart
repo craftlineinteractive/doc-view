@@ -182,6 +182,34 @@ void main() {
       expect(sheet.cellAt(0, 2)!.rawValue, 'a & b');
     });
 
+    test('Opens a workbook that names its sheets with full paths', () async {
+      // Files made with openpyxl look like this.
+      final excel = Excel.createExcel();
+      excel['Sheet1'].cell(CellIndex.indexByString('A1')).value =
+          TextCellValue('Hello');
+      final source = ZipDecoder().decodeBytes(excel.encode()!);
+      final changed = Archive();
+      for (final file in source.files) {
+        var content = file.content as List<int>;
+        if (file.name == 'xl/_rels/workbook.xml.rels') {
+          final xml = utf8.decode(content);
+          final absolute = xml.replaceAll('Target="', 'Target="/xl/');
+          expect(absolute, contains('Target="/xl/worksheets/'));
+          content = utf8.encode(absolute);
+        }
+        changed.addFile(ArchiveFile(file.name, content.length, content));
+      }
+      final directory = await Directory.systemTemp.createTemp('xlsx_paths');
+      addTearDown(() => directory.delete(recursive: true));
+      final path = '${directory.path}/openpyxl.xlsx';
+      await File(path).writeAsBytes(ZipEncoder().encode(changed)!);
+
+      final workbook = await SpreadsheetParserService.instance
+          .parseWorkbook(filePath: path);
+      expect(workbook.sheetNames, ['Sheet1']);
+      expect(workbook.activeSheet.rowCount, 1);
+    });
+
     test('CSV keeps leading zeros and long numbers', () async {
       final file = File('${tempDir.path}/ids.csv')
         ..writeAsStringSync('id,account\n007,12345678901234567890\n');

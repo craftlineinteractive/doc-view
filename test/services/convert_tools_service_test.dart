@@ -100,6 +100,25 @@ void main() {
     expect(last.replaceAll(RegExp(r'\s+'), ''), contains('THEEND'));
   });
 
+  test('CsvToPdfService repeats the column titles on every page', () async {
+    final csv = File(p.join(tempDir.path, 'pages.csv'));
+    await csv.writeAsString([
+      'City,Total',
+      for (var i = 0; i < 90; i++) 'City $i,$i',
+    ].join('\n'));
+    final out = p.join(tempDir.path, 'pages.pdf');
+    await const CsvToPdfService()
+        .convertCsvToPdf(sourcePath: csv.path, outputPath: out, landscape: false);
+    final doc = PdfDocument(inputBytes: await File(out).readAsBytes());
+    addTearDown(doc.dispose);
+    expect(doc.pages.count, greaterThan(1));
+    for (var page = 0; page < doc.pages.count; page++) {
+      final text = PdfTextExtractor(doc)
+          .extractText(startPageIndex: page, endPageIndex: page);
+      expect('Total'.allMatches(text), hasLength(1), reason: 'page $page');
+    }
+  });
+
   test('CsvToPdfService keeps columns after number 20', () async {
     final csv = File(p.join(tempDir.path, 'wide.csv'));
     await csv.writeAsString([

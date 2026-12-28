@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_recent_files_title">Archivos recientes</string>
+    <string name="widget_recent_files_empty">Abre un archivo para verlo aquí</string>
+    <string name="widget_recent_files_description">Tus archivos recientes con un toque</string>
+    <string name="widget_bookmarks_title">Marcadores</string>
+    <string name="widget_bookmarks_empty">Marca un archivo para verlo aquí</string>
+    <string name="widget_bookmarks_description">Tus archivos marcados con un toque</string>
+    <string name="widget_quick_tools_title">Herramientas rápidas</string>
+    <string name="widget_quick_tools_description">Escanear, convertir, buscar e importar</string>
+    <string name="widget_continue_title">Seguir leyendo</string>
+    <string name="widget_continue_empty">Tu último documento aparece aquí</string>
+    <string name="widget_continue_description">Vuelve al último documento que abriste</string>
+    <string name="widget_search_title">Barra de búsqueda</string>
+    <string name="widget_search_hint">Buscar documentos</string>
+    <string name="widget_search_description">Busca o escanea desde la pantalla de inicio</string>
+    <string name="widget_hub_title">Todo en uno</string>
+    <string name="widget_hub_description">Búsqueda, herramientas y archivos recientes juntos</string>
+    <string name="widget_tool_scan">Escanear</string>
+    <string name="widget_tool_image_to_pdf">Imagen a PDF</string>
+    <string name="widget_tool_search">Buscar</string>
+    <string name="widget_tool_import">Importar</string>
+</resources>

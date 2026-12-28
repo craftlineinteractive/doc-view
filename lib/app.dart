@@ -12,12 +12,17 @@ import 'core/constants/app_constants.dart';
 import 'core/extensions/l10n_extension.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
+import 'core/utils/app_log.dart';
+import 'core/utils/external_activity_guard.dart';
 import 'core/utils/file_ingest_helper.dart';
 import 'data/models/app_settings.dart';
+import 'data/models/doc_file.dart';
 import 'data/services/ads/ad_service.dart';
 import 'data/services/billing/billing_providers.dart';
+import 'data/services/notifications/document_reminder_service.dart';
 import 'data/services/notifications/quick_access_notification_service.dart';
 import 'data/services/widgets/deep_link_service.dart';
+import 'features/files/external_open.dart';
 import 'features/files/open_document.dart';
 import 'features/providers/providers.dart';
 import 'l10n/app_localizations.dart';
@@ -62,7 +67,7 @@ class DocReaderApp extends ConsumerStatefulWidget {
 class _DocReaderAppState extends ConsumerState<DocReaderApp>
     with WidgetsBindingObserver {
   bool _dialogShowing = false;
-  StreamSubscription<String>? _openWithSubscription;
+  StreamSubscription<Future<String>>? _openWithSubscription;
 
   @override
   void initState() {
@@ -71,7 +76,7 @@ class _DocReaderAppState extends ConsumerState<DocReaderApp>
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _runStartupLogic();
       _initOpenWithListener();
-      _initWidgetAndNotificationServices();
+      unawaited(_initWidgetAndNotificationServices());
       unawaited(FileIngestHelper.cleanStaleCopies());
       // Pre-warm billing controller on startup for instant plan and price availability
       ref.read(premiumControllerProvider);
@@ -87,79 +92,113 @@ class _DocReaderAppState extends ConsumerState<DocReaderApp>
 
   void _initOpenWithListener() {
     final openWithService = ref.read(openWithServiceProvider);
+    final importer = ref.read(externalDocumentImporterProvider);
+    final router = ref.read(routerProvider);
     openWithService.initialize();
 
-    // Cold start check
-    openWithService.getInitialFile().then((initialPath) {
-      if (initialPath != null && mounted) {
-        final router = ref.read(routerProvider);
-        runAfterStartup(router, () {
-          openWithService.consumeInitialFile();
-          if (mounted) _handleOpenedFile(initialPath);
-        });
-      }
+    // The app was started by a document. The splash screen imports it, so it is
+    // ready as soon as Home is in place below it.
+    openWithService.getInitialFile().then((path) {
+      if (path == null || !mounted) return;
+      runAfterStartup(router, () {
+        openWithService.consumeInitialFile();
+        if (mounted) _openExternal(importer.import(path));
+      });
     });
 
-    // Warm start stream listener
-    _openWithSubscription = openWithService.incomingFiles.listen((path) {
-      if (mounted) {
-        _handleOpenedFile(path);
-      }
+    // The app was already running.
+    _openWithSubscription = openWithService.incomingFiles.listen((copy) {
+      final document = copy.then(importer.import)..ignore();
+      // No ad may open over the document the user asked for.
+      ExternalActivityGuard.guard(() => document).ignore();
+      runAfterStartup(router, () {
+        if (mounted) router.push('/open-external', extra: document);
+      });
     });
   }
 
-  void _initWidgetAndNotificationServices() {
+  Future<void> _openExternal(Future<DocFile> document) async {
     try {
-      if (Platform.environment.containsKey('FLUTTER_TEST')) return;
-    } catch (_) {}
-    if (!widgetsEnabled) return;
-    try {
-      final router = ref.read(routerProvider);
-      final deepLinkService = DeepLinkService(widgetRef: ref, router: router);
-      deepLinkService.init();
-
-      final notifService = ref.read(quickAccessNotificationServiceProvider);
-      final l10n = rootNavigatorKey.currentContext?.l10n;
-      notifService.init(
-        onNavigate: (route) => runAfterStartup(router, () {
-          if (!mounted) return;
-          // The tabs live in the shell, so they are switched to, not pushed.
-          route == '/home' ? router.go(route) : router.push(route);
-        }),
-        labels: l10n == null ? null : QuickAccessLabels.of(l10n),
-      );
-    } catch (_) {}
-  }
-
-  Future<void> _handleOpenedFile(String filePath) async {
-    final importService = ref.read(importServiceProvider);
-    try {
-      final docFile = await importService.importFromPath(filePath);
-      for (final extra
-          in await ref.read(openWithServiceProvider).takeExtraFiles()) {
-        await importService.importFromPath(extra);
-      }
-      ref.invalidate(categoryCountsProvider);
-      ref.invalidate(filesProvider);
-
+      final file = await document;
       final context = rootNavigatorKey.currentContext;
-      if (context != null && context.mounted) {
-        openDocument(context, ref, docFile);
-      }
-    } catch (e) {
+      if (context != null && context.mounted) openDocument(context, ref, file);
+    } catch (_) {
       final context = rootNavigatorKey.currentContext;
       if (context != null && context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(context.l10n.errorCouldNotOpenDocument(e.toString()))),
+          SnackBar(content: Text(context.l10n.openWithFailed)),
         );
       }
     }
   }
 
+  /// Widgets, the notification panel and reminders. They need Android itself.
+  bool get _hasSystemSurfaces =>
+      widgetsEnabled && !Platform.environment.containsKey('FLUTTER_TEST');
+
+  Future<void> _initWidgetAndNotificationServices() async {
+    if (!_hasSystemSurfaces) return;
+    try {
+      final router = ref.read(routerProvider);
+      final deepLinks = DeepLinkService(widgetRef: ref, router: router)..init();
+      unawaited(ref.read(fileActionsControllerProvider).updateWidgets());
+      await ref.read(documentReminderServiceProvider).init(
+            onOpen: (link) => runAfterStartup(router, () {
+              if (mounted) deepLinks.handleUri(link);
+            }),
+          );
+      await _showQuickPanel();
+      if (await ref.read(settingsRepositoryProvider).isOnboardingCompleted()) {
+        runAfterStartup(router, _askForNotificationsOnce);
+      }
+    } catch (e, st) {
+      AppLog.e('App', 'notifications_init_failed', e, st);
+    }
+  }
+
+  Future<void> _showQuickPanel() async {
+    final l10n = rootNavigatorKey.currentContext?.l10n;
+    if (l10n == null || !_hasSystemSurfaces) return;
+    await ref.read(quickAccessNotificationServiceProvider).showIfEnabled(l10n);
+  }
+
+  /// People who set the app up before it had the panel and reminders are asked at
+  /// a start. New users answer this during the setup.
+  Future<void> _askForNotificationsOnce() async {
+    // Not over a document that another app has just opened.
+    await Future<void>.delayed(const Duration(seconds: 1));
+    if (!mounted || (rootNavigatorKey.currentState?.canPop() ?? true)) return;
+    final settings = ref.read(settingsRepositoryProvider);
+    if (await settings.hasAskedForNotifications()) return;
+    await settings.setAskedForNotifications();
+    if (await ref.read(permissionServiceProvider).requestNotificationAccess()) {
+      await _showQuickPanel();
+    }
+  }
+
+  /// Plans the next reminders, counted from the moment the user leaves the app.
+  Future<void> _planReminders() async {
+    final l10n = rootNavigatorKey.currentContext?.l10n;
+    if (l10n == null || !_hasSystemSurfaces) return;
+    try {
+      final files = ref.read(fileRepositoryProvider);
+      await ref.read(documentReminderServiceProvider).plan(
+            l10n: l10n,
+            recents: await files.getRecents(limit: 5),
+            unopened: await files.getUnopened(),
+            bookmarks: await files.getBookmarks(),
+          );
+    } catch (e, st) {
+      AppLog.e('App', 'plan_reminders_failed', e, st);
+    }
+  }
+
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused) unawaited(_planReminders());
     if (state == AppLifecycleState.resumed) {
       _checkAndStartScanOnResume();
+      unawaited(_showQuickPanel());
       unawaited(
         ref.read(trashPurgeServiceProvider).runAutoPurgeIfDue().catchError((_) => false),
       );
@@ -291,6 +330,9 @@ class _DocReaderAppState extends ConsumerState<DocReaderApp>
 
   @override
   Widget build(BuildContext context) {
+    // Riverpod pauses a stream that nobody listens to, and a one-time read then
+    // gets an old answer. This keeps the premium state current for the ads.
+    ref.listen(premiumStateStreamProvider, (_, _) {});
     final router = ref.watch(routerProvider);
     final settings = ref.watch(settingsProvider);
     final locale = ref.watch(localeProvider);

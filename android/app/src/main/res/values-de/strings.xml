@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_recent_files_title">Zuletzt verwendet</string>
+    <string name="widget_recent_files_empty">Öffne eine Datei, um sie hier zu sehen</string>
+    <string name="widget_recent_files_description">Deine letzten Dateien mit einem Tipp</string>
+    <string name="widget_bookmarks_title">Lesezeichen</string>
+    <string name="widget_bookmarks_empty">Setze ein Lesezeichen, um eine Datei hier zu sehen</string>
+    <string name="widget_bookmarks_description">Deine Lesezeichen mit einem Tipp</string>
+    <string name="widget_quick_tools_title">Schnelltools</string>
+    <string name="widget_quick_tools_description">Scannen, umwandeln, suchen und importieren</string>
+    <string name="widget_continue_title">Weiterlesen</string>
+    <string name="widget_continue_empty">Hier erscheint dein letztes Dokument</string>
+    <string name="widget_continue_description">Zurück zum zuletzt geöffneten Dokument</string>
+    <string name="widget_search_title">Suchleiste</string>
+    <string name="widget_search_hint">Dokumente suchen</string>
+    <string name="widget_search_description">Suchen oder scannen vom Startbildschirm</string>
+    <string name="widget_hub_title">Alles in einem</string>
+    <string name="widget_hub_description">Suche, Tools und letzte Dateien zusammen</string>
+    <string name="widget_tool_scan">Scannen</string>
+    <string name="widget_tool_image_to_pdf">Bild zu PDF</string>
+    <string name="widget_tool_search">Suche</string>
+    <string name="widget_tool_import">Import</string>
+</resources>

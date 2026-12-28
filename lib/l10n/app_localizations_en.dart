@@ -3317,19 +3317,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notificationPermissionDialogDesc =>
-      'Doc View needs notification permission to show the quick access bar in your notification tray.';
-
-  @override
-  String get notificationTitle => 'Doc View Quick Tools';
-
-  @override
-  String get notificationBody => 'Scan, convert, or search documents';
+      'Doc View needs permission to show the quick panel and your document reminders.';
 
   @override
   String get notificationActionScan => 'Scan';
-
-  @override
-  String get notificationActionImageToPdf => 'Image to PDF';
 
   @override
   String get notificationActionSearch => 'Search';
@@ -3570,6 +3561,155 @@ class AppLocalizationsEn extends AppLocalizations {
   String convertErrorFailed(String details) {
     return 'Conversion failed: $details';
   }
+
+  @override
+  String get openWithFailed =>
+      'This document could not be opened. Save it to your phone, then open it from Doc View.';
+
+  @override
+  String get premiumWelcomeTitle => 'Start like a pro';
+
+  @override
+  String get premiumWelcomeSubtitle =>
+      'Get every tool without limits and no ads, from the very first document.';
+
+  @override
+  String get premiumAllToolsHeader => 'Unlimited with Premium';
+
+  @override
+  String get premiumContinueFree => 'Continue with the free version';
+
+  @override
+  String get premiumPromoTitle => 'Do more with Premium';
+
+  @override
+  String get panelHome => 'Home';
+
+  @override
+  String get settingsRemindersTitle => 'Document reminders';
+
+  @override
+  String get settingsRemindersSubtitle =>
+      'Remind me of documents I have not finished';
+
+  @override
+  String get notificationStepTitle => 'Your documents, one swipe away';
+
+  @override
+  String get notificationStepBody =>
+      'Open files, scan and search from the notification panel, and get reminders about documents you want to finish.';
+
+  @override
+  String get notificationStepAllow => 'Turn on notifications';
+
+  @override
+  String get reminderContinueTitle => 'Continue reading';
+
+  @override
+  String reminderContinueBody(String name) {
+    return '$name is waiting for you.';
+  }
+
+  @override
+  String get reminderUnopenedTitle => 'Not opened yet';
+
+  @override
+  String reminderUnopenedBody(String name) {
+    return 'Take a look at $name.';
+  }
+
+  @override
+  String get reminderBookmarkTitle => 'From your bookmarks';
+
+  @override
+  String reminderBookmarkBody(String name) {
+    return 'Open $name again?';
+  }
+
+  @override
+  String get reminderScanTitle => 'Papers on your desk?';
+
+  @override
+  String get reminderScanBody => 'Scan them to PDF in a few seconds.';
+
+  @override
+  String get reminderPhotosTitle => 'Photos of a document?';
+
+  @override
+  String get reminderPhotosBody => 'Turn them into one PDF file.';
+
+  @override
+  String get reminderOwnTitle => 'Time to read your document';
+
+  @override
+  String get actionRemindMe => 'Remind me';
+
+  @override
+  String get reminderSheetTitle => 'When should we remind you?';
+
+  @override
+  String get reminderThisEvening => 'This evening';
+
+  @override
+  String get reminderTomorrow => 'Tomorrow morning';
+
+  @override
+  String get reminderNextWeek => 'In one week';
+
+  @override
+  String get reminderPickTime => 'Choose date and time';
+
+  @override
+  String get reminderRemove => 'Remove reminder';
+
+  @override
+  String reminderSaved(String time) {
+    return 'Reminder set for $time';
+  }
+
+  @override
+  String get reminderRemoved => 'Reminder removed';
+
+  @override
+  String get reminderPastTime => 'Choose a time in the future.';
+
+  @override
+  String get reminderNeedsPermission =>
+      'Turn on notifications to get reminders.';
+
+  @override
+  String get widgetContinueTitle => 'Continue reading';
+
+  @override
+  String get widgetContinueBadge => '2 × 2';
+
+  @override
+  String get widgetContinueDesc => 'Go back to the last document you opened';
+
+  @override
+  String get widgetBookmarksDesc =>
+      'Keep your bookmarked files on your home screen';
+
+  @override
+  String get widgetSearchBarTitle => 'Search bar';
+
+  @override
+  String get widgetSearchBarDesc => 'Search or scan from your home screen';
+
+  @override
+  String get widgetSearchBarHint => 'Search documents';
+
+  @override
+  String get widgetHubTitle => 'All in one';
+
+  @override
+  String get widgetHubBadge => '4 × 4';
+
+  @override
+  String get widgetHubDesc => 'Search, tools and recent files together';
+
+  @override
+  String get categoryImage => 'Image';
 }
 
 /// The translations for English (`en_XA`).
@@ -4357,8 +4497,8 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '[$count Ƒîļéš Çřéàţéđ ẋẋẋẋẋẋẋẋ]',
-      one: '[Ƒîļé Çřéàţéđ ẋẋẋẋẋ]',
+      other: '[$count Ƒîłéš Çřéàţéđ ẋẋẋẋẋẋẋẋẋ]',
+      one: '[Ƒîłé Çřéàţéđ ẋẋẋẋẋ]',
     );
     return '$_temp0';
   }
@@ -4408,7 +4548,7 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
   String get themeModeDark => '[Ðàřƙ ẋẋ]';
 
   @override
-  String get themeModeDarkSubtitle => '[Ɓļàçķ ẋẋ]';
+  String get themeModeDarkSubtitle => '[Ɓłàçƙ ẋẋ]';
 
   @override
   String get themeActionApply => '[Åþþłý ţĥéɱé ẋẋẋẋẋ]';
@@ -4986,7 +5126,7 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
   String get themePreviewLight => '[Łîĝĥţ ẋẋ]';
 
   @override
-  String get themePreviewBlack => '[Ɓļàçķ ẋẋ]';
+  String get themePreviewBlack => '[Ɓłàçƙ ẋẋ]';
 
   @override
   String createdByYouItemSemantic(String name, String size, String date) {
@@ -6909,7 +7049,7 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
 
   @override
   String get faqAnswer8 =>
-      '[Ðôç Ṽîéŵ Þřéɱîûɱ řéɱôṽéš àłł àđš àñđ ţĥé ɱôñţĥłý łîɱîţ ôñ ţôôłš, šô ýôû çàñ šçàñ, šîĝñ, ɱéřĝé, šþłîţ, éđîţ àñđ çôñṽéřţ àš ôƒţéñ àš ýôû łîķé. Ŵîţĥôûţ Þřéɱîûɱ, řéàđîñĝ đôçûɱéñţš îš àłŵàýš ƒřéé àñđ ţôôłš îñçłûđé à ñûɱƀéř ôƒ ƒřéé ûšéš éàçĥ ɱôñţĥ. Åłł đôçûɱéñţ þřôçéššîñĝ šţàýš ôñ ýôûř đéṽîçé. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+      '[Ðôç Ṽîéŵ Þřéɱîûɱ řéɱôṽéš àłł àđš àñđ ţĥé ɱôñţĥłý łîɱîţ ôñ ţôôłš, šô ýôû çàñ šçàñ, šîĝñ, ɱéřĝé, šþłîţ, éđîţ àñđ çôñṽéřţ àš ôƒţéñ àš ýôû łîƙé. Ŵîţĥôûţ Þřéɱîûɱ, řéàđîñĝ đôçûɱéñţš îš àłŵàýš ƒřéé àñđ ţôôłš îñçłûđé à ñûɱƀéř ôƒ ƒřéé ûšéš éàçĥ ɱôñţĥ. Åłł đôçûɱéñţ þřôçéššîñĝ šţàýš ôñ ýôûř đéṽîçé. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String get faqQuestion9 =>
@@ -7002,20 +7142,10 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
 
   @override
   String get notificationPermissionDialogDesc =>
-      '[Ðôç Ṽîéŵ ñééđš ñôţîƒîçàţîôñ þéřɱîššîôñ ţô šĥôŵ ţĥé ʠûîçƙ àççéšš ƀàř îñ ýôûř ñôţîƒîçàţîôñ ţřàý. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
-
-  @override
-  String get notificationTitle => '[Ðôç Ṽîéŵ Ǫûîçƙ Ťôôłš ẋẋẋẋẋẋẋẋ]';
-
-  @override
-  String get notificationBody =>
-      '[Šçàñ, çôñṽéřţ, ôř šéàřçĥ đôçûɱéñţš ẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+      '[Ðôç Ṽîéŵ ñééđš þéřɱîššîôñ ţô šĥôŵ ţĥé ʠûîçƙ þàñéł àñđ ýôûř đôçûɱéñţ řéɱîñđéřš. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String get notificationActionScan => '[Šçàñ ẋẋ]';
-
-  @override
-  String get notificationActionImageToPdf => '[Îɱàĝé ţô ÞÐƑ ẋẋẋẋẋ]';
 
   @override
   String get notificationActionSearch => '[Šéàřçĥ ẋẋẋ]';
@@ -7088,7 +7218,7 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
 
   @override
   String get toolHelpAddTextPlaceDesc =>
-      '[Ťàþ \'Åđđ\' îñ ţĥé ƀôţţôɱ ƀàř, ţĥéñ ţàþ àñýŵĥéřé ôñ ţĥé þàĝé ţô þłàçé à ţéẋţ ƀôẋ. Ťàþ îñšîđé ţĥé ƀôẋ ţô éđîţ ţéẋţ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+      '[Ťàþ \'Åđđ ţéẋţ\' îñ ţĥé ƀôţţôɱ ƀàř, ţĥéñ ţàþ àñýŵĥéřé ôñ ţĥé þàĝé ţô þłàçé à ţéẋţ ƀôẋ. Ťàþ îñšîđé ţĥé ƀôẋ ţô éđîţ ţéẋţ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String get toolHelpAddTextMoveRotateTitle => '[Ṁôṽé & Řôţàţé ẋẋẋẋẋẋ]';
@@ -7112,7 +7242,7 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
 
   @override
   String get toolHelpSignCreateDesc =>
-      '[Ťàþ \'[Šîĝñ ẋẋ]\' îñ ţĥé ƀôţţôɱ ƀàř ţô đřàŵ ôř çĥôôšé à šàṽéđ šîĝñàţûřé, ţĥéñ þłàçé îţ ôñ àñý þàĝé. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+      '[Ťàþ \'Šîĝñ\' îñ ţĥé ƀôţţôɱ ƀàř ţô đřàŵ ôř çĥôôšé à šàṽéđ šîĝñàţûřé, ţĥéñ þłàçé îţ ôñ àñý þàĝé. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String get toolHelpSignMoveRotateTitle => '[Ṁôṽé, Řôţàţé & Šçàłé ẋẋẋẋẋẋẋẋ]';
@@ -7254,10 +7384,166 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
 
   @override
   String get convertErrorUnsupportedLetters =>
-      '[Thîs téxt ûsés léttérs thàt thé PDF fônt cànnôt shôw yét, fôr éxàmplé Hîndî, Gûjàràtî ôr Åràbîc. Làtîn, Gréék ànd Cyrîllîc léttérs wôrk. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+      '[Ťĥîš ţéẋţ ûšéš łéţţéřš ţĥàţ ţĥé ÞÐƑ ƒôñţ çàññôţ šĥôŵ ýéţ, ƒôř éẋàɱþłé Ħîñđî, Ĝûĵàřàţî ôř Åřàƀîç. Łàţîñ, Ĝřééƙ àñđ Çýřîłłîç łéţţéřš ŵôřƙ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String convertErrorFailed(String details) {
     return '[Çôñṽéřšîôñ ƒàîłéđ: $details ẋẋẋẋẋẋẋẋẋẋẋẋ]';
   }
+
+  @override
+  String get openWithFailed =>
+      '[Ťĥîš đôçûɱéñţ çôûłđ ñôţ ƀé ôþéñéđ. Šàṽé îţ ţô ýôûř þĥôñé, ţĥéñ ôþéñ îţ ƒřôɱ Ðôç Ṽîéŵ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get premiumWelcomeTitle => '[Šţàřţ łîƙé à þřô ẋẋẋẋẋẋẋ]';
+
+  @override
+  String get premiumWelcomeSubtitle =>
+      '[Ĝéţ éṽéřý ţôôł ŵîţĥôûţ łîɱîţš àñđ ñô àđš, ƒřôɱ ţĥé ṽéřý ƒîřšţ đôçûɱéñţ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get premiumAllToolsHeader => '[Ûñłîɱîţéđ ŵîţĥ Þřéɱîûɱ ẋẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get premiumContinueFree =>
+      '[Çôñţîñûé ŵîţĥ ţĥé ƒřéé ṽéřšîôñ ẋẋẋẋẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get premiumPromoTitle => '[Ðô ɱôřé ŵîţĥ Þřéɱîûɱ ẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get panelHome => '[Ħôɱé ẋẋ]';
+
+  @override
+  String get settingsRemindersTitle => '[Ðôçûɱéñţ řéɱîñđéřš ẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get settingsRemindersSubtitle =>
+      '[Řéɱîñđ ɱé ôƒ đôçûɱéñţš Î ĥàṽé ñôţ ƒîñîšĥéđ ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get notificationStepTitle =>
+      '[Ýôûř đôçûɱéñţš, ôñé šŵîþé àŵàý ẋẋẋẋẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get notificationStepBody =>
+      '[Öþéñ ƒîłéš, šçàñ àñđ šéàřçĥ ƒřôɱ ţĥé ñôţîƒîçàţîôñ þàñéł, àñđ ĝéţ řéɱîñđéřš àƀôûţ đôçûɱéñţš ýôû ŵàñţ ţô ƒîñîšĥ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get notificationStepAllow => '[Ťûřñ ôñ ñôţîƒîçàţîôñš ẋẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get reminderContinueTitle => '[Çôñţîñûé řéàđîñĝ ẋẋẋẋẋẋẋ]';
+
+  @override
+  String reminderContinueBody(String name) {
+    return '[$name îš ŵàîţîñĝ ƒôř ýôû. ẋẋẋẋẋẋẋẋẋẋẋ]';
+  }
+
+  @override
+  String get reminderUnopenedTitle => '[Ñôţ ôþéñéđ ýéţ ẋẋẋẋẋẋ]';
+
+  @override
+  String reminderUnopenedBody(String name) {
+    return '[Ťàƙé à łôôƙ àţ $name. ẋẋẋẋẋẋẋẋẋ]';
+  }
+
+  @override
+  String get reminderBookmarkTitle => '[Ƒřôɱ ýôûř ƀôôƙɱàřƙš ẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String reminderBookmarkBody(String name) {
+    return '[Öþéñ $name àĝàîñ? ẋẋẋẋẋẋẋẋ]';
+  }
+
+  @override
+  String get reminderScanTitle => '[Þàþéřš ôñ ýôûř đéšƙ? ẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get reminderScanBody =>
+      '[Šçàñ ţĥéɱ ţô ÞÐƑ îñ à ƒéŵ šéçôñđš. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get reminderPhotosTitle => '[Þĥôţôš ôƒ à đôçûɱéñţ? ẋẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get reminderPhotosBody =>
+      '[Ťûřñ ţĥéɱ îñţô ôñé ÞÐƑ ƒîłé. ẋẋẋẋẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get reminderOwnTitle => '[Ťîɱé ţô řéàđ ýôûř đôçûɱéñţ ẋẋẋẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get actionRemindMe => '[Řéɱîñđ ɱé ẋẋẋẋ]';
+
+  @override
+  String get reminderSheetTitle => '[Ŵĥéñ šĥôûłđ ŵé řéɱîñđ ýôû? ẋẋẋẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get reminderThisEvening => '[Ťĥîš éṽéñîñĝ ẋẋẋẋẋ]';
+
+  @override
+  String get reminderTomorrow => '[Ťôɱôřřôŵ ɱôřñîñĝ ẋẋẋẋẋẋẋ]';
+
+  @override
+  String get reminderNextWeek => '[Îñ ôñé ŵééƙ ẋẋẋẋẋ]';
+
+  @override
+  String get reminderPickTime => '[Çĥôôšé đàţé àñđ ţîɱé ẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get reminderRemove => '[Řéɱôṽé řéɱîñđéř ẋẋẋẋẋẋ]';
+
+  @override
+  String reminderSaved(String time) {
+    return '[Řéɱîñđéř šéţ ƒôř $time ẋẋẋẋẋẋẋẋẋẋ]';
+  }
+
+  @override
+  String get reminderRemoved => '[Řéɱîñđéř řéɱôṽéđ ẋẋẋẋẋẋẋ]';
+
+  @override
+  String get reminderPastTime => '[Çĥôôšé à ţîɱé îñ ţĥé ƒûţûřé. ẋẋẋẋẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get reminderNeedsPermission =>
+      '[Ťûřñ ôñ ñôţîƒîçàţîôñš ţô ĝéţ řéɱîñđéřš. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get widgetContinueTitle => '[Çôñţîñûé řéàđîñĝ ẋẋẋẋẋẋẋ]';
+
+  @override
+  String get widgetContinueBadge => '[2 × 2 ẋẋ]';
+
+  @override
+  String get widgetContinueDesc =>
+      '[Ĝô ƀàçƙ ţô ţĥé łàšţ đôçûɱéñţ ýôû ôþéñéđ ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get widgetBookmarksDesc =>
+      '[Ķééþ ýôûř ƀôôƙɱàřƙéđ ƒîłéš ôñ ýôûř ĥôɱé šçřééñ ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get widgetSearchBarTitle => '[Šéàřçĥ ƀàř ẋẋẋẋ]';
+
+  @override
+  String get widgetSearchBarDesc =>
+      '[Šéàřçĥ ôř šçàñ ƒřôɱ ýôûř ĥôɱé šçřééñ ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get widgetSearchBarHint => '[Šéàřçĥ đôçûɱéñţš ẋẋẋẋẋẋẋ]';
+
+  @override
+  String get widgetHubTitle => '[Åłł îñ ôñé ẋẋẋẋ]';
+
+  @override
+  String get widgetHubBadge => '[4 × 4 ẋẋ]';
+
+  @override
+  String get widgetHubDesc =>
+      '[Šéàřçĥ, ţôôłš àñđ řéçéñţ ƒîłéš ţôĝéţĥéř ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get categoryImage => '[Îɱàĝé ẋẋ]';
 }

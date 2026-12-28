@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../shared/widgets/navigation/doc_bottom_nav_bar.dart';
+import '../premium/premium_promo.dart';
 
 /// Main scaffold shell hosting bottom navigation and indexed tab branches.
 class MainShell extends StatelessWidget {
@@ -29,7 +30,10 @@ class MainShell extends StatelessWidget {
         }
       },
       child: Scaffold(
-        body: navigationShell,
+        body: PremiumPromoHost(
+          tab: navigationShell.currentIndex,
+          child: navigationShell,
+        ),
         bottomNavigationBar: DocBottomNavBar(
           currentIndex: navigationShell.currentIndex,
           onTap: _onDestinationSelected,

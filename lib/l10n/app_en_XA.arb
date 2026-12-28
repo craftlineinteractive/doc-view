@@ -974,8 +974,14 @@
       }
     }
   },
-  "toolResultFileCreated": "{count, plural, =1{[Ƒîļé Çřéàţéđ ẋẋẋẋẋ]} other{[{count} Ƒîļéš Çřéàţéđ ẋẋẋẋẋẋẋẋ]}}",
-  "@toolResultFileCreated": {"placeholders": {"count": {"type": "int"}}},
+  "toolResultFileCreated": "{count, plural, =1{[Ƒîłé Çřéàţéđ ẋẋẋẋẋ]} other{[{count} Ƒîłéš Çřéàţéđ ẋẋẋẋẋẋẋẋẋ]}}",
+  "@toolResultFileCreated": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "toolResultPdfCreated": "{count, plural, =1{[ÞÐƑ Çřéàţéđ ẋẋẋẋẋ]} other{[{count} ÞÐƑš Çřéàţéđ ẋẋẋẋẋẋẋẋ]}}",
   "@toolResultPdfCreated": {
     "description": "Success headline in tool result bottom sheet",
@@ -1025,7 +1031,7 @@
   "@themeModeDark": {
     "description": "Label for dark theme mode option"
   },
-  "themeModeDarkSubtitle": "[Ɓļàçķ ẋẋ]",
+  "themeModeDarkSubtitle": "[Ɓłàçƙ ẋẋ]",
   "@themeModeDarkSubtitle": {
     "description": "Subtitle for dark theme mode option"
   },
@@ -1799,7 +1805,7 @@
   "@themePreviewLight": {
     "description": "Mini preview label for light theme in theme picker"
   },
-  "themePreviewBlack": "[Ɓļàçķ ẋẋ]",
+  "themePreviewBlack": "[Ɓłàçƙ ẋẋ]",
   "@themePreviewBlack": {
     "description": "Mini preview label for the black dark theme in theme picker"
   },
@@ -4250,7 +4256,7 @@
   "@faqQuestion8": {
     "description": "FAQ question 8 about Doc View Premium features"
   },
-  "faqAnswer8": "[Ðôç Ṽîéŵ Þřéɱîûɱ řéɱôṽéš àłł àđš àñđ ţĥé ɱôñţĥłý łîɱîţ ôñ ţôôłš, šô ýôû çàñ šçàñ, šîĝñ, ɱéřĝé, šþłîţ, éđîţ àñđ çôñṽéřţ àš ôƒţéñ àš ýôû łîķé. Ŵîţĥôûţ Þřéɱîûɱ, řéàđîñĝ đôçûɱéñţš îš àłŵàýš ƒřéé àñđ ţôôłš îñçłûđé à ñûɱƀéř ôƒ ƒřéé ûšéš éàçĥ ɱôñţĥ. Åłł đôçûɱéñţ þřôçéššîñĝ šţàýš ôñ ýôûř đéṽîçé. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "faqAnswer8": "[Ðôç Ṽîéŵ Þřéɱîûɱ řéɱôṽéš àłł àđš àñđ ţĥé ɱôñţĥłý łîɱîţ ôñ ţôôłš, šô ýôû çàñ šçàñ, šîĝñ, ɱéřĝé, šþłîţ, éđîţ àñđ çôñṽéřţ àš ôƒţéñ àš ýôû łîƙé. Ŵîţĥôûţ Þřéɱîûɱ, řéàđîñĝ đôçûɱéñţš îš àłŵàýš ƒřéé àñđ ţôôłš îñçłûđé à ñûɱƀéř ôƒ ƒřéé ûšéš éàçĥ ɱôñţĥ. Åłł đôçûɱéñţ þřôçéššîñĝ šţàýš ôñ ýôûř đéṽîçé. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@faqAnswer8": {
     "description": "FAQ answer 8 about Doc View Premium"
   },
@@ -4354,25 +4360,13 @@
   "@notificationPermissionDialogTitle": {
     "description": "Title of notification permission pre-prompt dialog"
   },
-  "notificationPermissionDialogDesc": "[Ðôç Ṽîéŵ ñééđš ñôţîƒîçàţîôñ þéřɱîššîôñ ţô šĥôŵ ţĥé ʠûîçƙ àççéšš ƀàř îñ ýôûř ñôţîƒîçàţîôñ ţřàý. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "notificationPermissionDialogDesc": "[Ðôç Ṽîéŵ ñééđš þéřɱîššîôñ ţô šĥôŵ ţĥé ʠûîçƙ þàñéł àñđ ýôûř đôçûɱéñţ řéɱîñđéřš. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@notificationPermissionDialogDesc": {
     "description": "Description of notification permission pre-prompt dialog"
-  },
-  "notificationTitle": "[Ðôç Ṽîéŵ Ǫûîçƙ Ťôôłš ẋẋẋẋẋẋẋẋ]",
-  "@notificationTitle": {
-    "description": "Title of quick access notification"
-  },
-  "notificationBody": "[Šçàñ, çôñṽéřţ, ôř šéàřçĥ đôçûɱéñţš ẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
-  "@notificationBody": {
-    "description": "Body of quick access notification"
   },
   "notificationActionScan": "[Šçàñ ẋẋ]",
   "@notificationActionScan": {
     "description": "Action label for scan in quick access notification"
-  },
-  "notificationActionImageToPdf": "[Îɱàĝé ţô ÞÐƑ ẋẋẋẋẋ]",
-  "@notificationActionImageToPdf": {
-    "description": "Action label for image to PDF in quick access notification"
   },
   "notificationActionSearch": "[Šéàřçĥ ẋẋẋ]",
   "@notificationActionSearch": {
@@ -4454,7 +4448,7 @@
   "@toolHelpAddTextPlaceTitle": {
     "description": "Section title for placing text in add text guide"
   },
-  "toolHelpAddTextPlaceDesc": "[Ťàþ 'Åđđ' îñ ţĥé ƀôţţôɱ ƀàř, ţĥéñ ţàþ àñýŵĥéřé ôñ ţĥé þàĝé ţô þłàçé à ţéẋţ ƀôẋ. Ťàþ îñšîđé ţĥé ƀôẋ ţô éđîţ ţéẋţ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "toolHelpAddTextPlaceDesc": "[Ťàþ 'Åđđ ţéẋţ' îñ ţĥé ƀôţţôɱ ƀàř, ţĥéñ ţàþ àñýŵĥéřé ôñ ţĥé þàĝé ţô þłàçé à ţéẋţ ƀôẋ. Ťàþ îñšîđé ţĥé ƀôẋ ţô éđîţ ţéẋţ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@toolHelpAddTextPlaceDesc": {
     "description": "Description of placing and editing text"
   },
@@ -4482,7 +4476,7 @@
   "@toolHelpSignCreateTitle": {
     "description": "Section title for creating signature"
   },
-  "toolHelpSignCreateDesc": "[Ťàþ '[Šîĝñ ẋẋ]' îñ ţĥé ƀôţţôɱ ƀàř ţô đřàŵ ôř çĥôôšé à šàṽéđ šîĝñàţûřé, ţĥéñ þłàçé îţ ôñ àñý þàĝé. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "toolHelpSignCreateDesc": "[Ťàþ 'Šîĝñ' îñ ţĥé ƀôţţôɱ ƀàř ţô đřàŵ ôř çĥôôšé à šàṽéđ šîĝñàţûřé, ţĥéñ þłàçé îţ ôñ àñý þàĝé. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@toolHelpSignCreateDesc": {
     "description": "Description of creating signature"
   },
@@ -4663,7 +4657,7 @@
   "@convertErrorInvalidRange": {
     "description": "Error shown when page range is invalid"
   },
-  "convertErrorUnsupportedLetters": "[Thîs téxt ûsés léttérs thàt thé PDF fônt cànnôt shôw yét, fôr éxàmplé Hîndî, Gûjàràtî ôr Åràbîc. Làtîn, Gréék ànd Cyrîllîc léttérs wôrk. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "convertErrorUnsupportedLetters": "[Ťĥîš ţéẋţ ûšéš łéţţéřš ţĥàţ ţĥé ÞÐƑ ƒôñţ çàññôţ šĥôŵ ýéţ, ƒôř éẋàɱþłé Ħîñđî, Ĝûĵàřàţî ôř Åřàƀîç. Łàţîñ, Ĝřééƙ àñđ Çýřîłłîç łéţţéřš ŵôřƙ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "convertErrorFailed": "[Çôñṽéřšîôñ ƒàîłéđ: {details} ẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@convertErrorFailed": {
     "description": "Generic conversion failure message",
@@ -4672,5 +4666,205 @@
         "type": "String"
       }
     }
+  },
+  "openWithFailed": "[Ťĥîš đôçûɱéñţ çôûłđ ñôţ ƀé ôþéñéđ. Šàṽé îţ ţô ýôûř þĥôñé, ţĥéñ ôþéñ îţ ƒřôɱ Ðôç Ṽîéŵ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "@openWithFailed": {
+    "description": "Snackbar when a document sent by another app cannot be read"
+  },
+  "premiumWelcomeTitle": "[Šţàřţ łîƙé à þřô ẋẋẋẋẋẋẋ]",
+  "@premiumWelcomeTitle": {
+    "description": "Headline of the subscription screen shown once after the first setup"
+  },
+  "premiumWelcomeSubtitle": "[Ĝéţ éṽéřý ţôôł ŵîţĥôûţ łîɱîţš àñđ ñô àđš, ƒřôɱ ţĥé ṽéřý ƒîřšţ đôçûɱéñţ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "@premiumWelcomeSubtitle": {
+    "description": "Subtitle of the subscription screen shown once after the first setup"
+  },
+  "premiumAllToolsHeader": "[Ûñłîɱîţéđ ŵîţĥ Þřéɱîûɱ ẋẋẋẋẋẋẋẋẋ]",
+  "@premiumAllToolsHeader": {
+    "description": "Header above the list of tools that are unlimited with Premium"
+  },
+  "premiumContinueFree": "[Çôñţîñûé ŵîţĥ ţĥé ƒřéé ṽéřšîôñ ẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "@premiumContinueFree": {
+    "description": "Button that skips the subscription screen"
+  },
+  "premiumPromoTitle": "[Ðô ɱôřé ŵîţĥ Þřéɱîûɱ ẋẋẋẋẋẋẋẋ]",
+  "@premiumPromoTitle": {
+    "description": "Title of the premium popup"
+  },
+  "panelHome": "[Ħôɱé ẋẋ]",
+  "@panelHome": {
+    "description": "Home button in the notification panel"
+  },
+  "settingsRemindersTitle": "[Ðôçûɱéñţ řéɱîñđéřš ẋẋẋẋẋẋẋẋ]",
+  "@settingsRemindersTitle": {
+    "description": "Setting row for document reminders"
+  },
+  "settingsRemindersSubtitle": "[Řéɱîñđ ɱé ôƒ đôçûɱéñţš Î ĥàṽé ñôţ ƒîñîšĥéđ ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "@settingsRemindersSubtitle": {
+    "description": "Subtitle of the document reminders setting"
+  },
+  "notificationStepTitle": "[Ýôûř đôçûɱéñţš, ôñé šŵîþé àŵàý ẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "@notificationStepTitle": {
+    "description": "Headline of the notification step in the first setup"
+  },
+  "notificationStepBody": "[Öþéñ ƒîłéš, šçàñ àñđ šéàřçĥ ƒřôɱ ţĥé ñôţîƒîçàţîôñ þàñéł, àñđ ĝéţ řéɱîñđéřš àƀôûţ đôçûɱéñţš ýôû ŵàñţ ţô ƒîñîšĥ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "@notificationStepBody": {
+    "description": "Explanation of the notification step in the first setup"
+  },
+  "notificationStepAllow": "[Ťûřñ ôñ ñôţîƒîçàţîôñš ẋẋẋẋẋẋẋẋẋ]",
+  "@notificationStepAllow": {
+    "description": "Button that asks for the notification permission"
+  },
+  "reminderContinueTitle": "[Çôñţîñûé řéàđîñĝ ẋẋẋẋẋẋẋ]",
+  "@reminderContinueTitle": {
+    "description": "Title of a reminder about the last opened document"
+  },
+  "reminderContinueBody": "[{name} îš ŵàîţîñĝ ƒôř ýôû. ẋẋẋẋẋẋẋẋẋẋẋ]",
+  "@reminderContinueBody": {
+    "description": "Text of a reminder about the last opened document",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderUnopenedTitle": "[Ñôţ ôþéñéđ ýéţ ẋẋẋẋẋẋ]",
+  "@reminderUnopenedTitle": {
+    "description": "Title of a reminder about a document that was never opened"
+  },
+  "reminderUnopenedBody": "[Ťàƙé à łôôƙ àţ {name}. ẋẋẋẋẋẋẋẋẋ]",
+  "@reminderUnopenedBody": {
+    "description": "Text of a reminder about a document that was never opened",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderBookmarkTitle": "[Ƒřôɱ ýôûř ƀôôƙɱàřƙš ẋẋẋẋẋẋẋẋ]",
+  "@reminderBookmarkTitle": {
+    "description": "Title of a reminder about a bookmarked document"
+  },
+  "reminderBookmarkBody": "[Öþéñ {name} àĝàîñ? ẋẋẋẋẋẋẋẋ]",
+  "@reminderBookmarkBody": {
+    "description": "Text of a reminder about a bookmarked document",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderScanTitle": "[Þàþéřš ôñ ýôûř đéšƙ? ẋẋẋẋẋẋẋẋ]",
+  "@reminderScanTitle": {
+    "description": "Title of a reminder about the scanner"
+  },
+  "reminderScanBody": "[Šçàñ ţĥéɱ ţô ÞÐƑ îñ à ƒéŵ šéçôñđš. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "@reminderScanBody": {
+    "description": "Text of a reminder about the scanner"
+  },
+  "reminderPhotosTitle": "[Þĥôţôš ôƒ à đôçûɱéñţ? ẋẋẋẋẋẋẋẋẋ]",
+  "@reminderPhotosTitle": {
+    "description": "Title of a reminder about the image to PDF tool"
+  },
+  "reminderPhotosBody": "[Ťûřñ ţĥéɱ îñţô ôñé ÞÐƑ ƒîłé. ẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "@reminderPhotosBody": {
+    "description": "Text of a reminder about the image to PDF tool"
+  },
+  "reminderOwnTitle": "[Ťîɱé ţô řéàđ ýôûř đôçûɱéñţ ẋẋẋẋẋẋẋẋẋẋẋ]",
+  "@reminderOwnTitle": {
+    "description": "Title of a reminder that the user set for a document"
+  },
+  "actionRemindMe": "[Řéɱîñđ ɱé ẋẋẋẋ]",
+  "@actionRemindMe": {
+    "description": "Action that sets a reminder for a document"
+  },
+  "reminderSheetTitle": "[Ŵĥéñ šĥôûłđ ŵé řéɱîñđ ýôû? ẋẋẋẋẋẋẋẋẋẋẋ]",
+  "@reminderSheetTitle": {
+    "description": "Title of the sheet that asks for the time of a reminder"
+  },
+  "reminderThisEvening": "[Ťĥîš éṽéñîñĝ ẋẋẋẋẋ]",
+  "@reminderThisEvening": {
+    "description": "Reminder time"
+  },
+  "reminderTomorrow": "[Ťôɱôřřôŵ ɱôřñîñĝ ẋẋẋẋẋẋẋ]",
+  "@reminderTomorrow": {
+    "description": "Reminder time"
+  },
+  "reminderNextWeek": "[Îñ ôñé ŵééƙ ẋẋẋẋẋ]",
+  "@reminderNextWeek": {
+    "description": "Reminder time"
+  },
+  "reminderPickTime": "[Çĥôôšé đàţé àñđ ţîɱé ẋẋẋẋẋẋẋẋ]",
+  "@reminderPickTime": {
+    "description": "Opens the date and time picker for a reminder"
+  },
+  "reminderRemove": "[Řéɱôṽé řéɱîñđéř ẋẋẋẋẋẋ]",
+  "@reminderRemove": {
+    "description": "Removes the reminder of a document"
+  },
+  "reminderSaved": "[Řéɱîñđéř šéţ ƒôř {time} ẋẋẋẋẋẋẋẋẋẋ]",
+  "@reminderSaved": {
+    "description": "Snackbar after a reminder was set",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderRemoved": "[Řéɱîñđéř řéɱôṽéđ ẋẋẋẋẋẋẋ]",
+  "@reminderRemoved": {
+    "description": "Snackbar after a reminder was removed"
+  },
+  "reminderPastTime": "[Çĥôôšé à ţîɱé îñ ţĥé ƒûţûřé. ẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "@reminderPastTime": {
+    "description": "Snackbar when the chosen reminder time is over"
+  },
+  "reminderNeedsPermission": "[Ťûřñ ôñ ñôţîƒîçàţîôñš ţô ĝéţ řéɱîñđéřš. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "@reminderNeedsPermission": {
+    "description": "Snackbar when notifications are off"
+  },
+  "widgetContinueTitle": "[Çôñţîñûé řéàđîñĝ ẋẋẋẋẋẋẋ]",
+  "@widgetContinueTitle": {
+    "description": "Name of the continue reading home screen widget"
+  },
+  "widgetContinueBadge": "[2 × 2 ẋẋ]",
+  "@widgetContinueBadge": {
+    "description": "Size of the continue reading widget"
+  },
+  "widgetContinueDesc": "[Ĝô ƀàçƙ ţô ţĥé łàšţ đôçûɱéñţ ýôû ôþéñéđ ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "@widgetContinueDesc": {
+    "description": "Description of the continue reading widget"
+  },
+  "widgetBookmarksDesc": "[Ķééþ ýôûř ƀôôƙɱàřƙéđ ƒîłéš ôñ ýôûř ĥôɱé šçřééñ ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "@widgetBookmarksDesc": {
+    "description": "Description of the bookmarks widget"
+  },
+  "widgetSearchBarTitle": "[Šéàřçĥ ƀàř ẋẋẋẋ]",
+  "@widgetSearchBarTitle": {
+    "description": "Name of the search bar widget"
+  },
+  "widgetSearchBarDesc": "[Šéàřçĥ ôř šçàñ ƒřôɱ ýôûř ĥôɱé šçřééñ ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "@widgetSearchBarDesc": {
+    "description": "Description of the search bar widget"
+  },
+  "widgetSearchBarHint": "[Šéàřçĥ đôçûɱéñţš ẋẋẋẋẋẋẋ]",
+  "@widgetSearchBarHint": {
+    "description": "Placeholder text in the search bar widget"
+  },
+  "widgetHubTitle": "[Åłł îñ ôñé ẋẋẋẋ]",
+  "@widgetHubTitle": {
+    "description": "Name of the large widget that combines everything"
+  },
+  "widgetHubBadge": "[4 × 4 ẋẋ]",
+  "@widgetHubBadge": {
+    "description": "Size of the large widget"
+  },
+  "widgetHubDesc": "[Šéàřçĥ, ţôôłš àñđ řéçéñţ ƒîłéš ţôĝéţĥéř ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "@widgetHubDesc": {
+    "description": "Description of the large widget"
+  },
+  "categoryImage": "[Îɱàĝé ẋẋ]",
+  "@categoryImage": {
+    "description": "Home screen tile that lists image files"
   }
 }

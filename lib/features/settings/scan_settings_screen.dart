@@ -180,6 +180,7 @@ class ScanSettingsScreen extends ConsumerWidget {
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
                         content: Text(context.l10n.scanSettingsImageListUpdated),
+                        persist: false,
                         action: SnackBarAction(
                           label: context.l10n.scanSettingsActionRescanNow,
                           onPressed: () {

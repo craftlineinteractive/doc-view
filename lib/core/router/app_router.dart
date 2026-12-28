@@ -9,6 +9,7 @@ import '../utils/app_log.dart';
 import '../../core/constants/file_types.dart';
 import '../../data/models/doc_file.dart';
 import '../../features/directories/directories_screen.dart';
+import '../../features/files/external_open.dart';
 import '../../features/files/files_screen.dart';
 import '../../features/home/home_screen.dart';
 import '../../features/onboarding/onboarding_screen.dart';
@@ -71,7 +72,8 @@ void runAfterStartup(GoRouter router, void Function() action) {
   bool isStarting() {
     final path = router.routerDelegate.currentConfiguration.uri.path;
     return path.isEmpty ||
-        const {'/', '/splash', '/onboarding', '/permissions'}.contains(path);
+        const {'/', '/splash', '/onboarding', '/permissions', '/start-pro'}
+            .contains(path);
   }
 
   if (!isStarting()) {
@@ -289,6 +291,13 @@ final routerProvider = Provider<GoRouter>((ref) {
         },
       ),
       GoRoute(
+        path: '/open-external',
+        name: 'open-external',
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) =>
+            ExternalOpenScreen(document: state.extra! as Future<DocFile>),
+      ),
+      GoRoute(
         path: '/files',
         name: 'files',
         parentNavigatorKey: rootNavigatorKey,
@@ -322,6 +331,12 @@ final routerProvider = Provider<GoRouter>((ref) {
         name: 'premium',
         parentNavigatorKey: rootNavigatorKey,
         builder: (context, state) => const PremiumScreen(),
+      ),
+      GoRoute(
+        path: '/start-pro',
+        name: 'start-pro',
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) => const PremiumScreen(isWelcome: true),
       ),
       GoRoute(
         path: '/faq',

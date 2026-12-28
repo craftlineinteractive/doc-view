@@ -69,8 +69,8 @@ void main() {
       await tester.tap(find.text('Next'));
       await tester.pumpAndSettle();
 
-      // Page 3: "Step 3 of 3" and "Get started" CTA
-      expect(find.text('Step 3 of 3'), findsOneWidget);
+      // Page 3: the dots say "Step 3 of 3" to screen readers, "Get started" CTA
+      expect(find.bySemanticsLabel('Step 3 of 3'), findsOneWidget);
       expect(find.text('Get started'), findsOneWidget);
     });
   });

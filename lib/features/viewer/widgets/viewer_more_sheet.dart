@@ -95,6 +95,7 @@ class ViewerMoreSheet extends ConsumerWidget {
                     FileTypeBadge(
                       category: liveFile.category,
                       size: BadgeSize.large,
+                      extension: liveFile.extension,
                     ),
                     const SizedBox(width: 14),
                     Expanded(

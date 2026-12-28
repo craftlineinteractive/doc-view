@@ -1663,9 +1663,10 @@ class _ComponentGalleryScreenState extends ConsumerState<ComponentGalleryScreen>
                         FilledButton.tonal(
                           key: const Key('gallery_toggle_quick_access_notif'),
                           onPressed: () async {
+                            final l10n = context.l10n;
                             final service = ref.read(quickAccessNotificationServiceProvider);
                             final enabled = await service.isEnabled();
-                            await service.setEnabled(!enabled);
+                            await service.setEnabled(!enabled, l10n);
                           },
                           child: const Text('Toggle Quick Access Notification'),
                         ),

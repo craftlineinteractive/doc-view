@@ -450,7 +450,9 @@ class _ToolFilePickerScreenState extends ConsumerState<ToolFilePickerScreen> {
       child: Row(
         children: [
           _buildTabItem(
-            label: context.l10n.toolPickerTabAll,
+            label: widget.category == FileCategory.pdf
+                ? context.l10n.toolPickerTabAll
+                : context.l10n.filterCategoryAll,
             tab: _PickerTab.all,
           ),
           _buildTabItem(

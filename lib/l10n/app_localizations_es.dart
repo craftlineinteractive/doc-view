@@ -3383,19 +3383,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get notificationPermissionDialogDesc =>
-      'Doc View necesita permiso de notificaciones para mostrar la barra de acceso rápido en tu bandeja de notificaciones.';
-
-  @override
-  String get notificationTitle => 'Herramientas rápidas de Doc View';
-
-  @override
-  String get notificationBody => 'Escanea, convierte o busca documentos';
+      'Doc View necesita permiso para mostrar el panel rápido y tus recordatorios.';
 
   @override
   String get notificationActionScan => 'Escanear';
-
-  @override
-  String get notificationActionImageToPdf => 'Imagen a PDF';
 
   @override
   String get notificationActionSearch => 'Buscar';
@@ -3637,4 +3628,155 @@ class AppLocalizationsEs extends AppLocalizations {
   String convertErrorFailed(String details) {
     return 'Error de conversión: $details';
   }
+
+  @override
+  String get openWithFailed =>
+      'No se pudo abrir este documento. Guárdalo en tu teléfono y ábrelo desde Doc View.';
+
+  @override
+  String get premiumWelcomeTitle => 'Empieza como un profesional';
+
+  @override
+  String get premiumWelcomeSubtitle =>
+      'Todas las herramientas sin límites y sin anuncios, desde el primer documento.';
+
+  @override
+  String get premiumAllToolsHeader => 'Ilimitado con Premium';
+
+  @override
+  String get premiumContinueFree => 'Continuar con la versión gratuita';
+
+  @override
+  String get premiumPromoTitle => 'Haz más con Premium';
+
+  @override
+  String get panelHome => 'Inicio';
+
+  @override
+  String get settingsRemindersTitle => 'Recordatorios de documentos';
+
+  @override
+  String get settingsRemindersSubtitle =>
+      'Recordarme los documentos sin terminar';
+
+  @override
+  String get notificationStepTitle => 'Tus documentos, a un gesto';
+
+  @override
+  String get notificationStepBody =>
+      'Abre archivos, escanea y busca desde el panel de notificaciones, y recibe recordatorios de los documentos que quieres terminar.';
+
+  @override
+  String get notificationStepAllow => 'Activar notificaciones';
+
+  @override
+  String get reminderContinueTitle => 'Sigue leyendo';
+
+  @override
+  String reminderContinueBody(String name) {
+    return '$name te está esperando.';
+  }
+
+  @override
+  String get reminderUnopenedTitle => 'Aún sin abrir';
+
+  @override
+  String reminderUnopenedBody(String name) {
+    return 'Échale un vistazo a $name.';
+  }
+
+  @override
+  String get reminderBookmarkTitle => 'De tus marcadores';
+
+  @override
+  String reminderBookmarkBody(String name) {
+    return '¿Abrir $name de nuevo?';
+  }
+
+  @override
+  String get reminderScanTitle => '¿Papeles en tu mesa?';
+
+  @override
+  String get reminderScanBody => 'Escanéalos a PDF en unos segundos.';
+
+  @override
+  String get reminderPhotosTitle => '¿Fotos de un documento?';
+
+  @override
+  String get reminderPhotosBody => 'Conviértelas en un solo PDF.';
+
+  @override
+  String get reminderOwnTitle => 'Es hora de leer tu documento';
+
+  @override
+  String get actionRemindMe => 'Recordármelo';
+
+  @override
+  String get reminderSheetTitle => '¿Cuándo te lo recordamos?';
+
+  @override
+  String get reminderThisEvening => 'Esta tarde';
+
+  @override
+  String get reminderTomorrow => 'Mañana por la mañana';
+
+  @override
+  String get reminderNextWeek => 'En una semana';
+
+  @override
+  String get reminderPickTime => 'Elegir fecha y hora';
+
+  @override
+  String get reminderRemove => 'Quitar recordatorio';
+
+  @override
+  String reminderSaved(String time) {
+    return 'Recordatorio: $time';
+  }
+
+  @override
+  String get reminderRemoved => 'Recordatorio eliminado';
+
+  @override
+  String get reminderPastTime => 'Elige una hora futura.';
+
+  @override
+  String get reminderNeedsPermission =>
+      'Activa las notificaciones para recibir recordatorios.';
+
+  @override
+  String get widgetContinueTitle => 'Seguir leyendo';
+
+  @override
+  String get widgetContinueBadge => '2 × 2';
+
+  @override
+  String get widgetContinueDesc => 'Vuelve al último documento que abriste';
+
+  @override
+  String get widgetBookmarksDesc =>
+      'Tus archivos marcados en la pantalla de inicio';
+
+  @override
+  String get widgetSearchBarTitle => 'Barra de búsqueda';
+
+  @override
+  String get widgetSearchBarDesc =>
+      'Busca o escanea desde la pantalla de inicio';
+
+  @override
+  String get widgetSearchBarHint => 'Buscar documentos';
+
+  @override
+  String get widgetHubTitle => 'Todo en uno';
+
+  @override
+  String get widgetHubBadge => '4 × 4';
+
+  @override
+  String get widgetHubDesc =>
+      'Búsqueda, herramientas y archivos recientes juntos';
+
+  @override
+  String get categoryImage => 'Imagen';
 }

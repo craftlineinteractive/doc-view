@@ -3,19 +3,28 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 /// Platform channel service listening to external "Open with" document requests.
+///
+/// A path is empty when Android could not read the document.
 class OpenWithService {
   static const MethodChannel _channel =
       MethodChannel('com.craftlineinteractive.docview/open_with');
 
-  final StreamController<String> _fileController =
-      StreamController<String>.broadcast();
+  final StreamController<Future<String>> _fileController =
+      StreamController<Future<String>>.broadcast();
+
+  /// Files that Android announced but is still copying, oldest first.
+  final List<Completer<String>> _copying = [];
 
   bool _initialized = false;
   String? _cachedInitialFile;
   bool _checkedInitial = false;
 
-  /// Stream of incoming file paths received during runtime (warm start).
-  Stream<String> get incomingFiles => _fileController.stream;
+  /// Documents opened from another app while this app is running. The event comes
+  /// at once; its future completes with the path when the copy is ready.
+  Stream<Future<String>> get incomingFiles => _fileController.stream;
+
+  /// True while a document from another app is being copied.
+  bool get isReceiving => _copying.isNotEmpty;
 
   /// Initializes the method call handler for incoming files.
   void initialize() {
@@ -23,10 +32,16 @@ class OpenWithService {
     _initialized = true;
 
     _channel.setMethodCallHandler((call) async {
-      if (call.method == 'onFileReceived' && call.arguments is String) {
-        final path = call.arguments as String;
-        if (path.isNotEmpty) {
-          _fileController.add(path);
+      if (call.method == 'onFileOpening') {
+        final copy = Completer<String>();
+        _copying.add(copy);
+        _fileController.add(copy.future);
+      } else if (call.method == 'onFileReceived') {
+        final path = call.arguments as String? ?? '';
+        if (_copying.isEmpty) {
+          _fileController.add(Future.value(path));
+        } else {
+          _copying.removeAt(0).complete(path);
         }
       }
     });
@@ -45,8 +60,8 @@ class OpenWithService {
 
   Future<void> _fetchInitialFile() async {
     try {
-      final path = await _channel.invokeMethod<String>('getInitialFile');
-      _cachedInitialFile = (path != null && path.isNotEmpty) ? path : null;
+      _cachedInitialFile =
+          await _channel.invokeMethod<String>('getInitialFile');
     } catch (_) {
       _cachedInitialFile = null;
     }
@@ -79,4 +94,3 @@ class OpenWithService {
     _fileController.close();
   }
 }
-

@@ -5525,32 +5525,14 @@ abstract class AppLocalizations {
   /// Description of notification permission pre-prompt dialog
   ///
   /// In en, this message translates to:
-  /// **'Doc View needs notification permission to show the quick access bar in your notification tray.'**
+  /// **'Doc View needs permission to show the quick panel and your document reminders.'**
   String get notificationPermissionDialogDesc;
-
-  /// Title of quick access notification
-  ///
-  /// In en, this message translates to:
-  /// **'Doc View Quick Tools'**
-  String get notificationTitle;
-
-  /// Body of quick access notification
-  ///
-  /// In en, this message translates to:
-  /// **'Scan, convert, or search documents'**
-  String get notificationBody;
 
   /// Action label for scan in quick access notification
   ///
   /// In en, this message translates to:
   /// **'Scan'**
   String get notificationActionScan;
-
-  /// Action label for image to PDF in quick access notification
-  ///
-  /// In en, this message translates to:
-  /// **'Image to PDF'**
-  String get notificationActionImageToPdf;
 
   /// Action label for search in quick access notification
   ///
@@ -5977,6 +5959,276 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Conversion failed: {details}'**
   String convertErrorFailed(String details);
+
+  /// Snackbar when a document sent by another app cannot be read
+  ///
+  /// In en, this message translates to:
+  /// **'This document could not be opened. Save it to your phone, then open it from Doc View.'**
+  String get openWithFailed;
+
+  /// Headline of the subscription screen shown once after the first setup
+  ///
+  /// In en, this message translates to:
+  /// **'Start like a pro'**
+  String get premiumWelcomeTitle;
+
+  /// Subtitle of the subscription screen shown once after the first setup
+  ///
+  /// In en, this message translates to:
+  /// **'Get every tool without limits and no ads, from the very first document.'**
+  String get premiumWelcomeSubtitle;
+
+  /// Header above the list of tools that are unlimited with Premium
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited with Premium'**
+  String get premiumAllToolsHeader;
+
+  /// Button that skips the subscription screen
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with the free version'**
+  String get premiumContinueFree;
+
+  /// Title of the premium popup
+  ///
+  /// In en, this message translates to:
+  /// **'Do more with Premium'**
+  String get premiumPromoTitle;
+
+  /// Home button in the notification panel
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get panelHome;
+
+  /// Setting row for document reminders
+  ///
+  /// In en, this message translates to:
+  /// **'Document reminders'**
+  String get settingsRemindersTitle;
+
+  /// Subtitle of the document reminders setting
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me of documents I have not finished'**
+  String get settingsRemindersSubtitle;
+
+  /// Headline of the notification step in the first setup
+  ///
+  /// In en, this message translates to:
+  /// **'Your documents, one swipe away'**
+  String get notificationStepTitle;
+
+  /// Explanation of the notification step in the first setup
+  ///
+  /// In en, this message translates to:
+  /// **'Open files, scan and search from the notification panel, and get reminders about documents you want to finish.'**
+  String get notificationStepBody;
+
+  /// Button that asks for the notification permission
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on notifications'**
+  String get notificationStepAllow;
+
+  /// Title of a reminder about the last opened document
+  ///
+  /// In en, this message translates to:
+  /// **'Continue reading'**
+  String get reminderContinueTitle;
+
+  /// Text of a reminder about the last opened document
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is waiting for you.'**
+  String reminderContinueBody(String name);
+
+  /// Title of a reminder about a document that was never opened
+  ///
+  /// In en, this message translates to:
+  /// **'Not opened yet'**
+  String get reminderUnopenedTitle;
+
+  /// Text of a reminder about a document that was never opened
+  ///
+  /// In en, this message translates to:
+  /// **'Take a look at {name}.'**
+  String reminderUnopenedBody(String name);
+
+  /// Title of a reminder about a bookmarked document
+  ///
+  /// In en, this message translates to:
+  /// **'From your bookmarks'**
+  String get reminderBookmarkTitle;
+
+  /// Text of a reminder about a bookmarked document
+  ///
+  /// In en, this message translates to:
+  /// **'Open {name} again?'**
+  String reminderBookmarkBody(String name);
+
+  /// Title of a reminder about the scanner
+  ///
+  /// In en, this message translates to:
+  /// **'Papers on your desk?'**
+  String get reminderScanTitle;
+
+  /// Text of a reminder about the scanner
+  ///
+  /// In en, this message translates to:
+  /// **'Scan them to PDF in a few seconds.'**
+  String get reminderScanBody;
+
+  /// Title of a reminder about the image to PDF tool
+  ///
+  /// In en, this message translates to:
+  /// **'Photos of a document?'**
+  String get reminderPhotosTitle;
+
+  /// Text of a reminder about the image to PDF tool
+  ///
+  /// In en, this message translates to:
+  /// **'Turn them into one PDF file.'**
+  String get reminderPhotosBody;
+
+  /// Title of a reminder that the user set for a document
+  ///
+  /// In en, this message translates to:
+  /// **'Time to read your document'**
+  String get reminderOwnTitle;
+
+  /// Action that sets a reminder for a document
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me'**
+  String get actionRemindMe;
+
+  /// Title of the sheet that asks for the time of a reminder
+  ///
+  /// In en, this message translates to:
+  /// **'When should we remind you?'**
+  String get reminderSheetTitle;
+
+  /// Reminder time
+  ///
+  /// In en, this message translates to:
+  /// **'This evening'**
+  String get reminderThisEvening;
+
+  /// Reminder time
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow morning'**
+  String get reminderTomorrow;
+
+  /// Reminder time
+  ///
+  /// In en, this message translates to:
+  /// **'In one week'**
+  String get reminderNextWeek;
+
+  /// Opens the date and time picker for a reminder
+  ///
+  /// In en, this message translates to:
+  /// **'Choose date and time'**
+  String get reminderPickTime;
+
+  /// Removes the reminder of a document
+  ///
+  /// In en, this message translates to:
+  /// **'Remove reminder'**
+  String get reminderRemove;
+
+  /// Snackbar after a reminder was set
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder set for {time}'**
+  String reminderSaved(String time);
+
+  /// Snackbar after a reminder was removed
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder removed'**
+  String get reminderRemoved;
+
+  /// Snackbar when the chosen reminder time is over
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a time in the future.'**
+  String get reminderPastTime;
+
+  /// Snackbar when notifications are off
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on notifications to get reminders.'**
+  String get reminderNeedsPermission;
+
+  /// Name of the continue reading home screen widget
+  ///
+  /// In en, this message translates to:
+  /// **'Continue reading'**
+  String get widgetContinueTitle;
+
+  /// Size of the continue reading widget
+  ///
+  /// In en, this message translates to:
+  /// **'2 × 2'**
+  String get widgetContinueBadge;
+
+  /// Description of the continue reading widget
+  ///
+  /// In en, this message translates to:
+  /// **'Go back to the last document you opened'**
+  String get widgetContinueDesc;
+
+  /// Description of the bookmarks widget
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your bookmarked files on your home screen'**
+  String get widgetBookmarksDesc;
+
+  /// Name of the search bar widget
+  ///
+  /// In en, this message translates to:
+  /// **'Search bar'**
+  String get widgetSearchBarTitle;
+
+  /// Description of the search bar widget
+  ///
+  /// In en, this message translates to:
+  /// **'Search or scan from your home screen'**
+  String get widgetSearchBarDesc;
+
+  /// Placeholder text in the search bar widget
+  ///
+  /// In en, this message translates to:
+  /// **'Search documents'**
+  String get widgetSearchBarHint;
+
+  /// Name of the large widget that combines everything
+  ///
+  /// In en, this message translates to:
+  /// **'All in one'**
+  String get widgetHubTitle;
+
+  /// Size of the large widget
+  ///
+  /// In en, this message translates to:
+  /// **'4 × 4'**
+  String get widgetHubBadge;
+
+  /// Description of the large widget
+  ///
+  /// In en, this message translates to:
+  /// **'Search, tools and recent files together'**
+  String get widgetHubDesc;
+
+  /// Home screen tile that lists image files
+  ///
+  /// In en, this message translates to:
+  /// **'Image'**
+  String get categoryImage;
 }
 
 class _AppLocalizationsDelegate

@@ -24,7 +24,6 @@ lib/features/home/home_screen.dart | Word | Untranslatable file-type category la
 lib/features/home/home_screen.dart | Excel | Untranslatable file-type category label
 lib/features/home/home_screen.dart | PPT | Untranslatable file-type category label
 lib/features/home/home_screen.dart | TXT | Untranslatable file-type category label
-lib/features/home/home_screen.dart | Image | Untranslatable file-type category label
 lib/features/tools/merge_screen.dart | .pdf | Untranslatable file extension suffix badge
 lib/shared/widgets/tiles/file_type_badge.dart | PDF | Untranslatable file badge text
 lib/shared/widgets/tiles/doc_folded_icon.dart | PDF | Untranslatable file badge text
@@ -41,13 +40,6 @@ lib/shared/widgets/ads/ad_placeholders.dart | Ad | Standard ad disclosure badge 
 lib/features/permissions/permissions_screen.dart | AD | Decorative ad disclosure badge inside illustration
 
 # Decorative sample text inside onboarding & permissions illustrations
-lib/features/onboarding/onboarding_screen.dart | Q3_Audit.xlsx | Decorative sample filename inside illustration
-lib/features/onboarding/onboarding_screen.dart | Pitch_Deck.pptx | Decorative sample filename inside illustration
-lib/features/onboarding/onboarding_screen.dart | Contract.docx | Decorative sample filename inside illustration
-lib/features/onboarding/onboarding_screen.dart | PDF | Decorative sample badge inside illustration
-lib/features/onboarding/onboarding_screen.dart | Financial_Plan.pdf | Decorative sample filename inside illustration
-lib/features/onboarding/onboarding_screen.dart | Page 1 of 12 | Decorative sample text inside illustration
-lib/features/onboarding/onboarding_screen.dart | All Files | Decorative sample text inside illustration
 lib/features/permissions/permissions_screen.dart | Storage | Decorative sample text inside illustration
 lib/features/permissions/permissions_screen.dart | Automatic | Decorative sample text inside illustration
 lib/features/permissions/permissions_screen.dart | Indexed Offline | Decorative sample text inside illustration

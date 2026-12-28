@@ -3350,19 +3350,10 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get notificationPermissionDialogDesc =>
-      'Приложению Doc View нужно разрешение на уведомления, чтобы показывать панель быстрого доступа в шторке.';
-
-  @override
-  String get notificationTitle => 'Быстрые инструменты Doc View';
-
-  @override
-  String get notificationBody => 'Сканируйте, конвертируйте и ищите документы';
+      'Doc View нужно разрешение, чтобы показывать быструю панель и напоминания.';
 
   @override
   String get notificationActionScan => 'Сканировать';
-
-  @override
-  String get notificationActionImageToPdf => 'Фото в PDF';
 
   @override
   String get notificationActionSearch => 'Поиск';
@@ -3604,4 +3595,152 @@ class AppLocalizationsRu extends AppLocalizations {
   String convertErrorFailed(String details) {
     return 'Не удалось преобразовать: $details';
   }
+
+  @override
+  String get openWithFailed =>
+      'Не удалось открыть этот документ. Сохраните его на телефон и откройте в Doc View.';
+
+  @override
+  String get premiumWelcomeTitle => 'Начните как профи';
+
+  @override
+  String get premiumWelcomeSubtitle =>
+      'Все инструменты без ограничений и рекламы с первого документа.';
+
+  @override
+  String get premiumAllToolsHeader => 'Без ограничений с Premium';
+
+  @override
+  String get premiumContinueFree => 'Продолжить с бесплатной версией';
+
+  @override
+  String get premiumPromoTitle => 'Больше возможностей с Premium';
+
+  @override
+  String get panelHome => 'Главная';
+
+  @override
+  String get settingsRemindersTitle => 'Напоминания о документах';
+
+  @override
+  String get settingsRemindersSubtitle =>
+      'Напоминать о недочитанных документах';
+
+  @override
+  String get notificationStepTitle => 'Ваши документы в одном движении';
+
+  @override
+  String get notificationStepBody =>
+      'Открывайте файлы, сканируйте и ищите из шторки уведомлений и получайте напоминания о документах.';
+
+  @override
+  String get notificationStepAllow => 'Включить уведомления';
+
+  @override
+  String get reminderContinueTitle => 'Продолжите чтение';
+
+  @override
+  String reminderContinueBody(String name) {
+    return '$name ждёт вас.';
+  }
+
+  @override
+  String get reminderUnopenedTitle => 'Ещё не открыт';
+
+  @override
+  String reminderUnopenedBody(String name) {
+    return 'Взгляните на $name.';
+  }
+
+  @override
+  String get reminderBookmarkTitle => 'Из ваших закладок';
+
+  @override
+  String reminderBookmarkBody(String name) {
+    return 'Открыть $name снова?';
+  }
+
+  @override
+  String get reminderScanTitle => 'Бумаги на столе?';
+
+  @override
+  String get reminderScanBody => 'Отсканируйте их в PDF за пару секунд.';
+
+  @override
+  String get reminderPhotosTitle => 'Есть фото документа?';
+
+  @override
+  String get reminderPhotosBody => 'Соберите их в один PDF-файл.';
+
+  @override
+  String get reminderOwnTitle => 'Пора прочитать документ';
+
+  @override
+  String get actionRemindMe => 'Напомнить';
+
+  @override
+  String get reminderSheetTitle => 'Когда вам напомнить?';
+
+  @override
+  String get reminderThisEvening => 'Сегодня вечером';
+
+  @override
+  String get reminderTomorrow => 'Завтра утром';
+
+  @override
+  String get reminderNextWeek => 'Через неделю';
+
+  @override
+  String get reminderPickTime => 'Выбрать дату и время';
+
+  @override
+  String get reminderRemove => 'Удалить напоминание';
+
+  @override
+  String reminderSaved(String time) {
+    return 'Напоминание: $time';
+  }
+
+  @override
+  String get reminderRemoved => 'Напоминание удалено';
+
+  @override
+  String get reminderPastTime => 'Выберите время в будущем.';
+
+  @override
+  String get reminderNeedsPermission =>
+      'Включите уведомления, чтобы получать напоминания.';
+
+  @override
+  String get widgetContinueTitle => 'Продолжить чтение';
+
+  @override
+  String get widgetContinueBadge => '2 × 2';
+
+  @override
+  String get widgetContinueDesc => 'Вернуться к последнему открытому документу';
+
+  @override
+  String get widgetBookmarksDesc => 'Файлы из закладок на главном экране';
+
+  @override
+  String get widgetSearchBarTitle => 'Строка поиска';
+
+  @override
+  String get widgetSearchBarDesc => 'Поиск и сканирование с главного экрана';
+
+  @override
+  String get widgetSearchBarHint => 'Поиск документов';
+
+  @override
+  String get widgetHubTitle => 'Всё в одном';
+
+  @override
+  String get widgetHubBadge => '4 × 4';
+
+  @override
+  String get widgetHubDesc => 'Поиск, инструменты и недавние файлы вместе';
+
+  @override
+  String get categoryImage => 'Фото';
 }

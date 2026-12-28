@@ -122,6 +122,7 @@ class FileTile extends ConsumerWidget {
             : FileTypeBadge(
                 category: file.category,
                 size: BadgeSize.large,
+                extension: file.extension,
               ),
         title: Text(
           file.name,

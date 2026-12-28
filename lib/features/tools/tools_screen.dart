@@ -207,6 +207,7 @@ class ToolsScreen extends ConsumerWidget {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(context.l10n.filesImportedSuccess(count)),
+            persist: false,
             action: SnackBarAction(
               label: context.l10n.toolsImportActionView,
               onPressed: () {

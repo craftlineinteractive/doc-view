@@ -90,6 +90,30 @@ WorkbookData _parseWorker({
   }
 }
 
+/// Some programs write the place of a sheet as a full path inside the file
+/// ("/xl/worksheets/sheet1.xml"). That is allowed, but the excel package only
+/// finds sheets by the short form ("worksheets/sheet1.xml").
+List<int> _withRelativeSheetPaths(List<int> bytes) {
+  const relsPath = 'xl/_rels/workbook.xml.rels';
+  final archive = ZipDecoder().decodeBytes(bytes);
+  final rels = archive.findFile(relsPath);
+  if (rels == null) return bytes;
+  final xml = utf8.decode(rels.content as List<int>);
+  final fixed = xml.replaceAllMapped(
+    RegExp(r'''(Target\s*=\s*["'])/xl/'''),
+    (match) => match[1]!,
+  );
+  if (fixed == xml) return bytes;
+
+  final result = Archive();
+  for (final file in archive.files) {
+    if (file.name != relsPath) result.addFile(file);
+  }
+  final fixedBytes = utf8.encode(fixed);
+  result.addFile(ArchiveFile(relsPath, fixedBytes.length, fixedBytes));
+  return ZipEncoder().encode(result)!;
+}
+
 /// Worker for parsing XLSX and XLSM files.
 WorkbookData _parseExcelWorker({
   required String filePath,
@@ -116,7 +140,7 @@ WorkbookData _parseExcelWorker({
 
   Excel excel;
   try {
-    excel = Excel.decodeBytes(bytes);
+    excel = Excel.decodeBytes(_withRelativeSheetPaths(bytes));
   } catch (e) {
     final errStr = e.toString().toLowerCase();
     if (errStr.contains('password') || errStr.contains('encrypted')) {

@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-import 'package:permission_handler/permission_handler.dart' show openAppSettings;
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -19,6 +18,7 @@ import '../../core/theme/doc_view_tokens.dart';
 import '../../core/theme/doc_view_typography.dart';
 import '../../data/models/app_settings.dart';
 import '../../data/services/ads/consent_gateway.dart';
+import '../../data/services/notifications/document_reminder_service.dart';
 import '../../data/services/notifications/quick_access_notification_service.dart';
 import '../../shared/widgets/dialogs/doc_dialog.dart';
 import '../../shared/widgets/navigation/doc_scaffold.dart';
@@ -75,6 +75,7 @@ class SettingsScreen extends ConsumerStatefulWidget {
 class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   PackageInfo? _packageInfo;
   bool _isQuickAccessNotificationEnabled = false;
+  bool _areRemindersEnabled = false;
 
   @override
   void initState() {
@@ -85,45 +86,57 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
 
   Future<void> _loadNotificationPref() async {
     try {
-      final enabled =
+      final allowed =
+          await ref.read(permissionServiceProvider).hasNotificationAccess();
+      final panel =
           await ref.read(quickAccessNotificationServiceProvider).isEnabled();
+      final reminders =
+          await ref.read(documentReminderServiceProvider).isEnabled();
       if (mounted) {
-        setState(() => _isQuickAccessNotificationEnabled = enabled);
+        setState(() {
+          _isQuickAccessNotificationEnabled = allowed && panel;
+          _areRemindersEnabled = allowed && reminders;
+        });
       }
     } catch (_) {}
   }
 
-  Future<void> _toggleQuickAccessNotification(bool enabled) async {
-    final service = ref.read(quickAccessNotificationServiceProvider);
-    if (enabled && Platform.isAndroid) {
-      final granted = await service.requestPermission();
-      if (!granted && mounted) {
-        final proceed = await showDialog<bool>(
-          context: context,
-          builder: (dCtx) => DocDialog(
-            title: context.l10n.notificationPermissionDialogTitle,
-            body: context.l10n.notificationPermissionDialogDesc,
-            confirmLabel: context.l10n.actionConfirm,
-            onConfirm: () => Navigator.of(dCtx).pop(true),
-            onCancel: () => Navigator.of(dCtx).pop(false),
-          ),
-        );
-        if (proceed != true) return;
-        if (!await service.requestPermission()) {
-          // Android stops asking after two refusals; only Settings can turn it on.
-          await openAppSettings();
-          return;
-        }
-      }
-    }
-    if (!mounted) return;
-    await service.setEnabled(
-      enabled,
-      labels: QuickAccessLabels.of(context.l10n),
+  /// Makes sure that Android lets the app show notifications.
+  Future<bool> _ensureNotificationAccess() async {
+    final permissions = ref.read(permissionServiceProvider);
+    if (!permissions.isAndroid) return true;
+    if (await permissions.requestNotificationAccess()) return true;
+    if (!mounted) return false;
+    final proceed = await showDialog<bool>(
+      context: context,
+      builder: (dCtx) => DocDialog(
+        title: context.l10n.notificationPermissionDialogTitle,
+        body: context.l10n.notificationPermissionDialogDesc,
+        confirmLabel: context.l10n.actionConfirm,
+        onConfirm: () => Navigator.of(dCtx).pop(true),
+        onCancel: () => Navigator.of(dCtx).pop(false),
+      ),
     );
-    if (mounted) {
-      setState(() => _isQuickAccessNotificationEnabled = enabled);
-    }
+    if (proceed != true) return false;
+    if (await permissions.requestNotificationAccess()) return true;
+    // Android stops asking after two refusals; only Settings can turn it on.
+    await permissions.openAppSettingsScreen();
+    return false;
+  }
+
+  Future<void> _toggleQuickAccessNotification(bool enabled) async {
+    if (enabled && !await _ensureNotificationAccess()) return;
+    if (!mounted) return;
+    await ref
+        .read(quickAccessNotificationServiceProvider)
+        .setEnabled(enabled, context.l10n);
+    if (mounted) setState(() => _isQuickAccessNotificationEnabled = enabled);
+  }
+
+  Future<void> _toggleReminders(bool enabled) async {
+    if (enabled && !await _ensureNotificationAccess()) return;
+    await ref.read(documentReminderServiceProvider).setEnabled(enabled);
+    if (mounted) setState(() => _areRemindersEnabled = enabled);
   }
 
   Future<void> _loadPackageInfo() async {
@@ -443,6 +456,23 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                                   ),
                                 ),
                                 onTap: () => _toggleQuickAccessNotification(!_isQuickAccessNotificationEnabled),
+                              ),
+                            if (_effectiveWidgetsEnabled)
+                              SettingsRow(
+                                key: const Key('settings_document_reminders'),
+                                icon: Icons.alarm_rounded,
+                                iconBgColor: DocViewColors.accentIndigo,
+                                title: context.l10n.settingsRemindersTitle,
+                                subtitle: context.l10n.settingsRemindersSubtitle,
+                                trailing: Semantics(
+                                  label: context.l10n.settingsRemindersTitle,
+                                  child: Switch.adaptive(
+                                    key: const Key('settings_document_reminders_switch'),
+                                    value: _areRemindersEnabled,
+                                    onChanged: _toggleReminders,
+                                  ),
+                                ),
+                                onTap: () => _toggleReminders(!_areRemindersEnabled),
                               ),
                             SettingsRow(
                               key: const Key('settings_rate_us'),

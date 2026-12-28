@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_recent_files_title">File terbaru</string>
+    <string name="widget_recent_files_empty">Buka file agar muncul di sini</string>
+    <string name="widget_recent_files_description">File terbaru Anda dengan satu ketukan</string>
+    <string name="widget_bookmarks_title">Bookmark</string>
+    <string name="widget_bookmarks_empty">Tandai file agar muncul di sini</string>
+    <string name="widget_bookmarks_description">File yang Anda tandai dengan satu ketukan</string>
+    <string name="widget_quick_tools_title">Alat cepat</string>
+    <string name="widget_quick_tools_description">Pindai, konversi, cari, dan impor</string>
+    <string name="widget_continue_title">Lanjutkan membaca</string>
+    <string name="widget_continue_empty">Dokumen terakhir Anda muncul di sini</string>
+    <string name="widget_continue_description">Kembali ke dokumen terakhir yang dibuka</string>
+    <string name="widget_search_title">Bilah pencarian</string>
+    <string name="widget_search_hint">Cari dokumen</string>
+    <string name="widget_search_description">Cari atau pindai dari layar utama</string>
+    <string name="widget_hub_title">Semua dalam satu</string>
+    <string name="widget_hub_description">Pencarian, alat, dan file terbaru bersama</string>
+    <string name="widget_tool_scan">Pindai</string>
+    <string name="widget_tool_image_to_pdf">Gambar ke PDF</string>
+    <string name="widget_tool_search">Cari</string>
+    <string name="widget_tool_import">Impor</string>
+</resources>

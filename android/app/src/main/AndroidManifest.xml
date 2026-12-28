@@ -5,6 +5,7 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
     <uses-permission android:name="android.permission.CAMERA"/>
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
     <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE"/>
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32"/>
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29"/>
@@ -23,6 +24,7 @@
         android:label="Doc View"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
+        android:supportsRtl="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
         tools:replace="android:dataExtractionRules,android:fullBackupContent">
@@ -82,8 +84,9 @@
                 <category android:name="android.intent.category.BROWSABLE"/>
                 <data android:scheme="content"/>
                 <data android:scheme="file"/>
-                <data android:mimeType="application/octet-stream"/>
-                <data android:mimeType="*/*"/>
+                <!-- Not */*, which would also offer the app for opening folders. -->
+                <data android:mimeType="application/*"/>
+                <data android:mimeType="text/*"/>
                 <data android:pathPattern=".*\\.pdf"/>
                 <data android:pathPattern=".*\\.doc"/>
                 <data android:pathPattern=".*\\.docx"/>
@@ -129,10 +132,11 @@
             android:name="com.google.android.gms.ads.APPLICATION_ID"
             android:value="${admobAppId}" />
 
-        <!-- Recent Files Widget Receiver -->
+        <!-- Home screen widgets -->
         <receiver
             android:name=".RecentFilesWidgetReceiver"
-            android:exported="true">
+            android:exported="true"
+            android:label="@string/widget_recent_files_title">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
@@ -140,11 +144,32 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/recent_files_widget_info" />
         </receiver>
-
-        <!-- Quick Tools Widget Receiver -->
+        <receiver
+            android:name=".ContinueReadingWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_continue_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/continue_reading_widget_info" />
+        </receiver>
+        <receiver
+            android:name=".BookmarksWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_bookmarks_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/bookmarks_widget_info" />
+        </receiver>
         <receiver
             android:name=".QuickToolsWidgetReceiver"
-            android:exported="true">
+            android:exported="true"
+            android:label="@string/widget_quick_tools_title">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
@@ -152,6 +177,43 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/quick_tools_widget_info" />
         </receiver>
+        <receiver
+            android:name=".SearchBarWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_search_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/search_bar_widget_info" />
+        </receiver>
+        <receiver
+            android:name=".HubWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_hub_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/hub_widget_info" />
+        </receiver>
+
+        <!-- Document reminders, also after a restart of the phone -->
+        <receiver
+            android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver"
+            android:exported="false" />
+        <receiver
+            android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationBootReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+            </intent-filter>
+        </receiver>
+
         <!-- Enable automatic download of ML Kit Document Scanner on install -->
         <meta-data
             android:name="com.google.mlkit.vision.DEPENDENCIES"

@@ -1,13 +1,15 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:docview/core/constants/file_types.dart';
 import 'package:docview/data/models/doc_file.dart';
 import 'package:docview/data/services/widgets/widget_data_store.dart';
+import 'package:docview/features/settings/widgets/widget_previews.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 class FakeHomeWidgetStorage implements HomeWidgetStorage {
   final Map<String, dynamic> data = {};
-  int updateWidgetCallCount = 0;
+  final List<String?> updatedWidgets = [];
 
   @override
   Future<T?> getWidgetData<T>(String id, {T? defaultValue}) async {
@@ -22,7 +24,7 @@ class FakeHomeWidgetStorage implements HomeWidgetStorage {
 
   @override
   Future<bool?> updateWidget({String? name, String? androidName, String? iOSName}) async {
-    updateWidgetCallCount++;
+    updatedWidgets.add(androidName);
     return true;
   }
 }
@@ -83,7 +85,7 @@ void main() {
         expect(item, isA<Map<String, dynamic>>());
         final map = item as Map<String, dynamic>;
 
-        // Must strictly contain id, name, type, modified
+        // Must strictly contain id, name, type, modified, size
         expect(map.containsKey('id'), isTrue);
         expect(map.containsKey('name'), isTrue);
         expect(map.containsKey('type'), isTrue);
@@ -118,41 +120,53 @@ void main() {
       expect(decoded.length, 5);
       expect(decoded.first['id'], '1');
       expect(decoded.last['id'], '5');
-      expect(fakeStorage.updateWidgetCallCount, 1);
+      expect(fakeStorage.updatedWidgets, WidgetDataStore.recentFilesWidgets);
     });
 
-    test('removeFile removes only the target item and updates widget', () async {
-      final files = [
-        createDocFile(id: 10, name: 'File10.pdf', path: '/p1', extension: 'pdf'),
-        createDocFile(id: 20, name: 'File20.pdf', path: '/p2', extension: 'pdf'),
-        createDocFile(id: 30, name: 'File30.pdf', path: '/p3', extension: 'pdf'),
-      ];
+    test('bookmarks are stored apart from the recent files', () async {
+      final file =
+          createDocFile(id: 10, name: 'File10.pdf', path: '/p1', extension: 'pdf');
 
-      await store.updateRecentFiles(files);
-      expect(fakeStorage.updateWidgetCallCount, 1);
+      await store.updateBookmarks([file]);
 
-      await store.removeFile('20');
-
-      final rawJson = fakeStorage.data[WidgetDataStore.keyRecentFilesJson] as String?;
-      final List decoded = jsonDecode(rawJson!);
-      expect(decoded.length, 2);
-      expect(decoded.any((item) => item['id'] == '20'), isFalse);
-      expect(decoded.any((item) => item['id'] == '10'), isTrue);
-      expect(decoded.any((item) => item['id'] == '30'), isTrue);
-      expect(fakeStorage.updateWidgetCallCount, 2);
+      final decoded = jsonDecode(
+        fakeStorage.data[WidgetDataStore.keyBookmarksJson] as String,
+      ) as List;
+      expect(decoded.single['id'], '10');
+      expect(fakeStorage.data[WidgetDataStore.keyRecentFilesJson], isNull);
+      expect(fakeStorage.updatedWidgets, WidgetDataStore.bookmarkWidgets);
     });
 
-    test('clearRecentHistory empties the widget store and updates widget', () async {
-      final files = [
-        createDocFile(id: 100, name: 'File100.pdf', path: '/p1', extension: 'pdf'),
-      ];
+    test('redraws the widgets only when the files changed', () async {
+      final file =
+          createDocFile(id: 100, name: 'File100.pdf', path: '/p1', extension: 'pdf');
 
-      await store.updateRecentFiles(files);
-      await store.clearRecentHistory();
+      await store.updateRecentFiles([file]);
+      fakeStorage.updatedWidgets.clear();
+      await store.updateRecentFiles([file]);
+      expect(fakeStorage.updatedWidgets, isEmpty);
 
-      final rawJson = fakeStorage.data[WidgetDataStore.keyRecentFilesJson] as String?;
-      expect(rawJson, '[]');
-      expect(fakeStorage.updateWidgetCallCount, 2);
+      await store.updateRecentFiles([]);
+      expect(fakeStorage.data[WidgetDataStore.keyRecentFilesJson], '[]');
+      expect(fakeStorage.updatedWidgets, WidgetDataStore.recentFilesWidgets);
+    });
+
+    test('Android draws every widget that the app can add and update', () {
+      final manifest =
+          File('android/app/src/main/AndroidManifest.xml').readAsStringSync();
+      final activity = File(
+        'android/app/src/main/kotlin/com/craftlineinteractive/docview/MainActivity.kt',
+      ).readAsStringSync();
+      for (final widget in [
+        ...WidgetDataStore.recentFilesWidgets,
+        ...WidgetDataStore.bookmarkWidgets,
+      ]) {
+        expect(manifest, contains('android:name=".$widget"'));
+      }
+      for (final kind in HomeWidgetKind.values) {
+        expect(activity, contains('"${kind.id}" ->'));
+        expect(manifest, contains('@xml/${kind.id}_widget_info'));
+      }
     });
   });
 }

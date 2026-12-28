@@ -9,6 +9,7 @@ import '../../core/theme/doc_view_colors.dart';
 import '../../core/theme/doc_view_tokens.dart';
 import '../../core/theme/doc_view_typography.dart';
 import '../../data/services/ads/ad_service.dart';
+import '../files/external_open.dart';
 import '../providers/providers.dart';
 
 /// Splash screen displaying brand mark with floating document sheets,
@@ -95,9 +96,16 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
     if (!mounted) return;
 
     final isOnboardingDone = results[3] as bool? ?? false;
-    // A document opened from another app goes straight to Home; the app widget
-    // imports it and shows the viewer on top.
+    // A document opened from another app is imported before Home appears; the app
+    // widget then shows the viewer on top at once.
     final openedFile = await ref.read(openWithServiceProvider).getInitialFile();
+    if (openedFile != null) {
+      try {
+        await ref.read(externalDocumentImporterProvider).import(openedFile);
+      } catch (_) {
+        // The app widget tells the user.
+      }
+    }
     if (!mounted) return;
 
     if (isOnboardingDone || openedFile != null) {

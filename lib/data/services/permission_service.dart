@@ -92,6 +92,32 @@ class PermissionService {
     }
   }
 
+  /// Whether Android lets the app show notifications. Before Android 13 this is
+  /// the case unless the user turned them off.
+  Future<bool> hasNotificationAccess() async {
+    if (!isAndroid) return false;
+    try {
+      return await Permission.notification.isGranted;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// Asks for notifications if they are not allowed yet. Android shows its
+  /// question at most twice; after that this returns false at once.
+  Future<bool> requestNotificationAccess() async {
+    if (!isAndroid) return false;
+    if (await hasNotificationAccess()) return true;
+    try {
+      final status = await ExternalActivityGuard.guard(
+        () => Permission.notification.request(),
+      );
+      return status.isGranted;
+    } catch (_) {
+      return false;
+    }
+  }
+
   /// Opens app settings for Doc View.
   Future<bool> openAppSettingsScreen() => openAppSettings();
 }

@@ -32,6 +32,12 @@ class DeepLinkService {
     throw StateError('Neither widgetRef nor ref is available');
   }
 
+  HomeTabNotifier get _homeTab {
+    if (widgetRef != null) return widgetRef!.read(homeTabProvider.notifier);
+    if (ref != null) return ref!.read(homeTabProvider.notifier);
+    throw StateError('Neither widgetRef nor ref is available');
+  }
+
   /// Initializes listening to widget click events and checks cold start intent.
   void init() {
     _sub = HomeWidget.widgetClicked.listen((uri) {
@@ -59,6 +65,12 @@ class DeepLinkService {
     final path = uri.path;
 
     if (host == 'home' || (host.isEmpty && (path == '/' || path == '/home'))) {
+      router.go('/home');
+      return;
+    }
+
+    if (host == 'recent' || host == 'bookmarks') {
+      _homeTab.select(host == 'recent' ? 0 : 1);
       router.go('/home');
       return;
     }

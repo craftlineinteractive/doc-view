@@ -3366,19 +3366,10 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get notificationPermissionDialogDesc =>
-      'O Doc View precisa da permissão de notificações para exibir a barra de acesso rápido na sua central de notificações.';
-
-  @override
-  String get notificationTitle => 'Ferramentas rápidas do Doc View';
-
-  @override
-  String get notificationBody => 'Digitalize, converta ou pesquise documentos';
+      'O Doc View precisa de permissão para mostrar o painel rápido e seus lembretes.';
 
   @override
   String get notificationActionScan => 'Digitalizar';
-
-  @override
-  String get notificationActionImageToPdf => 'Imagem para PDF';
 
   @override
   String get notificationActionSearch => 'Pesquisar';
@@ -3620,6 +3611,154 @@ class AppLocalizationsPt extends AppLocalizations {
   String convertErrorFailed(String details) {
     return 'Falha na conversão: $details';
   }
+
+  @override
+  String get openWithFailed =>
+      'Não foi possível abrir este documento. Salve-o no seu telefone e abra-o pelo Doc View.';
+
+  @override
+  String get premiumWelcomeTitle => 'Comece como um profissional';
+
+  @override
+  String get premiumWelcomeSubtitle =>
+      'Todas as ferramentas sem limites e sem anúncios, desde o primeiro documento.';
+
+  @override
+  String get premiumAllToolsHeader => 'Ilimitado com o Premium';
+
+  @override
+  String get premiumContinueFree => 'Continuar com a versão gratuita';
+
+  @override
+  String get premiumPromoTitle => 'Faça mais com o Premium';
+
+  @override
+  String get panelHome => 'Início';
+
+  @override
+  String get settingsRemindersTitle => 'Lembretes de documentos';
+
+  @override
+  String get settingsRemindersSubtitle =>
+      'Lembrar dos documentos não terminados';
+
+  @override
+  String get notificationStepTitle => 'Seus documentos a um gesto';
+
+  @override
+  String get notificationStepBody =>
+      'Abra arquivos, digitalize e busque pelo painel de notificações e receba lembretes dos documentos que quer terminar.';
+
+  @override
+  String get notificationStepAllow => 'Ativar notificações';
+
+  @override
+  String get reminderContinueTitle => 'Continue lendo';
+
+  @override
+  String reminderContinueBody(String name) {
+    return '$name está esperando por você.';
+  }
+
+  @override
+  String get reminderUnopenedTitle => 'Ainda não aberto';
+
+  @override
+  String reminderUnopenedBody(String name) {
+    return 'Dê uma olhada em $name.';
+  }
+
+  @override
+  String get reminderBookmarkTitle => 'Dos seus favoritos';
+
+  @override
+  String reminderBookmarkBody(String name) {
+    return 'Abrir $name de novo?';
+  }
+
+  @override
+  String get reminderScanTitle => 'Papéis na sua mesa?';
+
+  @override
+  String get reminderScanBody => 'Digitalize em PDF em poucos segundos.';
+
+  @override
+  String get reminderPhotosTitle => 'Fotos de um documento?';
+
+  @override
+  String get reminderPhotosBody => 'Transforme-as em um único PDF.';
+
+  @override
+  String get reminderOwnTitle => 'Hora de ler seu documento';
+
+  @override
+  String get actionRemindMe => 'Lembrar-me';
+
+  @override
+  String get reminderSheetTitle => 'Quando devemos lembrar você?';
+
+  @override
+  String get reminderThisEvening => 'Hoje à noite';
+
+  @override
+  String get reminderTomorrow => 'Amanhã de manhã';
+
+  @override
+  String get reminderNextWeek => 'Em uma semana';
+
+  @override
+  String get reminderPickTime => 'Escolher data e hora';
+
+  @override
+  String get reminderRemove => 'Remover lembrete';
+
+  @override
+  String reminderSaved(String time) {
+    return 'Lembrete definido: $time';
+  }
+
+  @override
+  String get reminderRemoved => 'Lembrete removido';
+
+  @override
+  String get reminderPastTime => 'Escolha um horário futuro.';
+
+  @override
+  String get reminderNeedsPermission =>
+      'Ative as notificações para receber lembretes.';
+
+  @override
+  String get widgetContinueTitle => 'Continuar lendo';
+
+  @override
+  String get widgetContinueBadge => '2 × 2';
+
+  @override
+  String get widgetContinueDesc => 'Volte ao último documento que você abriu';
+
+  @override
+  String get widgetBookmarksDesc => 'Seus favoritos na tela inicial';
+
+  @override
+  String get widgetSearchBarTitle => 'Barra de busca';
+
+  @override
+  String get widgetSearchBarDesc => 'Busque ou digitalize pela tela inicial';
+
+  @override
+  String get widgetSearchBarHint => 'Buscar documentos';
+
+  @override
+  String get widgetHubTitle => 'Tudo em um';
+
+  @override
+  String get widgetHubBadge => '4 × 4';
+
+  @override
+  String get widgetHubDesc => 'Busca, ferramentas e arquivos recentes juntos';
+
+  @override
+  String get categoryImage => 'Imagem';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -6984,19 +7123,10 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get notificationPermissionDialogDesc =>
-      'O Doc View precisa da permissão de notificações para exibir a barra de acesso rápido na sua central de notificações.';
-
-  @override
-  String get notificationTitle => 'Ferramentas rápidas do Doc View';
-
-  @override
-  String get notificationBody => 'Digitalize, converta ou pesquise documentos';
+      'O Doc View precisa de permissão para mostrar o painel rápido e seus lembretes.';
 
   @override
   String get notificationActionScan => 'Digitalizar';
-
-  @override
-  String get notificationActionImageToPdf => 'Imagem para PDF';
 
   @override
   String get notificationActionSearch => 'Pesquisar';
@@ -7201,4 +7331,152 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String convertErrorFailed(String details) {
     return 'Falha na conversão: $details';
   }
+
+  @override
+  String get openWithFailed =>
+      'Não foi possível abrir este documento. Salve-o no seu telefone e abra-o pelo Doc View.';
+
+  @override
+  String get premiumWelcomeTitle => 'Comece como um profissional';
+
+  @override
+  String get premiumWelcomeSubtitle =>
+      'Todas as ferramentas sem limites e sem anúncios, desde o primeiro documento.';
+
+  @override
+  String get premiumAllToolsHeader => 'Ilimitado com o Premium';
+
+  @override
+  String get premiumContinueFree => 'Continuar com a versão gratuita';
+
+  @override
+  String get premiumPromoTitle => 'Faça mais com o Premium';
+
+  @override
+  String get panelHome => 'Início';
+
+  @override
+  String get settingsRemindersTitle => 'Lembretes de documentos';
+
+  @override
+  String get settingsRemindersSubtitle =>
+      'Lembrar dos documentos não terminados';
+
+  @override
+  String get notificationStepTitle => 'Seus documentos a um gesto';
+
+  @override
+  String get notificationStepBody =>
+      'Abra arquivos, digitalize e busque pelo painel de notificações e receba lembretes dos documentos que quer terminar.';
+
+  @override
+  String get notificationStepAllow => 'Ativar notificações';
+
+  @override
+  String get reminderContinueTitle => 'Continue lendo';
+
+  @override
+  String reminderContinueBody(String name) {
+    return '$name está esperando por você.';
+  }
+
+  @override
+  String get reminderUnopenedTitle => 'Ainda não aberto';
+
+  @override
+  String reminderUnopenedBody(String name) {
+    return 'Dê uma olhada em $name.';
+  }
+
+  @override
+  String get reminderBookmarkTitle => 'Dos seus favoritos';
+
+  @override
+  String reminderBookmarkBody(String name) {
+    return 'Abrir $name de novo?';
+  }
+
+  @override
+  String get reminderScanTitle => 'Papéis na sua mesa?';
+
+  @override
+  String get reminderScanBody => 'Digitalize em PDF em poucos segundos.';
+
+  @override
+  String get reminderPhotosTitle => 'Fotos de um documento?';
+
+  @override
+  String get reminderPhotosBody => 'Transforme-as em um único PDF.';
+
+  @override
+  String get reminderOwnTitle => 'Hora de ler seu documento';
+
+  @override
+  String get actionRemindMe => 'Lembrar-me';
+
+  @override
+  String get reminderSheetTitle => 'Quando devemos lembrar você?';
+
+  @override
+  String get reminderThisEvening => 'Hoje à noite';
+
+  @override
+  String get reminderTomorrow => 'Amanhã de manhã';
+
+  @override
+  String get reminderNextWeek => 'Em uma semana';
+
+  @override
+  String get reminderPickTime => 'Escolher data e hora';
+
+  @override
+  String get reminderRemove => 'Remover lembrete';
+
+  @override
+  String reminderSaved(String time) {
+    return 'Lembrete definido: $time';
+  }
+
+  @override
+  String get reminderRemoved => 'Lembrete removido';
+
+  @override
+  String get reminderPastTime => 'Escolha um horário futuro.';
+
+  @override
+  String get reminderNeedsPermission =>
+      'Ative as notificações para receber lembretes.';
+
+  @override
+  String get widgetContinueTitle => 'Continuar lendo';
+
+  @override
+  String get widgetContinueBadge => '2 × 2';
+
+  @override
+  String get widgetContinueDesc => 'Volte ao último documento que você abriu';
+
+  @override
+  String get widgetBookmarksDesc => 'Seus favoritos na tela inicial';
+
+  @override
+  String get widgetSearchBarTitle => 'Barra de busca';
+
+  @override
+  String get widgetSearchBarDesc => 'Busque ou digitalize pela tela inicial';
+
+  @override
+  String get widgetSearchBarHint => 'Buscar documentos';
+
+  @override
+  String get widgetHubTitle => 'Tudo em um';
+
+  @override
+  String get widgetHubBadge => '4 × 4';
+
+  @override
+  String get widgetHubDesc => 'Busca, ferramentas e arquivos recentes juntos';
+
+  @override
+  String get categoryImage => 'Imagem';
 }

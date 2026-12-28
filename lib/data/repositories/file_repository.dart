@@ -266,6 +266,19 @@ class FileRepository {
     return rows.map(DocFile.fromMap).toList();
   }
 
+  /// Documents that were never opened, newest first. Pictures are left out,
+  /// because a phone holds thousands of them.
+  Future<List<DocFile>> getUnopened({int limit = 5}) async {
+    final db = await _database.database;
+    final rows = await db.query(
+      AppDatabase.tableFiles,
+      where: "last_opened IS NULL AND category NOT IN ('image', 'other')",
+      orderBy: 'modified DESC',
+      limit: limit,
+    );
+    return rows.map(DocFile.fromMap).toList();
+  }
+
   /// Clears recent history by resetting last_opened to NULL for all records.
   Future<int> clearRecentHistory() async {
     final db = await _database.database;

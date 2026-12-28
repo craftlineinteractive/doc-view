@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_recent_files_title">Arquivos recentes</string>
+    <string name="widget_recent_files_empty">Abra um arquivo para vê-lo aqui</string>
+    <string name="widget_recent_files_description">Seus arquivos recentes com um toque</string>
+    <string name="widget_bookmarks_title">Favoritos</string>
+    <string name="widget_bookmarks_empty">Marque um arquivo para vê-lo aqui</string>
+    <string name="widget_bookmarks_description">Seus arquivos favoritos com um toque</string>
+    <string name="widget_quick_tools_title">Ferramentas rápidas</string>
+    <string name="widget_quick_tools_description">Digitalizar, converter, buscar e importar</string>
+    <string name="widget_continue_title">Continuar lendo</string>
+    <string name="widget_continue_empty">Seu último documento aparece aqui</string>
+    <string name="widget_continue_description">Volte ao último documento que você abriu</string>
+    <string name="widget_search_title">Barra de busca</string>
+    <string name="widget_search_hint">Buscar documentos</string>
+    <string name="widget_search_description">Busque ou digitalize pela tela inicial</string>
+    <string name="widget_hub_title">Tudo em um</string>
+    <string name="widget_hub_description">Busca, ferramentas e arquivos recentes juntos</string>
+    <string name="widget_tool_scan">Digitalizar</string>
+    <string name="widget_tool_image_to_pdf">Imagem em PDF</string>
+    <string name="widget_tool_search">Buscar</string>
+    <string name="widget_tool_import">Importar</string>
+</resources>

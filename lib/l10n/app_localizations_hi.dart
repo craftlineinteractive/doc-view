@@ -3345,19 +3345,10 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get notificationPermissionDialogDesc =>
-      'आपकी सूचना ट्रे में त्वरित पहुंच बार दिखाने के लिए Doc View को सूचना अनुमति की आवश्यकता है।';
-
-  @override
-  String get notificationTitle => 'Doc View त्वरित टूल्स';
-
-  @override
-  String get notificationBody => 'दस्तावेज़ स्कैन करें, बदलें या खोजें';
+      'क्विक पैनल और दस्तावेज़ रिमाइंडर दिखाने के लिए Doc View को अनुमति चाहिए।';
 
   @override
   String get notificationActionScan => 'स्कैन करें';
-
-  @override
-  String get notificationActionImageToPdf => 'इमेज से PDF';
 
   @override
   String get notificationActionSearch => 'खोजें';
@@ -3597,4 +3588,152 @@ class AppLocalizationsHi extends AppLocalizations {
   String convertErrorFailed(String details) {
     return 'बदलना विफल रहा: $details';
   }
+
+  @override
+  String get openWithFailed =>
+      'यह दस्तावेज़ नहीं खुल सका। इसे अपने फ़ोन में सेव करें, फिर Doc View से खोलें।';
+
+  @override
+  String get premiumWelcomeTitle => 'प्रो की तरह शुरुआत करें';
+
+  @override
+  String get premiumWelcomeSubtitle =>
+      'पहले दस्तावेज़ से ही सभी टूल बिना सीमा और बिना विज्ञापन के पाएँ।';
+
+  @override
+  String get premiumAllToolsHeader => 'Premium के साथ असीमित';
+
+  @override
+  String get premiumContinueFree => 'मुफ़्त वर्शन के साथ जारी रखें';
+
+  @override
+  String get premiumPromoTitle => 'Premium के साथ और ज़्यादा करें';
+
+  @override
+  String get panelHome => 'होम';
+
+  @override
+  String get settingsRemindersTitle => 'दस्तावेज़ रिमाइंडर';
+
+  @override
+  String get settingsRemindersSubtitle => 'अधूरे दस्तावेज़ों की याद दिलाएँ';
+
+  @override
+  String get notificationStepTitle => 'आपके दस्तावेज़, बस एक स्वाइप दूर';
+
+  @override
+  String get notificationStepBody =>
+      'नोटिफ़िकेशन पैनल से फ़ाइलें खोलें, स्कैन करें और खोजें, और अधूरे दस्तावेज़ों की याद पाएँ।';
+
+  @override
+  String get notificationStepAllow => 'नोटिफ़िकेशन चालू करें';
+
+  @override
+  String get reminderContinueTitle => 'पढ़ना जारी रखें';
+
+  @override
+  String reminderContinueBody(String name) {
+    return '$name आपका इंतज़ार कर रहा है।';
+  }
+
+  @override
+  String get reminderUnopenedTitle => 'अभी तक नहीं खोला';
+
+  @override
+  String reminderUnopenedBody(String name) {
+    return '$name पर एक नज़र डालें।';
+  }
+
+  @override
+  String get reminderBookmarkTitle => 'आपके बुकमार्क से';
+
+  @override
+  String reminderBookmarkBody(String name) {
+    return '$name फिर से खोलें?';
+  }
+
+  @override
+  String get reminderScanTitle => 'मेज़ पर काग़ज़ पड़े हैं?';
+
+  @override
+  String get reminderScanBody => 'कुछ सेकंड में उन्हें PDF में स्कैन करें।';
+
+  @override
+  String get reminderPhotosTitle => 'दस्तावेज़ की फ़ोटो हैं?';
+
+  @override
+  String get reminderPhotosBody => 'उन्हें एक PDF फ़ाइल में बदलें।';
+
+  @override
+  String get reminderOwnTitle => 'आपका दस्तावेज़ पढ़ने का समय';
+
+  @override
+  String get actionRemindMe => 'मुझे याद दिलाएँ';
+
+  @override
+  String get reminderSheetTitle => 'आपको कब याद दिलाएँ?';
+
+  @override
+  String get reminderThisEvening => 'आज शाम';
+
+  @override
+  String get reminderTomorrow => 'कल सुबह';
+
+  @override
+  String get reminderNextWeek => 'एक हफ़्ते में';
+
+  @override
+  String get reminderPickTime => 'तारीख और समय चुनें';
+
+  @override
+  String get reminderRemove => 'रिमाइंडर हटाएँ';
+
+  @override
+  String reminderSaved(String time) {
+    return 'रिमाइंडर सेट हुआ: $time';
+  }
+
+  @override
+  String get reminderRemoved => 'रिमाइंडर हटाया गया';
+
+  @override
+  String get reminderPastTime => 'आगे का समय चुनें।';
+
+  @override
+  String get reminderNeedsPermission =>
+      'रिमाइंडर पाने के लिए नोटिफ़िकेशन चालू करें।';
+
+  @override
+  String get widgetContinueTitle => 'पढ़ना जारी रखें';
+
+  @override
+  String get widgetContinueBadge => '2 × 2';
+
+  @override
+  String get widgetContinueDesc => 'पिछले खोले गए दस्तावेज़ पर वापस जाएँ';
+
+  @override
+  String get widgetBookmarksDesc =>
+      'आपकी बुकमार्क की गई फ़ाइलें होम स्क्रीन पर';
+
+  @override
+  String get widgetSearchBarTitle => 'सर्च बार';
+
+  @override
+  String get widgetSearchBarDesc => 'होम स्क्रीन से खोजें या स्कैन करें';
+
+  @override
+  String get widgetSearchBarHint => 'दस्तावेज़ खोजें';
+
+  @override
+  String get widgetHubTitle => 'सब एक में';
+
+  @override
+  String get widgetHubBadge => '4 × 4';
+
+  @override
+  String get widgetHubDesc => 'खोज, टूल और हाल की फ़ाइलें एक साथ';
+
+  @override
+  String get categoryImage => 'इमेज';
 }

@@ -16,6 +16,7 @@ class SettingsRepository {
   static const String keyIncludeImages = 'app_settings_include_images';
   static const String keyLocaleCode = 'app_settings_locale_code';
   static const String keyOnboardingCompleted = 'app_settings_onboarding_completed';
+  static const String keyAskedForNotifications = 'app_settings_asked_for_notifications';
   static const String keyRecentSearches = 'app_settings_recent_searches';
 
   /// Validates whether a [localeCode] is currently supported.
@@ -36,6 +37,14 @@ class SettingsRepository {
   Future<SharedPreferences> _getPrefs() async {
     preferences ??= await SharedPreferences.getInstance();
     return preferences!;
+  }
+
+  /// Whether the app has asked once to show notifications.
+  Future<bool> hasAskedForNotifications() async =>
+      (await _getPrefs()).getBool(keyAskedForNotifications) ?? false;
+
+  Future<void> setAskedForNotifications() async {
+    await (await _getPrefs()).setBool(keyAskedForNotifications, true);
   }
 
   /// Loads settings from SharedPreferences, falling back to defaults on missing or corrupted values.

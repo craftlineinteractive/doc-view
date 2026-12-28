@@ -3331,19 +3331,10 @@ class AppLocalizationsGu extends AppLocalizations {
 
   @override
   String get notificationPermissionDialogDesc =>
-      'તમારી નોટિફિકેશન ટ્રેમાં ઝડપી ઍક્સેસ બાર બતાવવા માટે Doc View ને નોટિફિકેશન પરવાનગીની જરૂર છે.';
-
-  @override
-  String get notificationTitle => 'Doc View ઝડપી ટૂલ્સ';
-
-  @override
-  String get notificationBody => 'દસ્તાવેજો સ્કેન કરો, કન્વર્ટ કરો અથવા શોધો';
+      'ઝડપી પેનલ અને દસ્તાવેજ રિમાઇન્ડર બતાવવા Doc View ને પરવાનગી જોઈએ છે.';
 
   @override
   String get notificationActionScan => 'સ્કેન';
-
-  @override
-  String get notificationActionImageToPdf => 'ઇમેજથી PDF';
 
   @override
   String get notificationActionSearch => 'શોધો';
@@ -3583,4 +3574,150 @@ class AppLocalizationsGu extends AppLocalizations {
   String convertErrorFailed(String details) {
     return 'ફેરવવાનું નિષ્ફળ ગયું: $details';
   }
+
+  @override
+  String get openWithFailed =>
+      'આ દસ્તાવેજ ખોલી શકાયો નથી. તેને તમારા ફોનમાં સાચવો, પછી Doc View માંથી ખોલો.';
+
+  @override
+  String get premiumWelcomeTitle => 'પ્રોની જેમ શરૂઆત કરો';
+
+  @override
+  String get premiumWelcomeSubtitle =>
+      'પહેલા દસ્તાવેજથી જ બધાં સાધનો મર્યાદા અને જાહેરાતો વિના મેળવો.';
+
+  @override
+  String get premiumAllToolsHeader => 'Premium સાથે અમર્યાદિત';
+
+  @override
+  String get premiumContinueFree => 'મફત વર્ઝન સાથે આગળ વધો';
+
+  @override
+  String get premiumPromoTitle => 'Premium સાથે વધુ કરો';
+
+  @override
+  String get panelHome => 'હોમ';
+
+  @override
+  String get settingsRemindersTitle => 'દસ્તાવેજ રિમાઇન્ડર';
+
+  @override
+  String get settingsRemindersSubtitle => 'અધૂરા દસ્તાવેજો યાદ કરાવો';
+
+  @override
+  String get notificationStepTitle => 'તમારા દસ્તાવેજો, બસ એક સ્વાઇપ દૂર';
+
+  @override
+  String get notificationStepBody =>
+      'નોટિફિકેશન પેનલમાંથી ફાઇલો ખોલો, સ્કેન કરો અને શોધો, અને પૂરા કરવાના દસ્તાવેજોની યાદ મેળવો.';
+
+  @override
+  String get notificationStepAllow => 'નોટિફિકેશન ચાલુ કરો';
+
+  @override
+  String get reminderContinueTitle => 'વાંચવાનું ચાલુ રાખો';
+
+  @override
+  String reminderContinueBody(String name) {
+    return '$name તમારી રાહ જુએ છે.';
+  }
+
+  @override
+  String get reminderUnopenedTitle => 'હજી ખોલ્યો નથી';
+
+  @override
+  String reminderUnopenedBody(String name) {
+    return '$name પર એક નજર નાખો.';
+  }
+
+  @override
+  String get reminderBookmarkTitle => 'તમારા બુકમાર્ક્સમાંથી';
+
+  @override
+  String reminderBookmarkBody(String name) {
+    return '$name ફરી ખોલવું છે?';
+  }
+
+  @override
+  String get reminderScanTitle => 'ટેબલ પર કાગળો છે?';
+
+  @override
+  String get reminderScanBody => 'થોડી સેકન્ડમાં તેને PDF માં સ્કેન કરો.';
+
+  @override
+  String get reminderPhotosTitle => 'દસ્તાવેજના ફોટા છે?';
+
+  @override
+  String get reminderPhotosBody => 'તેને એક PDF ફાઇલમાં ફેરવો.';
+
+  @override
+  String get reminderOwnTitle => 'તમારો દસ્તાવેજ વાંચવાનો સમય';
+
+  @override
+  String get actionRemindMe => 'મને યાદ કરાવો';
+
+  @override
+  String get reminderSheetTitle => 'તમને ક્યારે યાદ કરાવીએ?';
+
+  @override
+  String get reminderThisEvening => 'આજે સાંજે';
+
+  @override
+  String get reminderTomorrow => 'કાલે સવારે';
+
+  @override
+  String get reminderNextWeek => 'એક અઠવાડિયામાં';
+
+  @override
+  String get reminderPickTime => 'તારીખ અને સમય પસંદ કરો';
+
+  @override
+  String get reminderRemove => 'રિમાઇન્ડર દૂર કરો';
+
+  @override
+  String reminderSaved(String time) {
+    return 'રિમાઇન્ડર સેટ થયું: $time';
+  }
+
+  @override
+  String get reminderRemoved => 'રિમાઇન્ડર દૂર થયું';
+
+  @override
+  String get reminderPastTime => 'ભવિષ્યનો સમય પસંદ કરો.';
+
+  @override
+  String get reminderNeedsPermission => 'રિમાઇન્ડર મેળવવા નોટિફિકેશન ચાલુ કરો.';
+
+  @override
+  String get widgetContinueTitle => 'વાંચવાનું ચાલુ રાખો';
+
+  @override
+  String get widgetContinueBadge => '2 × 2';
+
+  @override
+  String get widgetContinueDesc => 'છેલ્લે ખોલેલા દસ્તાવેજ પર પાછા જાઓ';
+
+  @override
+  String get widgetBookmarksDesc => 'તમારી બુકમાર્ક કરેલી ફાઇલો હોમ સ્ક્રીન પર';
+
+  @override
+  String get widgetSearchBarTitle => 'શોધ બાર';
+
+  @override
+  String get widgetSearchBarDesc => 'હોમ સ્ક્રીન પરથી શોધો અથવા સ્કેન કરો';
+
+  @override
+  String get widgetSearchBarHint => 'દસ્તાવેજો શોધો';
+
+  @override
+  String get widgetHubTitle => 'બધું એકમાં';
+
+  @override
+  String get widgetHubBadge => '4 × 4';
+
+  @override
+  String get widgetHubDesc => 'શોધ, સાધનો અને તાજેતરની ફાઇલો એકસાથે';
+
+  @override
+  String get categoryImage => 'ઇમેજ';
 }

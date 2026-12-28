@@ -114,6 +114,7 @@ class FilesScreen extends ConsumerWidget {
                           l10n.trashMovedSuccess(result.successfulItems.length),
                         ),
                         duration: const Duration(seconds: 6),
+                        persist: false,
                         action: SnackBarAction(
                           label: l10n.trashActionUndo,
                           onPressed: () async {

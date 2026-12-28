@@ -141,7 +141,9 @@ Future<String> _buildCsvPdfWorker(_CsvToPdfParams params) async {
   );
 
   final dataRows = cappedRows.skip(1).toList();
-  const rowsPerBatch = 35;
+  // One table for all rows gets very slow: the pdf package measures every row
+  // again for every page.
+  const rowsPerBatch = 500;
   final tables = <pw.Widget>[];
 
   // Wide files are split into tables of [colsPerTable] columns, one after the
@@ -182,6 +184,7 @@ Future<String> _buildCsvPdfWorker(_CsvToPdfParams params) async {
               ? pdflib.PdfColor.fromInt(0xFFF8FAFC)
               : pdflib.PdfColors.white);
       return pw.TableRow(
+        repeat: isHeader,
         decoration: pw.BoxDecoration(color: bgColor),
         children: List<pw.Widget>.generate(tableCols, (c) {
           var rawVal = from + c < source.length ? '${source[from + c]}' : '';
@@ -196,7 +199,6 @@ Future<String> _buildCsvPdfWorker(_CsvToPdfParams params) async {
       );
     }
 
-    // Build rows in batches so MultiPage splits without height overflows.
     var start = 0;
     do {
       final batch = dataRows.skip(start).take(rowsPerBatch).toList();
@@ -205,7 +207,7 @@ Future<String> _buildCsvPdfWorker(_CsvToPdfParams params) async {
           border: border,
           columnWidths: columnWidths,
           children: [
-            if (start == 0) buildRow(cappedRows.first, isHeader: true),
+            buildRow(cappedRows.first, isHeader: true),
             for (var i = 0; i < batch.length; i++)
               buildRow(batch[i], isAlt: (start + i).isOdd),
           ],

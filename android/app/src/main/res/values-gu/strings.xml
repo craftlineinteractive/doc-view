@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_recent_files_title">તાજેતરની ફાઇલો</string>
+    <string name="widget_recent_files_empty">ફાઇલ ખોલો, તે અહીં દેખાશે</string>
+    <string name="widget_recent_files_description">તમારી તાજેતરની ફાઇલો એક ટૅપમાં</string>
+    <string name="widget_bookmarks_title">બુકમાર્ક્સ</string>
+    <string name="widget_bookmarks_empty">ફાઇલને બુકમાર્ક કરો, તે અહીં દેખાશે</string>
+    <string name="widget_bookmarks_description">તમારી બુકમાર્ક કરેલી ફાઇલો એક ટૅપમાં</string>
+    <string name="widget_quick_tools_title">ઝડપી સાધનો</string>
+    <string name="widget_quick_tools_description">સ્કેન, કન્વર્ટ, શોધ અને આયાત</string>
+    <string name="widget_continue_title">વાંચવાનું ચાલુ રાખો</string>
+    <string name="widget_continue_empty">તમારો છેલ્લો દસ્તાવેજ અહીં દેખાશે</string>
+    <string name="widget_continue_description">છેલ્લે ખોલેલા દસ્તાવેજ પર પાછા જાઓ</string>
+    <string name="widget_search_title">શોધ બાર</string>
+    <string name="widget_search_hint">દસ્તાવેજો શોધો</string>
+    <string name="widget_search_description">હોમ સ્ક્રીન પરથી શોધો અથવા સ્કેન કરો</string>
+    <string name="widget_hub_title">બધું એકમાં</string>
+    <string name="widget_hub_description">શોધ, સાધનો અને તાજેતરની ફાઇલો એકસાથે</string>
+    <string name="widget_tool_scan">સ્કેન</string>
+    <string name="widget_tool_image_to_pdf">ઇમેજથી PDF</string>
+    <string name="widget_tool_search">શોધો</string>
+    <string name="widget_tool_import">આયાત</string>
+</resources>

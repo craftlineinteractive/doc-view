@@ -11,12 +11,18 @@ import '../../core/theme/doc_view_tokens.dart';
 import '../../core/theme/doc_view_typography.dart';
 import '../../data/services/ads/ad_service.dart';
 import '../../data/services/ads/consent_gateway.dart';
+import '../../data/services/billing/billing_providers.dart';
+import '../../data/services/notifications/quick_access_notification_service.dart';
 import '../../shared/widgets/buttons/doc_buttons.dart';
 import '../providers/providers.dart';
+import 'notification_step.dart';
+
+enum _SetupStep { files, notifications, ads }
 
 /// Platform-specific permissions explainer and transparent pre-consent flow.
 /// Frame A: Android All Files Access (MANAGE_EXTERNAL_STORAGE).
 /// Frame B: iOS Document Import & Files app guide.
+/// Notifications: the quick panel and document reminders.
 /// Frame C: Free with ads / Privacy explainer before entering main app shell.
 class PermissionsScreen extends ConsumerStatefulWidget {
   const PermissionsScreen({super.key});
@@ -26,12 +32,29 @@ class PermissionsScreen extends ConsumerStatefulWidget {
 }
 
 class _PermissionsScreenState extends ConsumerState<PermissionsScreen> {
-  // If true, showing Frame C (Free with ads).
-  // If false, showing Frame A (Android) or Frame B (iOS).
-  bool _showingFrameC = false;
+  _SetupStep _step = _SetupStep.files;
 
-  void _proceedToFrameC() {
-    setState(() => _showingFrameC = true);
+  /// After the files comes the question about notifications, unless they are
+  /// allowed already, and then the page about ads.
+  Future<void> _afterFiles() async {
+    final permissions = ref.read(permissionServiceProvider);
+    final ask =
+        permissions.isAndroid && !await permissions.hasNotificationAccess();
+    if (!mounted) return;
+    setState(() => _step = ask ? _SetupStep.notifications : _SetupStep.ads);
+  }
+
+  Future<void> _handleNotifications({required bool allow}) async {
+    if (allow) {
+      await ref.read(permissionServiceProvider).requestNotificationAccess();
+    }
+    // The question was answered here, so the app does not ask again at a start.
+    await ref.read(settingsRepositoryProvider).setAskedForNotifications();
+    if (!mounted) return;
+    await ref
+        .read(quickAccessNotificationServiceProvider)
+        .showIfEnabled(context.l10n);
+    if (mounted) setState(() => _step = _SetupStep.ads);
   }
 
   Future<void> _enterMainApp() async {
@@ -44,7 +67,8 @@ class _PermissionsScreenState extends ConsumerState<PermissionsScreen> {
     } catch (_) {}
 
     if (mounted) {
-      context.go('/home');
+      final isPremium = ref.read(premiumControllerProvider).state.isPremium;
+      context.go(isPremium ? '/home' : '/start-pro');
     }
   }
 
@@ -55,7 +79,7 @@ class _PermissionsScreenState extends ConsumerState<PermissionsScreen> {
       await ref.read(scanStateProvider.notifier).startScan();
     }
     if (mounted) {
-      _proceedToFrameC();
+      await _afterFiles();
     }
   }
 
@@ -68,7 +92,7 @@ class _PermissionsScreenState extends ConsumerState<PermissionsScreen> {
       // User cancelled picker
     }
     if (mounted) {
-      _proceedToFrameC();
+      await _afterFiles();
     }
   }
 
@@ -92,26 +116,30 @@ class _PermissionsScreenState extends ConsumerState<PermissionsScreen> {
           ? DocViewColors.backgroundDark
           : DocViewColors.backgroundLight,
       body: SafeArea(
-        child: _showingFrameC
-            ? _FrameCView(
-                isDark: isDark,
-                tokens: tokens,
-                onContinue: _enterMainApp,
-                onPrivacyPolicy: _openPrivacyPolicy,
-              )
-            : (isIOS
-                ? _FrameBView(
-                    isDark: isDark,
-                    tokens: tokens,
-                    onImportFiles: _handleIOSImportFiles,
-                    onSkip: _proceedToFrameC,
-                  )
-                : _FrameAView(
-                    isDark: isDark,
-                    tokens: tokens,
-                    onGrantAccess: _handleAndroidGrantAccess,
-                    onSkip: _proceedToFrameC,
-                  )),
+        child: switch (_step) {
+          _SetupStep.ads => _FrameCView(
+              isDark: isDark,
+              tokens: tokens,
+              onContinue: _enterMainApp,
+              onPrivacyPolicy: _openPrivacyPolicy,
+            ),
+          _SetupStep.notifications => NotificationStep(
+              onAllow: () => _handleNotifications(allow: true),
+              onSkip: () => _handleNotifications(allow: false),
+            ),
+          _SetupStep.files when isIOS => _FrameBView(
+              isDark: isDark,
+              tokens: tokens,
+              onImportFiles: _handleIOSImportFiles,
+              onSkip: _afterFiles,
+            ),
+          _SetupStep.files => _FrameAView(
+              isDark: isDark,
+              tokens: tokens,
+              onGrantAccess: _handleAndroidGrantAccess,
+              onSkip: _afterFiles,
+            ),
+        },
       ),
     );
   }
@@ -219,12 +247,15 @@ class _FrameAView extends StatelessWidget {
                             color: DocViewColors.interactiveBlue,
                           ),
                           const SizedBox(width: 4),
-                          Text(
-                            'Storage',
-                            style: TextStyle(
-                              fontSize: 8,
-                              color: tokens.textSecondary,
-                              fontWeight: FontWeight.w600,
+                          Flexible(
+                            child: Text(
+                              'Storage',
+                              maxLines: 1,
+                              style: TextStyle(
+                                fontSize: 8,
+                                color: tokens.textSecondary,
+                                fontWeight: FontWeight.w600,
+                              ),
                             ),
                           ),
                         ],

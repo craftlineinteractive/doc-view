@@ -18,10 +18,16 @@ import '../../data/services/billing/billing_providers.dart';
 import '../../data/services/billing/premium_controller.dart';
 import '../../data/services/billing/subscription_plan.dart';
 import '../../shared/widgets/buttons/doc_icon_button.dart';
+import '../tools/tool_registry.dart';
+import 'premium_promo.dart';
+import 'widgets/plan_options.dart';
 
 /// Screen presenting Doc View Premium subscription plans, benefits, and purchase flows.
 class PremiumScreen extends ConsumerStatefulWidget {
-  const PremiumScreen({super.key});
+  const PremiumScreen({this.isWelcome = false, super.key});
+
+  /// Shown once at the end of the first setup, with the free version one tap away.
+  final bool isWelcome;
 
   @override
   ConsumerState<PremiumScreen> createState() => _PremiumScreenState();
@@ -62,6 +68,8 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen>
   void initState() {
     super.initState();
     _startRetryTimer();
+    // Someone who has just seen the plans does not need the popup today.
+    unawaited(ref.read(premiumPromoGateProvider).markShown());
     _animController = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 2200),
@@ -242,6 +250,7 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen>
             backgroundColor: DocViewColors.success,
           ),
         );
+        if (widget.isWelcome) context.go('/home');
       }
     });
     final premiumState = asyncState.asData?.value ?? controller.state;
@@ -249,49 +258,15 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen>
     final isGracePeriod = premiumState.isGracePeriod;
     final isProductSeen = premiumState.iapProductSeen;
 
-    SubscriptionPlan? yearlyPlan;
-    SubscriptionPlan? monthlyPlan;
+    final offers = PlanOffers(premiumState.plans);
+    final selectedPlan = offers.forPeriod(_selectedPeriod);
+    final ctaLabel = PlanOffers.buyLabel(selectedPlan, l10n);
 
-    for (final plan in premiumState.plans) {
-      if (plan.isYearly && yearlyPlan == null) {
-        yearlyPlan = plan;
-      } else if (plan.isMonthly && monthlyPlan == null) {
-        monthlyPlan = plan;
-      }
-    }
-
-    final selectedPlan = _selectedPeriod == IapConfig.periodYearly ? yearlyPlan : monthlyPlan;
-    final yearlyPrice = yearlyPlan?.formattedPrice ?? '...';
-    final monthlyPrice = monthlyPlan?.formattedPrice ?? '...';
-
-    // Calculate dynamic savings percentage: ((12 * monthly - yearly) / (12 * monthly) * 100)
-    int? savingsPercent;
-    if (yearlyPlan != null && monthlyPlan != null) {
-      if (yearlyPlan.rawPrice > 0 && monthlyPlan.rawPrice > 0) {
-        final annualMonthlyCost = 12 * monthlyPlan.rawPrice;
-        final diff = annualMonthlyCost - yearlyPlan.rawPrice;
-        final pct = ((diff / annualMonthlyCost) * 100).round();
-        if (pct >= 1) {
-          savingsPercent = pct;
-        }
-      }
-    }
-
-    final String? savingsBadgeText =
-        savingsPercent != null ? l10n.premiumSavePercent(savingsPercent) : null;
-
-    final String yearlySubtitle = (yearlyPlan?.hasFreeTrial ?? false) && (yearlyPlan?.trialDays != null && yearlyPlan!.trialDays! > 0)
-        ? l10n.premiumPlanYearlyTrial(yearlyPlan.trialDays!, yearlyPrice)
-        : l10n.premiumPlanYearlySub(yearlyPrice);
-
-    final String monthlySubtitle = (monthlyPlan?.hasFreeTrial ?? false) && (monthlyPlan?.trialDays != null && monthlyPlan!.trialDays! > 0)
-        ? l10n.premiumPlanMonthlyTrial(monthlyPlan.trialDays!, monthlyPrice)
-        : l10n.premiumPlanMonthlySub(monthlyPrice);
-
-    final bool hasTrial = selectedPlan != null && selectedPlan.hasFreeTrial && (selectedPlan.trialDays ?? 0) > 0;
-    final String ctaLabel = hasTrial
-        ? l10n.premiumActionStartTrial(selectedPlan.trialDays!)
-        : l10n.premiumActionSubscribe;
+    // Nothing to buy, for example without internet: lead into the free version.
+    final onlyFree = widget.isWelcome &&
+        offers.isEmpty &&
+        !premiumState.isLoading &&
+        (!isProductSeen || _timedOut || premiumState.errorMessage != null);
 
     final showTerms = AppConstants.termsOfUseUrl.isNotEmpty;
     final showPrivacy = AppConstants.privacyPolicyUrl.isNotEmpty;
@@ -418,7 +393,9 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen>
                       child: Column(
                         children: [
                           Text(
-                            l10n.premiumTitle,
+                            widget.isWelcome
+                                ? l10n.premiumWelcomeTitle
+                                : l10n.premiumTitle,
                             textAlign: TextAlign.center,
                             style: DocViewTypography.headlineLg.copyWith(
                               fontWeight: FontWeight.w800,
@@ -428,7 +405,9 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen>
                           ),
                           const SizedBox(height: 8),
                           Text(
-                            l10n.premiumSubtitle,
+                            widget.isWelcome
+                                ? l10n.premiumWelcomeSubtitle
+                                : l10n.premiumSubtitle,
                             textAlign: TextAlign.center,
                             style: DocViewTypography.bodyMd.copyWith(
                               color: tokens.textSecondary,
@@ -529,6 +508,10 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen>
                               title: l10n.premiumFeaturePrivacyFirst,
                               subtitle: l10n.premiumFeaturePrivacyFirstSub,
                             ),
+                            if (widget.isWelcome) ...[
+                              const SizedBox(height: 24),
+                              const _IncludedTools(),
+                            ],
                           ],
                         ),
                       ),
@@ -578,38 +561,13 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen>
                             position: _plansSlide,
                             child: FadeTransition(
                               opacity: _plansFade,
-                              child: Column(
-                                children: [
-                                  // Exactly Yearly first (preselected)
-                                  _PlanCard(
-                                    key: const Key('plan_card_yearly'),
-                                    title: l10n.premiumPlanYearly,
-                                    badgeText: savingsBadgeText,
-                                    subtitle: yearlySubtitle,
-                                    isSelected: _selectedPeriod == IapConfig.periodYearly,
-                                    onTap: () => setState(() {
-                                      _selectedPeriod = IapConfig.periodYearly;
-                                      if (yearlyPlan != null) {
-                                        controller.selectPlan(yearlyPlan);
-                                      }
-                                    }),
-                                  ),
-                                  const SizedBox(height: 12),
-
-                                  // Exactly Monthly second
-                                  _PlanCard(
-                                    key: const Key('plan_card_monthly'),
-                                    title: l10n.premiumPlanMonthly,
-                                    subtitle: monthlySubtitle,
-                                    isSelected: _selectedPeriod == IapConfig.periodMonthly,
-                                    onTap: () => setState(() {
-                                      _selectedPeriod = IapConfig.periodMonthly;
-                                      if (monthlyPlan != null) {
-                                        controller.selectPlan(monthlyPlan);
-                                      }
-                                    }),
-                                  ),
-                                ],
+                              child: PlanOptions(
+                                offers: offers,
+                                selected: selectedPlan,
+                                onSelected: (plan) {
+                                  setState(() => _selectedPeriod = plan.billingPeriod);
+                                  controller.selectPlan(plan);
+                                },
                               ),
                             ),
                           );
@@ -694,12 +652,48 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen>
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
+                  // The plans are further down here, so the price stays in sight.
+                  if (widget.isWelcome && selectedPlan != null)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 10),
+                      child: Text(
+                        PlanOffers.priceText(selectedPlan, l10n),
+                        textAlign: TextAlign.center,
+                        style: DocViewTypography.bodyMd.copyWith(
+                          color: tokens.textPrimary,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+
                   // Primary CTA Button
                   SizedBox(
                     width: double.infinity,
                     height: 52,
                     child: Builder(
                       builder: (context) {
+                        if (onlyFree) {
+                          return FilledButton(
+                            key: const Key('premium_continue_free'),
+                            onPressed: () => context.go('/home'),
+                            style: FilledButton.styleFrom(
+                              backgroundColor: tokens.primaryBlue,
+                              foregroundColor: Colors.white,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(14),
+                              ),
+                            ),
+                            child: Text(
+                              l10n.premiumContinueFree,
+                              textAlign: TextAlign.center,
+                              style: DocViewTypography.headlineSm.copyWith(
+                                color: Colors.white,
+                                fontWeight: FontWeight.w700,
+                                fontSize: 16,
+                              ),
+                            ),
+                          );
+                        }
                         if (!isProductSeen) {
                           if (premiumState.isLoading) {
                             return FilledButton(
@@ -824,11 +818,24 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen>
                       },
                     ),
                   ),
-                  const SizedBox(height: 10),
+                  if (widget.isWelcome && !onlyFree)
+                    TextButton(
+                      key: const Key('premium_continue_free'),
+                      onPressed: () => context.go('/home'),
+                      child: Text(
+                        l10n.premiumContinueFree,
+                        textAlign: TextAlign.center,
+                        style: DocViewTypography.labelLg.copyWith(
+                          color: tokens.textSecondary,
+                        ),
+                      ),
+                    )
+                  else
+                    const SizedBox(height: 10),
 
                   // Renewal disclaimer with pricing-unavailable fallback
                   Text(
-                    (yearlyPlan == null && monthlyPlan == null)
+                    offers.isEmpty
                         ? l10n.premiumRenewalDisclosurePricingUnavailable
                         : l10n.premiumBillingDisclaimer,
                     textAlign: TextAlign.center,
@@ -842,8 +849,8 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen>
 
                   // Legal Links: Terms & Privacy (HIDDEN when constants are empty)
                   if (showTerms || showPrivacy) ...[
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
+                    Wrap(
+                      alignment: WrapAlignment.center,
                       children: [
                         if (showTerms)
                           GestureDetector(
@@ -886,6 +893,67 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen>
         ),
       ),
     ),
+    );
+  }
+}
+
+/// Every tool that has a monthly limit in the free version.
+class _IncludedTools extends StatelessWidget {
+  const _IncludedTools();
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = context.tokens;
+    final l10n = context.l10n;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          l10n.premiumAllToolsHeader,
+          style: DocViewTypography.titleMd.copyWith(
+            color: tokens.textPrimary,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+        const SizedBox(height: 12),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            for (final tool in getVisibleTools().where((t) => t.countsTowardQuota))
+              Container(
+                padding: const EdgeInsetsDirectional.fromSTEB(6, 6, 12, 6),
+                decoration: BoxDecoration(
+                  color: tokens.surfaceAlt,
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Container(
+                      width: 26,
+                      height: 26,
+                      decoration: BoxDecoration(
+                        gradient: tool.gradient,
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Icon(tool.icon, size: 15, color: Colors.white),
+                    ),
+                    const SizedBox(width: 8),
+                    Flexible(
+                      child: Text(
+                        tool.title(l10n),
+                        style: DocViewTypography.labelMd.copyWith(
+                          color: tokens.textPrimary,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+          ],
+        ),
+      ],
     );
   }
 }
@@ -944,120 +1012,6 @@ class _BenefitRow extends StatelessWidget {
           ),
         ),
       ],
-    );
-  }
-}
-
-class _PlanCard extends StatelessWidget {
-  final String title;
-  final String? badgeText;
-  final String subtitle;
-  final bool isSelected;
-  final VoidCallback onTap;
-
-  const _PlanCard({
-    super.key,
-    required this.title,
-    this.badgeText,
-    required this.subtitle,
-    required this.isSelected,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final tokens = context.tokens;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-
-    return Semantics(
-      button: true,
-      selected: isSelected,
-      label: '$title, $subtitle',
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(16),
-          child: Container(
-            constraints: const BoxConstraints(minHeight: 68),
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-            decoration: BoxDecoration(
-              color: isSelected
-                  ? tokens.primaryBlue.withValues(alpha: isDark ? 0.15 : 0.06)
-                  : (isDark ? DocViewColors.surfaceDark : tokens.surfaceAlt),
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(
-                color: isSelected ? tokens.primaryBlue : tokens.hairline,
-                width: isSelected ? 2.0 : 1.0,
-              ),
-            ),
-            child: Row(
-              children: [
-                Icon(
-                  isSelected
-                      ? Icons.radio_button_checked_rounded
-                      : Icons.radio_button_unchecked_rounded,
-                  color: isSelected ? tokens.primaryBlue : tokens.textSecondary,
-                  size: 22,
-                ),
-                const SizedBox(width: 14),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Row(
-                        children: [
-                          Flexible(
-                            child: Text(
-                              title,
-                              style: DocViewTypography.titleMd.copyWith(
-                                fontWeight: FontWeight.w700,
-                                color: tokens.textPrimary,
-                              ),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ),
-                          if (badgeText != null) ...[
-                            const SizedBox(width: 8),
-                            Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 6,
-                                vertical: 2,
-                              ),
-                              decoration: BoxDecoration(
-                                color: tokens.premiumGold,
-                                borderRadius: BorderRadius.circular(6),
-                              ),
-                              child: Text(
-                                badgeText!,
-                                style: DocViewTypography.captionXs.copyWith(
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.w800,
-                                  fontSize: 10,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ],
-                      ),
-                      const SizedBox(height: 3),
-                      Text(
-                        subtitle,
-                        style: DocViewTypography.bodySm.copyWith(
-                          color: tokens.textSecondary,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
     );
   }
 }

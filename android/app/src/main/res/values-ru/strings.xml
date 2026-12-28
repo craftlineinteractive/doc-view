@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_recent_files_title">Недавние файлы</string>
+    <string name="widget_recent_files_empty">Откройте файл, и он появится здесь</string>
+    <string name="widget_recent_files_description">Недавние файлы в одно касание</string>
+    <string name="widget_bookmarks_title">Закладки</string>
+    <string name="widget_bookmarks_empty">Добавьте файл в закладки, и он появится здесь</string>
+    <string name="widget_bookmarks_description">Файлы из закладок в одно касание</string>
+    <string name="widget_quick_tools_title">Быстрые инструменты</string>
+    <string name="widget_quick_tools_description">Сканирование, конвертация, поиск и импорт</string>
+    <string name="widget_continue_title">Продолжить чтение</string>
+    <string name="widget_continue_empty">Здесь появится ваш последний документ</string>
+    <string name="widget_continue_description">Вернуться к последнему открытому документу</string>
+    <string name="widget_search_title">Строка поиска</string>
+    <string name="widget_search_hint">Поиск документов</string>
+    <string name="widget_search_description">Поиск и сканирование с главного экрана</string>
+    <string name="widget_hub_title">Всё в одном</string>
+    <string name="widget_hub_description">Поиск, инструменты и недавние файлы вместе</string>
+    <string name="widget_tool_scan">Скан</string>
+    <string name="widget_tool_image_to_pdf">Фото в PDF</string>
+    <string name="widget_tool_search">Поиск</string>
+    <string name="widget_tool_import">Импорт</string>
+</resources>

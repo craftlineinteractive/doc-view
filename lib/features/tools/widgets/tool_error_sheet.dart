@@ -99,26 +99,13 @@ class ToolErrorSheet extends StatelessWidget {
               ),
               const SizedBox(width: 16),
               Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      effectiveTitle,
-                      style: DocViewTypography.headlineSm.copyWith(
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
-                        color: tokens.textPrimary,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      context.l10n.toolErrorSubtitle,
-                      style: DocViewTypography.bodySm.copyWith(
-                        color: tokens.textSecondary,
-                        fontSize: 13,
-                      ),
-                    ),
-                  ],
+                child: Text(
+                  effectiveTitle,
+                  style: DocViewTypography.headlineSm.copyWith(
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                    color: tokens.textPrimary,
+                  ),
                 ),
               ),
             ],
@@ -138,10 +125,8 @@ class ToolErrorSheet extends StatelessWidget {
               children: [
                 Text(
                   errorMessage,
-                  style: DocViewTypography.bodySm.copyWith(
+                  style: DocViewTypography.bodyMd.copyWith(
                     color: tokens.textPrimary,
-                    fontFamily: 'monospace',
-                    fontSize: 12,
                   ),
                 ),
                 if (errorCode != null && errorCode!.isNotEmpty) ...[

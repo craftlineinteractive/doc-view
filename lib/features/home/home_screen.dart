@@ -32,8 +32,6 @@ class HomeScreen extends ConsumerStatefulWidget {
 }
 
 class _HomeScreenState extends ConsumerState<HomeScreen> {
-  int _selectedTabIndex = 0;
-
   Future<void> _handleImportFiles() async {
     try {
       final count = await ref.read(importServiceProvider).importFiles();
@@ -240,7 +238,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                               ),
                               CategoryTile(
                                 category: FileCategory.image,
-                                label: 'Image',
+                                label: context.l10n.categoryImage,
                                 subtitle: scanState.isScanning
                                     ? context.l10n.scanningStatus
                                     : context.l10n.fileCountPlural(categoryCounts[FileCategory.image] ?? 0),
@@ -266,12 +264,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 backgroundColor: Theme.of(context).scaffoldBackgroundColor,
                 extent: (64.0 * MediaQuery.textScalerOf(context).scale(1.0)).clamp(64.0, 80.0),
                 child: DocSegmentedTabs(
-                  selectedIndex: _selectedTabIndex,
+                  selectedIndex: ref.watch(homeTabProvider),
                   recentCount: recentFiles.length,
                   bookmarksCount: bookmarkedFiles.length,
-                  onTabSelected: (index) {
-                    setState(() => _selectedTabIndex = index);
-                  },
+                  onTabSelected: ref.read(homeTabProvider.notifier).select,
                 ),
               ),
             ),
@@ -289,7 +285,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   ),
                 ),
               )
-            else if (_selectedTabIndex == 0)
+            else if (ref.watch(homeTabProvider) == 0)
               // --- RECENT TAB ---
               recentsAsync.when(
                 loading: () => const SliverToBoxAdapter(

@@ -24,17 +24,23 @@ enum BadgeSize {
 class FileTypeBadge extends StatelessWidget {
   final FileCategory category;
   final BadgeSize size;
-  final String? customLabel;
+
+  /// Shown instead of the usual name of the category, if it fits: a CSV file
+  /// is in the Excel category, but is not an XLSX file.
+  final String? extension;
 
   const FileTypeBadge({
     super.key,
     required this.category,
     this.size = BadgeSize.medium,
-    this.customLabel,
+    this.extension,
   });
 
   String _formatTag() {
-    if (customLabel != null) return customLabel!;
+    final extension = this.extension;
+    if (extension != null && extension.isNotEmpty && extension.length <= 4) {
+      return extension.toUpperCase();
+    }
     switch (category) {
       case FileCategory.pdf:
         return 'PDF';

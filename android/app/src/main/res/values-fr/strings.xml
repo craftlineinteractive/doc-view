@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_recent_files_title">Fichiers récents</string>
+    <string name="widget_recent_files_empty">Ouvrez un fichier pour le voir ici</string>
+    <string name="widget_recent_files_description">Vos fichiers récents en un geste</string>
+    <string name="widget_bookmarks_title">Favoris</string>
+    <string name="widget_bookmarks_empty">Ajoutez un favori pour le voir ici</string>
+    <string name="widget_bookmarks_description">Vos fichiers favoris en un geste</string>
+    <string name="widget_quick_tools_title">Outils rapides</string>
+    <string name="widget_quick_tools_description">Numériser, convertir, rechercher et importer</string>
+    <string name="widget_continue_title">Reprendre la lecture</string>
+    <string name="widget_continue_empty">Votre dernier document apparaît ici</string>
+    <string name="widget_continue_description">Retour au dernier document ouvert</string>
+    <string name="widget_search_title">Barre de recherche</string>
+    <string name="widget_search_hint">Rechercher des documents</string>
+    <string name="widget_search_description">Recherchez ou numérisez depuis l\'écran d\'accueil</string>
+    <string name="widget_hub_title">Tout en un</string>
+    <string name="widget_hub_description">Recherche, outils et fichiers récents réunis</string>
+    <string name="widget_tool_scan">Numériser</string>
+    <string name="widget_tool_image_to_pdf">Image en PDF</string>
+    <string name="widget_tool_search">Rechercher</string>
+    <string name="widget_tool_import">Importer</string>
+</resources>

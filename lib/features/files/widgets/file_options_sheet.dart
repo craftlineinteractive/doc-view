@@ -20,6 +20,7 @@ import '../../../data/models/doc_file.dart';
 import '../../../data/services/file_operations_service.dart';
 import '../../providers/providers.dart';
 import 'file_details_sheet.dart';
+import 'reminder_sheet.dart';
 import '../open_document.dart';
 
 /// Bottom sheet presenting contextual options for a single [DocFile].
@@ -58,7 +59,8 @@ class FileOptionsSheet extends ConsumerWidget {
     return SafeArea(
       child: Padding(
         padding: const EdgeInsets.only(bottom: 12),
-        child: Column(
+        child: SingleChildScrollView(
+          child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             // Header tile displaying file icon and metadata
@@ -159,6 +161,16 @@ class FileOptionsSheet extends ConsumerWidget {
                     },
                   ),
 
+                  // Action: Remind me
+                  _ActionTile(
+                    icon: Icons.notifications_none_rounded,
+                    label: context.l10n.actionRemindMe,
+                    onTap: () {
+                      Navigator.of(context).pop();
+                      ReminderSheet.show(targetContext, file);
+                    },
+                  ),
+
                   // Action: Open in another app
                   _ActionTile(
                     icon: Icons.launch_outlined,
@@ -205,6 +217,7 @@ class FileOptionsSheet extends ConsumerWidget {
               ),
             ),
           ],
+          ),
         ),
       ),
     );
@@ -416,6 +429,7 @@ class FileOptionsSheet extends ConsumerWidget {
                           SnackBar(
                             content: Text(parentContext.l10n.trashMovedSuccess(1)),
                             duration: const Duration(seconds: 6),
+                            persist: false,
                             action: SnackBarAction(
                               label: parentContext.l10n.trashActionUndo,
                               onPressed: () async {

@@ -3347,19 +3347,10 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get notificationPermissionDialogDesc =>
-      'Doc View memerlukan izin notifikasi untuk menampilkan bilah akses cepat di panel notifikasi Anda.';
-
-  @override
-  String get notificationTitle => 'Alat Cepat Doc View';
-
-  @override
-  String get notificationBody => 'Pindai, konversi, atau cari dokumen';
+      'Doc View memerlukan izin untuk menampilkan panel cepat dan pengingat dokumen Anda.';
 
   @override
   String get notificationActionScan => 'Pindai';
-
-  @override
-  String get notificationActionImageToPdf => 'Gambar ke PDF';
 
   @override
   String get notificationActionSearch => 'Cari';
@@ -3600,4 +3591,151 @@ class AppLocalizationsId extends AppLocalizations {
   String convertErrorFailed(String details) {
     return 'Konversi gagal: $details';
   }
+
+  @override
+  String get openWithFailed =>
+      'Dokumen ini tidak dapat dibuka. Simpan di ponsel Anda, lalu buka dari Doc View.';
+
+  @override
+  String get premiumWelcomeTitle => 'Mulai seperti profesional';
+
+  @override
+  String get premiumWelcomeSubtitle =>
+      'Semua alat tanpa batas dan tanpa iklan, sejak dokumen pertama.';
+
+  @override
+  String get premiumAllToolsHeader => 'Tanpa batas dengan Premium';
+
+  @override
+  String get premiumContinueFree => 'Lanjutkan dengan versi gratis';
+
+  @override
+  String get premiumPromoTitle => 'Lakukan lebih banyak dengan Premium';
+
+  @override
+  String get panelHome => 'Beranda';
+
+  @override
+  String get settingsRemindersTitle => 'Pengingat dokumen';
+
+  @override
+  String get settingsRemindersSubtitle => 'Ingatkan dokumen yang belum selesai';
+
+  @override
+  String get notificationStepTitle => 'Dokumen Anda, cukup sekali geser';
+
+  @override
+  String get notificationStepBody =>
+      'Buka file, pindai, dan cari dari panel notifikasi, serta dapatkan pengingat dokumen yang ingin Anda selesaikan.';
+
+  @override
+  String get notificationStepAllow => 'Aktifkan notifikasi';
+
+  @override
+  String get reminderContinueTitle => 'Lanjutkan membaca';
+
+  @override
+  String reminderContinueBody(String name) {
+    return '$name menunggu Anda.';
+  }
+
+  @override
+  String get reminderUnopenedTitle => 'Belum dibuka';
+
+  @override
+  String reminderUnopenedBody(String name) {
+    return 'Lihat $name.';
+  }
+
+  @override
+  String get reminderBookmarkTitle => 'Dari bookmark Anda';
+
+  @override
+  String reminderBookmarkBody(String name) {
+    return 'Buka $name lagi?';
+  }
+
+  @override
+  String get reminderScanTitle => 'Ada kertas di meja?';
+
+  @override
+  String get reminderScanBody => 'Pindai menjadi PDF dalam beberapa detik.';
+
+  @override
+  String get reminderPhotosTitle => 'Punya foto dokumen?';
+
+  @override
+  String get reminderPhotosBody => 'Ubah menjadi satu file PDF.';
+
+  @override
+  String get reminderOwnTitle => 'Waktunya membaca dokumen Anda';
+
+  @override
+  String get actionRemindMe => 'Ingatkan saya';
+
+  @override
+  String get reminderSheetTitle => 'Kapan kami ingatkan?';
+
+  @override
+  String get reminderThisEvening => 'Malam ini';
+
+  @override
+  String get reminderTomorrow => 'Besok pagi';
+
+  @override
+  String get reminderNextWeek => 'Seminggu lagi';
+
+  @override
+  String get reminderPickTime => 'Pilih tanggal dan waktu';
+
+  @override
+  String get reminderRemove => 'Hapus pengingat';
+
+  @override
+  String reminderSaved(String time) {
+    return 'Pengingat disetel: $time';
+  }
+
+  @override
+  String get reminderRemoved => 'Pengingat dihapus';
+
+  @override
+  String get reminderPastTime => 'Pilih waktu yang akan datang.';
+
+  @override
+  String get reminderNeedsPermission =>
+      'Aktifkan notifikasi untuk menerima pengingat.';
+
+  @override
+  String get widgetContinueTitle => 'Lanjutkan membaca';
+
+  @override
+  String get widgetContinueBadge => '2 × 2';
+
+  @override
+  String get widgetContinueDesc => 'Kembali ke dokumen terakhir yang dibuka';
+
+  @override
+  String get widgetBookmarksDesc => 'File yang ditandai di layar utama';
+
+  @override
+  String get widgetSearchBarTitle => 'Bilah pencarian';
+
+  @override
+  String get widgetSearchBarDesc => 'Cari atau pindai dari layar utama';
+
+  @override
+  String get widgetSearchBarHint => 'Cari dokumen';
+
+  @override
+  String get widgetHubTitle => 'Semua dalam satu';
+
+  @override
+  String get widgetHubBadge => '4 × 4';
+
+  @override
+  String get widgetHubDesc => 'Pencarian, alat, dan file terbaru bersama';
+
+  @override
+  String get categoryImage => 'Gambar';
 }

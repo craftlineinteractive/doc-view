@@ -4324,25 +4324,13 @@
   "@notificationPermissionDialogTitle": {
     "description": "Title of notification permission pre-prompt dialog"
   },
-  "notificationPermissionDialogDesc": "Doc View needs notification permission to show the quick access bar in your notification tray.",
+  "notificationPermissionDialogDesc": "Doc View needs permission to show the quick panel and your document reminders.",
   "@notificationPermissionDialogDesc": {
     "description": "Description of notification permission pre-prompt dialog"
-  },
-  "notificationTitle": "Doc View Quick Tools",
-  "@notificationTitle": {
-    "description": "Title of quick access notification"
-  },
-  "notificationBody": "Scan, convert, or search documents",
-  "@notificationBody": {
-    "description": "Body of quick access notification"
   },
   "notificationActionScan": "Scan",
   "@notificationActionScan": {
     "description": "Action label for scan in quick access notification"
-  },
-  "notificationActionImageToPdf": "Image to PDF",
-  "@notificationActionImageToPdf": {
-    "description": "Action label for image to PDF in quick access notification"
   },
   "notificationActionSearch": "Search",
   "@notificationActionSearch": {
@@ -4642,5 +4630,205 @@
         "type": "String"
       }
     }
+  },
+  "openWithFailed": "This document could not be opened. Save it to your phone, then open it from Doc View.",
+  "@openWithFailed": {
+    "description": "Snackbar when a document sent by another app cannot be read"
+  },
+  "premiumWelcomeTitle": "Start like a pro",
+  "@premiumWelcomeTitle": {
+    "description": "Headline of the subscription screen shown once after the first setup"
+  },
+  "premiumWelcomeSubtitle": "Get every tool without limits and no ads, from the very first document.",
+  "@premiumWelcomeSubtitle": {
+    "description": "Subtitle of the subscription screen shown once after the first setup"
+  },
+  "premiumAllToolsHeader": "Unlimited with Premium",
+  "@premiumAllToolsHeader": {
+    "description": "Header above the list of tools that are unlimited with Premium"
+  },
+  "premiumContinueFree": "Continue with the free version",
+  "@premiumContinueFree": {
+    "description": "Button that skips the subscription screen"
+  },
+  "premiumPromoTitle": "Do more with Premium",
+  "@premiumPromoTitle": {
+    "description": "Title of the premium popup"
+  },
+  "panelHome": "Home",
+  "@panelHome": {
+    "description": "Home button in the notification panel"
+  },
+  "settingsRemindersTitle": "Document reminders",
+  "@settingsRemindersTitle": {
+    "description": "Setting row for document reminders"
+  },
+  "settingsRemindersSubtitle": "Remind me of documents I have not finished",
+  "@settingsRemindersSubtitle": {
+    "description": "Subtitle of the document reminders setting"
+  },
+  "notificationStepTitle": "Your documents, one swipe away",
+  "@notificationStepTitle": {
+    "description": "Headline of the notification step in the first setup"
+  },
+  "notificationStepBody": "Open files, scan and search from the notification panel, and get reminders about documents you want to finish.",
+  "@notificationStepBody": {
+    "description": "Explanation of the notification step in the first setup"
+  },
+  "notificationStepAllow": "Turn on notifications",
+  "@notificationStepAllow": {
+    "description": "Button that asks for the notification permission"
+  },
+  "reminderContinueTitle": "Continue reading",
+  "@reminderContinueTitle": {
+    "description": "Title of a reminder about the last opened document"
+  },
+  "reminderContinueBody": "{name} is waiting for you.",
+  "@reminderContinueBody": {
+    "description": "Text of a reminder about the last opened document",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderUnopenedTitle": "Not opened yet",
+  "@reminderUnopenedTitle": {
+    "description": "Title of a reminder about a document that was never opened"
+  },
+  "reminderUnopenedBody": "Take a look at {name}.",
+  "@reminderUnopenedBody": {
+    "description": "Text of a reminder about a document that was never opened",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderBookmarkTitle": "From your bookmarks",
+  "@reminderBookmarkTitle": {
+    "description": "Title of a reminder about a bookmarked document"
+  },
+  "reminderBookmarkBody": "Open {name} again?",
+  "@reminderBookmarkBody": {
+    "description": "Text of a reminder about a bookmarked document",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderScanTitle": "Papers on your desk?",
+  "@reminderScanTitle": {
+    "description": "Title of a reminder about the scanner"
+  },
+  "reminderScanBody": "Scan them to PDF in a few seconds.",
+  "@reminderScanBody": {
+    "description": "Text of a reminder about the scanner"
+  },
+  "reminderPhotosTitle": "Photos of a document?",
+  "@reminderPhotosTitle": {
+    "description": "Title of a reminder about the image to PDF tool"
+  },
+  "reminderPhotosBody": "Turn them into one PDF file.",
+  "@reminderPhotosBody": {
+    "description": "Text of a reminder about the image to PDF tool"
+  },
+  "reminderOwnTitle": "Time to read your document",
+  "@reminderOwnTitle": {
+    "description": "Title of a reminder that the user set for a document"
+  },
+  "actionRemindMe": "Remind me",
+  "@actionRemindMe": {
+    "description": "Action that sets a reminder for a document"
+  },
+  "reminderSheetTitle": "When should we remind you?",
+  "@reminderSheetTitle": {
+    "description": "Title of the sheet that asks for the time of a reminder"
+  },
+  "reminderThisEvening": "This evening",
+  "@reminderThisEvening": {
+    "description": "Reminder time"
+  },
+  "reminderTomorrow": "Tomorrow morning",
+  "@reminderTomorrow": {
+    "description": "Reminder time"
+  },
+  "reminderNextWeek": "In one week",
+  "@reminderNextWeek": {
+    "description": "Reminder time"
+  },
+  "reminderPickTime": "Choose date and time",
+  "@reminderPickTime": {
+    "description": "Opens the date and time picker for a reminder"
+  },
+  "reminderRemove": "Remove reminder",
+  "@reminderRemove": {
+    "description": "Removes the reminder of a document"
+  },
+  "reminderSaved": "Reminder set for {time}",
+  "@reminderSaved": {
+    "description": "Snackbar after a reminder was set",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderRemoved": "Reminder removed",
+  "@reminderRemoved": {
+    "description": "Snackbar after a reminder was removed"
+  },
+  "reminderPastTime": "Choose a time in the future.",
+  "@reminderPastTime": {
+    "description": "Snackbar when the chosen reminder time is over"
+  },
+  "reminderNeedsPermission": "Turn on notifications to get reminders.",
+  "@reminderNeedsPermission": {
+    "description": "Snackbar when notifications are off"
+  },
+  "widgetContinueTitle": "Continue reading",
+  "@widgetContinueTitle": {
+    "description": "Name of the continue reading home screen widget"
+  },
+  "widgetContinueBadge": "2 × 2",
+  "@widgetContinueBadge": {
+    "description": "Size of the continue reading widget"
+  },
+  "widgetContinueDesc": "Go back to the last document you opened",
+  "@widgetContinueDesc": {
+    "description": "Description of the continue reading widget"
+  },
+  "widgetBookmarksDesc": "Keep your bookmarked files on your home screen",
+  "@widgetBookmarksDesc": {
+    "description": "Description of the bookmarks widget"
+  },
+  "widgetSearchBarTitle": "Search bar",
+  "@widgetSearchBarTitle": {
+    "description": "Name of the search bar widget"
+  },
+  "widgetSearchBarDesc": "Search or scan from your home screen",
+  "@widgetSearchBarDesc": {
+    "description": "Description of the search bar widget"
+  },
+  "widgetSearchBarHint": "Search documents",
+  "@widgetSearchBarHint": {
+    "description": "Placeholder text in the search bar widget"
+  },
+  "widgetHubTitle": "All in one",
+  "@widgetHubTitle": {
+    "description": "Name of the large widget that combines everything"
+  },
+  "widgetHubBadge": "4 × 4",
+  "@widgetHubBadge": {
+    "description": "Size of the large widget"
+  },
+  "widgetHubDesc": "Search, tools and recent files together",
+  "@widgetHubDesc": {
+    "description": "Description of the large widget"
+  },
+  "categoryImage": "Image",
+  "@categoryImage": {
+    "description": "Home screen tile that lists image files"
   }
 }

@@ -100,6 +100,15 @@ class ImportService {
       if (known != null) return known;
     }
 
+    // So does a document that the phone already holds, for example a download that
+    // the user opens from a file manager.
+    for (final file in await _repository.searchFiles(originalName, limit: 5)) {
+      if (file.name == originalName &&
+          await _hasSameContent(File(file.path), safeSource)) {
+        return file;
+      }
+    }
+
     final uniquePath = _generateUniqueFilePath(importedDir.path, originalName);
     final destination = await safeSource.copy(uniquePath);
     final stat = await destination.stat();

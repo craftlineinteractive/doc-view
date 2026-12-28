@@ -3,6 +3,15 @@
 # Flutter & Engine Internals
 -keepattributes *Annotation*
 -keepattributes SourceFile,LineNumberTable
+
+# flutter_local_notifications stores scheduled reminders as JSON with Gson
+-keepattributes Signature
+-keep class com.dexterous.** { *; }
+-keep class com.google.gson.reflect.TypeToken { *; }
+-keep class * extends com.google.gson.reflect.TypeToken
+-keepclassmembers,allowobfuscation class * {
+    @com.google.gson.annotations.SerializedName <fields>;
+}
 -keep class io.flutter.app.** { *; }
 -keep class io.flutter.plugin.** { *; }
 -keep class io.flutter.util.** { *; }

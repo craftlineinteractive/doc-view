@@ -2,11 +2,25 @@
 <resources>
     <string name="widget_recent_files_title">Recent files</string>
     <string name="widget_recent_files_empty">Open a file to see it here</string>
-    <string name="widget_recent_files_description">Quickly open your recent files</string>
+    <string name="widget_recent_files_description">Your recent files, one tap away</string>
+    <string name="widget_bookmarks_title">Bookmarks</string>
+    <string name="widget_bookmarks_empty">Bookmark a file to see it here</string>
+    <string name="widget_bookmarks_description">Your bookmarked files, one tap away</string>
     <string name="widget_quick_tools_title">Quick tools</string>
-    <string name="widget_quick_tools_description">Quick shortcuts to scan, convert, and search</string>
+    <string name="widget_quick_tools_description">Scan, convert, search and import</string>
+    <string name="widget_continue_title">Continue reading</string>
+    <string name="widget_continue_empty">Your last document appears here</string>
+    <string name="widget_continue_description">Back to the last document you opened</string>
+    <string name="widget_search_title">Search bar</string>
+    <string name="widget_search_hint">Search documents</string>
+    <string name="widget_search_description">Search or scan from your home screen</string>
+    <string name="widget_hub_title">All in one</string>
+    <string name="widget_hub_description">Search, tools and recent files together</string>
     <string name="widget_tool_scan">Scan</string>
     <string name="widget_tool_image_to_pdf">Image to PDF</string>
     <string name="widget_tool_search">Search</string>
     <string name="widget_tool_import">Import</string>
+    <string name="widget_sample_pdf" translatable="false">Rental agreement.pdf</string>
+    <string name="widget_sample_excel" translatable="false">Budget.xlsx</string>
+    <string name="widget_sample_word" translatable="false">Resume.docx</string>
 </resources>

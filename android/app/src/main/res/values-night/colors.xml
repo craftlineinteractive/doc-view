@@ -2,11 +2,12 @@
 <resources>
     <color name="splash_background">#000000</color>
     <color name="widget_background">#1C1C1E</color>
-    <color name="widget_surface">#2C2C2E</color>
+    <color name="widget_surface">#1C1C1E</color>
     <color name="widget_text_primary">#FFFFFF</color>
     <color name="widget_text_secondary">#A1A1A8</color>
-    <color name="widget_primary_blue">#1A66E8</color>
-    <color name="widget_hairline">#3A3A3C</color>
     <color name="widget_badge_bg">#1E2A45</color>
     <color name="widget_tool_icon_tint">#4D8FF7</color>
+    <color name="widget_field">#2C2C2E</color>
+    <color name="panel_icon">#6BA4FF</color>
+    <color name="panel_text">#E5E5EA</color>
 </resources>

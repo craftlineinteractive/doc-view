@@ -3311,19 +3311,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get notificationPermissionDialogDesc =>
-      'يحتاج Doc View إلى إذن الإشعارات لعرض شريط الوصول السريع في لوحة الإشعارات.';
-
-  @override
-  String get notificationTitle => 'أدوات Doc View السريعة';
-
-  @override
-  String get notificationBody => 'امسح ضوئيًا أو حوّل أو ابحث في المستندات';
+      'يحتاج Doc View إلى إذن لعرض اللوحة السريعة وتذكيرات المستندات.';
 
   @override
   String get notificationActionScan => 'مسح ضوئي';
-
-  @override
-  String get notificationActionImageToPdf => 'صورة إلى PDF';
 
   @override
   String get notificationActionSearch => 'بحث';
@@ -3562,4 +3553,150 @@ class AppLocalizationsAr extends AppLocalizations {
   String convertErrorFailed(String details) {
     return 'فشل التحويل: $details';
   }
+
+  @override
+  String get openWithFailed =>
+      'تعذّر فتح هذا المستند. احفظه على هاتفك، ثم افتحه من Doc View.';
+
+  @override
+  String get premiumWelcomeTitle => 'ابدأ كالمحترفين';
+
+  @override
+  String get premiumWelcomeSubtitle =>
+      'احصل على جميع الأدوات بلا حدود وبدون إعلانات، من أول مستند.';
+
+  @override
+  String get premiumAllToolsHeader => 'بلا حدود مع Premium';
+
+  @override
+  String get premiumContinueFree => 'المتابعة بالإصدار المجاني';
+
+  @override
+  String get premiumPromoTitle => 'أنجز المزيد مع Premium';
+
+  @override
+  String get panelHome => 'الرئيسية';
+
+  @override
+  String get settingsRemindersTitle => 'تذكيرات المستندات';
+
+  @override
+  String get settingsRemindersSubtitle => 'ذكّرني بالمستندات التي لم أُكملها';
+
+  @override
+  String get notificationStepTitle => 'مستنداتك على بُعد سحبة واحدة';
+
+  @override
+  String get notificationStepBody =>
+      'افتح الملفات وامسح وابحث من لوحة الإشعارات، وتلقَّ تذكيرات بالمستندات التي تريد إكمالها.';
+
+  @override
+  String get notificationStepAllow => 'تفعيل الإشعارات';
+
+  @override
+  String get reminderContinueTitle => 'تابع القراءة';
+
+  @override
+  String reminderContinueBody(String name) {
+    return '$name في انتظارك.';
+  }
+
+  @override
+  String get reminderUnopenedTitle => 'لم يُفتح بعد';
+
+  @override
+  String reminderUnopenedBody(String name) {
+    return 'ألقِ نظرة على $name.';
+  }
+
+  @override
+  String get reminderBookmarkTitle => 'من إشاراتك المرجعية';
+
+  @override
+  String reminderBookmarkBody(String name) {
+    return 'هل تريد فتح $name مجددًا؟';
+  }
+
+  @override
+  String get reminderScanTitle => 'أوراق على مكتبك؟';
+
+  @override
+  String get reminderScanBody => 'امسحها إلى PDF في ثوانٍ.';
+
+  @override
+  String get reminderPhotosTitle => 'صور لمستند؟';
+
+  @override
+  String get reminderPhotosBody => 'حوّلها إلى ملف PDF واحد.';
+
+  @override
+  String get reminderOwnTitle => 'حان وقت قراءة مستندك';
+
+  @override
+  String get actionRemindMe => 'ذكّرني';
+
+  @override
+  String get reminderSheetTitle => 'متى نذكّرك؟';
+
+  @override
+  String get reminderThisEvening => 'هذا المساء';
+
+  @override
+  String get reminderTomorrow => 'صباح الغد';
+
+  @override
+  String get reminderNextWeek => 'بعد أسبوع';
+
+  @override
+  String get reminderPickTime => 'اختر التاريخ والوقت';
+
+  @override
+  String get reminderRemove => 'إزالة التذكير';
+
+  @override
+  String reminderSaved(String time) {
+    return 'تم ضبط التذكير: $time';
+  }
+
+  @override
+  String get reminderRemoved => 'تمت إزالة التذكير';
+
+  @override
+  String get reminderPastTime => 'اختر وقتًا في المستقبل.';
+
+  @override
+  String get reminderNeedsPermission => 'فعّل الإشعارات لتلقي التذكيرات.';
+
+  @override
+  String get widgetContinueTitle => 'متابعة القراءة';
+
+  @override
+  String get widgetContinueBadge => '2 × 2';
+
+  @override
+  String get widgetContinueDesc => 'عُد إلى آخر مستند فتحته';
+
+  @override
+  String get widgetBookmarksDesc => 'ملفاتك المميزة على الشاشة الرئيسية';
+
+  @override
+  String get widgetSearchBarTitle => 'شريط البحث';
+
+  @override
+  String get widgetSearchBarDesc => 'ابحث أو امسح ضوئيًا من الشاشة الرئيسية';
+
+  @override
+  String get widgetSearchBarHint => 'البحث في المستندات';
+
+  @override
+  String get widgetHubTitle => 'الكل في واحد';
+
+  @override
+  String get widgetHubBadge => '4 × 4';
+
+  @override
+  String get widgetHubDesc => 'البحث والأدوات والملفات الأخيرة معًا';
+
+  @override
+  String get categoryImage => 'صور';
 }

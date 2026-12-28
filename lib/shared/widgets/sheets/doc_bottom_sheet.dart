@@ -79,8 +79,8 @@ class DocBottomSheet extends StatelessWidget {
               ),
               const SizedBox(height: 4),
 
-              // Content Body
-              child,
+              // Scrolls when it is taller than the screen, such as with large text.
+              Flexible(child: SingleChildScrollView(child: child)),
             ],
           ),
         ),

@@ -77,6 +77,15 @@ void main() {
       expect(fakeRouter.lastWent, '/home');
     });
 
+    test('Recent and Bookmark choose the list on the Home screen', () async {
+      await service.handleUri(Uri.parse('docview://bookmarks'));
+      expect(fakeRouter.lastWent, '/home');
+      expect(container.read(homeTabProvider), 1);
+
+      await service.handleUri(Uri.parse('docview://recent'));
+      expect(container.read(homeTabProvider), 0);
+    });
+
     test('routes docview://search to /search', () async {
       await service.handleUri(Uri.parse('docview://search'));
       expect(fakeRouter.lastPushed, '/search');

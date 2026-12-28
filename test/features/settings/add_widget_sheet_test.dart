@@ -1,4 +1,5 @@
 import 'package:docview/features/settings/widgets/add_widget_bottom_sheet.dart';
+import 'package:docview/features/settings/widgets/widget_previews.dart';
 import 'package:docview/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -63,6 +64,24 @@ void main() {
 
       expect(find.byKey(const Key('add_widget_bottom_sheet')), findsOneWidget);
       expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('all six widgets fit on small phones with large text', (tester) async {
+      tester.view.physicalSize = const Size(360, 640);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(buildTestWidget(textScale: 1.6));
+      await tester.pumpAndSettle();
+
+      for (final (index, kind) in HomeWidgetKind.values.indexed) {
+        expect(find.byWidgetPredicate((w) => w is HomeWidgetPreview && w.kind == kind),
+            findsWidgets);
+        expect(find.byKey(Key('widget_page_indicator_$index')), findsOneWidget);
+        expect(tester.takeException(), isNull, reason: '$kind');
+        await tester.fling(
+            find.byKey(const Key('add_widget_page_view')), const Offset(-250, 0), 1000);
+        await tester.pumpAndSettle();
+      }
     });
 
     testWidgets('renders cleanly under RTL directionality', (tester) async {

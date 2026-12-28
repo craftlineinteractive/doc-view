@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_recent_files_title">الملفات الأخيرة</string>
+    <string name="widget_recent_files_empty">افتح ملفًا ليظهر هنا</string>
+    <string name="widget_recent_files_description">ملفاتك الأخيرة بلمسة واحدة</string>
+    <string name="widget_bookmarks_title">الإشارات المرجعية</string>
+    <string name="widget_bookmarks_empty">ضع إشارة مرجعية على ملف ليظهر هنا</string>
+    <string name="widget_bookmarks_description">ملفاتك المفضلة بلمسة واحدة</string>
+    <string name="widget_quick_tools_title">أدوات سريعة</string>
+    <string name="widget_quick_tools_description">المسح والتحويل والبحث والاستيراد</string>
+    <string name="widget_continue_title">متابعة القراءة</string>
+    <string name="widget_continue_empty">يظهر آخر مستند لك هنا</string>
+    <string name="widget_continue_description">العودة إلى آخر مستند فتحته</string>
+    <string name="widget_search_title">شريط البحث</string>
+    <string name="widget_search_hint">البحث في المستندات</string>
+    <string name="widget_search_description">ابحث أو امسح ضوئيًا من الشاشة الرئيسية</string>
+    <string name="widget_hub_title">الكل في واحد</string>
+    <string name="widget_hub_description">البحث والأدوات والملفات الأخيرة معًا</string>
+    <string name="widget_tool_scan">مسح</string>
+    <string name="widget_tool_image_to_pdf">صورة إلى PDF</string>
+    <string name="widget_tool_search">بحث</string>
+    <string name="widget_tool_import">استيراد</string>
+</resources>

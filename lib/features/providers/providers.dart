@@ -22,6 +22,7 @@ import '../../data/services/convert/text_to_pdf_service.dart';
 import '../../data/services/file_manager_service.dart';
 import '../../data/services/file_operations_service.dart';
 import '../../data/services/import_service.dart';
+import '../../data/services/notifications/document_reminder_service.dart';
 import '../../data/services/open_with_service.dart';
 import '../../data/services/pdf/image_to_pdf_service.dart';
 import '../../data/services/pdf/pdf_merge_service.dart';
@@ -472,6 +473,18 @@ final createdFilesProvider = FutureProvider<List<DocFile>>((ref) async {
   return repository.getCreatedFiles(limit: 50);
 });
 
+/// Selected list on the Home screen: 0 is Recent, 1 is Bookmarks. The widgets and
+/// the notification panel can choose it from outside.
+class HomeTabNotifier extends Notifier<int> {
+  @override
+  int build() => 0;
+
+  void select(int index) => state = index;
+}
+
+final homeTabProvider =
+    NotifierProvider<HomeTabNotifier, int>(HomeTabNotifier.new);
+
 /// Notifier managing the current text search query.
 class SearchQueryNotifier extends Notifier<String> {
   @override
@@ -535,6 +548,7 @@ class FileActionsController {
     final repository = _ref.read(fileRepositoryProvider);
     await repository.toggleBookmark(file.id!);
     invalidateAll();
+    updateWidgets();
   }
 
   /// Marks [file] as opened and refreshes all relevant providers.
@@ -545,16 +559,26 @@ class FileActionsController {
     // Only the "last opened" time changed, so leave the other lists alone.
     _ref.invalidate(recentsProvider);
     _ref.invalidate(fileRecordProvider);
-    _updateWidgetRecents();
+    updateWidgets();
   }
 
-  Future<void> _updateWidgetRecents() async {
+  /// Brings the home screen widgets up to date with the documents.
+  Future<void> updateWidgets() async {
     try {
       final repository = _ref.read(fileRepositoryProvider);
-      final recents = await repository.getRecents(limit: 5);
-      final widgetStore = _ref.read(widgetDataStoreProvider);
-      await widgetStore.updateRecentFiles(recents);
+      final store = _ref.read(widgetDataStoreProvider);
+      await store.updateRecentFiles(await repository.getRecents(limit: 5));
+      await store.updateBookmarks(await repository.getBookmarks());
     } catch (_) {}
+  }
+
+  /// Documents that no longer exist disappear from the widgets and reminders.
+  void _forget(Iterable<int> ids) {
+    updateWidgets();
+    final reminders = _ref.read(documentReminderServiceProvider);
+    for (final id in ids) {
+      unawaited(reminders.cancelFor(id));
+    }
   }
 
   /// Deletes [file] from the database and refreshes all relevant providers.
@@ -562,9 +586,7 @@ class FileActionsController {
     final repository = _ref.read(fileRepositoryProvider);
     await repository.deleteFile(id);
     invalidateAll();
-    try {
-      await _ref.read(widgetDataStoreProvider).removeFile(id.toString());
-    } catch (_) {}
+    _forget([id]);
   }
 
   /// Renames [file] with [newBaseName], updates disk and database, and invalidates providers.
@@ -573,7 +595,7 @@ class FileActionsController {
     final result = await service.rename(file, newBaseName);
     if (result is RenameSuccess) {
       invalidateAll();
-      _updateWidgetRecents();
+      updateWidgets();
     }
     return result;
   }
@@ -584,14 +606,7 @@ class FileActionsController {
     final result = await service.delete(files);
     if (result.hasDeletions) {
       invalidateAll();
-      try {
-        final store = _ref.read(widgetDataStoreProvider);
-        for (final f in files) {
-          if (f.id != null) {
-            await store.removeFile(f.id.toString());
-          }
-        }
-      } catch (_) {}
+      _forget(files.map((f) => f.id).nonNulls);
     }
     return result;
   }
@@ -604,14 +619,7 @@ class FileActionsController {
       invalidateAll();
       _ref.invalidate(trashItemsProvider);
       _ref.invalidate(trashCountProvider);
-      try {
-        final store = _ref.read(widgetDataStoreProvider);
-        for (final f in files) {
-          if (f.id != null) {
-            await store.removeFile(f.id.toString());
-          }
-        }
-      } catch (_) {}
+      _forget(files.map((f) => f.id).nonNulls);
     }
     return result;
   }
@@ -624,7 +632,7 @@ class FileActionsController {
       invalidateAll();
       _ref.invalidate(trashItemsProvider);
       _ref.invalidate(trashCountProvider);
-      _updateWidgetRecents();
+      updateWidgets();
     }
     return result;
   }
@@ -657,9 +665,7 @@ class FileActionsController {
     final repository = _ref.read(fileRepositoryProvider);
     final count = await repository.clearRecentHistory();
     _ref.invalidate(recentsProvider);
-    try {
-      await _ref.read(widgetDataStoreProvider).clearRecentHistory();
-    } catch (_) {}
+    updateWidgets();
     return count;
   }
 

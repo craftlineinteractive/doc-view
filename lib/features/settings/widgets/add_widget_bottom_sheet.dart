@@ -8,6 +8,7 @@ import '../../../data/services/widgets/widget_data_store.dart';
 import '../../../shared/widgets/buttons/doc_buttons.dart';
 import '../../../shared/widgets/dialogs/doc_dialog.dart';
 import '../../../shared/widgets/sheets/doc_bottom_sheet.dart';
+import 'widget_previews.dart';
 
 /// Modal bottom sheet allowing users to preview and pin Doc View home screen widgets.
 class AddWidgetBottomSheet extends ConsumerStatefulWidget {
@@ -58,8 +59,7 @@ class _AddWidgetBottomSheetState extends ConsumerState<AddWidgetBottomSheet> {
     if (!mounted) return;
 
     if (isSupported) {
-      final widgetName = _currentPage == 0 ? 'recent_files' : 'quick_tools';
-      await _store.requestPinWidget(widgetName);
+      await _store.requestPinWidget(HomeWidgetKind.values[_currentPage].id);
       if (mounted) {
         Navigator.of(context).pop();
       }
@@ -83,7 +83,6 @@ class _AddWidgetBottomSheetState extends ConsumerState<AddWidgetBottomSheet> {
   @override
   Widget build(BuildContext context) {
     final tokens = context.tokens;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return DocBottomSheet(
       key: const Key('add_widget_bottom_sheet'),
@@ -102,9 +101,9 @@ class _AddWidgetBottomSheetState extends ConsumerState<AddWidgetBottomSheet> {
           ),
           const SizedBox(height: 16),
 
-          // Horizontal PageView of Widgets
+          // One page for each widget
           SizedBox(
-            height: MediaQuery.textScalerOf(context).scale(1.0) >= 1.4 ? 290 : 220,
+            height: MediaQuery.textScalerOf(context).scale(1.0) >= 1.4 ? 380 : 330,
             child: PageView(
               controller: _pageController,
               key: const Key('add_widget_page_view'),
@@ -112,8 +111,7 @@ class _AddWidgetBottomSheetState extends ConsumerState<AddWidgetBottomSheet> {
                 setState(() => _currentPage = page);
               },
               children: [
-                _buildRecentFilesCard(context, tokens, isDark),
-                _buildQuickToolsCard(context, tokens, isDark),
+                for (final kind in HomeWidgetKind.values) _buildCard(kind, tokens),
               ],
             ),
           ),
@@ -123,9 +121,11 @@ class _AddWidgetBottomSheetState extends ConsumerState<AddWidgetBottomSheet> {
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              _buildPageDot(0, tokens),
-              const SizedBox(width: 8),
-              _buildPageDot(1, tokens),
+              for (final kind in HomeWidgetKind.values)
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 4),
+                  child: _buildPageDot(kind.index, tokens),
+                ),
             ],
           ),
           const SizedBox(height: 20),
@@ -157,35 +157,52 @@ class _AddWidgetBottomSheetState extends ConsumerState<AddWidgetBottomSheet> {
     );
   }
 
-  Widget _buildRecentFilesCard(
-    BuildContext context,
-    DocViewTokens tokens,
-    bool isDark,
-  ) {
-    return Container(
-      key: const Key('widget_card_recent_files'),
-      margin: const EdgeInsets.symmetric(horizontal: 4),
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF1C1C1E) : const Color(0xFFFFFFFF),
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: tokens.hairline),
-      ),
+  Widget _buildCard(HomeWidgetKind kind, DocViewTokens tokens) {
+    final l10n = context.l10n;
+    return Padding(
+      key: Key('widget_card_${kind.id}'),
+      padding: const EdgeInsets.symmetric(horizontal: 4),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          // The widget on a piece of home screen
+          Expanded(
+            child: Container(
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                gradient: const LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [Color(0xFF7FB2FF), Color(0xFF8E7BEF), Color(0xFFE58BB8)],
+                ),
+                borderRadius: BorderRadius.circular(24),
+              ),
+              child: ExcludeSemantics(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: MediaQuery.withNoTextScaling(
+                    child: HomeWidgetPreview(kind: kind),
+                  ),
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 14),
           Row(
             children: [
               Expanded(
                 child: Text(
-                  context.l10n.widgetRecentFilesTitle,
+                  kind.title(l10n),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style: DocViewTypography.headlineSm.copyWith(
                     color: tokens.textPrimary,
                     fontWeight: FontWeight.bold,
-                    fontSize: 16,
+                    fontSize: 17,
                   ),
                 ),
               ),
+              const SizedBox(width: 8),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                 decoration: BoxDecoration(
@@ -193,7 +210,7 @@ class _AddWidgetBottomSheetState extends ConsumerState<AddWidgetBottomSheet> {
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Text(
-                  context.l10n.widgetRecentFilesBadge,
+                  kind.size(l10n),
                   style: DocViewTypography.labelMd.copyWith(
                     color: tokens.primaryBlue,
                     fontWeight: FontWeight.bold,
@@ -203,186 +220,18 @@ class _AddWidgetBottomSheetState extends ConsumerState<AddWidgetBottomSheet> {
               ),
             ],
           ),
-          const SizedBox(height: 6),
+          const SizedBox(height: 4),
           Text(
-            context.l10n.widgetRecentFilesDesc,
+            kind.description(l10n),
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
             style: DocViewTypography.bodyMd.copyWith(
               color: tokens.textSecondary,
               fontSize: 13,
             ),
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-          ),
-          const Spacer(),
-
-          // Mini preview inside card
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-            decoration: BoxDecoration(
-              color: tokens.surface,
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: tokens.hairline),
-            ),
-            child: Column(
-              children: [
-                _buildMiniFileRow(tokens, 'PDF', 'Contract_Agreement.pdf', '2m'),
-                const SizedBox(height: 6),
-                _buildMiniFileRow(tokens, 'DOCX', 'Quarterly_Report.docx', '1h'),
-              ],
-            ),
           ),
         ],
       ),
-    );
-  }
-
-  Widget _buildQuickToolsCard(
-    BuildContext context,
-    DocViewTokens tokens,
-    bool isDark,
-  ) {
-    return Container(
-      key: const Key('widget_card_quick_tools'),
-      margin: const EdgeInsets.symmetric(horizontal: 4),
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF1C1C1E) : const Color(0xFFFFFFFF),
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: tokens.hairline),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  context.l10n.widgetQuickToolsTitle,
-                  style: DocViewTypography.headlineSm.copyWith(
-                    color: tokens.textPrimary,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 16,
-                  ),
-                ),
-              ),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                decoration: BoxDecoration(
-                  color: tokens.blueTint,
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Text(
-                  context.l10n.widgetQuickToolsBadge,
-                  style: DocViewTypography.labelMd.copyWith(
-                    color: tokens.primaryBlue,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 12,
-                  ),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 6),
-          Text(
-            context.l10n.widgetQuickToolsDesc,
-            style: DocViewTypography.bodyMd.copyWith(
-              color: tokens.textSecondary,
-              fontSize: 13,
-            ),
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-          ),
-          const Spacer(),
-
-          // Mini preview of 4 tools
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-            decoration: BoxDecoration(
-              color: tokens.surface,
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: tokens.hairline),
-            ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: [
-                _buildMiniToolIcon(tokens, Icons.document_scanner_outlined, 'Scan'),
-                _buildMiniToolIcon(tokens, Icons.image_outlined, 'Images'),
-                _buildMiniToolIcon(tokens, Icons.search_rounded, 'Search'),
-                _buildMiniToolIcon(tokens, Icons.file_upload_outlined, 'Import'),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildMiniFileRow(
-    DocViewTokens tokens,
-    String tag,
-    String title,
-    String time,
-  ) {
-    return Row(
-      children: [
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
-          decoration: BoxDecoration(
-            color: tokens.blueTint,
-            borderRadius: BorderRadius.circular(4),
-          ),
-          child: Text(
-            tag,
-            style: DocViewTypography.labelXs.copyWith(
-              color: tokens.primaryBlue,
-              fontWeight: FontWeight.bold,
-              fontSize: 9,
-            ),
-          ),
-        ),
-        const SizedBox(width: 8),
-        Expanded(
-          child: Text(
-            title,
-            style: DocViewTypography.bodySm.copyWith(
-              color: tokens.textPrimary,
-              fontWeight: FontWeight.w500,
-              fontSize: 11,
-            ),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-          ),
-        ),
-        const SizedBox(width: 6),
-        Text(
-          time,
-          style: DocViewTypography.bodySm.copyWith(
-            color: tokens.textSecondary,
-            fontSize: 10,
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildMiniToolIcon(DocViewTokens tokens, IconData icon, String label) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        CircleAvatar(
-          radius: 14,
-          backgroundColor: tokens.blueTint,
-          child: Icon(icon, size: 14, color: tokens.primaryBlue),
-        ),
-        const SizedBox(height: 2),
-        Text(
-          label,
-          style: DocViewTypography.labelXs.copyWith(
-            color: tokens.textPrimary,
-            fontSize: 9,
-          ),
-        ),
-      ],
     );
   }
 }

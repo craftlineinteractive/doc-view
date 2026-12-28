@@ -8,7 +8,7 @@ import 'package:home_widget/home_widget.dart';
 
 import '../../models/doc_file.dart';
 
-/// Storage manager keeping Android App Widgets synchronized with recent files.
+/// Storage manager keeping Android App Widgets synchronized with the documents.
 ///
 /// CRITICAL PRIVACY CONTRACT:
 /// NEVER stores file paths in the widget store. Only stores:
@@ -16,10 +16,19 @@ import '../../models/doc_file.dart';
 /// - name (string)
 /// - type (string, e.g. "PDF")
 /// - modified (integer milliseconds since epoch)
+/// - size (integer bytes)
 class WidgetDataStore {
   static const String keyRecentFilesJson = 'recent_files_json';
-  static const String recentFilesWidgetProvider = 'RecentFilesWidgetReceiver';
-  static const String quickToolsWidgetProvider = 'QuickToolsWidgetReceiver';
+  static const String keyBookmarksJson = 'bookmarks_json';
+
+  /// Widgets that show recent files, by the name of their Android class.
+  static const List<String> recentFilesWidgets = [
+    'RecentFilesWidgetReceiver',
+    'ContinueReadingWidgetReceiver',
+    'HubWidgetReceiver',
+  ];
+  static const List<String> bookmarkWidgets = ['BookmarksWidgetReceiver'];
+
   static const MethodChannel _widgetChannel =
       MethodChannel('com.craftlineinteractive.docview/widgets');
 
@@ -28,66 +37,40 @@ class WidgetDataStore {
 
   final HomeWidgetStorage _storage;
 
-  /// Updates the recent files widget with up to 5 [files].
-  /// Enforces privacy by stripping paths and keeping only id, name, type, and modified timestamp.
-  Future<void> updateRecentFiles(List<DocFile> files) async {
+  /// Stores up to 5 recent [files] and redraws the widgets that show them.
+  Future<void> updateRecentFiles(List<DocFile> files) =>
+      _update(keyRecentFilesJson, files, recentFilesWidgets);
+
+  /// Stores up to 5 bookmarked [files] and redraws the widget that shows them.
+  Future<void> updateBookmarks(List<DocFile> files) =>
+      _update(keyBookmarksJson, files, bookmarkWidgets);
+
+  Future<void> _update(
+    String key,
+    List<DocFile> files,
+    List<String> widgets,
+  ) async {
     try {
-      final items = files.take(5).map((f) {
-        return <String, dynamic>{
-          'id': f.id?.toString() ?? '',
-          'name': f.name,
-          'type': f.extension.isNotEmpty ? f.extension.toUpperCase() : 'PDF',
-          'modified': f.modified.millisecondsSinceEpoch,
-        };
-      }).toList();
-
-      final jsonStr = jsonEncode(items);
-      await _storage.saveWidgetData<String>(keyRecentFilesJson, jsonStr);
-      await _storage.updateWidget(
-        name: recentFilesWidgetProvider,
-        androidName: recentFilesWidgetProvider,
-      );
+      final json = jsonEncode([
+        for (final f in files.take(5))
+          {
+            'id': f.id?.toString() ?? '',
+            'name': f.name,
+            'type': f.extension.isNotEmpty
+                ? f.extension.replaceFirst('.', '').toUpperCase()
+                : 'PDF',
+            'modified': f.modified.millisecondsSinceEpoch,
+            'size': f.sizeBytes,
+          },
+      ]);
+      // Redrawing costs battery, so only do it when something changed.
+      if (json == await _storage.getWidgetData<String>(key)) return;
+      await _storage.saveWidgetData<String>(key, json);
+      for (final widget in widgets) {
+        await _storage.updateWidget(name: widget, androidName: widget);
+      }
     } catch (e) {
-      debugPrint('WidgetDataStore.updateRecentFiles failed: $e');
-    }
-  }
-
-  /// Removes a file matching [fileId] from the widget store if present.
-  Future<void> removeFile(String fileId) async {
-    try {
-      final raw = await _storage.getWidgetData<String>(keyRecentFilesJson);
-      if (raw == null || raw.isEmpty) return;
-
-      final dynamic decoded = jsonDecode(raw);
-      if (decoded is! List) return;
-
-      final updated = decoded.where((item) {
-        if (item is Map) {
-          return item['id']?.toString() != fileId;
-        }
-        return true;
-      }).toList();
-
-      await _storage.saveWidgetData<String>(keyRecentFilesJson, jsonEncode(updated));
-      await _storage.updateWidget(
-        name: recentFilesWidgetProvider,
-        androidName: recentFilesWidgetProvider,
-      );
-    } catch (e) {
-      debugPrint('WidgetDataStore.removeFile failed: $e');
-    }
-  }
-
-  /// Clears recent files from the widget store (e.g. when recent history is cleared).
-  Future<void> clearRecentHistory() async {
-    try {
-      await _storage.saveWidgetData<String>(keyRecentFilesJson, '[]');
-      await _storage.updateWidget(
-        name: recentFilesWidgetProvider,
-        androidName: recentFilesWidgetProvider,
-      );
-    } catch (e) {
-      debugPrint('WidgetDataStore.clearRecentHistory failed: $e');
+      debugPrint('WidgetDataStore: $key could not be updated: $e');
     }
   }
 
@@ -102,7 +85,8 @@ class WidgetDataStore {
     }
   }
 
-  /// Requests pinning the specified widget ('recent_files' or 'quick_tools').
+  /// Asks Android to place the widget with this name on the home screen. The
+  /// names are listed in MainActivity.kt.
   Future<bool> requestPinWidget(String widgetName) async {
     if (!Platform.isAndroid) return false;
     try {

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_recent_files_title">हाल की फ़ाइलें</string>
+    <string name="widget_recent_files_empty">फ़ाइल खोलें, वह यहाँ दिखेगी</string>
+    <string name="widget_recent_files_description">आपकी हाल की फ़ाइलें एक टैप में</string>
+    <string name="widget_bookmarks_title">बुकमार्क</string>
+    <string name="widget_bookmarks_empty">फ़ाइल को बुकमार्क करें, वह यहाँ दिखेगी</string>
+    <string name="widget_bookmarks_description">आपकी बुकमार्क की गई फ़ाइलें एक टैप में</string>
+    <string name="widget_quick_tools_title">क्विक टूल</string>
+    <string name="widget_quick_tools_description">स्कैन, बदलें, खोजें और इंपोर्ट करें</string>
+    <string name="widget_continue_title">पढ़ना जारी रखें</string>
+    <string name="widget_continue_empty">आपका पिछला दस्तावेज़ यहाँ दिखेगा</string>
+    <string name="widget_continue_description">पिछले खोले गए दस्तावेज़ पर वापस जाएँ</string>
+    <string name="widget_search_title">सर्च बार</string>
+    <string name="widget_search_hint">दस्तावेज़ खोजें</string>
+    <string name="widget_search_description">होम स्क्रीन से खोजें या स्कैन करें</string>
+    <string name="widget_hub_title">सब एक में</string>
+    <string name="widget_hub_description">खोज, टूल और हाल की फ़ाइलें एक साथ</string>
+    <string name="widget_tool_scan">स्कैन</string>
+    <string name="widget_tool_image_to_pdf">इमेज से PDF</string>
+    <string name="widget_tool_search">खोजें</string>
+    <string name="widget_tool_import">इंपोर्ट</string>
+</resources>
