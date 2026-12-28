@@ -5,13 +5,16 @@ import 'package:docview/core/config/ad_config.dart';
 import 'package:docview/data/services/ads/ad_service.dart';
 import 'package:docview/data/services/ads/consent_gateway.dart';
 import 'package:docview/data/services/billing/billing_providers.dart';
+import 'package:docview/data/services/billing/fake_purchase_gateway.dart';
 import 'package:docview/features/settings/settings_screen.dart';
 import 'package:docview/l10n/app_localizations.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   setUp(() {
+    SharedPreferences.setMockInitialValues({});
     AdConfig.enablePlatformChannelRequests = false;
   });
 
@@ -25,6 +28,7 @@ void main() {
       final container = ProviderContainer(
         overrides: [
           consentGatewayProvider.overrideWithValue(fakeConsent),
+          purchaseGatewayProvider.overrideWithValue(FakePurchaseGateway()),
           isPremiumProvider.overrideWith((ref) => false),
         ],
       );
@@ -43,6 +47,7 @@ void main() {
       final container = ProviderContainer(
         overrides: [
           consentGatewayProvider.overrideWithValue(fakeConsent),
+          purchaseGatewayProvider.overrideWithValue(FakePurchaseGateway()),
           isPremiumProvider.overrideWith((ref) => true), // Premium!
         ],
       );
@@ -60,6 +65,7 @@ void main() {
       final container = ProviderContainer(
         overrides: [
           consentGatewayProvider.overrideWithValue(fakeConsent),
+          purchaseGatewayProvider.overrideWithValue(FakePurchaseGateway()),
           isPremiumProvider.overrideWith((ref) => false),
         ],
       );
@@ -77,6 +83,7 @@ void main() {
         ProviderScope(
           overrides: [
             consentGatewayProvider.overrideWithValue(fakeConsent),
+          purchaseGatewayProvider.overrideWithValue(FakePurchaseGateway()),
           ],
           child: const MaterialApp(
             localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -113,6 +120,7 @@ void main() {
         ProviderScope(
           overrides: [
             consentGatewayProvider.overrideWithValue(fakeConsent),
+          purchaseGatewayProvider.overrideWithValue(FakePurchaseGateway()),
           ],
           child: const MaterialApp(
             localizationsDelegates: AppLocalizations.localizationsDelegates,

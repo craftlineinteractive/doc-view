@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -39,22 +40,25 @@ class FilesScreen extends ConsumerWidget {
 
   final FileCategory? category;
 
+  /// Loaded ads stay in memory while the list is open, so a long list gets only a few.
+  static const int maxAdsInList = 3;
+
   /// Helper to calculate if a combined list index is an in-feed native ad slot.
-  /// First ad appears after 4 files (combined index 4), then every 8 files (13, 22, 31...).
+  /// First ad appears after 4 files (combined index 4), then every 8 files (13, 22).
   static bool _isAdIndex(int index) {
-    return index >= 4 && (index - 4) % 9 == 0;
+    return index >= 4 && (index - 4) % 9 == 0 && (index - 4) ~/ 9 < maxAdsInList;
   }
 
   /// Calculates the original file index given a combined list index containing ads.
   static int _fileIndex(int index) {
     if (index < 4) return index;
-    return index - ((index - 4 + 9) ~/ 9);
+    return index - min(maxAdsInList, (index - 4 + 9) ~/ 9);
   }
 
   /// Calculates the total item count including all inserted in-feed ads.
   static int _totalItemCount(int fileCount) {
     if (fileCount < 4) return fileCount;
-    return fileCount + 1 + ((fileCount - 4) ~/ 8);
+    return fileCount + min(maxAdsInList, 1 + (fileCount - 4) ~/ 8);
   }
 
   void _showBatchDeleteDialog(

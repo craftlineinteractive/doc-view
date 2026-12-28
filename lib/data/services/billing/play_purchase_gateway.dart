@@ -4,6 +4,7 @@ import 'package:in_app_purchase/in_app_purchase.dart';
 // ignore: depend_on_referenced_packages
 import 'package:in_app_purchase_android/in_app_purchase_android.dart';
 
+import '../../../core/utils/external_activity_guard.dart';
 import '../../../core/config/iap_config.dart';
 import 'purchase_gateway.dart';
 import 'subscription_plan.dart';
@@ -137,7 +138,9 @@ class PlayPurchaseGateway implements PurchaseGateway {
       } else {
         purchaseParam = PurchaseParam(productDetails: plan.productDetails);
       }
-      return await _iap.buyNonConsumable(purchaseParam: purchaseParam);
+      return await ExternalActivityGuard.leave(
+        () => _iap.buyNonConsumable(purchaseParam: purchaseParam),
+      );
     } catch (_) {
       return false;
     }
@@ -146,7 +149,9 @@ class PlayPurchaseGateway implements PurchaseGateway {
   @override
   Future<bool> buySubscription({required ProductDetails productDetails}) async {
     final purchaseParam = PurchaseParam(productDetails: productDetails);
-    return await _iap.buyNonConsumable(purchaseParam: purchaseParam);
+    return await ExternalActivityGuard.leave(
+        () => _iap.buyNonConsumable(purchaseParam: purchaseParam),
+      );
   }
 
   @override

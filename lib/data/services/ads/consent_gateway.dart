@@ -22,6 +22,9 @@ abstract class ConsentGateway {
   /// Displays the UMP privacy options consent form for the user to change consent.
   Future<void> showPrivacyOptionsForm();
 
+  /// Whether one of the two forms is on screen right now.
+  bool get isShowingForm;
+
   /// Resets UMP consent state for testing or debugging.
   Future<void> reset();
 }
@@ -60,19 +63,59 @@ class UmpConsentGateway implements ConsentGateway {
   }
 
   @override
+  bool isShowingForm = false;
+
+  @override
   Future<bool> showConsentFormIfRequired() async {
-    final completer = Completer<bool>();
+    if (isShowingForm) return false;
     try {
-      ConsentForm.loadAndShowConsentFormIfRequired((FormError? error) {
-        if (!completer.isCompleted) completer.complete(error == null);
-      });
-      return await completer.future.timeout(
+      if (await _consentInfo.getConsentStatus() != ConsentStatus.required) return true;
+      if (!await _consentInfo.isConsentFormAvailable()) return false;
+      final form = await loadWithin<ConsentForm>(
         const Duration(seconds: 15),
-        onTimeout: () => false,
+        load: (onLoaded, onFailed) =>
+            ConsentForm.loadConsentForm(onLoaded, (_) => onFailed()),
+        discard: (form) => form.dispose(),
       );
+      if (form == null) return false;
+      // No time limit from here on: the user may read as long as they like.
+      isShowingForm = true;
+      final closed = Completer<bool>();
+      form.show((error) {
+        if (!closed.isCompleted) closed.complete(error == null);
+      });
+      return await closed.future;
     } catch (_) {
       return false;
+    } finally {
+      isShowingForm = false;
     }
+  }
+
+  /// Waits at most [limit] for [load]. A form that arrives later goes to [discard],
+  /// so it can never open over something else.
+  @visibleForTesting
+  static Future<T?> loadWithin<T>(
+    Duration limit, {
+    required void Function(void Function(T) onLoaded, VoidCallback onFailed) load,
+    required void Function(T) discard,
+  }) {
+    final result = Completer<T?>();
+    final timer = Timer(limit, () {
+      if (!result.isCompleted) result.complete(null);
+    });
+    load(
+      (form) {
+        if (result.isCompleted) return discard(form);
+        timer.cancel();
+        result.complete(form);
+      },
+      () {
+        timer.cancel();
+        if (!result.isCompleted) result.complete(null);
+      },
+    );
+    return result.future;
   }
 
   @override
@@ -102,16 +145,14 @@ class UmpConsentGateway implements ConsentGateway {
 
   @override
   Future<void> showPrivacyOptionsForm() async {
-    final completer = Completer<void>();
+    if (isShowingForm) return;
+    isShowingForm = true;
     try {
-      ConsentForm.showPrivacyOptionsForm((FormError? error) {
-        if (!completer.isCompleted) completer.complete();
-      });
-      await completer.future.timeout(
-        const Duration(seconds: 15),
-        onTimeout: () => null,
-      );
-    } catch (_) {}
+      await ConsentForm.showPrivacyOptionsForm((_) {});
+    } catch (_) {
+    } finally {
+      isShowingForm = false;
+    }
   }
 
   @override
@@ -129,6 +170,9 @@ class FakeConsentGateway implements ConsentGateway {
   bool showConsentFormCalled = false;
   bool showPrivacyOptionsFormCalled = false;
   DebugGeography? lastDebugGeography;
+
+  @override
+  bool isShowingForm = false;
 
   FakeConsentGateway({
     this.canRequestAdsValue = true,

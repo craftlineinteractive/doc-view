@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:open_filex/open_filex.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../core/utils/external_activity_guard.dart';
 import '../../core/theme/app_icons.dart';
 import '../../core/extensions/l10n_extension.dart';
 import '../../core/theme/doc_view_colors.dart';
@@ -975,7 +976,7 @@ class _TxtViewerScreenState extends ConsumerState<TxtViewerScreen> {
               label: l10n.viewerActionOpenExternal,
               icon: const Icon(Icons.open_in_new_rounded, size: 20, color: Colors.white),
               onPressed: () {
-                OpenFilex.open(widget.file.path);
+                ExternalActivityGuard.leave(() => OpenFilex.open(widget.file.path));
               },
             ),
             const SizedBox(height: 12),

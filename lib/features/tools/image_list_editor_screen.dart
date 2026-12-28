@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
+import '../../core/utils/external_activity_guard.dart';
 import '../../core/extensions/l10n_extension.dart';
 import '../../core/theme/app_icons.dart';
 import '../../core/theme/doc_view_colors.dart';
@@ -159,8 +160,10 @@ class _ImageListEditorScreenState extends ConsumerState<ImageListEditorScreen> {
         );
       }
     } else {
-      final pickedFiles = await FilePicker.pickFiles(
-        type: FileType.image,
+      final pickedFiles = await ExternalActivityGuard.guard(
+        () => FilePicker.pickFiles(
+          type: FileType.image,
+        ),
       );
       if (pickedFiles.isNotEmpty && mounted) {
         final newPaths = pickedFiles

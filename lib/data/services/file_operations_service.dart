@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:path/path.dart' as p;
 import 'package:share_plus/share_plus.dart';
 
+import '../../core/utils/external_activity_guard.dart';
 import '../../core/errors/app_errors.dart';
 import '../../core/utils/file_name_utils.dart';
 import '../models/doc_file.dart';
@@ -185,10 +186,8 @@ class FileOperationsService {
 
       if (xFiles.isEmpty) return;
 
-      await SharePlus.instance.share(
-        ShareParams(
-          files: xFiles,
-        ),
+      await ExternalActivityGuard.leave(
+        () => SharePlus.instance.share(ShareParams(files: xFiles)),
       );
     } catch (_) {
       // Ignored: non-fatal if user dismisses share dialog or system rejects

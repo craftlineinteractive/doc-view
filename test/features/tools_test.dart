@@ -315,15 +315,17 @@ void main() {
       addTearDown(() => AdConfig.showPlaceholders = true);
 
       await tester.pumpWidget(
-        MaterialApp(
-          theme: AppTheme.lightTheme,
-          home: const Scaffold(
-            body: Column(
-              children: [
-                AdBannerSlot(),
-                NativeAdRow(),
-                NativeAdCard(),
-              ],
+        ProviderScope(
+          child: MaterialApp(
+            theme: AppTheme.lightTheme,
+            home: const Scaffold(
+              body: Column(
+                children: [
+                  AdBannerSlot(),
+                  NativeAdRow(),
+                  NativeAdCard(),
+                ],
+              ),
             ),
           ),
         ),
@@ -345,13 +347,15 @@ void main() {
       AdConfig.showPlaceholders = true;
 
       await tester.pumpWidget(
-        MaterialApp(
-          theme: AppTheme.lightTheme,
-          home: const Scaffold(
-            body: Column(
-              children: [
-                NativeAdRow(),
-              ],
+        ProviderScope(
+          child: MaterialApp(
+            theme: AppTheme.lightTheme,
+            home: const Scaffold(
+              body: Column(
+                children: [
+                  NativeAdRow(),
+                ],
+              ),
             ),
           ),
         ),

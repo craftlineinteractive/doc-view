@@ -12,6 +12,7 @@ import '../../core/theme/doc_view_colors.dart';
 import '../../core/theme/doc_view_tokens.dart';
 import '../../core/theme/doc_view_typography.dart';
 import '../../core/utils/external_activity_guard.dart';
+import '../../data/services/ads/ad_service.dart';
 import '../../data/services/billing/billing_providers.dart';
 import 'widgets/plan_options.dart';
 
@@ -106,6 +107,7 @@ class _PremiumPromoHostState extends ConsumerState<PremiumPromoHost>
       mounted &&
       (ModalRoute.of(context)?.isCurrent ?? false) &&
       !ExternalActivityGuard.isInExternalActivity &&
+      ref.read(adServiceProvider).mayShowPremiumPromo &&
       !ref.read(isPremiumProvider) &&
       ref.read(locksActiveProvider) &&
       ref.read(premiumControllerProvider).state.plans.isNotEmpty;
@@ -116,6 +118,7 @@ class _PremiumPromoHostState extends ConsumerState<PremiumPromoHost>
     if (!await gate.shouldShow() || !_mayInterrupt) return;
     await gate.markShown();
     if (!mounted) return;
+    ref.read(adServiceProvider).premiumPromoShown();
     await showDialog<void>(
       context: context,
       builder: (_) => const PremiumPromoDialog(),

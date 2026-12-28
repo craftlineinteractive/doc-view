@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:open_filex/open_filex.dart';
 import 'package:path/path.dart' as p;
 
+import '../../../core/utils/external_activity_guard.dart';
 import '../../../core/constants/file_types.dart';
 import '../../../core/extensions/l10n_extension.dart';
 import '../../../core/theme/app_icons.dart';
@@ -324,7 +325,7 @@ class _PdfToWordScreenState extends ConsumerState<PdfToWordScreen> {
                           ),
                         ),
                         onPressed: () {
-                          OpenFilex.open(convertedDoc.path);
+                          ExternalActivityGuard.leave(() => OpenFilex.open(convertedDoc.path));
                         },
                       ),
                     ),

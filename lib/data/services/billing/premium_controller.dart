@@ -138,16 +138,19 @@ class PremiumController extends ValueNotifier<PremiumState> {
   final DateTime Function() _nowProvider;
   StreamSubscription<List<PurchaseDetails>>? _purchaseSub;
 
+  final Completer<void> _loaded = Completer<void>();
+
+  /// Completes when the saved premium state is known. Before that [state] says
+  /// "not premium" for everybody.
+  Future<void> get loaded => _loaded.future;
+
   Future<void> _init() async {
-    prefs ??= await SharedPreferences.getInstance();
-
-    // 0. Restore cached plans for instantaneous display on cold load
-    _loadCachedPlans();
-
-    // 1. Check cached entitlement, offline grace period, and iap_product_seen
-    final cachedProductSeen = prefs?.getBool(IapConfig.prefKeyIapProductSeen) ?? false;
-    state = state.copyWith(iapProductSeen: cachedProductSeen || state.plans.isNotEmpty);
-    _checkOfflineGraceEntitlement();
+    try {
+      prefs ??= await SharedPreferences.getInstance();
+      _restoreCachedState();
+    } finally {
+      _loaded.complete();
+    }
 
     // 2. Listen to real-time purchase updates from store
     _purchaseSub = gateway.purchaseStream.listen(
@@ -166,6 +169,16 @@ class PremiumController extends ValueNotifier<PremiumState> {
     // 4. Re-verify an existing subscription with the store. Without this the
     // 7-day offline grace period ran out for paying users who never pressed Restore.
     await _refreshEntitlement();
+  }
+
+  void _restoreCachedState() {
+    // 0. Restore cached plans for instantaneous display on cold load
+    _loadCachedPlans();
+
+    // 1. Check cached entitlement, offline grace period, and iap_product_seen
+    final cachedProductSeen = prefs?.getBool(IapConfig.prefKeyIapProductSeen) ?? false;
+    state = state.copyWith(iapProductSeen: cachedProductSeen || state.plans.isNotEmpty);
+    _checkOfflineGraceEntitlement();
   }
 
   /// Silently asks the store for owned purchases. Results arrive on the purchase

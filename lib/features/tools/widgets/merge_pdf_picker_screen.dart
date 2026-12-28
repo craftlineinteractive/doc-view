@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/utils/external_activity_guard.dart';
 import '../../../core/constants/file_types.dart';
 import '../../../core/extensions/l10n_extension.dart';
 import '../../../core/theme/app_icons.dart';
@@ -97,9 +98,11 @@ class _MergePdfPickerScreenState extends ConsumerState<MergePdfPickerScreen> {
 
   Future<void> _handleICloudPick() async {
     try {
-      final pickedFiles = await FilePicker.pickFiles(
-        type: FileType.custom,
-        allowedExtensions: ['pdf'],
+      final pickedFiles = await ExternalActivityGuard.guard(
+        () => FilePicker.pickFiles(
+          type: FileType.custom,
+          allowedExtensions: ['pdf'],
+        ),
       );
 
       if (pickedFiles.isNotEmpty) {
@@ -310,12 +313,14 @@ class _MergePdfPickerScreenState extends ConsumerState<MergePdfPickerScreen> {
                         padding: const EdgeInsets.fromLTRB(16, 8, 16, 100),
                         itemCount: filteredFiles.length +
                             (filteredFiles.length >= 5 ? 1 : 0),
+                        // The ad brings its own distance, and leaves none when
+                        // there is no ad.
                         separatorBuilder: (context, index) =>
-                            const SizedBox(height: 8),
+                            SizedBox(height: index == 5 ? 0 : 8),
                         itemBuilder: (context, index) {
                           // In-feed native ad row strictly after 5th item (index 5 in combined list)
                           if (filteredFiles.length >= 5 && index == 5) {
-                            return const NativeAdRow(isLoaded: true);
+                            return const NativeAdRow(horizontalMargin: 0);
                           }
 
                           final fileIndex =

@@ -12,14 +12,18 @@ import 'package:docview/shared/widgets/tiles/file_and_folder_rows.dart';
 import 'package:docview/shared/widgets/tiles/file_thumbnail.dart';
 import 'package:docview/shared/widgets/tiles/file_type_badge.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 Widget _wrap(Widget child, {bool isDark = false, bool disableAnimations = false}) {
-  return MaterialApp(
-    theme: isDark ? AppTheme.darkTheme : AppTheme.lightTheme,
-    home: MediaQuery(
-      data: MediaQueryData(disableAnimations: disableAnimations),
-      child: Scaffold(body: Center(child: child)),
+  return ProviderScope(
+    child: MaterialApp(
+      theme: isDark ? AppTheme.darkTheme : AppTheme.lightTheme,
+      home: MediaQuery(
+        data: MediaQueryData(disableAnimations: disableAnimations),
+        child: Scaffold(body: Center(child: child)),
+      ),
     ),
   );
 }
@@ -36,6 +40,8 @@ class _FailingThumbnailSource implements ThumbnailSource {
 }
 
 void main() {
+  setUp(() => SharedPreferences.setMockInitialValues({}));
+
   group('Doc View Component Library Tests', () {
     // 1. FileRow States
     testWidgets('FileRow renders default, bookmarked, and selection states', (tester) async {

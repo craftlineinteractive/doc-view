@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../../core/utils/external_activity_guard.dart';
 import '../../../core/constants/app_constants.dart';
 import '../../../core/extensions/l10n_extension.dart';
 import '../../../core/theme/doc_view_tokens.dart';
@@ -92,7 +93,9 @@ class _RateUsSheetState extends State<RateUsSheet> {
 
     try {
       if (await canLaunchUrl(uri)) {
-        await launchUrl(uri, mode: LaunchMode.externalApplication);
+        await ExternalActivityGuard.leave(
+          () => launchUrl(uri, mode: LaunchMode.externalApplication),
+        );
       }
     } catch (_) {}
   }

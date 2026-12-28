@@ -8,6 +8,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../core/utils/external_activity_guard.dart';
 import '../../core/theme/doc_view_colors.dart';
 import '../../core/theme/app_icons.dart';
 import '../../core/config/feature_flags.dart';
@@ -17,6 +18,7 @@ import '../../core/l10n/language_catalog.dart';
 import '../../core/theme/doc_view_tokens.dart';
 import '../../core/theme/doc_view_typography.dart';
 import '../../data/models/app_settings.dart';
+import '../../data/services/ads/ad_service.dart';
 import '../../data/services/ads/consent_gateway.dart';
 import '../../data/services/notifications/document_reminder_service.dart';
 import '../../data/services/notifications/quick_access_notification_service.dart';
@@ -176,10 +178,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     if (shareUrl.isEmpty) return;
     final message = context.l10n.settingsShareMessage(shareUrl);
     try {
-      await SharePlus.instance.share(
-        ShareParams(
-          text: message,
-          subject: AppConstants.appName,
+      await ExternalActivityGuard.leave(
+        () => SharePlus.instance.share(
+          ShareParams(text: message, subject: AppConstants.appName),
         ),
       );
     } catch (_) {}
@@ -195,7 +196,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     }
     try {
       if (await canLaunchUrl(uri)) {
-        await launchUrl(uri, mode: LaunchMode.externalApplication);
+        await ExternalActivityGuard.leave(
+          () => launchUrl(uri, mode: LaunchMode.externalApplication),
+        );
       }
     } catch (_) {}
   }
@@ -330,6 +333,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           subtitle: context.l10n.settingsAdChoicesSubtitle,
           onTap: () async {
             await ref.read(consentGatewayProvider).showPrivacyOptionsForm();
+            if (!context.mounted) return;
+            ref.read(adServiceProvider).consentChanged();
             ref.invalidate(isPrivacyOptionsRequiredProvider);
           },
         ),

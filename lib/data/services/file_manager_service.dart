@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../../core/utils/external_activity_guard.dart';
 
 /// Opens the platform's native file manager (DocumentsUI on Android, Files app on iOS).
 /// Returns `false` if no handler is available so callers can fall back to the
@@ -31,7 +32,9 @@ class FileManagerService {
   Future<bool> openSystemFileManager() async {
     if (_isAndroid) {
       try {
-        final opened = await _channel.invokeMethod<bool>(methodOpenSystemFileManager);
+        final opened = await ExternalActivityGuard.leave(
+          () => _channel.invokeMethod<bool>(methodOpenSystemFileManager),
+        );
         return opened ?? false;
       } on PlatformException {
         return false;

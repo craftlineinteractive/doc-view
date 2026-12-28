@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../core/utils/external_activity_guard.dart';
 import '../../core/constants/app_constants.dart';
 import '../../core/extensions/l10n_extension.dart';
 import '../../core/theme/app_icons.dart';
@@ -125,7 +126,7 @@ class _FaqScreenState extends State<FaqScreen> {
     );
     try {
       if (await canLaunchUrl(uri)) {
-        await launchUrl(uri);
+        await ExternalActivityGuard.leave(() => launchUrl(uri));
       } else if (mounted) {
         messenger.showSnackBar(
           SnackBar(content: Text(l10n.faqEmailClientUnavailable)),

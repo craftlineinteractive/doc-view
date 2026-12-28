@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:open_filex/open_filex.dart';
 
+import '../../core/utils/external_activity_guard.dart';
 import '../../core/theme/app_icons.dart';
 import '../../core/extensions/l10n_extension.dart';
 import '../../core/theme/doc_view_colors.dart';
@@ -687,7 +688,7 @@ class _SpreadsheetViewerScreenState
                         ),
                         icon: const Icon(Icons.open_in_new_rounded, size: 18),
                         label: Text(l10n.viewerSpreadsheetOpenAnotherApp),
-                        onPressed: () => OpenFilex.open(widget.file.path),
+                        onPressed: () => ExternalActivityGuard.leave(() => OpenFilex.open(widget.file.path)),
                       ),
                     ),
                   ],

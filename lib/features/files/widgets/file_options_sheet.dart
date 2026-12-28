@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:open_filex/open_filex.dart';
 import 'package:path/path.dart' as p;
 
+import '../../../core/utils/external_activity_guard.dart';
 import '../../../core/theme/doc_view_colors.dart';
 import '../../../shared/widgets/tiles/settings_row.dart';
 import '../../../core/theme/app_icons.dart';
@@ -177,7 +178,7 @@ class FileOptionsSheet extends ConsumerWidget {
                     label: context.l10n.actionOpenInAnotherApp,
                     onTap: () async {
                       Navigator.of(context).pop();
-                      final result = await OpenFilex.open(file.path);
+                      final result = await ExternalActivityGuard.leave(() => OpenFilex.open(file.path));
                       if (result.type != ResultType.done && targetContext.mounted) {
                         ScaffoldMessenger.of(targetContext).showSnackBar(
                           SnackBar(

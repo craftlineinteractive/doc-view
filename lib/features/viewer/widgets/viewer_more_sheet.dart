@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:open_filex/open_filex.dart';
 
+import '../../../core/utils/external_activity_guard.dart';
 import '../../../core/theme/app_icons.dart';
 import '../../../core/extensions/l10n_extension.dart';
 import '../../../core/theme/doc_view_colors.dart';
@@ -167,7 +168,7 @@ class ViewerMoreSheet extends ConsumerWidget {
                 label: context.l10n.readerMenuOpenInAnotherApp,
                 onTap: () async {
                   Navigator.of(context).pop();
-                  final result = await OpenFilex.open(liveFile.path);
+                  final result = await ExternalActivityGuard.leave(() => OpenFilex.open(liveFile.path));
                   if (result.type != ResultType.done && context.mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(

@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pdfrx/pdfrx.dart';
 
+import '../../core/utils/external_activity_guard.dart';
 import '../../core/extensions/l10n_extension.dart';
 import '../../core/router/premium_gate.dart';
 import '../../core/theme/app_icons.dart';
@@ -252,9 +253,11 @@ class _PagesScreenState extends ConsumerState<PagesScreen> {
     );
 
     if (result == 'pdf' && mounted) {
-      final pickedFiles = await FilePicker.pickFiles(
-        type: FileType.custom,
-        allowedExtensions: ['pdf'],
+      final pickedFiles = await ExternalActivityGuard.guard(
+        () => FilePicker.pickFiles(
+          type: FileType.custom,
+          allowedExtensions: ['pdf'],
+        ),
       );
 
       if (pickedFiles.isNotEmpty && pickedFiles.first.path != null && mounted) {

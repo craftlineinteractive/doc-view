@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:offline_document_viewer/offline_document_viewer.dart';
 import 'package:open_filex/open_filex.dart';
 
+import '../../core/utils/external_activity_guard.dart';
 import '../../core/theme/app_icons.dart';
 import '../../core/extensions/l10n_extension.dart';
 import '../../core/theme/doc_view_colors.dart';
@@ -535,7 +536,7 @@ class _OfficeViewerScreenState extends ConsumerState<OfficeViewerScreen> {
                 color: Colors.white,
               ),
               onPressed: () {
-                OpenFilex.open(widget.file.path);
+                ExternalActivityGuard.leave(() => OpenFilex.open(widget.file.path));
               },
             ),
             const SizedBox(height: 12),

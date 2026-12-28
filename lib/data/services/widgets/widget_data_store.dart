@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:home_widget/home_widget.dart';
 
+import '../../../core/utils/external_activity_guard.dart';
 import '../../models/doc_file.dart';
 
 /// Storage manager keeping Android App Widgets synchronized with the documents.
@@ -90,9 +91,11 @@ class WidgetDataStore {
   Future<bool> requestPinWidget(String widgetName) async {
     if (!Platform.isAndroid) return false;
     try {
-      final result = await _widgetChannel.invokeMethod<bool>(
-        'requestPinWidget',
-        {'widget': widgetName},
+      final result = await ExternalActivityGuard.leave(
+        () => _widgetChannel.invokeMethod<bool>(
+          'requestPinWidget',
+          {'widget': widgetName},
+        ),
       );
       return result ?? false;
     } catch (_) {

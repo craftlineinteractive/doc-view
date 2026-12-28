@@ -81,9 +81,11 @@ class PermissionService {
         );
         return status.isGranted;
       } else {
-        final status = await Permission.storage.request();
+        final status = await ExternalActivityGuard.guard(
+          () => Permission.storage.request(),
+        );
         if (status.isPermanentlyDenied) {
-          await openAppSettings();
+          await ExternalActivityGuard.leave(openAppSettings);
         }
         return status.isGranted;
       }
@@ -119,6 +121,7 @@ class PermissionService {
   }
 
   /// Opens app settings for Doc View.
-  Future<bool> openAppSettingsScreen() => openAppSettings();
+  Future<bool> openAppSettingsScreen() =>
+      ExternalActivityGuard.leave(openAppSettings);
 }
 

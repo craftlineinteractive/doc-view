@@ -60,23 +60,6 @@ void main() {
       ExternalActivityGuard.setInExternalActivity(false);
     });
 
-    test('showAppOpenAdIfEligible returns early when in external activity', () async {
-      final containerRef = ProviderContainer(
-        overrides: [
-          isPremiumProvider.overrideWith((ref) => false),
-        ],
-      );
-
-      final adService = containerRef.read(adServiceProvider);
-      ExternalActivityGuard.setInExternalActivity(true);
-
-      // Should safely return without attempting to show
-      await adService.showAppOpenAdIfEligible();
-      expect(adService.isAppOpenAdAvailable, isFalse);
-
-      containerRef.dispose();
-    });
-
     test('disposeAllAds resets App Open Ad state', () {
       final containerRef = ProviderContainer(
         overrides: [

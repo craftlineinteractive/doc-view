@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import 'package:open_filex/open_filex.dart';
 import 'package:pdfrx/pdfrx.dart';
 
+import '../../core/utils/external_activity_guard.dart';
 import '../../core/theme/app_icons.dart';
 import '../../core/config/feature_flags.dart';
 import '../../core/extensions/l10n_extension.dart';
@@ -783,7 +784,7 @@ class _PdfViewerScreenState extends ConsumerState<PdfViewerScreen> {
                 child: FilledButton.icon(
                   onPressed: () async {
                     final messenger = ScaffoldMessenger.of(context);
-                    final result = await OpenFilex.open(widget.file.path);
+                    final result = await ExternalActivityGuard.leave(() => OpenFilex.open(widget.file.path));
                     if (result.type != ResultType.done && mounted) {
                       messenger.showSnackBar(
                         SnackBar(

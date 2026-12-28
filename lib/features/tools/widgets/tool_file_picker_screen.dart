@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/utils/external_activity_guard.dart';
 import '../../../core/constants/file_types.dart';
 import '../../../core/extensions/l10n_extension.dart';
 import '../../../core/theme/app_icons.dart';
@@ -152,9 +153,11 @@ class _ToolFilePickerScreenState extends ConsumerState<ToolFilePickerScreen> {
   Future<void> _onBrowseFiles() async {
     try {
       final exts = widget.allowedExtensions ?? const ['pdf'];
-      final pickedFiles = await FilePicker.pickFiles(
-        type: FileType.custom,
-        allowedExtensions: exts,
+      final pickedFiles = await ExternalActivityGuard.guard(
+        () => FilePicker.pickFiles(
+          type: FileType.custom,
+          allowedExtensions: exts,
+        ),
       );
 
       if (pickedFiles.isEmpty || !mounted) return;

@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../core/utils/external_activity_guard.dart';
 import '../../core/config/iap_config.dart';
 import '../../core/constants/app_constants.dart';
 import '../../core/extensions/l10n_extension.dart';
@@ -231,7 +232,9 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen>
     if (url.isEmpty) return;
     final uri = Uri.tryParse(url);
     if (uri != null && await canLaunchUrl(uri)) {
-      await launchUrl(uri, mode: LaunchMode.externalApplication);
+      await ExternalActivityGuard.leave(
+          () => launchUrl(uri, mode: LaunchMode.externalApplication),
+        );
     }
   }
 

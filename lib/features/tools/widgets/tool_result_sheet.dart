@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../../core/utils/external_activity_guard.dart';
 import '../../../core/theme/app_icons.dart';
 import '../../../core/constants/file_types.dart';
 import '../../../core/extensions/l10n_extension.dart';
@@ -164,7 +165,9 @@ class ToolResultSheet extends ConsumerWidget {
                     icon: Icon(AppIcons.share, size: 20, color: tokens.textPrimary),
                     onPressed: () {
                       final xFiles = [XFile(files.first.path)];
-                      SharePlus.instance.share(ShareParams(files: xFiles));
+                      ExternalActivityGuard.leave(
+                        () => SharePlus.instance.share(ShareParams(files: xFiles)),
+                      );
                     },
                   ),
                 ),
@@ -187,7 +190,9 @@ class ToolResultSheet extends ConsumerWidget {
                     icon: Icon(AppIcons.share, size: 20, color: tokens.textPrimary),
                     onPressed: () {
                       final xFiles = files.map((f) => XFile(f.path)).toList();
-                      SharePlus.instance.share(ShareParams(files: xFiles));
+                      ExternalActivityGuard.leave(
+                        () => SharePlus.instance.share(ShareParams(files: xFiles)),
+                      );
                     },
                   ),
                 ),

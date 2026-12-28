@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:open_filex/open_filex.dart';
 
+import '../../core/utils/external_activity_guard.dart';
 import '../../core/constants/file_types.dart';
 import '../../core/extensions/l10n_extension.dart';
 import '../../data/models/doc_file.dart';
@@ -68,7 +69,7 @@ class _ViewerScreenState extends ConsumerState<ViewerScreen> {
         isOfficeViewerSupported(widget.file.path);
 
     if (!isSupportedInApp) {
-      final result = await OpenFilex.open(widget.file.path);
+      final result = await ExternalActivityGuard.leave(() => OpenFilex.open(widget.file.path));
       if (mounted) {
         Navigator.of(context).pop();
         if (result.type != ResultType.done) {

@@ -73,31 +73,33 @@ void main() {
       AdConfig.showPlaceholders = false;
 
       await tester.pumpWidget(
-        MaterialApp(
-          theme: AppTheme.lightTheme,
-          home: Scaffold(
-            body: Column(
-              children: [
-                const Text('Before Ad'),
-                const AdBannerSlot(),
-                const NativeAdRow(
-                  ad: AdPlaceholderModel(
-                    title: 'Test Ad',
-                    description: 'Test description',
-                    ctaLabel: 'Install',
-                    icon: Icons.star,
+        ProviderScope(
+          child: MaterialApp(
+            theme: AppTheme.lightTheme,
+            home: Scaffold(
+              body: Column(
+                children: [
+                  const Text('Before Ad'),
+                  const AdBannerSlot(),
+                  const NativeAdRow(
+                    ad: AdPlaceholderModel(
+                      title: 'Test Ad',
+                      description: 'Test description',
+                      ctaLabel: 'Install',
+                      icon: Icons.star,
+                    ),
                   ),
-                ),
-                const NativeAdCard(
-                  ad: AdPlaceholderModel(
-                    title: 'Card Ad',
-                    description: 'Card desc',
-                    ctaLabel: 'Open',
-                    icon: Icons.star,
+                  const NativeAdCard(
+                    ad: AdPlaceholderModel(
+                      title: 'Card Ad',
+                      description: 'Card desc',
+                      ctaLabel: 'Open',
+                      icon: Icons.star,
+                    ),
                   ),
-                ),
-                const Text('After Ad'),
-              ],
+                  const Text('After Ad'),
+                ],
+              ),
             ),
           ),
         ),

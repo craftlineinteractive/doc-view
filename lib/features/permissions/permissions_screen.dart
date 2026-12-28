@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../core/utils/external_activity_guard.dart';
 import '../../core/constants/app_constants.dart';
 import '../../core/extensions/l10n_extension.dart';
 import '../../core/theme/doc_view_colors.dart';
@@ -100,7 +101,9 @@ class _PermissionsScreenState extends ConsumerState<PermissionsScreen> {
     if (AppConstants.privacyPolicyUrl.isNotEmpty) {
       final uri = Uri.parse(AppConstants.privacyPolicyUrl);
       if (await canLaunchUrl(uri)) {
-        await launchUrl(uri, mode: LaunchMode.externalApplication);
+        await ExternalActivityGuard.leave(
+          () => launchUrl(uri, mode: LaunchMode.externalApplication),
+        );
       }
     }
   }

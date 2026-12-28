@@ -2,7 +2,6 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import '../../../core/constants/ad_config.dart';
 import '../../../core/extensions/l10n_extension.dart';
@@ -10,7 +9,10 @@ import '../../../core/theme/app_icons.dart';
 import '../../../core/theme/doc_view_colors.dart';
 import '../../../core/theme/doc_view_tokens.dart';
 import '../../../core/theme/doc_view_typography.dart';
+import '../../../core/utils/external_activity_guard.dart';
 import '../../../data/services/ads/ad_service.dart';
+import '../../../data/services/ads/ads_gateway.dart';
+import '../../../data/services/billing/billing_providers.dart';
 
 export '../../../core/constants/ad_config.dart';
 
@@ -32,15 +34,70 @@ class AdPlaceholderModel {
   });
 }
 
-/// Waits for consent and the ads SDK. Never requests an ad on its own.
-Future<bool> _adsReady(BuildContext context) =>
-    ProviderScope.containerOf(context, listen: false)
-        .read(adServiceProvider)
-        .ensureReady();
+/// Loads one inline ad at a time, and none for Premium.
+mixin _InlineAdLoader<W extends ConsumerStatefulWidget> on ConsumerState<W> {
+  InlineAd? _ad;
+  bool _adFailed = false;
+  int _request = 0;
 
-/// Docked 60pt adaptive banner slot.
+  AdType get _type;
+
+  Future<InlineAd?> _requestAd(AdsGateway gateway);
+
+  /// Replaces the current ad. An answer to an older request is thrown away, so
+  /// turning the phone while an ad loads can not leave a wrong one behind.
+  Future<void> _loadAd() async {
+    final request = ++_request;
+    _ad?.dispose();
+    _ad = null;
+    final gateway = ref.read(adsGatewayProvider);
+    if (!AdConfig.isAdEnabled(_type) || !gateway.isSupported) return;
+
+    InlineAd? ad;
+    try {
+      if (!await ref.read(adServiceProvider).ensureReady()) return;
+      if (!mounted || request != _request) return;
+      ad = await _requestAd(gateway);
+    } catch (_) {
+      // No Play services or no network: the slot stays closed.
+    }
+    if (!mounted || request != _request) {
+      ad?.dispose();
+      return;
+    }
+    setState(() {
+      _ad = ad;
+      _adFailed = ad == null;
+    });
+  }
+
+  /// Takes the ad away at once when the user buys Premium.
+  void _followPremium() {
+    ref.listen<bool>(adsAllowedProvider, (_, allowed) {
+      if (allowed) {
+        _loadAd();
+      } else {
+        setState(_dropAd);
+      }
+    });
+  }
+
+  void _dropAd() {
+    _request++;
+    _ad?.dispose();
+    _ad = null;
+  }
+
+  @override
+  void dispose() {
+    _dropAd();
+    super.dispose();
+  }
+}
+
+/// Docked adaptive banner slot, as high as the ad itself.
 /// Automatically collapses to 0 height with smooth animation when empty, failed, or premium.
-class AdBannerSlot extends StatefulWidget {
+class AdBannerSlot extends ConsumerStatefulWidget {
   final bool isLoaded;
   final AdPlaceholderModel ad;
   final VoidCallback? onTap;
@@ -55,84 +112,34 @@ class AdBannerSlot extends StatefulWidget {
   });
 
   @override
-  State<AdBannerSlot> createState() => _AdBannerSlotState();
+  ConsumerState<AdBannerSlot> createState() => _AdBannerSlotState();
 }
 
-class _AdBannerSlotState extends State<AdBannerSlot> {
-  BannerAd? _bannerAd;
-  bool _realAdLoaded = false;
-  bool _adFailed = false;
-  Orientation? _lastOrientation;
+class _AdBannerSlotState extends ConsumerState<AdBannerSlot> with _InlineAdLoader {
   double? _lastWidth;
+
+  @override
+  AdType get _type => AdType.banner;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final orientation = MediaQuery.of(context).orientation;
-    final width = MediaQuery.of(context).size.width;
-    if (_lastOrientation != orientation || _lastWidth != width) {
-      _lastOrientation = orientation;
-      _lastWidth = width;
-      _loadRealBanner();
-    }
-  }
-
-  Future<void> _loadRealBanner() async {
-    if (widget.adsAllowed == false || !AdConfig.isAdEnabled(AdType.banner) || !AdConfig.enablePlatformChannelRequests) {
-      return;
-    }
-
-    _bannerAd?.dispose();
-    _bannerAd = null;
-
-    final width = MediaQuery.of(context).size.width.truncate();
-    final adSize = await AdSize.getLargeAnchoredAdaptiveBannerAdSize(width) ?? AdSize.banner;
-    final adUnitId = AdConfig.getAdUnitId(AdType.banner);
-
-    if (!mounted) return;
-
-    try {
-      if (!await _adsReady(context) || !mounted) return;
-      _bannerAd = BannerAd(
-        adUnitId: adUnitId,
-        size: adSize,
-        request: const AdRequest(),
-        listener: BannerAdListener(
-          onAdLoaded: (ad) {
-            if (mounted) {
-              setState(() {
-                _realAdLoaded = true;
-                _adFailed = false;
-              });
-            }
-          },
-          onAdFailedToLoad: (ad, error) {
-            ad.dispose();
-            if (mounted) {
-              setState(() {
-                _realAdLoaded = false;
-                _adFailed = true;
-                _bannerAd = null;
-              });
-            }
-          },
-        ),
-      )..load();
-    } catch (_) {
-      // In headless test environments without platform channels
-    }
+    final width = MediaQuery.sizeOf(context).width;
+    if (_lastWidth == width) return;
+    _lastWidth = width;
+    if (widget.adsAllowed != false) unawaited(_loadAd());
   }
 
   @override
-  void dispose() {
-    _bannerAd?.dispose();
-    _bannerAd = null;
-    super.dispose();
-  }
+  Future<InlineAd?> _requestAd(AdsGateway gateway) => gateway.loadBanner(
+        width: _lastWidth!.truncate(),
+        onClicked: ExternalActivityGuard.skipNextReturn,
+      );
 
   @override
   Widget build(BuildContext context) {
-    if (widget.adsAllowed == false) {
+    _followPremium();
+    if (widget.adsAllowed == false || !ref.watch(adsAllowedProvider)) {
       return const SizedBox.shrink();
     }
 
@@ -142,26 +149,25 @@ class _AdBannerSlotState extends State<AdBannerSlot> {
       return const SizedBox.shrink();
     }
 
-    if (!AdConfig.showPlaceholders && !_realAdLoaded) {
-      return const SizedBox.shrink();
-    }
-
-    // If real banner ad has loaded successfully
-    if (_realAdLoaded && _bannerAd != null) {
-      final tokens = context.tokens;
-      final bannerHeight = _bannerAd!.size.height.toDouble().clamp(50.0, 64.0);
-      return Container(
-        height: bannerHeight,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: tokens.surfaceAlt,
-          border: Border(
-            top: BorderSide(color: tokens.hairline, width: 1),
+    final ad = _ad;
+    if (ad != null) {
+      return ColoredBox(
+        color: context.tokens.surfaceAlt,
+        // Keeps the ad above the system bar on pages without a bottom bar.
+        child: SafeArea(
+          top: false,
+          left: false,
+          right: false,
+          child: Container(
+            key: const Key('banner_ad'),
+            height: ad.size.height,
+            alignment: Alignment.center,
+            child: SizedBox.fromSize(size: ad.size, child: ad.view),
           ),
         ),
-        child: AdWidget(ad: _bannerAd!),
       );
     }
+    if (!AdConfig.showPlaceholders) return const SizedBox.shrink();
 
     // If real ad failed to load, collapse with 0 height
     if (_adFailed) {
@@ -294,12 +300,13 @@ class _AdBannerSlotState extends State<AdBannerSlot> {
   }
 }
 
-/// In-feed 68pt native ad row matching [FileRow] geometry.
-class NativeAdRow extends StatefulWidget {
+/// In-feed native ad row. Google requires at least 90 points for this template.
+class NativeAdRow extends ConsumerStatefulWidget {
   final bool isLoaded;
   final AdPlaceholderModel ad;
   final VoidCallback? onTap;
   final bool? adsAllowed;
+  final double horizontalMargin;
 
   const NativeAdRow({
     super.key,
@@ -307,100 +314,94 @@ class NativeAdRow extends StatefulWidget {
     this.ad = const AdPlaceholderModel(),
     this.onTap,
     this.adsAllowed,
+    this.horizontalMargin = 16,
   });
 
   @override
-  State<NativeAdRow> createState() => _NativeAdRowState();
+  ConsumerState<NativeAdRow> createState() => _NativeAdRowState();
 }
 
-class _NativeAdRowState extends State<NativeAdRow> {
-  NativeAd? _nativeAd;
-  bool _realAdLoaded = false;
-  bool _adFailed = false;
+class _NativeAdRowState extends ConsumerState<NativeAdRow>
+    with AutomaticKeepAliveClientMixin, _InlineAdLoader {
+  static const double _minHeight = 90;
+
+  Brightness? _brightness;
 
   @override
-  void initState() {
-    super.initState();
-    _loadRealNativeAd();
-  }
+  AdType get _type => AdType.native;
 
-  Future<void> _loadRealNativeAd() async {
-    if (widget.adsAllowed == false || !AdConfig.isAdEnabled(AdType.native) || !AdConfig.enablePlatformChannelRequests) {
-      return;
-    }
+  /// Scrolling back and forth must not request a new ad each time.
+  @override
+  bool get wantKeepAlive => _ad != null;
 
-    final adUnitId = AdConfig.getAdUnitId(AdType.native);
-
-    try {
-      if (!await _adsReady(context) || !mounted) return;
-      _nativeAd = NativeAd(
-        adUnitId: adUnitId,
-        request: const AdRequest(),
-        listener: NativeAdListener(
-          onAdLoaded: (ad) {
-            if (mounted) {
-              setState(() {
-                _realAdLoaded = true;
-                _adFailed = false;
-              });
-            }
-          },
-          onAdFailedToLoad: (ad, error) {
-            ad.dispose();
-            if (mounted) {
-              setState(() {
-                _realAdLoaded = false;
-                _adFailed = true;
-                _nativeAd = null;
-              });
-            }
-          },
-        ),
-        nativeTemplateStyle: NativeTemplateStyle(
-          templateType: TemplateType.small,
-          mainBackgroundColor: Colors.transparent,
-          cornerRadius: 16.0,
-        ),
-      )..load();
-    } catch (_) {
-      // In headless test environments
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // The ad is drawn in the colours it was requested with, so a switch between
+    // light and dark needs a new one.
+    final brightness = Theme.of(context).brightness;
+    if (_brightness == brightness) return;
+    _brightness = brightness;
+    if (widget.adsAllowed != false) {
+      unawaited(_loadAd().then((_) {
+        if (mounted) updateKeepAlive();
+      }));
     }
   }
 
   @override
-  void dispose() {
-    _nativeAd?.dispose();
-    _nativeAd = null;
-    super.dispose();
-  }
+  Future<InlineAd?> _requestAd(AdsGateway gateway) => gateway.loadNative(
+        tokens: context.tokens,
+        onClicked: ExternalActivityGuard.skipNextReturn,
+      );
 
+  /// The list makes room for the ad smoothly instead of jumping.
   @override
   Widget build(BuildContext context) {
-    if (widget.adsAllowed == false) return const SizedBox.shrink();
+    super.build(context);
+    _followPremium();
+    return AnimatedSize(
+      duration: const Duration(milliseconds: 250),
+      alignment: Alignment.topCenter,
+      child: _buildRow(context),
+    );
+  }
+
+  Widget _buildRow(BuildContext context) {
+    if (widget.adsAllowed == false || !ref.watch(adsAllowedProvider)) {
+      return const SizedBox.shrink();
+    }
 
     final isRelease = AdConfig.forceReleaseModeForTesting ?? kReleaseMode;
     if (isRelease && !AdConfig.isAdEnabled(AdType.native)) {
       return const SizedBox.shrink();
     }
 
-    if (!AdConfig.showPlaceholders && !_realAdLoaded) {
-      return const SizedBox.shrink();
-    }
-
-    if (_realAdLoaded && _nativeAd != null) {
+    final ad = _ad;
+    if (ad != null) {
       final tokens = context.tokens;
       return Container(
-        height: 68,
-        margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+        key: const Key('native_ad'),
+        margin: EdgeInsets.symmetric(
+          horizontal: widget.horizontalMargin,
+          vertical: 16,
+        ),
         decoration: BoxDecoration(
           color: tokens.surfaceAlt,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(color: tokens.hairline, width: 1),
         ),
         clipBehavior: Clip.antiAlias,
-        child: AdWidget(ad: _nativeAd!),
+        // The template keeps a ratio of 4 to 1, so a wide row needs more height.
+        child: LayoutBuilder(
+          builder: (context, constraints) => SizedBox(
+            height: (constraints.maxWidth / 4).clamp(_minHeight, 120),
+            child: ad.view,
+          ),
+        ),
       );
     }
+    if (!AdConfig.showPlaceholders) return const SizedBox.shrink();
 
     if (_adFailed || !widget.isLoaded) return const SizedBox.shrink();
 
