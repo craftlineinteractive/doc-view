@@ -1,8 +1,0 @@
-# AdMob Production Configuration (Template)
-# Production AdMob IDs must NOT be committed to repository.
-# Configure production IDs in Google AdMob and follow docs/release/constants_to_fill.md.
-
-App ID: ca-app-pub-XXXXXXXXXXXXXXXX~XXXXXXXXXX
-Banner: ca-app-pub-XXXXXXXXXXXXXXXX/XXXXXXXXXX
-Interstitial: ca-app-pub-XXXXXXXXXXXXXXXX/XXXXXXXXXX
-Native: ca-app-pub-XXXXXXXXXXXXXXXX/XXXXXXXXXX
