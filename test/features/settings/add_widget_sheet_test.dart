@@ -30,13 +30,13 @@ void main() {
   }
 
   group('AddWidgetBottomSheet UI & Accessibility Tests', () {
-    testWidgets('renders recent files card (4 × 2) and page indicators', (tester) async {
+    testWidgets('renders recent files card (2 × 2) and page indicators', (tester) async {
       await tester.pumpWidget(buildTestWidget());
       await tester.pumpAndSettle();
 
       expect(find.byKey(const Key('add_widget_bottom_sheet')), findsOneWidget);
       expect(find.byKey(const Key('widget_card_recent_files')), findsOneWidget);
-      expect(find.text('4 × 2'), findsOneWidget);
+      expect(find.text('2 × 2'), findsOneWidget);
       expect(find.byKey(const Key('widget_page_indicator_0')), findsOneWidget);
       expect(find.byKey(const Key('widget_page_indicator_1')), findsOneWidget);
       expect(find.byKey(const Key('add_widget_primary_button')), findsOneWidget);

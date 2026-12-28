@@ -32,10 +32,9 @@ enum HomeWidgetKind {
 
   /// Size on the home screen in cells.
   String size(AppLocalizations l10n) => switch (this) {
-        recentFiles || bookmarks => l10n.widgetRecentFilesBadge,
         quickTools || searchBar => l10n.widgetQuickToolsBadge,
         hub => l10n.widgetHubBadge,
-        continueReading => l10n.widgetContinueBadge,
+        recentFiles || bookmarks || continueReading => l10n.widgetContinueBadge,
       };
 
   String description(AppLocalizations l10n) => switch (this) {
@@ -68,6 +67,7 @@ class HomeWidgetPreview extends StatelessWidget {
     return switch (kind) {
       HomeWidgetKind.recentFiles => _card(
           context,
+          half: true,
           child: _files(
             context,
             _Tile(icon: AppIcons.history, color: ToolColors.mergePdf, size: 28),
@@ -77,6 +77,7 @@ class HomeWidgetPreview extends StatelessWidget {
         ),
       HomeWidgetKind.bookmarks => _card(
           context,
+          half: true,
           child: _files(
             context,
             _Tile(icon: AppIcons.bookmark, color: ToolColors.bookmark, size: 28),
@@ -104,9 +105,14 @@ class HomeWidgetPreview extends StatelessWidget {
     };
   }
 
-  Widget _card(BuildContext context, {required Widget child}) => Container(
-        width: 320,
-        padding: const EdgeInsets.all(16),
+  Widget _card(
+    BuildContext context, {
+    required Widget child,
+    bool half = false,
+  }) =>
+      Container(
+        width: half ? 170 : 320,
+        padding: EdgeInsets.all(half ? 12 : 16),
         decoration: BoxDecoration(
           color: context.tokens.surface,
           borderRadius: BorderRadius.circular(24),
@@ -137,24 +143,15 @@ class HomeWidgetPreview extends StatelessWidget {
             tile,
             const SizedBox(width: 10),
             Expanded(child: _title(context, title)),
-            CircleAvatar(
-              radius: 16,
-              backgroundColor: context.tokens.blueTint,
-              child: Icon(
-                Icons.search_rounded,
-                size: 18,
-                color: context.tokens.primaryBlue,
-              ),
-            ),
           ],
         ),
         const SizedBox(height: 4),
-        for (final sample in samples.take(2)) _file(context, sample),
+        for (final sample in samples.take(2)) _file(context, sample, half: true),
       ],
     );
   }
 
-  Widget _file(BuildContext context, _Sample sample) {
+  Widget _file(BuildContext context, _Sample sample, {bool half = false}) {
     final (:type, :color, :name, :info) = sample;
     final tokens = context.tokens;
     return Padding(
@@ -162,8 +159,8 @@ class HomeWidgetPreview extends StatelessWidget {
       child: Row(
         children: [
           Container(
-            width: 34,
-            height: 34,
+            width: half ? 28 : 34,
+            height: half ? 28 : 34,
             alignment: Alignment.center,
             decoration: BoxDecoration(
               color: color,
@@ -174,19 +171,19 @@ class HomeWidgetPreview extends StatelessWidget {
               style: DocViewTypography.labelXs.copyWith(
                 color: Colors.white,
                 fontWeight: FontWeight.w700,
-                fontSize: 10,
+                fontSize: half ? 9 : 10,
                 letterSpacing: 0,
               ),
             ),
           ),
-          const SizedBox(width: 12),
+          SizedBox(width: half ? 8 : 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   name,
-                  maxLines: 1,
+                  maxLines: half ? 2 : 1,
                   overflow: TextOverflow.ellipsis,
                   style: DocViewTypography.bodyMd.copyWith(
                     color: tokens.textPrimary,

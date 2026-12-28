@@ -292,6 +292,35 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(selected, equals(1));
+
+      // 36 high to look at, 48 high to touch: also the space above it counts.
+      expect(tester.getSize(find.byKey(const Key('segmented_control'))).height, 36);
+      final tabs = tester.getRect(find.byType(DocSegmentedTabs));
+      expect(tabs.height, 48);
+      await tester.tapAt(tabs.topLeft + const Offset(80, 1));
+      expect(selected, equals(0));
+    });
+
+    testWidgets('DocSegmentedTabs grows with large text', (tester) async {
+      await tester.pumpWidget(
+        _wrap(
+          MediaQuery(
+            data: const MediaQueryData(textScaler: TextScaler.linear(2)),
+            child: DocSegmentedTabs(
+              selectedIndex: 0,
+              recentCount: 12,
+              bookmarksCount: 4,
+              onTabSelected: (_) {},
+            ),
+          ),
+        ),
+      );
+      final control = tester.getRect(find.byKey(const Key('segmented_control')));
+      for (final text in ['Recent', '12']) {
+        final rect = tester.getRect(find.text(text));
+        expect(control.top <= rect.top && control.bottom >= rect.bottom, isTrue);
+      }
+      expect(tester.takeException(), isNull);
     });
 
     // 10. Breadcrumb Bar Navigation

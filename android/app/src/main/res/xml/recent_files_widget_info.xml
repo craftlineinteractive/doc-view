@@ -2,11 +2,11 @@
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
     android:description="@string/widget_recent_files_description"
     android:initialLayout="@layout/widget_recent_files"
-    android:minWidth="250dp"
+    android:minWidth="110dp"
     android:minHeight="110dp"
     android:previewLayout="@layout/widget_recent_files"
     android:resizeMode="horizontal|vertical"
-    android:targetCellWidth="4"
+    android:targetCellWidth="2"
     android:targetCellHeight="2"
     android:updatePeriodMillis="0"
     android:widgetCategory="home_screen" />

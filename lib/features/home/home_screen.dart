@@ -261,7 +261,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               pinned: true,
               delegate: _DocTabsHeaderDelegate(
                 backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-                extent: (64.0 * MediaQuery.textScalerOf(context).scale(1.0)).clamp(64.0, 80.0),
+                extent: DocSegmentedTabs.heightOf(context),
                 child: DocSegmentedTabs(
                   selectedIndex: ref.watch(homeTabProvider),
                   recentCount: recentFiles.length,

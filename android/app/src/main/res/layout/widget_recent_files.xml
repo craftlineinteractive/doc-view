@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- As drawn at half width. HomeWidgets.kt shows the search button from 200dp on. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@android:id/background"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/widget_background"
     android:orientation="vertical"
-    android:paddingHorizontal="16dp"
+    android:paddingHorizontal="12dp"
     android:paddingTop="12dp"
     android:paddingBottom="8dp">
 
@@ -25,6 +26,7 @@
             android:src="@drawable/ic_widget_recent" />
 
         <TextView
+            android:id="@+id/widget_title"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="10dp"
@@ -33,7 +35,7 @@
             android:maxLines="1"
             android:text="@string/widget_recent_files_title"
             android:textColor="@color/widget_text_primary"
-            android:textSize="16sp"
+            android:textSize="14sp"
             android:textStyle="bold" />
 
         <ImageView
@@ -44,11 +46,12 @@
             android:contentDescription="@string/widget_tool_search"
             android:padding="8dp"
             android:src="@drawable/ic_widget_search"
-            android:tint="@color/widget_tool_icon_tint" />
+            android:tint="@color/widget_tool_icon_tint"
+            android:visibility="gone" />
     </LinearLayout>
 
     <include
-        layout="@layout/widget_file_list"
+        layout="@layout/widget_file_list_narrow"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_marginTop="4dp"

@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import '../../../core/constants/file_types.dart';
 import '../../../core/extensions/l10n_extension.dart';
@@ -21,33 +23,55 @@ class DocSegmentedTabs extends StatelessWidget {
     required this.onTabSelected,
   });
 
+  /// Space above and below the visible control. It belongs to the tap area.
+  static const double _outerSpace = 6;
+
+  /// Height with the tap area: 48, of which 36 are visible. It grows with the
+  /// text size.
+  static double heightOf(BuildContext context) =>
+      2 * (_outerSpace + 2) +
+      math.max(32, MediaQuery.textScalerOf(context).scale(14) * 1.5 + 4);
+
   @override
   Widget build(BuildContext context) {
     final tokens = context.tokens;
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-      padding: const EdgeInsets.all(2),
-      decoration: BoxDecoration(
-        color: isDark ? tokens.surface : tokens.hairline,
-        borderRadius: BorderRadius.circular(10),
-      ),
-      child: Row(
-        children: [
-          _Segment(
-            label: context.l10n.tabRecent,
-            count: recentCount,
-            isSelected: selectedIndex == 0,
-            onTap: () => onTabSelected(0),
-          ),
-          _Segment(
-            label: context.l10n.tabBookmarks,
-            count: bookmarksCount,
-            isSelected: selectedIndex == 1,
-            onTap: () => onTabSelected(1),
-          ),
-        ],
+    return SizedBox(
+      height: heightOf(context),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        child: Stack(
+          children: [
+            Positioned.fill(
+              top: _outerSpace,
+              bottom: _outerSpace,
+              child: DecoratedBox(
+                key: const Key('segmented_control'),
+                decoration: BoxDecoration(
+                  color: isDark ? tokens.surface : tokens.hairline,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+              ),
+            ),
+            Row(
+              children: [
+                _Segment(
+                  label: context.l10n.tabRecent,
+                  count: recentCount,
+                  isSelected: selectedIndex == 0,
+                  onTap: () => onTabSelected(0),
+                ),
+                _Segment(
+                  label: context.l10n.tabBookmarks,
+                  count: bookmarksCount,
+                  isSelected: selectedIndex == 1,
+                  onTap: () => onTabSelected(1),
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -80,7 +104,10 @@ class _Segment extends StatelessWidget {
           onTap: onTap,
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 180),
-            constraints: const BoxConstraints(minHeight: 48),
+            margin: const EdgeInsets.symmetric(
+              horizontal: 2,
+              vertical: DocSegmentedTabs._outerSpace + 2,
+            ),
             alignment: Alignment.center,
             padding: const EdgeInsets.symmetric(horizontal: 8),
             decoration: BoxDecoration(
@@ -100,7 +127,9 @@ class _Segment extends StatelessWidget {
                     style: DocViewTypography.labelLg.copyWith(
                       fontSize: 14,
                       color: tokens.textPrimary,
-                      fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
+                      fontWeight: isSelected
+                          ? FontWeight.w600
+                          : FontWeight.w500,
                     ),
                   ),
                 ),
@@ -159,8 +188,12 @@ class DocFilterChipRow extends StatelessWidget {
         itemBuilder: (context, index) {
           final category = categories[index];
           final isSelected = category == selectedCategory;
-          final label = category == null ? context.l10n.filterCategoryAll : category.label;
-          final count = category != null && counts != null ? counts![category] : null;
+          final label = category == null
+              ? context.l10n.filterCategoryAll
+              : category.label;
+          final count = category != null && counts != null
+              ? counts![category]
+              : null;
 
           Color? dotColor;
           if (category != null) {
@@ -195,7 +228,9 @@ class DocFilterChipRow extends StatelessWidget {
                     count != null ? '$label ($count)' : label,
                     style: DocViewTypography.labelMd.copyWith(
                       color: isSelected ? Colors.white : tokens.textPrimary,
-                      fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
+                      fontWeight: isSelected
+                          ? FontWeight.w600
+                          : FontWeight.w500,
                     ),
                   ),
                 ],
@@ -228,18 +263,13 @@ class DocBreadcrumbBar extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 16),
       decoration: BoxDecoration(
         color: tokens.surfaceAlt,
-        border: Border(
-          bottom: BorderSide(color: tokens.hairline, width: 1),
-        ),
+        border: Border(bottom: BorderSide(color: tokens.hairline, width: 1)),
       ),
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         itemCount: pathSegments.length,
-        separatorBuilder: (_, _) => Icon(
-          AppIcons.chevronRight,
-          size: 16,
-          color: tokens.textSecondary,
-        ),
+        separatorBuilder: (_, _) =>
+            Icon(AppIcons.chevronRight, size: 16, color: tokens.textSecondary),
         itemBuilder: (context, index) {
           final isLast = index == pathSegments.length - 1;
           final segment = pathSegments[index];
@@ -264,4 +294,3 @@ class DocBreadcrumbBar extends StatelessWidget {
     );
   }
 }
-

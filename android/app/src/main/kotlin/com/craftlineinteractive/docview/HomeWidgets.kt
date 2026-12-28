@@ -9,6 +9,7 @@ import android.net.Uri
 import android.os.Bundle
 import android.text.format.DateUtils
 import android.text.format.Formatter
+import android.util.TypedValue
 import android.view.View
 import android.widget.RemoteViews
 import es.antonborri.home_widget.HomeWidgetLaunchIntent
@@ -23,8 +24,8 @@ class WidgetFile(val id: String, val name: String, val type: String, val modifie
 /** What all home screen widgets of the app have in common. */
 abstract class DocWidgetReceiver : HomeWidgetProvider() {
 
-    /** Builds the content for a widget that is [heightDp] high, or 0 when the size is unknown. */
-    abstract fun buildViews(context: Context, data: SharedPreferences, heightDp: Int): RemoteViews
+    /** Builds the content for a widget of this size in portrait, or 0 when the size is unknown. */
+    abstract fun buildViews(context: Context, data: SharedPreferences, widthDp: Int, heightDp: Int): RemoteViews
 
     override fun onUpdate(
         context: Context,
@@ -33,10 +34,11 @@ abstract class DocWidgetReceiver : HomeWidgetProvider() {
         widgetData: SharedPreferences
     ) {
         appWidgetIds.forEach { id ->
-            // The maximum height is the height in portrait.
-            val height = appWidgetManager.getAppWidgetOptions(id)
-                .getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT)
-            appWidgetManager.updateAppWidget(id, buildViews(context, widgetData, height))
+            // In portrait a widget has its minimum width and its maximum height.
+            val options = appWidgetManager.getAppWidgetOptions(id)
+            val width = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH)
+            val height = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT)
+            appWidgetManager.updateAppWidget(id, buildViews(context, widgetData, width, height))
         }
     }
 
@@ -80,29 +82,71 @@ abstract class DocWidgetReceiver : HomeWidgetProvider() {
         files: List<WidgetFile>,
         emptyText: Int,
         heightDp: Int,
-        reservedDp: Int
+        reservedDp: Int,
+        narrow: Boolean = false
     ) {
-        val rows = if (heightDp == 0) 2 else ((heightDp - reservedDp) / ROW_HEIGHT_DP).coerceAtLeast(1)
+        val space = heightDp - reservedDp
+        // Large text makes rows higher. At half width a name may take two lines.
+        val fontScale = context.resources.configuration.fontScale
+        val twoLines = !narrow || heightDp == 0 || space >= 2 * (6 + 44 * fontScale)
+        val rowHeight = when {
+            !narrow -> (34 * fontScale).coerceAtLeast(ROW_HEIGHT_DP.toFloat())
+            twoLines -> 6 + 44 * fontScale
+            else -> 6 + 28 * fontScale.coerceAtLeast(1f)
+        }
+        val rows = if (heightDp == 0) 2 else (space / rowHeight).toInt().coerceAtLeast(1)
         views.removeAllViews(R.id.widget_list)
-        files.take(rows).forEach { views.addView(R.id.widget_list, fileRow(context, it)) }
+        files.take(rows).forEach {
+            val row = fileRow(context, it, narrow)
+            if (!twoLines) row.setInt(R.id.file_name, "setMaxLines", 1)
+            views.addView(R.id.widget_list, row)
+        }
         views.setTextViewText(R.id.widget_empty_view, context.getString(emptyText))
         views.setViewVisibility(R.id.widget_empty_view, if (files.isEmpty()) View.VISIBLE else View.GONE)
     }
 
-    private fun fileRow(context: Context, file: WidgetFile): RemoteViews {
-        val row = RemoteViews(context.packageName, R.layout.widget_file_row)
+    private fun fileRow(context: Context, file: WidgetFile, narrow: Boolean): RemoteViews {
+        val row = RemoteViews(
+            context.packageName,
+            if (narrow) R.layout.widget_file_row_narrow else R.layout.widget_file_row
+        )
         val date = DateUtils.formatDateTime(
             context,
             file.modified,
             DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_ABBREV_MONTH
         )
-        val info = if (file.size > 0) "$date  •  ${Formatter.formatShortFileSize(context, file.size)}" else date
+        val info = if (file.size > 0 && !narrow) "$date  •  ${Formatter.formatShortFileSize(context, file.size)}" else date
         row.setTextViewText(R.id.file_type, file.type.take(4))
         row.setTextViewText(R.id.file_name, file.name)
         row.setTextViewText(R.id.file_info, info)
         row.setInt(R.id.file_badge, "setColorFilter", badgeColor(file.type))
         row.setOnClickPendingIntent(R.id.file_row, open(context, "docview://open?id=${file.id}"))
         return row
+    }
+
+    /** Fills the Recent files and Bookmarks widgets, which start at half width. */
+    protected fun bindFileWidget(
+        context: Context,
+        views: RemoteViews,
+        files: List<WidgetFile>,
+        emptyText: Int,
+        widthDp: Int,
+        heightDp: Int
+    ) {
+        val narrow = widthDp < WIDE_FROM_DP
+        // Set for both sizes: after resizing, Android reuses the views of the old size.
+        val density = context.resources.displayMetrics.density
+        val side = ((if (narrow) 12 else 16) * density).toInt()
+        views.setViewPadding(
+            android.R.id.background, side, (12 * density).toInt(), side, (8 * density).toInt()
+        )
+        views.setTextViewTextSize(
+            R.id.widget_title, TypedValue.COMPLEX_UNIT_SP, if (narrow) 14f else 16f
+        )
+        views.setViewVisibility(R.id.tool_search, if (narrow) View.GONE else View.VISIBLE)
+        views.setOnClickPendingIntent(R.id.widget_empty_view, open(context, "docview://home"))
+        views.setOnClickPendingIntent(R.id.tool_search, open(context, "docview://search"))
+        bindFiles(context, views, files, emptyText, heightDp, 58, narrow)
     }
 
     /** The colors that the app uses for each kind of document. */
@@ -128,36 +172,37 @@ abstract class DocWidgetReceiver : HomeWidgetProvider() {
         const val RECENT_FILES = "recent_files_json"
         const val BOOKMARKS = "bookmarks_json"
         private const val ROW_HEIGHT_DP = 46
+        private const val WIDE_FROM_DP = 200
     }
 }
 
 class RecentFilesWidgetReceiver : DocWidgetReceiver() {
-    override fun buildViews(context: Context, data: SharedPreferences, heightDp: Int) =
+    override fun buildViews(context: Context, data: SharedPreferences, widthDp: Int, heightDp: Int) =
         RemoteViews(context.packageName, R.layout.widget_recent_files).apply {
             setOnClickPendingIntent(R.id.widget_header, open(context, "docview://recent"))
-            setOnClickPendingIntent(R.id.widget_empty_view, open(context, "docview://home"))
-            setOnClickPendingIntent(R.id.tool_search, open(context, "docview://search"))
-            bindFiles(context, this, files(data, RECENT_FILES), R.string.widget_recent_files_empty, heightDp, 58)
+            bindFileWidget(
+                context, this, files(data, RECENT_FILES), R.string.widget_recent_files_empty, widthDp, heightDp
+            )
         }
 }
 
 class BookmarksWidgetReceiver : DocWidgetReceiver() {
-    override fun buildViews(context: Context, data: SharedPreferences, heightDp: Int) =
+    override fun buildViews(context: Context, data: SharedPreferences, widthDp: Int, heightDp: Int) =
         RemoteViews(context.packageName, R.layout.widget_bookmarks).apply {
             setOnClickPendingIntent(R.id.widget_header, open(context, "docview://bookmarks"))
-            setOnClickPendingIntent(R.id.widget_empty_view, open(context, "docview://home"))
-            setOnClickPendingIntent(R.id.tool_search, open(context, "docview://search"))
-            bindFiles(context, this, files(data, BOOKMARKS), R.string.widget_bookmarks_empty, heightDp, 58)
+            bindFileWidget(
+                context, this, files(data, BOOKMARKS), R.string.widget_bookmarks_empty, widthDp, heightDp
+            )
         }
 }
 
 class QuickToolsWidgetReceiver : DocWidgetReceiver() {
-    override fun buildViews(context: Context, data: SharedPreferences, heightDp: Int) =
+    override fun buildViews(context: Context, data: SharedPreferences, widthDp: Int, heightDp: Int) =
         RemoteViews(context.packageName, R.layout.widget_quick_tools).apply { bindTools(context, this) }
 }
 
 class SearchBarWidgetReceiver : DocWidgetReceiver() {
-    override fun buildViews(context: Context, data: SharedPreferences, heightDp: Int) =
+    override fun buildViews(context: Context, data: SharedPreferences, widthDp: Int, heightDp: Int) =
         RemoteViews(context.packageName, R.layout.widget_search_bar).apply {
             setOnClickPendingIntent(R.id.search_pill, open(context, "docview://search"))
             setOnClickPendingIntent(R.id.search_scan, open(context, "docview://tools/scan"))
@@ -166,7 +211,7 @@ class SearchBarWidgetReceiver : DocWidgetReceiver() {
 
 /** The document that was opened last, one tap away. */
 class ContinueReadingWidgetReceiver : DocWidgetReceiver() {
-    override fun buildViews(context: Context, data: SharedPreferences, heightDp: Int) =
+    override fun buildViews(context: Context, data: SharedPreferences, widthDp: Int, heightDp: Int) =
         RemoteViews(context.packageName, R.layout.widget_continue_reading).apply {
             val file = files(data, RECENT_FILES).firstOrNull()
             setTextViewText(R.id.file_name, file?.name ?: context.getString(R.string.widget_continue_empty))
@@ -181,7 +226,7 @@ class ContinueReadingWidgetReceiver : DocWidgetReceiver() {
 
 /** Search, tools and recent documents in one large widget. */
 class HubWidgetReceiver : DocWidgetReceiver() {
-    override fun buildViews(context: Context, data: SharedPreferences, heightDp: Int) =
+    override fun buildViews(context: Context, data: SharedPreferences, widthDp: Int, heightDp: Int) =
         RemoteViews(context.packageName, R.layout.widget_hub).apply {
             setOnClickPendingIntent(R.id.search_pill, open(context, "docview://search"))
             setOnClickPendingIntent(R.id.widget_header, open(context, "docview://recent"))
