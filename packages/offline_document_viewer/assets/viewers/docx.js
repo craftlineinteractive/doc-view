@@ -28,6 +28,8 @@
     wrapper.style.width = '';
     wrapper.style.height = '';
     stage.style.height = '';
+    stage.style.width = '';
+    stage.style.overflow = '';
 
     const pageWidth = page.offsetWidth;
     if (!pageWidth) {
