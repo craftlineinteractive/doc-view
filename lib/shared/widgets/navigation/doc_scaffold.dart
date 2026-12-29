@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../data/services/billing/billing_providers.dart';
+import '../ads/ad_clear_button.dart';
 import '../ads/ad_placeholders.dart';
 
 /// App scaffold enforcing edge-to-edge layout,
@@ -54,22 +55,15 @@ class DocScaffold extends StatelessWidget {
       );
     }
 
-    // Wrap FAB with clearance padding if needed
-    Widget? positionedFab = floatingActionButton;
-    if (floatingActionButton != null) {
-      // 16pt bottom clearance above the banner/bottom bar
-      positionedFab = Padding(
-        padding: const EdgeInsets.only(bottom: 16.0),
-        child: floatingActionButton,
-      );
+    final button = floatingActionButton;
+    if (button != null) {
+      content = AdClearButton(button: button, child: content);
     }
 
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: appBar,
       body: content,
-      floatingActionButton: positionedFab,
-      floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
       bottomNavigationBar: combinedBottomArea,
       bottomSheet: bottomSheet,
     );

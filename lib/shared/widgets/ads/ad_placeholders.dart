@@ -13,6 +13,7 @@ import '../../../core/utils/external_activity_guard.dart';
 import '../../../data/services/ads/ad_service.dart';
 import '../../../data/services/ads/ads_gateway.dart';
 import '../../../data/services/billing/billing_providers.dart';
+import 'ad_clear_button.dart';
 
 export '../../../core/constants/ad_config.dart';
 
@@ -324,6 +325,7 @@ class _NativeAdRowState extends ConsumerState<NativeAdRow>
   static const double _minHeight = 90;
 
   Brightness? _brightness;
+  AdPlaces? _places;
 
   @override
   AdType get _type => AdType.native;
@@ -335,6 +337,11 @@ class _NativeAdRowState extends ConsumerState<NativeAdRow>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    final places = AdPlaces.maybeOf(context);
+    if (places != _places) {
+      _places?.remove(this);
+      _places = places?..add(this);
+    }
     // The ad is drawn in the colours it was requested with, so a switch between
     // light and dark needs a new one.
     final brightness = Theme.of(context).brightness;
@@ -353,15 +360,23 @@ class _NativeAdRowState extends ConsumerState<NativeAdRow>
         onClicked: ExternalActivityGuard.skipNextReturn,
       );
 
+  @override
+  void dispose() {
+    _places?.remove(this);
+    super.dispose();
+  }
+
   /// The list makes room for the ad smoothly instead of jumping.
   @override
   Widget build(BuildContext context) {
     super.build(context);
     _followPremium();
-    return AnimatedSize(
-      duration: const Duration(milliseconds: 250),
-      alignment: Alignment.topCenter,
-      child: _buildRow(context),
+    return SizeChangedLayoutNotifier(
+      child: AnimatedSize(
+        duration: const Duration(milliseconds: 250),
+        alignment: Alignment.topCenter,
+        child: _buildRow(context),
+      ),
     );
   }
 

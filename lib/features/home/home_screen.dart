@@ -412,9 +412,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 },
               ),
 
-            // Bottom clearance buffer for scrolling past FAB
+            // Room for the button, also when the last row is an ad.
             const SliverToBoxAdapter(
-              child: SizedBox(height: 80),
+              child: SizedBox(height: 96),
             ),
           ],
         ),

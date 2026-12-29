@@ -287,7 +287,18 @@ class _MergePdfPickerScreenState extends ConsumerState<MergePdfPickerScreen> {
           ),
         ),
       ),
-      body: pdfsAsync.when(
+      // The footer stands below the list, not over it: the list has an ad.
+      body: Column(
+        children: [
+          Expanded(child: _buildList(tokens, pdfsAsync)),
+          _buildStickyFooter(tokens, pdfsAsync.value ?? []),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildList(DocViewTokens tokens, AsyncValue<List<DocFile>> pdfsAsync) {
+    return pdfsAsync.when(
         data: (allFiles) {
           final filteredFiles = _filterFiles(allFiles);
 
@@ -311,7 +322,7 @@ class _MergePdfPickerScreenState extends ConsumerState<MergePdfPickerScreen> {
                 child: filteredFiles.isEmpty
                     ? _buildEmptyState(tokens)
                     : ListView.separated(
-                        padding: const EdgeInsets.fromLTRB(16, 8, 16, 100),
+                        padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
                         itemCount: filteredFiles.length +
                             (filteredFiles.length >= 5 ? 1 : 0),
                         // The ad brings its own distance, and leaves none when
@@ -355,8 +366,6 @@ class _MergePdfPickerScreenState extends ConsumerState<MergePdfPickerScreen> {
         error: (err, _) => Center(
           child: Text(context.l10n.mergePickerErrorLoading(err.toString())),
         ),
-      ),
-      bottomSheet: _buildStickyFooter(tokens, pdfsAsync.value ?? []),
     );
   }
 
