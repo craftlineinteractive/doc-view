@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import '../../models/document_edit.dart';
 import 'delimited_editor.dart';
+import 'paragraph_editor.dart';
 import 'text_codec.dart';
 import 'xlsx_editor.dart';
 
@@ -29,5 +30,6 @@ DocumentEditor? editorFor(String extension, Uint8List bytes) =>
       'csv' => DelimitedEditor(bytes, isTsv: false),
       'tsv' => DelimitedEditor(bytes, isTsv: true),
       'xlsx' || 'xlsm' => XlsxEditor(bytes),
+      'docx' || 'docm' => ParagraphEditor(bytes, ParagraphDialect.word),
       _ => null,
     };
