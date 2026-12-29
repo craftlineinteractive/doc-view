@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Editing support for Word and PowerPoint: the page reports which paragraph was
+  tapped, linked to its place in the file, and can show changed bytes in place
+  without losing the reading position. The package never writes a file.
+
 ## 0.1.0
 
 First release.
