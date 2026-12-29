@@ -2389,6 +2389,12 @@
                 switch (c.localName) {
                     case "jc":
                         style["text-align"] = values.valueOfJc(c);
+                        /* PATCH: "left" and "right" of a paragraph are its leading and
+                           trailing side, so they trade places in a right-to-left one. */
+                        if (elem.localName == "pPr") {
+                            style["text-align"] = { left: "start", right: "end" }[style["text-align"]]
+                                ?? style["text-align"];
+                        }
                         break;
                     case "textAlignment":
                         style["vertical-align"] = values.valueOfTextAlignment(c);
@@ -2482,6 +2488,11 @@
                         if (elem.localName == "pPr")
                             this.parseSpacing(c, style);
                         break;
+                    /* PATCH: right-to-left paragraphs, see engine-patches-docx-preview.md */
+                    case "bidi":
+                        if (elem.localName == "pPr")
+                            style["direction"] = globalXmlParser.boolAttr(c, "val", true) ? "rtl" : "ltr";
+                        break;
                     case "wordWrap":
                         if (globalXmlParser.boolAttr(c, "val"))
                             style["overflow-wrap"] = "break-word";
@@ -2506,7 +2517,6 @@
                     case "keepLines":
                     case "keepNext":
                     case "widowControl":
-                    case "bidi":
                     case "rtl":
                     case "noProof":
                         break;
@@ -2580,9 +2590,9 @@
             if (hanging)
                 style["text-indent"] = `-${hanging}`;
             if (left || start)
-                style["margin-left"] = left || start;
+                style["margin-inline-start"] = left || start;
             if (right || end)
-                style["margin-right"] = right || end;
+                style["margin-inline-end"] = right || end;
         }
         parseSpacing(node, style) {
             var before = globalXmlParser.lengthAttr(node, "before");
@@ -2841,9 +2851,12 @@
                 tabStops.push({ ...defaultTab, pos: pos });
             }
         }
-        const marginLeft = parseFloat(pcs.marginLeft);
-        const pOffset = pbb.left + marginLeft;
-        const left = (ebb.left - pOffset) * pixelToPoint;
+        /* PATCH: a right-to-left paragraph counts its tab stops from the right. */
+        const rtl = pcs.direction == "rtl";
+        const marginLeft = parseFloat(rtl ? pcs.marginRight : pcs.marginLeft);
+        const left = (rtl
+            ? pbb.right - marginLeft - ebb.right
+            : ebb.left - (pbb.left + marginLeft)) * pixelToPoint;
         const tab = tabStops.find(t => t.style != "clear" && t.pos > left);
         if (tab == null)
             return;
@@ -2861,7 +2874,9 @@
             }
             const mul = tab.style == "center" ? 0.5 : 1;
             const nextBB = range.getBoundingClientRect();
-            const offset = nextBB.left + mul * nextBB.width - (pbb.left - marginLeft);
+            const offset = rtl
+                ? pbb.right + marginLeft - (nextBB.right - mul * nextBB.width)
+                : nextBB.left + mul * nextBB.width - (pbb.left - marginLeft);
             width = tab.pos - offset * pixelToPoint;
         }
         else {

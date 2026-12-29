@@ -69,6 +69,15 @@ footers, foot- and endnotes come from other files and have no number.
 `lib/data/services/edit/paragraph_editor.dart`. After an update of the engine,
 run `node tool/check_edit_link.js` (needs Playwright).
 
+## Right-to-left paragraphs (`w:bidi`)
+
+`w:bidi` was ignored, so a line that mixes Arabic or Persian with English had
+its parts in the wrong order. The paragraph gets `direction: rtl` now. In Word
+"left" and "right" of `w:jc` and `w:ind` mean the leading and the trailing side,
+so they are written as `start`/`end` and `margin-inline-start`/`-end`: the same
+as before in a left-to-right paragraph. `updateTabStop` counts from the right.
+Right-to-left tables (`w:bidiVisual`) keep the order of their columns.
+
 ## Etki
 
 Bu üçü kapatılmadan, modern Word şablonlarının neredeyse tamamı renksiz

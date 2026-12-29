@@ -56,6 +56,15 @@ void main() {
     }
   });
 
+  // Without these, lines that mix Arabic and English are in the wrong order.
+  test('the Word engine follows the direction of a paragraph', () {
+    final String engine =
+        File('assets/engines/docx/docx-preview.js').readAsStringSync();
+    expect(engine, contains('style["direction"]'));
+    expect(engine, contains('style["margin-inline-start"]'));
+    expect(engine, contains('{ left: "start", right: "end" }'));
+  });
+
   // The charts keep a click to themselves, so the editor has to be first.
   test('a tap on a chart reaches the editor', () {
     final String bridge = File('assets/viewers/bridge.js').readAsStringSync();
