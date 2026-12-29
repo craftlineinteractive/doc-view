@@ -227,6 +227,8 @@ class AppTheme {
       seedColor: primaryBlue,
       brightness: Brightness.dark,
       primary: primaryBlue,
+      // The seed gives a dark colour here, hard to read on the blue buttons.
+      onPrimary: Colors.white,
       surface: DocViewColors.surfaceDark,
       onSurface: DocViewColors.textPrimaryDark,
       onSurfaceVariant: DocViewColors.textSecondaryDark,
