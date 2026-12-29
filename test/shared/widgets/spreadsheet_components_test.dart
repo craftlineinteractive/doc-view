@@ -13,9 +13,10 @@ import 'package:docview/shared/widgets/spreadsheet/zoom_pill.dart';
 Widget _buildTestHarness({
   required Widget child,
   Locale locale = const Locale('en'),
+  ThemeData? theme,
 }) {
   return MaterialApp(
-    theme: AppTheme.lightTheme,
+    theme: theme ?? AppTheme.lightTheme,
     locale: locale,
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
@@ -52,6 +53,51 @@ void main() {
   );
 
   group('SpreadsheetGrid Widget Tests', () {
+    Future<Color> colorOf(
+      WidgetTester tester,
+      CellStyleData style, {
+      required ThemeData theme,
+    }) async {
+      await tester.pumpWidget(
+        _buildTestHarness(
+          theme: theme,
+          child: SpreadsheetGrid(
+            sheet: SheetData(
+              name: 'S',
+              rowCount: 1,
+              columnCount: 1,
+              cells: {const CellCoordinate(0, 0): SpreadsheetCell(rawValue: 'Text', style: style)},
+              mergedRanges: const [],
+            ),
+            selection: const SpreadsheetSelection.none(),
+            onSelectionChanged: (_) {},
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      return tester.widget<Text>(find.text('Text')).style!.color!;
+    }
+
+    testWidgets('text in the dark theme is never dark on dark', (tester) async {
+      final dark = AppTheme.darkTheme;
+      const black = Color(0xFF000000);
+      const navy = Color(0xFF000080);
+      const pale = Color(0xFFFFF2CC);
+
+      expect(await colorOf(tester, const CellStyleData(fontColor: black), theme: dark), const Color(0xFFFFFFFF));
+      final blue = await colorOf(tester, const CellStyleData(fontColor: navy), theme: dark);
+      expect(blue.computeLuminance(), greaterThan(0.15));
+      expect(blue.b, greaterThan(blue.r), reason: 'blue text stays blue');
+      // The file has a color for the cell too, or none for the text.
+      expect(await colorOf(tester, const CellStyleData(fontColor: black, backgroundColor: pale), theme: dark), black);
+      expect((await colorOf(tester, const CellStyleData(backgroundColor: pale), theme: dark)).computeLuminance(), lessThan(0.05));
+    });
+
+    testWidgets('the light theme shows the colors of the file', (tester) async {
+      const yellow = Color(0xFFFFFF00);
+      expect(await colorOf(tester, const CellStyleData(fontColor: yellow), theme: AppTheme.lightTheme), yellow);
+    });
+
     testWidgets('renders pinned column headers (A, B, C...) and row headers (1, 2...)', (tester) async {
       await tester.pumpWidget(
         _buildTestHarness(

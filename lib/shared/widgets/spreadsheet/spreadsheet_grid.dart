@@ -444,6 +444,18 @@ class _SpreadsheetGridState extends State<SpreadsheetGrid> {
     final locale = Localizations.localeOf(context);
     final displayValue = cell != null ? formatCellDisplayValue(cell, locale) : '';
 
+    // The file's colors are meant for its own cell color, or for white paper.
+    final fontColor = cell?.style?.fontColor;
+    final onFileColor = cellBg == cell?.style?.backgroundColor;
+    final onPaper = cellBg == tokens.surface &&
+        Theme.of(context).brightness == Brightness.light;
+    final textColor = fontColor != null && (onFileColor || onPaper)
+        ? fontColor
+        : _readableOn(
+            Color.alphaBlend(cellBg, tokens.surface),
+            fontColor ?? tokens.textPrimary,
+          );
+
     final fontSize = cellFontSize(cell?.style);
     final wraps = cell != null && cellTextWraps(cell);
     var height = 0.0;
@@ -455,7 +467,7 @@ class _SpreadsheetGridState extends State<SpreadsheetGrid> {
     final text = Text(
       displayValue,
       style: TextStyle(
-        color: cell?.style?.fontColor ?? tokens.textPrimary,
+        color: textColor,
         fontFamily: DocViewTypography.fontInter,
         fontSize: fontSize * scale,
         letterSpacing: 0,
@@ -530,4 +542,27 @@ class _SpreadsheetGridState extends State<SpreadsheetGrid> {
         return Alignment.centerLeft;
     }
   }
+}
+
+/// [color], or a lighter or darker shade of it where it could not be read on
+/// [background].
+Color _readableOn(Color background, Color color) {
+  bool readable(Color c) {
+    final a = background.computeLuminance() + 0.05;
+    final b = c.computeLuminance() + 0.05;
+    return (a > b ? a / b : b / a) >= 4;
+  }
+
+  if (readable(color)) return color;
+  final hsl = HSLColor.fromColor(color);
+  final toLight = background.computeLuminance() < 0.18;
+  for (var step = 1; step <= 10; step++) {
+    final lightness = hsl.lightness + (toLight ? 1 - hsl.lightness : -hsl.lightness) * step / 10;
+    final shade = hsl.withLightness(lightness.clamp(0.0, 1.0)).toColor();
+    if (readable(shade)) {
+      // Black and grey have no hue to keep, so they get the full contrast.
+      return hsl.saturation > 0.1 ? shade : (toLight ? Colors.white : Colors.black);
+    }
+  }
+  return toLight ? Colors.white : Colors.black;
 }
