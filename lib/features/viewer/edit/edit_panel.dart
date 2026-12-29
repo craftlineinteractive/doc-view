@@ -4,6 +4,13 @@ import '../../../core/extensions/l10n_extension.dart';
 import '../../../core/theme/doc_view_tokens.dart';
 import '../../../core/theme/doc_view_typography.dart';
 
+/// Blue for words and small icons. The blue of filled buttons is too dark for
+/// that on a dark surface.
+Color editAccent(BuildContext context) =>
+    Theme.of(context).brightness == Brightness.dark
+        ? context.tokens.interactiveBlue
+        : context.tokens.primaryBlue;
+
 /// The panel at the bottom of the screen, above the keyboard, where a part of
 /// a document is changed.
 class EditPanel extends StatelessWidget {
@@ -47,14 +54,14 @@ class EditPanel extends StatelessWidget {
             style: TextButton.styleFrom(
               minimumSize: const Size(48, 48),
               padding: const EdgeInsets.symmetric(horizontal: 10),
-              foregroundColor: tokens.primaryBlue,
+              foregroundColor: editAccent(context),
             ),
             child: Text(
               label,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: DocViewTypography.labelLg.copyWith(
-                color: tokens.primaryBlue,
+                color: editAccent(context),
                 fontWeight: weight,
               ),
             ),
@@ -169,7 +176,13 @@ class EditHintBar extends StatelessWidget {
           ),
           if (action case final action?) ...[
             const SizedBox(width: 8),
-            Flexible(child: action),
+            Flexible(
+              child: Align(
+                alignment: AlignmentDirectional.centerEnd,
+                heightFactor: 1,
+                child: action,
+              ),
+            ),
           ],
         ],
       ),

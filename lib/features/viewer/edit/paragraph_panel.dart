@@ -39,7 +39,7 @@ class ParagraphPanel extends StatelessWidget {
               constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
               icon: Icon(icon, size: 22),
               isSelected: isOn,
-              color: isOn ? tokens.primaryBlue : tokens.textPrimary,
+              color: isOn ? editAccent(context) : tokens.textPrimary,
               style: IconButton.styleFrom(
                 backgroundColor: isOn ? tokens.blueTint : null,
               ),

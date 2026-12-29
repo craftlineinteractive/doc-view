@@ -892,7 +892,7 @@ class _SpreadsheetViewerScreenState
                       : TextButton.icon(
                           style: TextButton.styleFrom(
                             minimumSize: const Size(48, 48),
-                            foregroundColor: tokens.primaryBlue,
+                            foregroundColor: editAccent(context),
                           ),
                           icon: const Icon(Icons.add_rounded, size: 20),
                           label: Text(
