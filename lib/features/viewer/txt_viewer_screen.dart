@@ -15,6 +15,7 @@ import '../../core/theme/doc_view_tokens.dart';
 import '../../core/theme/doc_view_typography.dart';
 import '../../core/utils/format_utils.dart';
 import '../../data/models/doc_file.dart';
+import '../../data/services/edit/text_codec.dart';
 import '../../shared/widgets/buttons/doc_buttons.dart';
 import '../../shared/widgets/reader/reader_bottom_row.dart';
 import '../../shared/widgets/reader/reader_loading.dart';
@@ -71,25 +72,8 @@ TxtContent readTxtFileWorker(String filePath) {
     bytes = file.readAsBytesSync();
   }
 
-  final decoded = decodeTextBytes(bytes);
-  final lines = const LineSplitter().convert(decoded);
+  final lines = const LineSplitter().convert(decodeText(bytes).text);
   return TxtContent(lines: lines, isTruncated: isTruncated);
-}
-
-/// Decodes UTF-8 and the UTF-16 files that Windows Notepad saves as "Unicode".
-String decodeTextBytes(List<int> bytes) {
-  final littleEndian =
-      bytes.length >= 2 && bytes[0] == 0xFF && bytes[1] == 0xFE;
-  final bigEndian = bytes.length >= 2 && bytes[0] == 0xFE && bytes[1] == 0xFF;
-  if (littleEndian || bigEndian) {
-    return String.fromCharCodes([
-      for (var i = 2; i + 1 < bytes.length; i += 2)
-        littleEndian
-            ? bytes[i] | bytes[i + 1] << 8
-            : bytes[i] << 8 | bytes[i + 1],
-    ]);
-  }
-  return utf8.decode(bytes, allowMalformed: true);
 }
 
 /// Dispatches [readTxtFileWorker] in a background isolate via [Isolate.run].

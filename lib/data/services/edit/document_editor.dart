@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import '../../models/document_edit.dart';
+import 'text_codec.dart';
 
 /// Makes the new content of one document. Pure Dart, so it can run in an
 /// isolate.
@@ -20,4 +21,8 @@ abstract interface class DocumentEditor {
 
 /// The editor for a file, or null for a format that can only be viewed.
 /// Throws [EditRefused] when the format can be edited but this file can't.
-DocumentEditor? editorFor(String extension, Uint8List bytes) => null;
+DocumentEditor? editorFor(String extension, Uint8List bytes) =>
+    switch (extension.toLowerCase()) {
+      'txt' || 'md' || 'log' => TextFileEditor(bytes),
+      _ => null,
+    };
