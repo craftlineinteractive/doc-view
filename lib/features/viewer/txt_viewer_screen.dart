@@ -244,7 +244,10 @@ class _TxtViewerScreenState extends ConsumerState<TxtViewerScreen> {
     });
   }
 
-  Future<void> _flushInput() async => _editKey.currentState?.flush();
+  Future<bool> _flushInput() async {
+    await _editKey.currentState?.flush();
+    return true;
+  }
 
   /// The first line that is at least partly on the screen.
   TextPlace _placeOnScreen() {

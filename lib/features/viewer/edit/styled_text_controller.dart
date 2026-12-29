@@ -11,11 +11,16 @@ import '../../../data/services/edit/paragraph_editor.dart';
 /// Links, pictures and page numbers are one [atomCharacter] each. They show
 /// their label and stay, whatever is erased around them.
 class StyledTextController extends TextEditingController {
-  StyledTextController(List<StyledRun> runs, this._atomLabels)
+  StyledTextController(
+    List<StyledRun> runs,
+    this._atomLabels, {
+    StyledRun emptyLook = const StyledRun(''),
+  })
       : _looks = [
           for (final run in runs)
             for (var i = 0; i < run.text.length; i++) _lookOf(run),
         ],
+        _emptyLook = _lookOf(emptyLook),
         super(text: runs.map((run) => run.text).join());
 
   static const int _bold = 1;
@@ -38,6 +43,9 @@ class StyledTextController extends TextEditingController {
 
   /// The look of each UTF-16 unit of [text].
   List<int> _looks;
+
+  /// The look of the first letter when all text is gone.
+  int _emptyLook;
 
   /// The look of what is typed next, when a button has changed it.
   int? _nextLook;
@@ -81,7 +89,7 @@ class StyledTextController extends TextEditingController {
 
   /// The look of a letter typed at [place]: that of the letter before it.
   int _lookAt(int place) =>
-      _looks.isEmpty ? 0 : _looks[math.max(0, place - 1)];
+      _looks.isEmpty ? _emptyLook : _looks[math.max(0, place - 1)];
 
   @override
   set value(TextEditingValue newValue) {
@@ -99,6 +107,7 @@ class StyledTextController extends TextEditingController {
     final clean = typed.replaceAll(atomCharacter, '');
     final look = _nextLook ?? (oldEnd > start ? _looks[start] : _lookAt(start));
     _nextLook = null;
+    if (_looks.isNotEmpty) _emptyLook = _looks.first;
     _looks = [
       ..._looks.take(start),
       for (var i = 0; i < clean.length; i++) look,

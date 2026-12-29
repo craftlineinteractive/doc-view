@@ -497,6 +497,9 @@ class _SpreadsheetViewerScreenState
 
   /// Puts what is typed in the panel into the document and closes the panel.
   /// False when it is a formula with a mistake; the panel then stays.
+  Future<void>? _adding;
+
+  /// False when the formula in the panel has a mistake.
   bool _takeCell() {
     final cell = _cell;
     if (cell == null) return true;
@@ -515,7 +518,7 @@ class _SpreadsheetViewerScreenState
       return false;
     }
     _closeCell();
-    _add(SetCell(
+    _adding = _add(SetCell(
       sheet: _cachedWorkbook!.activeSheetIndex,
       row: cell.row,
       column: cell.column,
@@ -524,7 +527,11 @@ class _SpreadsheetViewerScreenState
     return true;
   }
 
-  Future<void> _takeInput() async => _takeCell();
+  Future<bool> _takeInput() async {
+    if (!_takeCell()) return false;
+    await _adding;
+    return true;
+  }
 
   void _closeCell() => setState(() {
         _cell = null;

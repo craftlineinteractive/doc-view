@@ -24,8 +24,8 @@ class EditTopBar extends ConsumerWidget {
   final bool hasInput;
 
   /// Hands over what is typed but not in the session yet, before undo, redo and
-  /// Save.
-  final Future<void> Function()? onBeforeAction;
+  /// Save. False when that is not possible: the action is then left out.
+  final Future<bool> Function()? onBeforeAction;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -34,7 +34,7 @@ class EditTopBar extends ConsumerWidget {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     Future<void> run(Future<void> Function() action) async {
-      await onBeforeAction?.call();
+      if (await onBeforeAction?.call() == false) return;
       await action();
     }
 

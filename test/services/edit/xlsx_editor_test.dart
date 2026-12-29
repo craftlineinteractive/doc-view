@@ -71,6 +71,25 @@ Uint8List _book(
 String _data(String rows) => '<sheetData>$rows</sheetData>';
 
 void main() {
+  test('a cell that was typed in twice can be saved', () {
+    final editor = XlsxEditor(_book({'A': '<sheetData/>'}));
+    for (final edits in [
+      [_set('A1', '5'), _set('B1', 'x'), _set('A1', '1e5')],
+      [_set('A1', '1e5')],
+    ]) {
+      final saved = editor.apply(edits);
+      editor.verify(saved, edits);
+    }
+    final full = XlsxEditor(_book({
+      'A': '<sheetData><row r="1"><c r="A1"><v>7</v></c></row></sheetData>',
+    }));
+    final edits = [
+      const ClearRow(sheet: 0, row: 0),
+      _set('A1', '1e5'),
+    ];
+    full.verify(full.apply(edits), edits);
+  });
+
   TestWidgetsFlutterBinding.ensureInitialized();
 
   late Directory folder;

@@ -5,14 +5,31 @@ import 'document_editor.dart';
 import 'text_codec.dart';
 
 /// The character between the values of a CSV or TSV file. A CSV file uses ";"
-/// when its first line has more of them than commas.
-String detectDelimiter(String text, {required bool isTsv}) {
-  if (isTsv) return '\t';
-  final end = text.indexOf('\n');
-  final firstLine = end == -1 ? text : text.substring(0, end);
-  return ';'.allMatches(firstLine).length > ','.allMatches(firstLine).length
-      ? ';'
-      : ',';
+/// when the first line that has separators has more of them than commas.
+String detectDelimiter(String text, {required bool isTsv}) =>
+    isTsv ? '\t' : _separatorOf(text) ?? ',';
+
+/// Null without any separator. Those in quoted values are text.
+String? _separatorOf(String text) {
+  var commas = 0;
+  var semicolons = 0;
+  var isStart = true;
+  for (var i = 0; i < text.length; i++) {
+    final unit = text.codeUnitAt(i);
+    switch (unit) {
+      case 0x22 when isStart:
+        i = _closingQuote(text, i);
+      case 0x2C:
+        commas++;
+      case 0x3B:
+        semicolons++;
+      case 0x0A || 0x0D when commas + semicolons > 0:
+        return semicolons > commas ? ';' : ',';
+    }
+    isStart = unit == 0x2C || unit == 0x3B || unit == 0x0A || unit == 0x0D;
+  }
+  if (commas + semicolons == 0) return null;
+  return semicolons > commas ? ';' : ',';
 }
 
 /// One row as it is written in the file.
@@ -30,6 +47,15 @@ class DelimitedRow {
   List<String> get values => [for (final field in _fields()) field.value];
 
   int get length => _fields().length;
+
+  /// Puts the values with [other] in quotes. They stay the same values.
+  void quoteValuesWith(String other) {
+    for (final field in _fields().reversed) {
+      final written = raw.substring(field.start, field.end);
+      if (written.startsWith('"') || !written.contains(other)) continue;
+      raw = raw.replaceRange(field.start, field.end, _quoted(written));
+    }
+  }
 
   void setValue(int column, String input) {
     final fields = _fields();
@@ -125,6 +151,20 @@ class DelimitedText {
   void deleteRow(int index) {
     final removed = rows.removeAt(index);
     if (removed.ending.isEmpty && rows.isNotEmpty) rows.last.ending = '';
+  }
+
+  /// Makes sure that a program without the original file finds the same
+  /// separator: a deleted header or a typed text can bring the other one, as in
+  /// "2,5", into the line that decides.
+  void keepDelimiterClear() {
+    if (delimiter == '\t') return;
+    for (final row in rows) {
+      final found = _separatorOf(row.raw);
+      if (found == delimiter) return;
+      if (found == null) continue;
+      row.quoteValuesWith(found);
+      if (_separatorOf(row.raw) == delimiter) return;
+    }
   }
 
   String get _usualEnding {
@@ -229,6 +269,7 @@ class DelimitedEditor implements DocumentEditor {
           throw const EditRefused(EditRefusal.mismatch);
       }
     }
+    table.keepDelimiterClear();
     return encodeText('$table', _original.encoding, '\n').bytes;
   }
 
@@ -255,7 +296,15 @@ class DelimitedEditor implements DocumentEditor {
           break;
       }
     }
-    final actual = [for (final row in _parse(decodeText(saved)).rows) row.values];
+    // Read like the viewer does, without knowing the original.
+    final raw = decodeText(saved).raw;
+    final actual = [
+      for (final row in DelimitedText.parse(
+        raw,
+        detectDelimiter(raw, isTsv: _isTsv),
+      ).rows)
+        row.values,
+    ];
 
     // Empty cells at the end of a row have no meaning.
     String key(List<String> values) {

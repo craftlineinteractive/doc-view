@@ -131,7 +131,15 @@ class PdfOutputService {
                 p.basenameWithoutExtension(fileName),
                 extension,
               ).path;
-          await file.copy(publicPath);
+          // A full storage must not leave half of an earlier copy.
+          final temporary = File('$publicPath.tmp');
+          try {
+            await file.copy(temporary.path);
+            await temporary.rename(publicPath);
+          } catch (_) {
+            if (temporary.existsSync()) temporary.deleteSync();
+            rethrow;
+          }
           onPublicCopy?.call(publicPath);
         }
       } catch (e, st) {

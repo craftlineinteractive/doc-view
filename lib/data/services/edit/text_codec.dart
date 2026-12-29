@@ -129,6 +129,10 @@ DecodedText decodeText(List<int> bytes) {
         }
         bytes[i] = byte;
       }
+      // Rare letters, such as "Ã©", would read as UTF-8 the next time.
+      if (decodeText(bytes).raw != content) {
+        return (bytes: _utf8WithMark(content), switchedToUtf8: true);
+      }
       return (bytes: bytes, switchedToUtf8: false);
   }
 }

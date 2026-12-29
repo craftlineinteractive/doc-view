@@ -174,4 +174,54 @@ void main() {
     expect(() => editor.verify(utf8.encode('a,c\n'), const []),
         _refused(EditRefusal.damaged));
   });
+
+  group('the separator stays the same for every reader', () {
+    /// What a program sees that only has the saved file.
+    List<List<String>> read(String text) => [
+          for (final row in DelimitedText.parse(
+            text,
+            detectDelimiter(text, isTsv: false),
+          ).rows)
+            row.values,
+        ];
+
+    test('after the header of a table with decimal commas is deleted', () {
+      final saved = _edit(
+        'item;price;tax\n1,5;2,5;x\n1,6;3;y',
+        [const DeleteRow(0)],
+      );
+      expect(read(saved), [
+        ['1,5', '2,5', 'x'],
+        ['1,6', '3', 'y'],
+      ]);
+      expect(saved, endsWith('\n1,6;3;y'));
+    });
+
+    test('after a text with the other separator is typed', () {
+      expect(read(_edit('Name,City\n', [_set(0, 0, 'a; b; c')])), [
+        ['a; b; c', 'City'],
+      ]);
+      expect(read(_edit('a;b\n1;2\n', [_set(0, 0, 'x, y, z')])), [
+        ['x, y, z', 'b'],
+        ['1', '2'],
+      ]);
+    });
+
+    test('after only a title is left above the table', () {
+      expect(
+        read(_edit('a;b\nPrices, 2026\n1,5;2,5\n', [const DeleteRow(0)])),
+        [
+          ['Prices, 2026'],
+          ['1,5', '2,5'],
+        ],
+      );
+    });
+
+    test('quoted values do not count', () {
+      expect(detectDelimiter('"a;b;c",d', isTsv: false), ',');
+      expect(detectDelimiter('Title\n1,5;2', isTsv: false), ',');
+      expect(detectDelimiter('Title\n1;2', isTsv: false), ';');
+      expect(detectDelimiter('Title', isTsv: false), ',');
+    });
+  });
 }

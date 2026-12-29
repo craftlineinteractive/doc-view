@@ -225,7 +225,11 @@ class _OfficeViewerScreenState extends ConsumerState<OfficeViewerScreen> {
     setState(() {
       _open = (
         paragraph: paragraph,
-        text: StyledTextController(paragraph.runs, paragraph.atomLabels),
+        text: StyledTextController(
+          paragraph.runs,
+          paragraph.atomLabels,
+          emptyLook: paragraph.emptyLook,
+        ),
       );
     });
   }
@@ -254,18 +258,20 @@ class _OfficeViewerScreenState extends ConsumerState<OfficeViewerScreen> {
   }
 
   /// Closes the panel and hands its text to the session.
-  Future<void> _takeInput() async {
+  Future<bool> _takeInput() async {
     final open = _open;
     final session = _session;
-    if (open == null || session == null) return;
+    if (open == null || session == null) return true;
     final hasInput = _hasInput;
     final edit = SetParagraph(open.paragraph.id, open.text.runs);
     _closePanel();
-    if (!hasInput) return;
+    if (!hasInput) return true;
     try {
       await session.add(edit);
+      return true;
     } on EditRefused catch (_) {
       if (mounted) showEditMessage(context, context.l10n.editPartLocked);
+      return false;
     }
   }
 

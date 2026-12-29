@@ -116,6 +116,15 @@ void main() {
     expect(s.hasUnsavedChanges, isFalse);
   });
 
+  test('a save right after undo leaves the saved document on the screen',
+      () async {
+    final s = session();
+    await s.add(cell(0, 0, 'x'));
+    await Future.wait([s.add(cell(0, 1, 'y')), s.undo(), s.save()]);
+    expect(text(s), 'x,b\nc,d\n');
+    expect(File(s.saved!.file.path).readAsStringSync(), text(s));
+  });
+
   test('a save that fails keeps the edits and the draft', () async {
     final s = session();
     await s.add(cell(0, 0, 'x'));
@@ -190,6 +199,8 @@ void main() {
     expect(s.switchedToUtf8, isTrue);
     await s.undo();
     expect(s.switchedToUtf8, isFalse);
+    await s.add(const ReplaceText('cafe'));
+    expect(s.switchedToUtf8, isFalse, reason: 'the bytes are the same');
   });
 
   test('tells which cells of a workbook the app can not calculate', () async {

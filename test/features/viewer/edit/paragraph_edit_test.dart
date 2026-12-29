@@ -76,6 +76,27 @@ void main() {
       ]);
     });
 
+    test('a title that is erased and typed again stays bold', () {
+      final controller = controllerOf(const [
+        StyledRun('Q1', bold: true),
+        StyledRun(' plan'),
+      ]);
+      type(controller, 0, 7, '');
+      expect(controller.look.bold, isTrue);
+      type(controller, 0, 0, 'Q');
+      type(controller, 1, 1, '2');
+      expect(controller.runs, const [StyledRun('Q2', bold: true)]);
+
+      final empty = StyledTextController(
+        const [],
+        const [],
+        emptyLook: const StyledRun('', bold: true),
+      );
+      addTearDown(empty.dispose);
+      type(empty, 0, 0, 'New');
+      expect(empty.runs, const [StyledRun('New', bold: true)]);
+    });
+
     test('the buttons change the selected letters', () {
       final controller = controllerOf(const [StyledRun('one two')]);
       select(controller, 4, 7);

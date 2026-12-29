@@ -122,6 +122,8 @@ class EditSessionController extends ChangeNotifier {
         _isSaving = true;
         _notify();
         try {
+          // Undo leaves this out when another step waits.
+          await _apply();
           final copy = await _copies.save(
             original: file,
             editor: editor,
@@ -232,10 +234,12 @@ class EditSessionController extends ChangeNotifier {
           staleCells: editor is XlsxEditor
               ? editor.allStaleCells
               : const <int, Set<CellCoordinate>>{},
+          // Without accents the same bytes are Windows-1252 and UTF-8.
           switchedToUtf8:
               (editor is TextFileEditor || editor is DelimitedEditor) &&
-                  decodeText(bytes).encoding !=
-                      decodeText(editor.apply(const [])).encoding,
+                  decodeText(bytes).encoding == TextEncodingKind.utf8Bom &&
+                  decodeText(editor.apply(const [])).encoding !=
+                      TextEncodingKind.utf8Bom,
         );
       });
 

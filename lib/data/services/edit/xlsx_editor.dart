@@ -688,6 +688,21 @@ class _Workbook {
 
   // ---------------------------------------------------------------- Changes
 
+  /// The number cells of the original that were changed since.
+  final _oldNumbers = <(int, int, int)>{};
+  final _changed = <(int, int, int)>{};
+
+  /// Whether the cell of the original file is a number. Not that of an earlier
+  /// edit, so that the same input always gives the same cell.
+  bool _wasNumber(_Sheet sheet, int row, int column) {
+    final place = (sheet.index, row, column);
+    if (_changed.add(place) &&
+        (sheet.cellAt(row, column)?.isNumber ?? false)) {
+      _oldNumbers.add(place);
+    }
+    return _oldNumbers.contains(place);
+  }
+
   void setCell(_Sheet sheet, int row, int column, String input) {
     if (locksOf(sheet).contains(row, column)) {
       throw const EditRefused(EditRefusal.locked);
@@ -698,7 +713,7 @@ class _Workbook {
       input,
       formatOf(style),
       since1904: since1904,
-      wasNumber: old?.isNumber ?? false,
+      wasNumber: _wasNumber(sheet, row, column),
     );
     if (content case _Formula(:final text)) {
       final references = FormulaSyntax.parse(text).references;
@@ -718,6 +733,7 @@ class _Workbook {
     }
     for (final cell in cells) {
       if (cell.isEmpty) continue;
+      _wasNumber(sheet, row, cell.column);
       _replace(
         sheet,
         row,

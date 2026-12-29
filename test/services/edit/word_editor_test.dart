@@ -377,6 +377,22 @@ void main() {
       expect(paragraph.toXmlString(), contains('w:after="400"'));
     });
 
+    test('an empty paragraph and an erased one tell the look for new text', () {
+      final file = _document(
+        '<w:p><w:pPr><w:rPr><w:b/></w:rPr></w:pPr></w:p>'
+        '<w:p><w:r><w:rPr><w:b/><w:i/></w:rPr><w:t>Q1</w:t></w:r></w:p>',
+      );
+      final editor = editorOf(file);
+      expect(
+        editor.open('0', '', const []).emptyLook,
+        const StyledRun('', bold: true),
+      );
+      expect(
+        editor.open('1', '', [SetParagraph('1', const [])]).emptyLook,
+        const StyledRun('', bold: true, italic: true),
+      );
+    });
+
     test('text in an empty paragraph gets the look of the paragraph', () {
       final bytes = _document('${_plain('x')}<w:p><w:pPr><w:rPr>'
           '<w:ins w:id="1" w:author="A"/><w:sz w:val="40"/></w:rPr></w:pPr></w:p>'

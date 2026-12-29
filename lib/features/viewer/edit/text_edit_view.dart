@@ -126,7 +126,12 @@ class TextEditViewState extends State<TextEditView> {
     _setTyped(false);
     if (text == _sessionText) return;
     _sessionText = text;
-    await widget.session.add(ReplaceText(text));
+    _adding++;
+    try {
+      await widget.session.add(ReplaceText(text));
+    } finally {
+      _adding--;
+    }
     if (mounted && !_isTyped) _keepCursorInside();
   }
 
@@ -142,12 +147,18 @@ class TextEditViewState extends State<TextEditView> {
     _setTyped(true);
   }
 
+  /// Texts on their way to the session, which may still be saving.
+  int _adding = 0;
+
   /// Undo and redo change the text of the session.
   void _onSession() {
+    if (_adding > 0) return;
     final text = _textOf(widget.session);
     if (text == _sessionText) return;
     final old = _text;
     _sessionText = text;
+    // Never over letters that were typed since.
+    if (_isTyped) return;
     _timer?.cancel();
     _setTyped(false);
 

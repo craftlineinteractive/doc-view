@@ -211,8 +211,9 @@ class EditScope extends ConsumerStatefulWidget {
   /// the session itself.
   final VoidCallback onEnded;
 
-  /// Hands over what is typed but not in the session yet.
-  final Future<void> Function()? onBeforeLeave;
+  /// Hands over what is typed but not in the session yet. False when that is
+  /// not possible: the person then stays, and sees why.
+  final Future<bool> Function()? onBeforeLeave;
   final Widget child;
 
   @override
@@ -245,8 +246,7 @@ class _EditScopeState extends ConsumerState<EditScope> {
     if (_isLeaving) return;
     _isLeaving = true;
     try {
-      await widget.onBeforeLeave?.call();
-      if (!mounted) return;
+      if (await widget.onBeforeLeave?.call() == false || !mounted) return;
       final hasEnded = await confirmLeaveEditing(context, ref, session);
       if (hasEnded && mounted) widget.onEnded();
     } finally {

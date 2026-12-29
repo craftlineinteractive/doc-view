@@ -146,6 +146,16 @@ void main() {
       expect(second.file.sizeBytes, 11);
     });
 
+    test('a public copy that can not be written keeps the earlier one',
+        () async {
+      final first = await save('one');
+      final blocked = Directory('${first.publicPath}.tmp')..createSync();
+      final second = await save('two', previous: first);
+      expect(File(second.file.path).readAsStringSync(), 'two');
+      expect(File(first.publicPath!).readAsStringSync(), 'one');
+      blocked.deleteSync();
+    });
+
     test('a file that fails the check is deleted', () async {
       await expectLater(
         save('broken'),

@@ -146,4 +146,12 @@ void main() {
       expect(editorFor(extension, Uint8List(0)), isNull, reason: extension);
     }
   });
+
+  test('a Windows-1252 text that would read as UTF-8 becomes UTF-8', () {
+    final editor = editorFor('txt', Uint8List.fromList([0x63, 0xE9]))!;
+    const edits = [ReplaceText('cÃ©')];
+    final saved = editor.apply(edits);
+    editor.verify(saved, edits);
+    expect(decodeText(saved).text, 'cÃ©');
+  });
 }

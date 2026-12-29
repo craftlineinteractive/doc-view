@@ -54,6 +54,25 @@ class _Output extends PdfOutputService {
         );
 
   final Directory dir;
+  Future<void>? hold;
+
+  @override
+  Future<DocFile> registerConvertedFile(
+    File file, {
+    required String extension,
+    required FileCategory category,
+    String? replacePublicPath,
+    void Function(String path)? onPublicCopy,
+  }) async {
+    await hold;
+    return super.registerConvertedFile(
+      file,
+      extension: extension,
+      category: category,
+      replacePublicPath: replacePublicPath,
+      onPublicCopy: onPublicCopy,
+    );
+  }
 
   @override
   Future<Directory> getOutputDir() async => dir;
@@ -73,9 +92,11 @@ class EditEnvironment {
   late final drafts = EditDraftStore(
     root: Directory(p.join(root.path, 'drafts')),
   );
-  late final copies = EditedCopyService(
-    output: _Output(created, public, repository),
-  );
+  late final _output = _Output(created, public, repository);
+  late final copies = EditedCopyService(output: _output);
+
+  /// Saving goes on when this completes, as on a slow phone.
+  set holdSaves(Future<void> value) => _output.hold = value;
 
   DocFile addFile(String name, List<int> bytes) {
     final file = File(p.join(root.path, name))..writeAsBytesSync(bytes);

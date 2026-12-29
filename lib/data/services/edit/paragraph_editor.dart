@@ -17,6 +17,7 @@ class EditableParagraph {
     required this.id,
     required this.runs,
     required this.atomLabels,
+    this.emptyLook = const StyledRun(''),
   });
 
   final String id;
@@ -24,6 +25,9 @@ class EditableParagraph {
 
   /// The visible text of each [atomCharacter] in [runs]. Empty for a picture.
   final List<String> atomLabels;
+
+  /// How new text looks when there is no other text. Its text is empty.
+  final StyledRun emptyLook;
 }
 
 enum ParagraphDialect { word, slide }
@@ -82,6 +86,7 @@ class ParagraphEditor implements DocumentEditor {
       id: id,
       runs: _runsOf(characters),
       atomLabels: labels,
+      emptyLook: _styled('', paragraph.lookOfFirst),
     );
   }
 
@@ -211,6 +216,13 @@ class ParagraphEditor implements DocumentEditor {
             ),
       ];
 
+  static StyledRun _styled(String text, _Flags flags) => StyledRun(
+        text,
+        bold: flags.bold,
+        italic: flags.italic,
+        underline: flags.underline,
+      );
+
   static List<StyledRun> _runsOf(List<_Character> characters) {
     final runs = <StyledRun>[];
     final text = StringBuffer();
@@ -218,12 +230,7 @@ class ParagraphEditor implements DocumentEditor {
     void close() {
       final look = flags;
       if (look != null && text.isNotEmpty) {
-        runs.add(StyledRun(
-          '$text',
-          bold: look.bold,
-          italic: look.italic,
-          underline: look.underline,
-        ));
+        runs.add(_styled('$text', look));
       }
       text.clear();
     }
@@ -510,6 +517,10 @@ class _Paragraph {
   final _flags = <String, _Flags>{};
 
   _Flags flagsOf(_Piece piece) => _flagsOfLook(piece.look);
+
+  /// Of the first letter, or of new text in an empty paragraph.
+  _Flags get lookOfFirst =>
+      _flagsOfLook(visible.isEmpty ? emptyLook : visible.first.look);
 
   _Flags _flagsOfLook(String look) =>
       _flags[look] ??= _format.flagsOf(look, head);

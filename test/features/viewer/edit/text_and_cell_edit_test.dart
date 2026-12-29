@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -195,6 +196,27 @@ void main() {
         utf8.encode('one\r\ntwo?\r\nthree'),
       );
       expect(File(file.path).readAsBytesSync(), original);
+    });
+
+    testWidgets('keeps what is typed while it is being saved', (tester) async {
+      await open(tester, environment.addFile('a.txt', utf8.encode('one')));
+      final session = await startEditing(tester);
+      final release = Completer<void>();
+      environment.holdSaves = release.future;
+      await tester.enterText(find.byType(TextField), 'one A');
+      await tester.pump();
+      await tester.tap(find.text('Save'));
+      await pumpUntil(tester, () => session.isSaving);
+      await tester.enterText(find.byType(TextField), 'one A B');
+      await tester.pump(const Duration(milliseconds: 700));
+      await tester.enterText(find.byType(TextField), 'one A B C');
+      await tester.pump();
+      release.complete();
+      await pumpUntil(tester, () => session.saved != null && !session.isBusy);
+      expect(field(tester).controller!.text, 'one A B C');
+      await settle(tester, session);
+      expect(field(tester).controller!.text, 'one A B C');
+      expect((session.edits.single as ReplaceText).text, 'one A B C');
     });
 
     testWidgets('asks before Back throws away new letters', (tester) async {
@@ -573,6 +595,16 @@ void main() {
       expect(find.text('This formula has a mistake.'), findsOneWidget);
       expect(typed(tester), '=SUM(B2');
       expect(session.edits, isEmpty);
+
+      // Neither Save nor Back goes on without it.
+      await tester.tap(find.text('Save'));
+      await tester.pump(const Duration(seconds: 1));
+      expect(session.isBusy, isFalse);
+      expect(session.saved, isNull);
+      await tester.binding.handlePopRoute();
+      await tester.pump(const Duration(seconds: 1));
+      expect(typed(tester), '=SUM(B2');
+      expect(find.byType(EditTopBar), findsOneWidget);
 
       await tester.enterText(input(), '=Nowhere!B2');
       await tester.tap(find.text('Done'));
