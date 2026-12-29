@@ -13,6 +13,7 @@ import '../../core/utils/file_name_utils.dart';
 import '../db/app_database.dart';
 import '../models/doc_file.dart';
 import '../models/trash_item.dart';
+import 'public_copies.dart';
 
 /// Generates a RFC4122 v4 UUID using cryptographically secure random bytes.
 String generateTrashUuid() {
@@ -49,6 +50,7 @@ class TrashService {
     this.binDirectoryProvider,
     this.fallbackRestoreDirectoryProvider,
     int? maxFileBytes,
+    this.publicCopies = const PublicCopies(),
   })  : _database = database ?? AppDatabase.instance,
         _maxFileBytes = maxFileBytes ?? AppConstants.trashMaxFileBytes;
 
@@ -56,6 +58,7 @@ class TrashService {
   final Future<Directory> Function()? binDirectoryProvider;
   final Future<Directory> Function()? fallbackRestoreDirectoryProvider;
   final int _maxFileBytes;
+  final PublicCopies publicCopies;
 
   static bool _slowCopyThrottleEnabled = false;
 
@@ -385,6 +388,9 @@ class TrashService {
       throw TrashException(TrashErrorReason.deleteOriginalFailed, e.toString());
     }
 
+    // The content is safe in the bin now, so its public copy can go too.
+    await publicCopies.delete(file.path, content: File(finalTrashPath));
+
     return trashItem;
   }
 
@@ -558,6 +564,8 @@ class TrashService {
         await trashFile.delete();
       }
     } catch (_) {}
+
+    await publicCopies.restore(resolvedRestorePath);
 
     return restoredDoc;
   }

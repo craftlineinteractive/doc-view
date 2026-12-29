@@ -6,10 +6,10 @@ import 'package:share_plus/share_plus.dart';
 
 import '../../core/utils/external_activity_guard.dart';
 import '../../core/errors/app_errors.dart';
-import '../../core/utils/app_log.dart';
 import '../../core/utils/file_name_utils.dart';
 import '../models/doc_file.dart';
 import '../repositories/file_repository.dart';
+import 'public_copies.dart';
 
 /// Result types for file rename operations.
 sealed class RenameResult {
@@ -67,13 +67,12 @@ class DeleteResult {
 class FileOperationsService {
   FileOperationsService({
     required this.repository,
-    this.publicCopyDir = '/storage/emulated/0/Documents/DocView',
+    this.publicCopies = const PublicCopies(),
   });
 
   final FileRepository repository;
 
-  /// Folder that holds the public copies of files created by the tools.
-  final String publicCopyDir;
+  final PublicCopies publicCopies;
 
   /// Renames [file] on disk and in SQLite with [newBaseName] (without extension).
   ///
@@ -120,7 +119,7 @@ class FileOperationsService {
       }
 
       final newName = p.basename(newPath);
-      await _renamePublicCopy(file.path, newPath);
+      await publicCopies.rename(file.path, newPath);
       if (file.id != null) {
         await repository.updatePath(file.id!, newPath, newName);
       }
@@ -140,23 +139,6 @@ class FileOperationsService {
     }
   }
 
-  /// Gives the public copy of a created file the same new name. The scanner
-  /// hides a copy only while its name and size match the file in the app, so an
-  /// unrenamed copy would show up as a second document under the old name.
-  Future<void> _renamePublicCopy(String oldPath, String newPath) async {
-    if (p.basename(p.dirname(oldPath)) != 'created') return;
-    try {
-      final copy = File(p.join(publicCopyDir, p.basename(oldPath)));
-      final target = File(p.join(publicCopyDir, p.basename(newPath)));
-      if (!await copy.exists() || await target.exists()) return;
-      if (await copy.length() != await File(newPath).length()) return;
-      await copy.rename(target.path);
-    } catch (e, st) {
-      // The rename in the app has worked; the copy is best effort.
-      AppLog.e('FileOps', 'public_copy_rename_failed', e, st);
-    }
-  }
-
   /// Deletes multiple [files] from disk and removes database rows ONLY for
   /// files successfully deleted or already missing on disk.
   Future<DeleteResult> delete(List<DocFile> files) async {
@@ -171,7 +153,10 @@ class FileOperationsService {
       try {
         final ioFile = File(file.path);
         if (await ioFile.exists()) {
+          // The content is compared, so look before the file is gone.
+          final copy = await publicCopies.find(file.path);
           await ioFile.delete();
+          if (copy != null) await publicCopies.remove(copy);
         }
         if (file.id != null) {
           successfulIds.add(file.id!);

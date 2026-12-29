@@ -4,6 +4,7 @@ import 'package:docview/core/constants/file_types.dart';
 import 'package:docview/data/models/doc_file.dart';
 import 'package:docview/data/repositories/file_repository.dart';
 import 'package:docview/data/services/file_operations_service.dart';
+import 'package:docview/data/services/public_copies.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 
@@ -27,7 +28,7 @@ void main() {
     public = await Directory(p.join(root.path, 'public')).create();
     service = FileOperationsService(
       repository: _FakeFileRepository(),
-      publicCopyDir: public.path,
+      publicCopies: PublicCopies(public.path),
     );
   });
   tearDown(() => root.delete(recursive: true));
