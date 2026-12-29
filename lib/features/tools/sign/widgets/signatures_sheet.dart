@@ -208,10 +208,16 @@ class _SignaturesSheetState extends State<SignaturesSheet> {
                         child: Row(
                           children: [
                             Expanded(
-                              child: CustomPaint(
-                                painter: _VectorThumbPainter(
-                                  strokes: sig.strokes,
-                                  color: Color(sig.colorValue),
+                              child: Align(
+                                alignment: AlignmentDirectional.centerStart,
+                                child: AspectRatio(
+                                  aspectRatio: sig.aspectRatio,
+                                  child: CustomPaint(
+                                    painter: _VectorThumbPainter(
+                                      strokes: sig.strokes,
+                                      color: Color(sig.colorValue),
+                                    ),
+                                  ),
                                 ),
                               ),
                             ),
