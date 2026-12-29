@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import '../../models/document_edit.dart';
 import 'delimited_editor.dart';
 import 'text_codec.dart';
+import 'xlsx_editor.dart';
 
 /// Makes the new content of one document. Pure Dart, so it can run in an
 /// isolate.
@@ -27,5 +28,6 @@ DocumentEditor? editorFor(String extension, Uint8List bytes) =>
       'txt' || 'md' || 'log' => TextFileEditor(bytes),
       'csv' => DelimitedEditor(bytes, isTsv: false),
       'tsv' => DelimitedEditor(bytes, isTsv: true),
+      'xlsx' || 'xlsm' => XlsxEditor(bytes),
       _ => null,
     };

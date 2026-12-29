@@ -8,6 +8,8 @@ import '../../core/utils/sheet_layout.dart';
 import '../../core/utils/spreadsheet_helpers.dart';
 import '../models/spreadsheet_data.dart';
 import 'edit/delimited_editor.dart';
+import 'edit/formula_engine.dart';
+import 'edit/ooxml_package.dart';
 import 'edit/text_codec.dart';
 
 /// Service responsible for parsing XLSX, XLSM, CSV, and TSV spreadsheets in background isolates.
@@ -202,7 +204,7 @@ WorkbookData _parseExcelWorker({
   }
 
   final sheetXml = _readSheetXml(bytes, activeSheetName);
-  final formulaResults = _formulaResults(sheetXml);
+  final formulas = _formulaCells(sheetXml);
 
   // Sparse cell store
   final cells = <CellCoordinate, SpreadsheetCell>{};
@@ -219,18 +221,19 @@ WorkbookData _parseExcelWorker({
       String? formulaText;
       String rawString = val.toString();
 
+      // The excel package passes texts and errors that a formula gave, and
+      // errors without a formula, as if they were the formula.
+      final saved = formulas[
+          CellIndex.indexByColumnRow(columnIndex: c, rowIndex: r).cellId];
+      formulaText = saved?.formula;
       if (val is FormulaCellValue) {
-        type = CellDataType.formula;
-        formulaText = val.formula;
-        rawString = val.formula;
-        final result =
-            formulaResults[CellIndex.indexByColumnRow(columnIndex: c, rowIndex: r).cellId];
-        if (result != null) {
-          rawString = result;
-          type = num.tryParse(result) != null
-              ? CellDataType.number
-              : CellDataType.text;
-        }
+        final result = saved == null ? val.formula : saved.result;
+        rawString = result ?? val.formula;
+        type = result == null
+            ? CellDataType.formula
+            : num.tryParse(result) != null
+                ? CellDataType.number
+                : CellDataType.text;
       } else if (val is IntCellValue) {
         type = CellDataType.number;
         rawString = val.value.toString();
@@ -373,7 +376,7 @@ String _readSheetXml(List<int> bytes, String sheetName) {
     final sheetTag = RegExp(r'<sheet\s[^>]*>')
         .allMatches(read('xl/workbook.xml'))
         .map((m) => m.group(0)!)
-        .firstWhere((t) => _unescapeXml(_attribute(t, 'name') ?? '') == sheetName);
+        .firstWhere((t) => unescapeXml(_attribute(t, 'name') ?? '') == sheetName);
     final id = _attribute(sheetTag, 'r:id');
     final target = RegExp(r'<Relationship\s[^>]*>')
         .allMatches(read('xl/_rels/workbook.xml.rels'))
@@ -387,22 +390,50 @@ String _readSheetXml(List<int> bytes, String sheetName) {
   }
 }
 
-/// Reads the saved results of formula cells, keyed by cell name such as "C12".
+/// Reads the formulas and their saved results, keyed by cell name such as "C12".
 ///
-/// The excel package keeps only the formula text, so totals would show as
-/// "SUM(A1:A9)" instead of the number.
-Map<String, String> _formulaResults(String sheetXml) {
-  final results = <String, String>{};
+/// The excel package keeps only the text of a formula, so totals would show as
+/// "SUM(A1:A9)" instead of the number. It also doesn't know that a formula can
+/// be written once for many cells.
+Map<String, ({String? formula, String? result})> _formulaCells(
+  String sheetXml,
+) {
+  final cells = <String, ({String? formula, String? result})>{};
+  final shared = <String, ({String formula, int row, int column})>{};
+  final formula = RegExp(r'<f(\s[^>]*?)?(?:/>|>(.*?)</f>)', dotAll: true);
   final value = RegExp(r'<v[^>]*>([^<]+)</v>');
+  final place = RegExp(r'^([A-Z]+)(\d+)$');
   for (final cell in RegExp(r'<c\s([^>]*[^/>])>(.*?)</c>', dotAll: true)
       .allMatches(sheetXml)) {
     final body = cell.group(2)!;
-    if (!body.contains('<f')) continue;
+    final written = formula.firstMatch(body);
     final name = _attribute(' ${cell.group(1)}', 'r');
-    final text = value.firstMatch(body)?.group(1);
-    if (name != null && text != null) results[name] = _unescapeXml(text);
+    final position = place.firstMatch(name ?? '');
+    if (written == null || position == null) continue;
+
+    var text = unescapeXml(written[2] ?? '');
+    final group = _attribute('${written[1] ?? ''} ', 'si');
+    if (group != null) {
+      final row = int.parse(position[2]!);
+      final column = columnIndexOf(position[1]!);
+      final first = shared[group];
+      if (text.isNotEmpty) {
+        shared[group] = (formula: text, row: row, column: column);
+      } else if (first != null) {
+        text = shiftFormula(
+          first.formula,
+          row - first.row,
+          column - first.column,
+        );
+      }
+    }
+    final result = value.firstMatch(body)?.group(1);
+    cells[name!] = (
+      formula: text.isEmpty ? null : text,
+      result: result == null ? null : unescapeXml(result),
+    );
   }
-  return results;
+  return cells;
 }
 
 /// Column widths in characters. One `<col>` can stand for many columns, of which
@@ -426,13 +457,6 @@ Map<int, double>? _savedColumnWidths(String sheetXml) {
   }
   return widths;
 }
-
-String _unescapeXml(String text) => text
-    .replaceAll('&lt;', '<')
-    .replaceAll('&gt;', '>')
-    .replaceAll('&quot;', '"')
-    .replaceAll('&apos;', "'")
-    .replaceAll('&amp;', '&');
 
 /// Worker for parsing CSV and TSV files.
 WorkbookData _parseDelimitedWorker({
