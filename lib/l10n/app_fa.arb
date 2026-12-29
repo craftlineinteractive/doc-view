@@ -958,6 +958,7 @@
   "editSaveFailed": "نسخه ذخیره نشد. تغییرات شما هنوز اینجاست.",
   "editSwitchedToUtf8": "با UTF-8 ذخیره شد تا همهٔ نویسه‌ها حفظ شوند.",
   "editCellStale": "وقتی نسخه را در Excel یا Google Sheets باز کنید به‌روز می‌شود.",
+  "editFormulaInvalid": "این فرمول یک اشتباه دارد.",
   "editAddRow": "افزودن سطر",
   "editDeleteRow": "حذف سطر",
   "editClearRow": "خالی کردن سطر",

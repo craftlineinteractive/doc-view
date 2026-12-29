@@ -3605,6 +3605,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get editCellStale => '在 Excel 或 Google 表格中打开副本时会更新。';
 
   @override
+  String get editFormulaInvalid => '此公式有错误。';
+
+  @override
   String get editAddRow => '添加行';
 
   @override
@@ -6970,6 +6973,9 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get editCellStale => '在 Excel 或 Google 試算表中開啟副本時會更新。';
+
+  @override
+  String get editFormulaInvalid => '此公式有錯誤。';
 
   @override
   String get editAddRow => '新增列';

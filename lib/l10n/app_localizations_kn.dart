@@ -3788,6 +3788,9 @@ class AppLocalizationsKn extends AppLocalizations {
       'ನೀವು ಪ್ರತಿಯನ್ನು Excel ಅಥವಾ Google Sheets ನಲ್ಲಿ ತೆರೆದಾಗ ಅಪ್‌ಡೇಟ್ ಆಗುತ್ತದೆ.';
 
   @override
+  String get editFormulaInvalid => 'ಈ ಸೂತ್ರದಲ್ಲಿ ಒಂದು ತಪ್ಪಿದೆ.';
+
+  @override
   String get editAddRow => 'ಸಾಲು ಸೇರಿಸಿ';
 
   @override

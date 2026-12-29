@@ -3809,6 +3809,9 @@ class AppLocalizationsMl extends AppLocalizations {
       'പകർപ്പ് Excel അല്ലെങ്കിൽ Google Sheets-ൽ തുറക്കുമ്പോൾ ഇത് പുതുക്കപ്പെടും.';
 
   @override
+  String get editFormulaInvalid => 'ഈ സൂത്രവാക്യത്തിൽ ഒരു തെറ്റുണ്ട്.';
+
+  @override
   String get editAddRow => 'വരി ചേർക്കുക';
 
   @override

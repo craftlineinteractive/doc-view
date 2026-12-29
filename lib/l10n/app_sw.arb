@@ -958,6 +958,7 @@
   "editSaveFailed": "Nakala haikuweza kuhifadhiwa. Mabadiliko yako bado yapo hapa.",
   "editSwitchedToUtf8": "Imehifadhiwa kama UTF-8 ili herufi zote zibaki.",
   "editCellStale": "Itasasishwa ukifungua nakala katika Excel au Majedwali ya Google.",
+  "editFormulaInvalid": "Fomula hii ina kosa.",
   "editAddRow": "Ongeza safu mlalo",
   "editDeleteRow": "Futa safu mlalo",
   "editClearRow": "Ondoa yaliyomo",

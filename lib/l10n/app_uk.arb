@@ -958,6 +958,7 @@
   "editSaveFailed": "Не вдалося зберегти копію. Ваші зміни досі тут.",
   "editSwitchedToUtf8": "Збережено в UTF-8, щоб не втратити жодного символу.",
   "editCellStale": "Оновиться, коли ви відкриєте копію в Excel або Google Таблицях.",
+  "editFormulaInvalid": "У цій формулі є помилка.",
   "editAddRow": "Додати рядок",
   "editDeleteRow": "Видалити рядок",
   "editClearRow": "Очистити рядок",

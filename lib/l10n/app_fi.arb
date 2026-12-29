@@ -958,6 +958,7 @@
   "editSaveFailed": "Kopiota ei voitu tallentaa. Muutoksesi ovat yhä täällä.",
   "editSwitchedToUtf8": "Tallennettu UTF-8-muodossa, jotta kaikki merkit säilyvät.",
   "editCellStale": "Päivittyy, kun avaat kopion Excelissä tai Google Sheetsissä.",
+  "editFormulaInvalid": "Tässä kaavassa on virhe.",
   "editAddRow": "Lisää rivi",
   "editDeleteRow": "Poista rivi",
   "editClearRow": "Tyhjennä rivi",

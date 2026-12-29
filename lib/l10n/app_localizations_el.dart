@@ -3829,6 +3829,9 @@ class AppLocalizationsEl extends AppLocalizations {
       'Ενημερώνεται όταν ανοίξετε το αντίγραφο στο Excel ή στα Υπολογιστικά φύλλα Google.';
 
   @override
+  String get editFormulaInvalid => 'Αυτός ο τύπος περιέχει ένα λάθος.';
+
+  @override
   String get editAddRow => 'Προσθήκη γραμμής';
 
   @override

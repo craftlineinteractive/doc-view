@@ -3774,6 +3774,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Updates when you open the copy in Excel or Google Sheets.';
 
   @override
+  String get editFormulaInvalid => 'This formula has a mistake.';
+
+  @override
   String get editAddRow => 'Add row';
 
   @override
@@ -7636,7 +7639,7 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
   String get editAction => '[Éđîţ ẋẋ]';
 
   @override
-  String get editHint => '[Ťàþ ŵĥàţ ýôû ŵàñţ ţô çĥàñĝé. ẋẋẋẋẋẋẋẋẋẋẋ]';
+  String get editHint => '[Ťàþ ŵĥàţ ýôû ŵàñţ ţô çĥàñĝé. ẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String editSavedAs(String name) {
@@ -7644,11 +7647,11 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
   }
 
   @override
-  String get editLeaveTitle => '[Šàṽé ýôûř çĥàñĝéš? ẋẋẋẋẋẋẋ]';
+  String get editLeaveTitle => '[Šàṽé ýôûř çĥàñĝéš? ẋẋẋẋẋẋẋẋ]';
 
   @override
   String get editLeaveBody =>
-      '[Ýôûř çĥàñĝéš àřé šàṽéđ àš à ñéŵ çôþý. Ťĥé ôřîĝîñàł šţàýš àš îţ îš. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+      '[Ýôûř çĥàñĝéš àřé šàṽéđ àš à ñéŵ çôþý. Ťĥé ôřîĝîñàł šţàýš àš îţ îš. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String get editRestoreTitle => '[Çôñţîñûé ýôûř łàšţ çĥàñĝéš? ẋẋẋẋẋẋẋẋẋẋẋ]';
@@ -7659,27 +7662,27 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
 
   @override
   String get editSignedWarning =>
-      '[Ťĥîš ƒîłé ĥàš à đîĝîţàł šîĝñàţûřé. Ťĥé éđîţéđ çôþý ŵîłł ñô łôñĝéř ƀé šîĝñéđ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+      '[Ťĥîš ƒîłé ĥàš à đîĝîţàł šîĝñàţûřé. Ťĥé éđîţéđ çôþý ŵîłł ñô łôñĝéř ƀé šîĝñéđ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String get editUnavailable =>
-      '[Ťĥîš ƒîłé çàñ\'ţ ƀé éđîţéđ ĥéřé. ẋẋẋẋẋẋẋẋẋẋẋẋ]';
+      '[Ťĥîš ƒîłé çàñ\'ţ ƀé éđîţéđ ĥéřé. ẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String get editUnavailableTooLarge =>
-      '[Ťĥîš ƒîłé îš ţôô łàřĝé ţô éđîţ ĥéřé. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+      '[Ťĥîš ƒîłé îš ţôô łàřĝé ţô éđîţ ĥéřé. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String get editUnavailableProtected =>
-      '[Ƒîłéš ŵîţĥ à þàššŵôřđ çàñ\'ţ ƀé éđîţéđ ĥéřé. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+      '[Ƒîłéš ŵîţĥ à þàššŵôřđ çàñ\'ţ ƀé éđîţéđ ĥéřé. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String get editPartLocked =>
-      '[Ťĥîš þàřţ çàñ\'ţ ƀé éđîţéđ ĥéřé. ẋẋẋẋẋẋẋẋẋẋẋẋ]';
+      '[Ťĥîš þàřţ çàñ\'ţ ƀé éđîţéđ ĥéřé. ẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String get editSaveFailed =>
-      '[Ťĥé çôþý çôûłđñ\'ţ ƀé šàṽéđ. Ýôûř çĥàñĝéš àřé šţîłł ĥéřé. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+      '[Ťĥé çôþý çôûłđñ\'ţ ƀé šàṽéđ. Ýôûř çĥàñĝéš àřé šţîłł ĥéřé. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String get editSwitchedToUtf8 =>
@@ -7687,7 +7690,10 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
 
   @override
   String get editCellStale =>
-      '[Ûþđàţéš ŵĥéñ ýôû ôþéñ ţĥé çôþý îñ Éẋçéł ôř Ĝôôĝłé Šĥééţš. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+      '[Ûþđàţéš ŵĥéñ ýôû ôþéñ ţĥé çôþý îñ Éẋçéł ôř Ĝôôĝłé Šĥééţš. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get editFormulaInvalid => '[Ťĥîš ƒôřɱûłà ĥàš à ɱîšţàƙé. ẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String get editAddRow => '[Åđđ řôŵ ẋẋẋ]';
@@ -7703,5 +7709,5 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
 
   @override
   String get faqAnswer11 =>
-      '[Ýéš. Öþéñ à Ŵôřđ, Éẋçéł, ÞôŵéřÞôîñţ, ÇŠṼ ôř ţéẋţ ƒîłé àñđ ţàþ Éđîţ. Ýôûř çĥàñĝéš àřé šàṽéđ àš à ñéŵ çôþý, àñđ ţĥé ôřîĝîñàł šţàýš àš îţ îš. Þîçţûřéš, çĥàřţš àñđ þàĝé đéšîĝñ çàñ\'ţ ƀé çĥàñĝéđ ĥéřé.\n\nƑôř à ÞÐƑ, Éđîţ ôƒƒéřš Åđđ ţéẋţ, Šîĝñ àñđ Ṁàñàĝé þàĝéš. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+      '[Ýéš. Öþéñ à Ŵôřđ, Éẋçéł, ÞôŵéřÞôîñţ, ÇŠṼ ôř ţéẋţ ƒîłé àñđ ţàþ Éđîţ. Ýôûř çĥàñĝéš àřé šàṽéđ àš à ñéŵ çôþý, àñđ ţĥé ôřîĝîñàł šţàýš àš îţ îš. Þîçţûřéš, çĥàřţš àñđ þàĝé đéšîĝñ çàñ\'ţ ƀé çĥàñĝéđ ĥéřé.\n\nƑôř à ÞÐƑ, Éđîţ ôƒƒéřš Åđđ ţéẋţ, Šîĝñ àñđ Ṁàñàĝé þàĝéš. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 }

@@ -3766,6 +3766,9 @@ class AppLocalizationsBn extends AppLocalizations {
       'Excel বা Google Sheets-এ কপিটি খুললে এটি আপডেট হবে।';
 
   @override
+  String get editFormulaInvalid => 'এই সূত্রে একটি ভুল আছে।';
+
+  @override
   String get editAddRow => 'সারি যোগ করুন';
 
   @override

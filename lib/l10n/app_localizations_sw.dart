@@ -3807,6 +3807,9 @@ class AppLocalizationsSw extends AppLocalizations {
       'Itasasishwa ukifungua nakala katika Excel au Majedwali ya Google.';
 
   @override
+  String get editFormulaInvalid => 'Fomula hii ina kosa.';
+
+  @override
   String get editAddRow => 'Ongeza safu mlalo';
 
   @override

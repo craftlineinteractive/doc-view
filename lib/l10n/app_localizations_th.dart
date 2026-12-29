@@ -3707,6 +3707,9 @@ class AppLocalizationsTh extends AppLocalizations {
       'จะอัปเดตเมื่อคุณเปิดสำเนาใน Excel หรือ Google ชีต';
 
   @override
+  String get editFormulaInvalid => 'สูตรนี้มีข้อผิดพลาด';
+
+  @override
   String get editAddRow => 'เพิ่มแถว';
 
   @override

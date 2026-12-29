@@ -3877,6 +3877,9 @@ class AppLocalizationsPl extends AppLocalizations {
       'Zaktualizuje się po otwarciu kopii w Excelu lub Arkuszach Google.';
 
   @override
+  String get editFormulaInvalid => 'Ta formuła zawiera błąd.';
+
+  @override
   String get editAddRow => 'Dodaj wiersz';
 
   @override

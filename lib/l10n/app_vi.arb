@@ -958,6 +958,7 @@
   "editSaveFailed": "Không thể lưu bản sao. Các thay đổi của bạn vẫn còn ở đây.",
   "editSwitchedToUtf8": "Đã lưu dưới dạng UTF-8 để giữ lại mọi ký tự.",
   "editCellStale": "Sẽ cập nhật khi bạn mở bản sao trong Excel hoặc Google Trang tính.",
+  "editFormulaInvalid": "Công thức này có lỗi.",
   "editAddRow": "Thêm hàng",
   "editDeleteRow": "Xóa hàng",
   "editClearRow": "Xóa nội dung hàng",

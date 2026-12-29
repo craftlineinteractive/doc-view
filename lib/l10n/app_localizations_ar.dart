@@ -3760,6 +3760,9 @@ class AppLocalizationsAr extends AppLocalizations {
       'يتحدّث عند فتح النسخة في Excel أو جداول بيانات Google.';
 
   @override
+  String get editFormulaInvalid => 'يوجد خطأ في هذه الصيغة.';
+
+  @override
   String get editAddRow => 'إضافة صف';
 
   @override

@@ -3763,6 +3763,9 @@ class AppLocalizationsMs extends AppLocalizations {
       'Dikemas kini apabila anda membuka salinan dalam Excel atau Google Sheets.';
 
   @override
+  String get editFormulaInvalid => 'Formula ini mempunyai kesilapan.';
+
+  @override
   String get editAddRow => 'Tambah baris';
 
   @override

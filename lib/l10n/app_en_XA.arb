@@ -4879,7 +4879,7 @@
   "@editAction": {
     "description": "Button in the bottom row of a document that starts changing its content"
   },
-  "editHint": "[Ťàþ ŵĥàţ ýôû ŵàñţ ţô çĥàñĝé. ẋẋẋẋẋẋẋẋẋẋẋ]",
+  "editHint": "[Ťàþ ŵĥàţ ýôû ŵàñţ ţô çĥàñĝé. ẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@editHint": {
     "description": "Short message when editing a table, Word file or presentation starts"
   },
@@ -4892,11 +4892,11 @@
       }
     }
   },
-  "editLeaveTitle": "[Šàṽé ýôûř çĥàñĝéš? ẋẋẋẋẋẋẋ]",
+  "editLeaveTitle": "[Šàṽé ýôûř çĥàñĝéš? ẋẋẋẋẋẋẋẋ]",
   "@editLeaveTitle": {
     "description": "Title of the question when leaving with unsaved changes"
   },
-  "editLeaveBody": "[Ýôûř çĥàñĝéš àřé šàṽéđ àš à ñéŵ çôþý. Ťĥé ôřîĝîñàł šţàýš àš îţ îš. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "editLeaveBody": "[Ýôûř çĥàñĝéš àřé šàṽéđ àš à ñéŵ çôþý. Ťĥé ôřîĝîñàł šţàýš àš îţ îš. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@editLeaveBody": {
     "description": "Text of the question when leaving with unsaved changes"
   },
@@ -4908,27 +4908,27 @@
   "@editRestoreBody": {
     "description": "Text of the question when unsaved changes from an earlier time are found"
   },
-  "editSignedWarning": "[Ťĥîš ƒîłé ĥàš à đîĝîţàł šîĝñàţûřé. Ťĥé éđîţéđ çôþý ŵîłł ñô łôñĝéř ƀé šîĝñéđ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "editSignedWarning": "[Ťĥîš ƒîłé ĥàš à đîĝîţàł šîĝñàţûřé. Ťĥé éđîţéđ çôþý ŵîłł ñô łôñĝéř ƀé šîĝñéđ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@editSignedWarning": {
     "description": "Warning before editing a digitally signed file"
   },
-  "editUnavailable": "[Ťĥîš ƒîłé çàñ'ţ ƀé éđîţéđ ĥéřé. ẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "editUnavailable": "[Ťĥîš ƒîłé çàñ'ţ ƀé éđîţéđ ĥéřé. ẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@editUnavailable": {
     "description": "Message when a file can't be edited for a technical reason"
   },
-  "editUnavailableTooLarge": "[Ťĥîš ƒîłé îš ţôô łàřĝé ţô éđîţ ĥéřé. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "editUnavailableTooLarge": "[Ťĥîš ƒîłé îš ţôô łàřĝé ţô éđîţ ĥéřé. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@editUnavailableTooLarge": {
     "description": "Message when a file is too large to edit"
   },
-  "editUnavailableProtected": "[Ƒîłéš ŵîţĥ à þàššŵôřđ çàñ'ţ ƀé éđîţéđ ĥéřé. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "editUnavailableProtected": "[Ƒîłéš ŵîţĥ à þàššŵôřđ çàñ'ţ ƀé éđîţéđ ĥéřé. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@editUnavailableProtected": {
     "description": "Message when a file with a password can't be edited"
   },
-  "editPartLocked": "[Ťĥîš þàřţ çàñ'ţ ƀé éđîţéđ ĥéřé. ẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "editPartLocked": "[Ťĥîš þàřţ çàñ'ţ ƀé éđîţéđ ĥéřé. ẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@editPartLocked": {
     "description": "Message after tapping a part that can't be edited"
   },
-  "editSaveFailed": "[Ťĥé çôþý çôûłđñ'ţ ƀé šàṽéđ. Ýôûř çĥàñĝéš àřé šţîłł ĥéřé. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "editSaveFailed": "[Ťĥé çôþý çôûłđñ'ţ ƀé šàṽéđ. Ýôûř çĥàñĝéš àřé šţîłł ĥéřé. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@editSaveFailed": {
     "description": "Message when saving the edited copy failed"
   },
@@ -4936,9 +4936,13 @@
   "@editSwitchedToUtf8": {
     "description": "Message when a text file needed another character encoding; keep UTF-8"
   },
-  "editCellStale": "[Ûþđàţéš ŵĥéñ ýôû ôþéñ ţĥé çôþý îñ Éẋçéł ôř Ĝôôĝłé Šĥééţš. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "editCellStale": "[Ûþđàţéš ŵĥéñ ýôû ôþéñ ţĥé çôþý îñ Éẋçéł ôř Ĝôôĝłé Šĥééţš. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@editCellStale": {
     "description": "Shown for a cell whose formula this app can't calculate"
+  },
+  "editFormulaInvalid": "[Ťĥîš ƒôřɱûłà ĥàš à ɱîšţàƙé. ẋẋẋẋẋẋẋẋẋẋẋ]",
+  "@editFormulaInvalid": {
+    "description": "Shown when a formula typed into an Excel cell can't be read, for example because a bracket is missing."
   },
   "editAddRow": "[Åđđ řôŵ ẋẋẋ]",
   "@editAddRow": {
@@ -4956,7 +4960,7 @@
   "@faqQuestion11": {
     "description": "FAQ question about editing"
   },
-  "faqAnswer11": "[Ýéš. Öþéñ à Ŵôřđ, Éẋçéł, ÞôŵéřÞôîñţ, ÇŠṼ ôř ţéẋţ ƒîłé àñđ ţàþ Éđîţ. Ýôûř çĥàñĝéš àřé šàṽéđ àš à ñéŵ çôþý, àñđ ţĥé ôřîĝîñàł šţàýš àš îţ îš. Þîçţûřéš, çĥàřţš àñđ þàĝé đéšîĝñ çàñ'ţ ƀé çĥàñĝéđ ĥéřé.\n\nƑôř à ÞÐƑ, Éđîţ ôƒƒéřš Åđđ ţéẋţ, Šîĝñ àñđ Ṁàñàĝé þàĝéš. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "faqAnswer11": "[Ýéš. Öþéñ à Ŵôřđ, Éẋçéł, ÞôŵéřÞôîñţ, ÇŠṼ ôř ţéẋţ ƒîłé àñđ ţàþ Éđîţ. Ýôûř çĥàñĝéš àřé šàṽéđ àš à ñéŵ çôþý, àñđ ţĥé ôřîĝîñàł šţàýš àš îţ îš. Þîçţûřéš, çĥàřţš àñđ þàĝé đéšîĝñ çàñ'ţ ƀé çĥàñĝéđ ĥéřé.\n\nƑôř à ÞÐƑ, Éđîţ ôƒƒéřš Åđđ ţéẋţ, Šîĝñ àñđ Ṁàñàĝé þàĝéš. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@faqAnswer11": {
     "description": "FAQ answer about editing"
   }

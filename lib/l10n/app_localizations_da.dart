@@ -3787,6 +3787,9 @@ class AppLocalizationsDa extends AppLocalizations {
       'Opdateres, når du åbner kopien i Excel eller Google Sheets.';
 
   @override
+  String get editFormulaInvalid => 'Der er en fejl i denne formel.';
+
+  @override
   String get editAddRow => 'Tilføj række';
 
   @override

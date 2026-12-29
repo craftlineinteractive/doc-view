@@ -958,6 +958,7 @@
   "editSaveFailed": "De kopie kon niet worden opgeslagen. Je wijzigingen zijn er nog.",
   "editSwitchedToUtf8": "Opgeslagen als UTF-8 zodat alle tekens behouden blijven.",
   "editCellStale": "Wordt bijgewerkt als je de kopie opent in Excel of Google Spreadsheets.",
+  "editFormulaInvalid": "Deze formule bevat een fout.",
   "editAddRow": "Rij toevoegen",
   "editDeleteRow": "Rij verwijderen",
   "editClearRow": "Rij leegmaken",

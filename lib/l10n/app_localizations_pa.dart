@@ -3771,6 +3771,9 @@ class AppLocalizationsPa extends AppLocalizations {
       'ਜਦੋਂ ਤੁਸੀਂ ਕਾਪੀ ਨੂੰ Excel ਜਾਂ Google Sheets ਵਿੱਚ ਖੋਲ੍ਹੋਗੇ ਤਾਂ ਇਹ ਅੱਪਡੇਟ ਹੋਵੇਗਾ।';
 
   @override
+  String get editFormulaInvalid => 'ਇਸ ਫਾਰਮੂਲੇ ਵਿੱਚ ਇੱਕ ਗਲਤੀ ਹੈ।';
+
+  @override
   String get editAddRow => 'ਕਤਾਰ ਜੋੜੋ';
 
   @override

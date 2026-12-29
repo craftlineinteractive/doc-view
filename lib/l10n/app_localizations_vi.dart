@@ -3729,6 +3729,9 @@ class AppLocalizationsVi extends AppLocalizations {
       'Sẽ cập nhật khi bạn mở bản sao trong Excel hoặc Google Trang tính.';
 
   @override
+  String get editFormulaInvalid => 'Công thức này có lỗi.';
+
+  @override
   String get editAddRow => 'Thêm hàng';
 
   @override

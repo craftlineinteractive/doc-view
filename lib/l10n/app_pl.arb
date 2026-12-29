@@ -958,6 +958,7 @@
   "editSaveFailed": "Nie udało się zapisać kopii. Twoje zmiany nadal tu są.",
   "editSwitchedToUtf8": "Zapisano w UTF-8, aby zachować wszystkie znaki.",
   "editCellStale": "Zaktualizuje się po otwarciu kopii w Excelu lub Arkuszach Google.",
+  "editFormulaInvalid": "Ta formuła zawiera błąd.",
   "editAddRow": "Dodaj wiersz",
   "editDeleteRow": "Usuń wiersz",
   "editClearRow": "Wyczyść wiersz",

@@ -958,6 +958,7 @@
   "editSaveFailed": "Salinan tidak dapat disimpan. Perubahan anda masih ada di sini.",
   "editSwitchedToUtf8": "Disimpan sebagai UTF-8 supaya semua aksara dikekalkan.",
   "editCellStale": "Dikemas kini apabila anda membuka salinan dalam Excel atau Google Sheets.",
+  "editFormulaInvalid": "Formula ini mempunyai kesilapan.",
   "editAddRow": "Tambah baris",
   "editDeleteRow": "Padam baris",
   "editClearRow": "Kosongkan baris",

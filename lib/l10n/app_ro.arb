@@ -958,6 +958,7 @@
   "editSaveFailed": "Copia nu a putut fi salvată. Modificările tale sunt încă aici.",
   "editSwitchedToUtf8": "Salvat ca UTF-8 pentru a păstra toate caracterele.",
   "editCellStale": "Se actualizează când deschizi copia în Excel sau Foi de calcul Google.",
+  "editFormulaInvalid": "Această formulă conține o greșeală.",
   "editAddRow": "Adaugă rând",
   "editDeleteRow": "Șterge rândul",
   "editClearRow": "Golește rândul",

@@ -152,6 +152,9 @@ class _NumberPattern {
   final int decimals;
 }
 
+bool isPercentFormat(String? format) =>
+    _NumberPattern.of(format ?? '').isPercent;
+
 /// Number of characters that [formatCellDisplayValue] shows at most for a cell
 /// that is not text, without the cost of formatting it.
 int displayLength(SpreadsheetCell cell) {

@@ -958,6 +958,7 @@
   "editSaveFailed": "Kopii se nepodařilo uložit. Vaše změny tu stále jsou.",
   "editSwitchedToUtf8": "Uloženo v kódování UTF-8, aby se zachovaly všechny znaky.",
   "editCellStale": "Aktualizuje se, až kopii otevřete v Excelu nebo Tabulkách Google.",
+  "editFormulaInvalid": "V tomto vzorci je chyba.",
   "editAddRow": "Přidat řádek",
   "editDeleteRow": "Smazat řádek",
   "editClearRow": "Vymazat obsah řádku",

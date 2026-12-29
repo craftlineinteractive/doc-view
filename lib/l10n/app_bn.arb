@@ -958,6 +958,7 @@
   "editSaveFailed": "কপিটি সেভ করা যায়নি। আপনার পরিবর্তনগুলো এখনও এখানেই আছে।",
   "editSwitchedToUtf8": "সব অক্ষর ঠিক রাখতে UTF-8 হিসেবে সেভ করা হয়েছে।",
   "editCellStale": "Excel বা Google Sheets-এ কপিটি খুললে এটি আপডেট হবে।",
+  "editFormulaInvalid": "এই সূত্রে একটি ভুল আছে।",
   "editAddRow": "সারি যোগ করুন",
   "editDeleteRow": "সারি মুছুন",
   "editClearRow": "সারি খালি করুন",

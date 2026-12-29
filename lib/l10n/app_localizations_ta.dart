@@ -3822,6 +3822,9 @@ class AppLocalizationsTa extends AppLocalizations {
       'நகலை Excel அல்லது Google Sheets-இல் திறக்கும்போது புதுப்பிக்கப்படும்.';
 
   @override
+  String get editFormulaInvalid => 'இந்தச் சூத்திரத்தில் ஒரு பிழை உள்ளது.';
+
+  @override
   String get editAddRow => 'வரிசையைச் சேர்';
 
   @override

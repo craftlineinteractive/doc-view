@@ -958,6 +958,7 @@
   "editSaveFailed": "לא ניתן היה לשמור את העותק. השינויים עדיין כאן.",
   "editSwitchedToUtf8": "נשמר בקידוד UTF-8 כדי לשמור על כל התווים.",
   "editCellStale": "יתעדכן כשתפתחו את העותק ב-Excel או ב-Google Sheets.",
+  "editFormulaInvalid": "יש שגיאה בנוסחה הזו.",
   "editAddRow": "הוספת שורה",
   "editDeleteRow": "מחיקת שורה",
   "editClearRow": "ניקוי שורה",

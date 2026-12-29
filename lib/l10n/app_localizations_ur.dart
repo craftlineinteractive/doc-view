@@ -3774,6 +3774,9 @@ class AppLocalizationsUr extends AppLocalizations {
       'جب آپ کاپی کو Excel یا Google Sheets میں کھولیں گے تو یہ اپ ڈیٹ ہوگا۔';
 
   @override
+  String get editFormulaInvalid => 'اس فارمولے میں ایک غلطی ہے۔';
+
+  @override
   String get editAddRow => 'قطار شامل کریں';
 
   @override

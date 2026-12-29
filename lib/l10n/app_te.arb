@@ -958,6 +958,7 @@
   "editSaveFailed": "కాపీని సేవ్ చేయలేకపోయాము. మీ మార్పులు ఇంకా ఇక్కడే ఉన్నాయి.",
   "editSwitchedToUtf8": "అన్ని అక్షరాలు ఉండేలా UTF-8 గా సేవ్ అయింది.",
   "editCellStale": "మీరు కాపీని Excel లేదా Google Sheets లో తెరిచినప్పుడు ఇది అప్‌డేట్ అవుతుంది.",
+  "editFormulaInvalid": "ఈ ఫార్ములాలో ఒక తప్పు ఉంది.",
   "editAddRow": "వరుసను జోడించండి",
   "editDeleteRow": "వరుసను తొలగించండి",
   "editClearRow": "వరుసను ఖాళీ చేయండి",

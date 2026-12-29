@@ -3830,6 +3830,9 @@ class AppLocalizationsFil extends AppLocalizations {
       'Mag-a-update kapag binuksan mo ang kopya sa Excel o Google Sheets.';
 
   @override
+  String get editFormulaInvalid => 'May mali sa formula na ito.';
+
+  @override
   String get editAddRow => 'Magdagdag ng row';
 
   @override

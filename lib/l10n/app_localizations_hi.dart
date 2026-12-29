@@ -3799,6 +3799,9 @@ class AppLocalizationsHi extends AppLocalizations {
       'कॉपी को Excel या Google Sheets में खोलने पर यह अपडेट होगा।';
 
   @override
+  String get editFormulaInvalid => 'इस फ़ॉर्मूले में एक गलती है।';
+
+  @override
   String get editAddRow => 'पंक्ति जोड़ें';
 
   @override

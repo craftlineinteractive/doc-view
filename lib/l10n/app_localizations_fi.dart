@@ -3795,6 +3795,9 @@ class AppLocalizationsFi extends AppLocalizations {
       'Päivittyy, kun avaat kopion Excelissä tai Google Sheetsissä.';
 
   @override
+  String get editFormulaInvalid => 'Tässä kaavassa on virhe.';
+
+  @override
   String get editAddRow => 'Lisää rivi';
 
   @override

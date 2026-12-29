@@ -3781,6 +3781,9 @@ class AppLocalizationsSv extends AppLocalizations {
       'Uppdateras när du öppnar kopian i Excel eller Google Kalkylark.';
 
   @override
+  String get editFormulaInvalid => 'Det finns ett fel i den här formeln.';
+
+  @override
   String get editAddRow => 'Lägg till rad';
 
   @override

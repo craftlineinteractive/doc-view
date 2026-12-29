@@ -3823,6 +3823,9 @@ class AppLocalizationsPt extends AppLocalizations {
       'Atualiza quando você abrir a cópia no Excel ou no Planilhas Google.';
 
   @override
+  String get editFormulaInvalid => 'Esta fórmula tem um erro.';
+
+  @override
   String get editAddRow => 'Adicionar linha';
 
   @override
@@ -7656,6 +7659,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get editCellStale =>
       'Atualiza quando você abrir a cópia no Excel ou no Planilhas Google.';
+
+  @override
+  String get editFormulaInvalid => 'Esta fórmula tem um erro.';
 
   @override
   String get editAddRow => 'Adicionar linha';

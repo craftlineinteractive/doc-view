@@ -958,6 +958,7 @@
   "editSaveFailed": "Hindi na-save ang kopya. Narito pa rin ang mga pagbabago mo.",
   "editSwitchedToUtf8": "Na-save bilang UTF-8 para manatili ang lahat ng character.",
   "editCellStale": "Mag-a-update kapag binuksan mo ang kopya sa Excel o Google Sheets.",
+  "editFormulaInvalid": "May mali sa formula na ito.",
   "editAddRow": "Magdagdag ng row",
   "editDeleteRow": "I-delete ang row",
   "editClearRow": "I-clear ang row",

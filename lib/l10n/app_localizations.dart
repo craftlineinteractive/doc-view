@@ -6395,6 +6395,12 @@ abstract class AppLocalizations {
   /// **'Updates when you open the copy in Excel or Google Sheets.'**
   String get editCellStale;
 
+  /// Shown when a formula typed into an Excel cell can't be read, for example because a bracket is missing.
+  ///
+  /// In en, this message translates to:
+  /// **'This formula has a mistake.'**
+  String get editFormulaInvalid;
+
   /// Adds an empty row to a table
   ///
   /// In en, this message translates to:

@@ -958,6 +958,7 @@
   "editSaveFailed": "A másolatot nem sikerült menteni. A módosításaid még itt vannak.",
   "editSwitchedToUtf8": "UTF-8 kódolással mentve, hogy minden karakter megmaradjon.",
   "editCellStale": "Akkor frissül, amikor a másolatot Excelben vagy a Google Táblázatokban megnyitod.",
+  "editFormulaInvalid": "Ebben a képletben hiba van.",
   "editAddRow": "Sor hozzáadása",
   "editDeleteRow": "Sor törlése",
   "editClearRow": "Sor ürítése",

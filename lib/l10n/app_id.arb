@@ -1036,6 +1036,7 @@
   "editSaveFailed": "Salinan tidak dapat disimpan. Perubahan Anda masih ada di sini.",
   "editSwitchedToUtf8": "Disimpan sebagai UTF-8 agar semua karakter tetap ada.",
   "editCellStale": "Diperbarui saat Anda membuka salinan di Excel atau Google Sheets.",
+  "editFormulaInvalid": "Rumus ini mengandung kesalahan.",
   "editAddRow": "Tambah baris",
   "editDeleteRow": "Hapus baris",
   "editClearRow": "Kosongkan baris",

@@ -958,6 +958,7 @@
   "editSaveFailed": "Kopien kunne ikke lagres. Endringene dine er fortsatt her.",
   "editSwitchedToUtf8": "Lagret som UTF-8 slik at alle tegn beholdes.",
   "editCellStale": "Oppdateres når du åpner kopien i Excel eller Google Regneark.",
+  "editFormulaInvalid": "Det er en feil i denne formelen.",
   "editAddRow": "Legg til rad",
   "editDeleteRow": "Slett rad",
   "editClearRow": "Tøm rad",

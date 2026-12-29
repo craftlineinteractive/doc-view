@@ -3781,6 +3781,9 @@ class AppLocalizationsTr extends AppLocalizations {
       'Kopyayı Excel\'de veya Google E-Tablolar\'da açtığınızda güncellenir.';
 
   @override
+  String get editFormulaInvalid => 'Bu formülde bir hata var.';
+
+  @override
   String get editAddRow => 'Satır ekle';
 
   @override

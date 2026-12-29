@@ -3,6 +3,7 @@ import 'dart:io';
 import 'dart:isolate';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:open_filex/open_filex.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -22,6 +23,10 @@ import '../../shared/widgets/reader/reader_loading.dart';
 import '../../shared/widgets/reader/reader_orientation.dart';
 import '../../shared/widgets/reader/reader_search_bar.dart';
 import '../providers/providers.dart';
+import 'edit/edit_flow.dart';
+import 'edit/edit_session_controller.dart';
+import 'edit/edit_top_bar.dart';
+import 'edit/text_edit_view.dart';
 import 'widgets/viewer_more_sheet.dart';
 
 /// Data class holding processed text lines and truncation status.
@@ -153,6 +158,12 @@ class _TxtViewerScreenState extends ConsumerState<TxtViewerScreen> {
   Map<int, List<TxtMatch>> _matchesByLine = const {};
   int? _currentMatchIndex;
 
+  final GlobalKey _listKey = GlobalKey();
+  final GlobalKey<TextEditViewState> _editKey = GlobalKey();
+  EditSessionController? _session;
+  TextPlace _editPlace = (line: 0, top: 0);
+  bool _hasInput = false;
+
   @override
   void initState() {
     super.initState();
@@ -220,6 +231,41 @@ class _TxtViewerScreenState extends ConsumerState<TxtViewerScreen> {
         return data;
       });
     });
+  }
+
+  Future<void> _startEditing(DocFile file) async {
+    final session = await startEditing(context, ref, file);
+    if (session == null) return;
+    if (!mounted) return session.dispose();
+    setState(() {
+      _editPlace = _placeOnScreen();
+      _hasInput = false;
+      _session = session;
+    });
+  }
+
+  Future<void> _flushInput() async => _editKey.currentState?.flush();
+
+  /// The first line that is at least partly on the screen.
+  TextPlace _placeOnScreen() {
+    final box = _listKey.currentContext?.findRenderObject();
+    RenderSliverMultiBoxAdaptor? list;
+    void find(RenderObject child) {
+      if (child is RenderSliverMultiBoxAdaptor) {
+        list = child;
+      } else {
+        child.visitChildren(find);
+      }
+    }
+
+    box?.visitChildren(find);
+    for (var line = list?.firstChild;
+        line != null;
+        line = list!.childAfter(line)) {
+      final top = line.localToGlobal(Offset.zero, ancestor: box).dy;
+      if (top + line.size.height > 0) return (line: list!.indexOf(line), top: top);
+    }
+    return (line: 0, top: 0);
   }
 
   void _toggleChrome() {
@@ -494,7 +540,14 @@ class _TxtViewerScreenState extends ConsumerState<TxtViewerScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => EditScope(
+        session: _session,
+        onEnded: () => setState(() => _session = null),
+        onBeforeLeave: _flushInput,
+        child: _buildScreen(context),
+      );
+
+  Widget _buildScreen(BuildContext context) {
     final tokens = context.tokens;
     final l10n = context.l10n;
     final isDark = Theme.of(context).brightness == Brightness.dark;
@@ -517,216 +570,264 @@ class _TxtViewerScreenState extends ConsumerState<TxtViewerScreen> {
       surfaceFg = _isInverted ? Colors.white : tokens.textPrimary;
     }
 
+    final session = _session;
+
     return Scaffold(
       backgroundColor: tokens.readerCanvas,
       body: Stack(
         children: [
           // 1. Text reading canvas
           Positioned.fill(
-            child: Listener(
-              behavior: HitTestBehavior.translucent,
-              onPointerDown: (event) {
-                _pointerDownPosition = event.position;
-                _pointerDownTime = DateTime.now();
-                _hadSelectionOnDown = _hasSelection;
-              },
-              onPointerUp: (event) {
-                final downPos = _pointerDownPosition;
-                final downTime = _pointerDownTime;
-                _pointerDownPosition = null;
-                _pointerDownTime = null;
-                if (downPos == null || downTime == null || _hadSelectionOnDown) {
-                  return;
-                }
-                final moved = (event.position - downPos).distance;
-                final elapsed = DateTime.now().difference(downTime);
-                if (moved < 12.0 && elapsed.inMilliseconds < 350) {
-                  _toggleChrome();
-                }
-              },
-              child: FutureBuilder<TxtContent>(
-                future: _contentFuture,
-                builder: (context, snapshot) {
-                  if (snapshot.connectionState == ConnectionState.waiting) {
-                    return const ReaderLoading();
-                  }
-
-                  if (snapshot.hasError) {
-                    return _buildErrorBody(context, tokens, l10n);
-                  }
-
-                  final data = snapshot.data!;
-                  final lines = data.lines;
-
-                  return Container(
-                    color: surfaceBg,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          AnimatedContainer(
-                            duration: const Duration(milliseconds: 200),
-                            curve: Curves.easeOut,
-                            height: (_showChrome || _isSearching)
-                                ? (topInset + 60)
-                                : 0,
-                          ),
-
-                        // Truncation notice banner
-                        if (data.isTruncated && !_dismissedTruncationBanner)
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 16,
-                              vertical: 10,
-                            ),
-                            color: tokens.blueTint,
-                            child: Row(
-                              children: [
-                                Icon(
-                                  Icons.info_outline_rounded,
-                                  size: 18,
-                                  color: tokens.primaryBlue,
-                                ),
-                                const SizedBox(width: 10),
-                                Expanded(
-                                  child: Text(
-                                    l10n.txtViewerTruncationBanner,
-                                    style: DocViewTypography.bodySm.copyWith(
-                                      color: tokens.primaryBlue,
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                                  ),
-                                ),
-                                GestureDetector(
-                                  onTap: () {
-                                    setState(() {
-                                      _dismissedTruncationBanner = true;
-                                    });
-                                  },
-                                  child: Padding(
-                                    padding: const EdgeInsets.all(4),
-                                    child: Icon(
-                                      Icons.close_rounded,
-                                      size: 16,
-                                      color: tokens.primaryBlue,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-
-                        // Virtualized Line List with Match Highlighting & SelectionArea
-                        Expanded(
-                          child: SelectionArea(
-                            onSelectionChanged: (content) {
-                              _hasSelection = content != null &&
-                                  content.plainText.isNotEmpty;
-                            },
-                            child: ListView.builder(
-                              controller: _scrollController,
-                              padding: EdgeInsets.fromLTRB(
-                                20,
-                                16,
-                                20,
-                                ReaderBottomRow.coveredHeight(bottomInset) + 16,
-                              ),
-                              itemCount: lines.length,
-                              itemBuilder: (context, index) {
-                                final line = lines[index];
-                                final lineMatches = _matchesByLine[index];
-
-                                return _buildLineWidget(
-                                  line: line,
-                                  lineMatches: lineMatches,
-                                  textColor: surfaceFg,
-                                );
-                              },
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  );
+            // Keeps its place while the text is edited.
+            child: Offstage(
+              offstage: session != null,
+              child: Listener(
+                behavior: HitTestBehavior.translucent,
+                onPointerDown: (event) {
+                  _pointerDownPosition = event.position;
+                  _pointerDownTime = DateTime.now();
+                  _hadSelectionOnDown = _hasSelection;
                 },
+                onPointerUp: (event) {
+                  final downPos = _pointerDownPosition;
+                  final downTime = _pointerDownTime;
+                  _pointerDownPosition = null;
+                  _pointerDownTime = null;
+                  if (downPos == null || downTime == null || _hadSelectionOnDown) {
+                    return;
+                  }
+                  final moved = (event.position - downPos).distance;
+                  final elapsed = DateTime.now().difference(downTime);
+                  if (moved < 12.0 && elapsed.inMilliseconds < 350) {
+                    _toggleChrome();
+                  }
+                },
+                child: FutureBuilder<TxtContent>(
+                  future: _contentFuture,
+                  builder: (context, snapshot) {
+                    if (snapshot.connectionState == ConnectionState.waiting) {
+                      return const ReaderLoading();
+                    }
+
+                    if (snapshot.hasError) {
+                      return _buildErrorBody(context, tokens, l10n);
+                    }
+
+                    final data = snapshot.data!;
+                    final lines = data.lines;
+
+                    return Container(
+                      color: surfaceBg,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            AnimatedContainer(
+                              duration: const Duration(milliseconds: 200),
+                              curve: Curves.easeOut,
+                              height: (_showChrome || _isSearching)
+                                  ? (topInset + 60)
+                                  : 0,
+                            ),
+
+                          // Truncation notice banner
+                          if (data.isTruncated && !_dismissedTruncationBanner)
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 16,
+                                vertical: 10,
+                              ),
+                              color: tokens.blueTint,
+                              child: Row(
+                                children: [
+                                  Icon(
+                                    Icons.info_outline_rounded,
+                                    size: 18,
+                                    color: tokens.primaryBlue,
+                                  ),
+                                  const SizedBox(width: 10),
+                                  Expanded(
+                                    child: Text(
+                                      l10n.txtViewerTruncationBanner,
+                                      style: DocViewTypography.bodySm.copyWith(
+                                        color: tokens.primaryBlue,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    ),
+                                  ),
+                                  GestureDetector(
+                                    onTap: () {
+                                      setState(() {
+                                        _dismissedTruncationBanner = true;
+                                      });
+                                    },
+                                    child: Padding(
+                                      padding: const EdgeInsets.all(4),
+                                      child: Icon(
+                                        Icons.close_rounded,
+                                        size: 16,
+                                        color: tokens.primaryBlue,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+
+                          // Virtualized Line List with Match Highlighting & SelectionArea
+                          Expanded(
+                            child: SelectionArea(
+                              onSelectionChanged: (content) {
+                                _hasSelection = content != null &&
+                                    content.plainText.isNotEmpty;
+                              },
+                              child: ListView.builder(
+                                key: _listKey,
+                                controller: _scrollController,
+                                padding: EdgeInsets.fromLTRB(
+                                  20,
+                                  16,
+                                  20,
+                                  ReaderBottomRow.coveredHeight(bottomInset) + 16,
+                                ),
+                                itemCount: lines.length,
+                                itemBuilder: (context, index) {
+                                  final line = lines[index];
+                                  final lineMatches = _matchesByLine[index];
+
+                                  return _buildLineWidget(
+                                    line: line,
+                                    lineMatches: lineMatches,
+                                    textColor: surfaceFg,
+                                  );
+                                },
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    );
+                  },
+                ),
               ),
             ),
           ),
 
+          if (session != null)
+            Positioned.fill(
+              child: Column(
+                children: [
+                  EditTopBar(
+                    session: session,
+                    hasInput: _hasInput,
+                    onBeforeAction: _flushInput,
+                  ),
+                  Expanded(
+                    child: ColoredBox(
+                      color: surfaceBg,
+                      child: TextEditView(
+                        key: _editKey,
+                        session: session,
+                        initialPlace: _editPlace,
+                        style: TextStyle(
+                          fontSize: _fontSize,
+                          fontFamily: _isMonospace ? 'monospace' : null,
+                          height: 1.5,
+                          color: surfaceFg,
+                        ),
+                        padding: EdgeInsets.fromLTRB(20, 16, 20, bottomInset + 24),
+                        onInputChanged: (hasInput) =>
+                            setState(() => _hasInput = hasInput),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
           // 2. Animated Top Bar / Search Bar
-          AnimatedPositioned(
-            duration: const Duration(milliseconds: 200),
-            curve: Curves.easeOut,
-            top: (_showChrome || _isSearching) ? 0 : -(100 + topInset),
-            left: 0,
-            right: 0,
-            child: _isSearching
-                ? ReaderSearchBar(
-                    controller: _searchController,
-                    onQueryChanged: _onSearchQueryChanged,
-                    onClose: _stopSearch,
-                    onPrevMatch: _prevMatch,
-                    onNextMatch: _nextMatch,
-                    onClear: () => _onSearchQueryChanged(''),
-                    currentMatchIndex: _currentMatchIndex,
-                    totalMatches: _matches.length,
-                    isSearching: _isSearchRunning,
-                    showNavigationChevrons: true,
-                  )
-                : _buildTopBar(tokens, l10n, isDark, topInset, currentFile),
-          ),
+          if (session == null)
+            AnimatedPositioned(
+              duration: const Duration(milliseconds: 200),
+              curve: Curves.easeOut,
+              top: (_showChrome || _isSearching) ? 0 : -(100 + topInset),
+              left: 0,
+              right: 0,
+              child: _isSearching
+                  ? ReaderSearchBar(
+                      controller: _searchController,
+                      onQueryChanged: _onSearchQueryChanged,
+                      onClose: _stopSearch,
+                      onPrevMatch: _prevMatch,
+                      onNextMatch: _nextMatch,
+                      onClear: () => _onSearchQueryChanged(''),
+                      currentMatchIndex: _currentMatchIndex,
+                      totalMatches: _matches.length,
+                      isSearching: _isSearchRunning,
+                      showNavigationChevrons: true,
+                    )
+                  : _buildTopBar(tokens, l10n, isDark, topInset, currentFile),
+            ),
 
           // 3. Animated Floating Bottom Toolbar ([ReaderBottomRow])
-          AnimatedPositioned(
-            duration: const Duration(milliseconds: 200),
-            curve: Curves.easeOut,
-            bottom: ReaderBottomRow.bottomOffset(
-              visible: _showChrome,
-              bottomInset: bottomInset,
+          if (session == null)
+            AnimatedPositioned(
+              duration: const Duration(milliseconds: 200),
+              curve: Curves.easeOut,
+              bottom: ReaderBottomRow.bottomOffset(
+                visible: _showChrome,
+                bottomInset: bottomInset,
+              ),
+              left: ReaderBottomRow.sideMargin,
+              right: ReaderBottomRow.sideMargin,
+              child: ReaderBottomRow(
+                items: [
+                  if (canEditFormat(currentFile.extension))
+                    ReaderBottomRowItem(
+                      icon: AppIcons.edit,
+                      label: l10n.editAction,
+                      tooltip: l10n.editAction,
+                      onTap: () => _startEditing(currentFile),
+                    ),
+                  // 1. Rotate
+                  ReaderBottomRowItem(
+                    icon: Icons.screen_rotation_outlined,
+                    label: l10n.readerActionRotate,
+                    tooltip: l10n.readerActionRotate,
+                    onTap: () => _orientationController.toggle(context),
+                  ),
+                  // 2. Search
+                  ReaderBottomRowItem(
+                    icon: Icons.search_rounded,
+                    label: l10n.readerActionSearch,
+                    tooltip: l10n.readerActionSearch,
+                    onTap: _startSearch,
+                  ),
+                  // 3. Invert
+                  ReaderBottomRowItem(
+                    icon: Icons.invert_colors_rounded,
+                    label: l10n.readerActionInvert,
+                    tooltip: l10n.readerActionInvert,
+                    isSelected: _isInverted,
+                    onTap: () {
+                      setState(() {
+                        _isInverted = !_isInverted;
+                      });
+                    },
+                  ),
+                  // 4. Share
+                  ReaderBottomRowItem(
+                    icon: AppIcons.share,
+                    label: l10n.readerActionShare,
+                    tooltip: l10n.readerActionShare,
+                    onTap: () {
+                      ref
+                          .read(fileActionsControllerProvider)
+                          .shareFiles([currentFile]);
+                    },
+                  ),
+                ],
+              ),
             ),
-            left: ReaderBottomRow.sideMargin,
-            right: ReaderBottomRow.sideMargin,
-            child: ReaderBottomRow(
-              items: [
-                // 1. Rotate
-                ReaderBottomRowItem(
-                  icon: Icons.screen_rotation_outlined,
-                  label: l10n.readerActionRotate,
-                  tooltip: l10n.readerActionRotate,
-                  onTap: () => _orientationController.toggle(context),
-                ),
-                // 2. Search
-                ReaderBottomRowItem(
-                  icon: Icons.search_rounded,
-                  label: l10n.readerActionSearch,
-                  tooltip: l10n.readerActionSearch,
-                  onTap: _startSearch,
-                ),
-                // 3. Invert
-                ReaderBottomRowItem(
-                  icon: Icons.invert_colors_rounded,
-                  label: l10n.readerActionInvert,
-                  tooltip: l10n.readerActionInvert,
-                  isSelected: _isInverted,
-                  onTap: () {
-                    setState(() {
-                      _isInverted = !_isInverted;
-                    });
-                  },
-                ),
-                // 4. Share
-                ReaderBottomRowItem(
-                  icon: AppIcons.share,
-                  label: l10n.readerActionShare,
-                  tooltip: l10n.readerActionShare,
-                  onTap: () {
-                    ref
-                        .read(fileActionsControllerProvider)
-                        .shareFiles([currentFile]);
-                  },
-                ),
-              ],
-            ),
-          ),
         ],
       ),
     );

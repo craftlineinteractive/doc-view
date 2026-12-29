@@ -3817,6 +3817,9 @@ class AppLocalizationsCs extends AppLocalizations {
       'Aktualizuje se, až kopii otevřete v Excelu nebo Tabulkách Google.';
 
   @override
+  String get editFormulaInvalid => 'V tomto vzorci je chyba.';
+
+  @override
   String get editAddRow => 'Přidat řádek';
 
   @override

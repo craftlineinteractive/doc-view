@@ -958,6 +958,7 @@
   "editSaveFailed": "Kopien kunne ikke gemmes. Dine ændringer er her stadig.",
   "editSwitchedToUtf8": "Gemt som UTF-8, så alle tegn bevares.",
   "editCellStale": "Opdateres, når du åbner kopien i Excel eller Google Sheets.",
+  "editFormulaInvalid": "Der er en fejl i denne formel.",
   "editAddRow": "Tilføj række",
   "editDeleteRow": "Slet række",
   "editClearRow": "Ryd række",

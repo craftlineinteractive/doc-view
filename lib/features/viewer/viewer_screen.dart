@@ -11,6 +11,7 @@ import '../../core/extensions/l10n_extension.dart';
 import '../../data/models/doc_file.dart';
 import '../../shared/widgets/reader/reader_loading.dart';
 import '../providers/providers.dart';
+import 'edit/edit_flow.dart';
 import 'image_viewer_screen.dart';
 import 'office_viewer_screen.dart';
 import 'pdf_viewer_screen.dart';
@@ -36,6 +37,9 @@ class ViewerScreen extends ConsumerStatefulWidget {
 
 class _ViewerScreenState extends ConsumerState<ViewerScreen> {
   bool _isChecking = true;
+
+  /// Back then belongs to the editor.
+  bool _isEditing = false;
 
   @override
   void initState() {
@@ -107,12 +111,19 @@ class _ViewerScreenState extends ConsumerState<ViewerScreen> {
     return PopScope(
       canPop: Navigator.of(context).canPop(),
       onPopInvokedWithResult: (didPop, result) {
-        if (didPop) return;
-        if (context.mounted) {
+        if (didPop || _isEditing) return;
+        // Without a page to go back to, as for a file from another app.
+        if (context.mounted && !Navigator.of(context).canPop()) {
           context.go('/home');
         }
       },
-      child: content,
+      child: NotificationListener<EditModeNotification>(
+        onNotification: (notification) {
+          _isEditing = notification.isEditing;
+          return true;
+        },
+        child: content,
+      ),
     );
   }
 

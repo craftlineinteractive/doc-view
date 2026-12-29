@@ -1036,6 +1036,7 @@
   "editSaveFailed": "La copie n'a pas pu être enregistrée. Vos modifications sont toujours là.",
   "editSwitchedToUtf8": "Enregistré en UTF-8 pour conserver tous les caractères.",
   "editCellStale": "Se met à jour quand vous ouvrez la copie dans Excel ou Google Sheets.",
+  "editFormulaInvalid": "Cette formule contient une erreur.",
   "editAddRow": "Ajouter une ligne",
   "editDeleteRow": "Supprimer la ligne",
   "editClearRow": "Vider la ligne",

@@ -3632,6 +3632,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get editCellStale => 'コピーを Excel または Google スプレッドシートで開くと更新されます。';
 
   @override
+  String get editFormulaInvalid => 'この数式には誤りがあります。';
+
+  @override
   String get editAddRow => '行を追加';
 
   @override

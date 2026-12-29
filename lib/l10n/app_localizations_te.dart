@@ -3792,6 +3792,9 @@ class AppLocalizationsTe extends AppLocalizations {
       'మీరు కాపీని Excel లేదా Google Sheets లో తెరిచినప్పుడు ఇది అప్‌డేట్ అవుతుంది.';
 
   @override
+  String get editFormulaInvalid => 'ఈ ఫార్ములాలో ఒక తప్పు ఉంది.';
+
+  @override
   String get editAddRow => 'వరుసను జోడించండి';
 
   @override

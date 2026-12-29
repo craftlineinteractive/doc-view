@@ -958,6 +958,7 @@
   "editSaveFailed": "コピーを保存できませんでした。変更はまだ残っています。",
   "editSwitchedToUtf8": "すべての文字を残すため、UTF-8 で保存しました。",
   "editCellStale": "コピーを Excel または Google スプレッドシートで開くと更新されます。",
+  "editFormulaInvalid": "この数式には誤りがあります。",
   "editAddRow": "行を追加",
   "editDeleteRow": "行を削除",
   "editClearRow": "行を空にする",

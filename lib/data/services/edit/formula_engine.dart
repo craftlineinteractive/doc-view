@@ -118,7 +118,13 @@ String? typedFormulaForFile(String typed) {
         final isNewer = _newerFunctions.contains(
           name.substring(0, name.length - 1),
         );
-        result.write(isNewer ? '_xlfn.$name' : name);
+        result.write(
+          isNewer
+              ? '_xlfn.$name'
+              : name
+                  .replaceFirst('_XLFN.', '_xlfn.')
+                  .replaceFirst('_XLWS.', '_xlws.'),
+        );
       case _Kind.reference || _Kind.boolean:
         result.write(token.text.toUpperCase());
       case _Kind.symbol when token.text == ';' && !hasComma:
@@ -130,6 +136,18 @@ String? typedFormulaForFile(String typed) {
   final formula = result.toString();
   return FormulaSyntax.parse(formula).isValid ? formula : null;
 }
+
+/// The opposite of [typedFormulaForFile]: without the prefix of newer functions.
+String formulaForTyping(String formula) => [
+      for (final token in _tokenize(formula))
+        if (token.kind == _Kind.function &&
+            token.text.startsWith('_xlfn.') &&
+            _newerFunctions
+                .contains(token.text.substring(6, token.text.length - 1)))
+          token.text.substring(6)
+        else
+          token.text,
+    ].join();
 
 /// Functions that Excel 2010 and later save with a prefix.
 const _newerFunctions = {

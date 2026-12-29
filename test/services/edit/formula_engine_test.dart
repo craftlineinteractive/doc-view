@@ -205,6 +205,13 @@ void main() {
       expect(typedFormulaForFile('sum(a1'), isNull);
     });
 
+    test('a formula from a file is shown as a person types it', () {
+      const file = '_xlfn.IFS(A1=1,_xlfn._xlws.SORT(B1:B9))&"_xlfn.IFS("';
+      const typed = 'IFS(A1=1,_xlfn._xlws.SORT(B1:B9))&"_xlfn.IFS("';
+      expect(formulaForTyping(file), typed);
+      expect(typedFormulaForFile(typed), file);
+    });
+
     test('moves a shared formula to another cell', () {
       expect(shiftFormula(r'A1*$B$1+$C1+D$1', 2, 1), r'B3*$B$1+$C3+E$1');
       expect(shiftFormula('SUM(A1:B2)&"A1"', 1, 0), 'SUM(A2:B3)&"A1"');

@@ -3807,6 +3807,9 @@ class AppLocalizationsRu extends AppLocalizations {
       'Обновится, когда вы откроете копию в Excel или Google Таблицах.';
 
   @override
+  String get editFormulaInvalid => 'В этой формуле есть ошибка.';
+
+  @override
   String get editAddRow => 'Добавить строку';
 
   @override

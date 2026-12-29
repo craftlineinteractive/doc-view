@@ -1036,6 +1036,7 @@
   "editSaveFailed": "कॉपी सेव नहीं हो सकी। आपके बदलाव अभी भी यहीं हैं।",
   "editSwitchedToUtf8": "UTF-8 में सेव किया गया ताकि सभी अक्षर बने रहें।",
   "editCellStale": "कॉपी को Excel या Google Sheets में खोलने पर यह अपडेट होगा।",
+  "editFormulaInvalid": "इस फ़ॉर्मूले में एक गलती है।",
   "editAddRow": "पंक्ति जोड़ें",
   "editDeleteRow": "पंक्ति हटाएँ",
   "editClearRow": "पंक्ति खाली करें",

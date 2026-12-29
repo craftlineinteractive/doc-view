@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 import 'dart:isolate';
+import 'dart:typed_data';
 import 'dart:ui';
 import 'package:archive/archive.dart';
 import 'package:excel/excel.dart';
@@ -30,17 +31,19 @@ class SpreadsheetParserService {
   /// Timeout duration for workbook parsing.
   static const Duration parseTimeout = Duration(seconds: 20);
 
-  /// Parses a spreadsheet file into [WorkbookData].
+  /// Parses a spreadsheet file into [WorkbookData]. With [content] it reads
+  /// that in place of what the file holds.
   Future<WorkbookData> parseWorkbook({
     required String filePath,
     int sheetIndex = 0,
+    Uint8List? content,
   }) async {
     final file = File(filePath);
-    if (!await file.exists()) {
+    if (content == null && !await file.exists()) {
       throw const SpreadsheetCorruptException('File not found on disk');
     }
 
-    final fileLength = await file.length();
+    final fileLength = content?.length ?? await file.length();
     if (fileLength > maxFileSizeBytes) {
       throw const SpreadsheetTooLargeException();
     }
@@ -53,6 +56,7 @@ class SpreadsheetParserService {
     return await Isolate.run<WorkbookData>(() {
       return _parseWorker(
         filePath: filePath,
+        content: content,
         fileName: fileName,
         requestedSheetIndex: sheetIndex,
         fileSizeBytes: fileLength,
@@ -68,6 +72,7 @@ class SpreadsheetParserService {
 /// Top-level isolate worker for parsing.
 WorkbookData _parseWorker({
   required String filePath,
+  required Uint8List? content,
   required String fileName,
   required int requestedSheetIndex,
   required int fileSizeBytes,
@@ -77,10 +82,11 @@ WorkbookData _parseWorker({
   final ext = lastDot != -1
       ? filePath.substring(lastDot + 1).toLowerCase()
       : '';
+  final bytes = content ?? File(filePath).readAsBytesSync();
 
   if (ext == 'csv' || ext == 'tsv') {
     return _parseDelimitedWorker(
-      filePath: filePath,
+      bytes: bytes,
       fileName: fileName,
       fileSizeBytes: fileSizeBytes,
       isTsv: ext == 'tsv',
@@ -88,7 +94,7 @@ WorkbookData _parseWorker({
     );
   } else if (ext == 'xlsx' || ext == 'xlsm') {
     return _parseExcelWorker(
-      filePath: filePath,
+      bytes: bytes,
       fileName: fileName,
       fileSizeBytes: fileSizeBytes,
       requestedSheetIndex: requestedSheetIndex,
@@ -125,15 +131,12 @@ List<int> _withRelativeSheetPaths(List<int> bytes) {
 
 /// Worker for parsing XLSX and XLSM files.
 WorkbookData _parseExcelWorker({
-  required String filePath,
+  required Uint8List bytes,
   required String fileName,
   required int fileSizeBytes,
   required int requestedSheetIndex,
   required CellGlyphWidths glyphs,
 }) {
-  final file = File(filePath);
-  final bytes = file.readAsBytesSync();
-
   // Inspect first 8 bytes for OLE2 Compound Document Header (encrypted OOXML package or legacy XLS)
   if (bytes.length >= 8) {
     if (bytes[0] == 0xD0 &&
@@ -460,15 +463,12 @@ Map<int, double>? _savedColumnWidths(String sheetXml) {
 
 /// Worker for parsing CSV and TSV files.
 WorkbookData _parseDelimitedWorker({
-  required String filePath,
+  required Uint8List bytes,
   required String fileName,
   required int fileSizeBytes,
   required bool isTsv,
   required CellGlyphWidths glyphs,
 }) {
-  final file = File(filePath);
-  final bytes = file.readAsBytesSync();
-
   // The editor reads the file the same way, so a cell that is tapped here is
   // the cell that changes.
   final text = decodeText(bytes).raw;

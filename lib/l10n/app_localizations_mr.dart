@@ -3767,6 +3767,9 @@ class AppLocalizationsMr extends AppLocalizations {
       'प्रत Excel किंवा Google Sheets मध्ये उघडल्यावर हे अपडेट होईल.';
 
   @override
+  String get editFormulaInvalid => 'या सूत्रात एक चूक आहे.';
+
+  @override
   String get editAddRow => 'ओळ जोडा';
 
   @override

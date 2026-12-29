@@ -3780,6 +3780,9 @@ class AppLocalizationsNb extends AppLocalizations {
       'Oppdateres når du åpner kopien i Excel eller Google Regneark.';
 
   @override
+  String get editFormulaInvalid => 'Det er en feil i denne formelen.';
+
+  @override
   String get editAddRow => 'Legg til rad';
 
   @override

@@ -958,6 +958,7 @@
   "editSaveFailed": "Kopian kunde inte sparas. Dina ändringar finns kvar här.",
   "editSwitchedToUtf8": "Sparad som UTF-8 så att alla tecken behålls.",
   "editCellStale": "Uppdateras när du öppnar kopian i Excel eller Google Kalkylark.",
+  "editFormulaInvalid": "Det finns ett fel i den här formeln.",
   "editAddRow": "Lägg till rad",
   "editDeleteRow": "Ta bort rad",
   "editClearRow": "Töm rad",

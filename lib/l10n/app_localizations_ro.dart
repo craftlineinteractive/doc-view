@@ -3847,6 +3847,9 @@ class AppLocalizationsRo extends AppLocalizations {
       'Se actualizează când deschizi copia în Excel sau Foi de calcul Google.';
 
   @override
+  String get editFormulaInvalid => 'Această formulă conține o greșeală.';
+
+  @override
   String get editAddRow => 'Adaugă rând';
 
   @override

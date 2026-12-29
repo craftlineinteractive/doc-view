@@ -11,9 +11,17 @@ import 'edit_session_controller.dart';
 
 /// The top bar of a viewer while editing: back, the name, undo, redo and Save.
 class EditTopBar extends ConsumerWidget {
-  const EditTopBar({super.key, required this.session, this.onBeforeAction});
+  const EditTopBar({
+    super.key,
+    required this.session,
+    this.hasInput = false,
+    this.onBeforeAction,
+  });
 
   final EditSessionController session;
+
+  /// Something is typed that the session does not have yet.
+  final bool hasInput;
 
   /// Hands over what is typed but not in the session yet, before undo, redo and
   /// Save.
@@ -87,7 +95,9 @@ class EditTopBar extends ConsumerWidget {
             button(
               Icons.undo_rounded,
               l10n.pagesActionUndo,
-              session.canUndo && !session.isSaving ? session.undo : null,
+              (session.canUndo || hasInput) && !session.isSaving
+                  ? session.undo
+                  : null,
             ),
             button(
               Icons.redo_rounded,
@@ -98,7 +108,8 @@ class EditTopBar extends ConsumerWidget {
             _SaveButton(
               label: l10n.pagesActionSave,
               isSaving: session.isSaving,
-              onPressed: session.hasUnsavedChanges && !session.isSaving
+              onPressed: (session.hasUnsavedChanges || hasInput) &&
+                      !session.isSaving
                   ? () => run(() => saveEditing(context, ref, session))
                   : null,
             ),

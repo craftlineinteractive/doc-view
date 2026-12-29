@@ -3784,6 +3784,9 @@ class AppLocalizationsGu extends AppLocalizations {
       'તમે નકલને Excel અથવા Google Sheetsમાં ખોલશો ત્યારે અપડેટ થશે.';
 
   @override
+  String get editFormulaInvalid => 'આ સૂત્રમાં એક ભૂલ છે.';
+
+  @override
   String get editAddRow => 'હરોળ ઉમેરો';
 
   @override

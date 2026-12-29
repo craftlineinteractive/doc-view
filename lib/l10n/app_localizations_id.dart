@@ -3802,6 +3802,9 @@ class AppLocalizationsId extends AppLocalizations {
       'Diperbarui saat Anda membuka salinan di Excel atau Google Sheets.';
 
   @override
+  String get editFormulaInvalid => 'Rumus ini mengandung kesalahan.';
+
+  @override
   String get editAddRow => 'Tambah baris';
 
   @override

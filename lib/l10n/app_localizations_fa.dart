@@ -3766,6 +3766,9 @@ class AppLocalizationsFa extends AppLocalizations {
       'وقتی نسخه را در Excel یا Google Sheets باز کنید به‌روز می‌شود.';
 
   @override
+  String get editFormulaInvalid => 'این فرمول یک اشتباه دارد.';
+
+  @override
   String get editAddRow => 'افزودن سطر';
 
   @override

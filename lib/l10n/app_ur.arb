@@ -958,6 +958,7 @@
   "editSaveFailed": "کاپی محفوظ نہیں ہو سکی۔ آپ کی تبدیلیاں اب بھی یہیں ہیں۔",
   "editSwitchedToUtf8": "تمام حروف برقرار رکھنے کے لیے UTF-8 میں محفوظ کیا گیا۔",
   "editCellStale": "جب آپ کاپی کو Excel یا Google Sheets میں کھولیں گے تو یہ اپ ڈیٹ ہوگا۔",
+  "editFormulaInvalid": "اس فارمولے میں ایک غلطی ہے۔",
   "editAddRow": "قطار شامل کریں",
   "editDeleteRow": "قطار حذف کریں",
   "editClearRow": "قطار خالی کریں",

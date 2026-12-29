@@ -3729,6 +3729,9 @@ class AppLocalizationsHe extends AppLocalizations {
       'יתעדכן כשתפתחו את העותק ב-Excel או ב-Google Sheets.';
 
   @override
+  String get editFormulaInvalid => 'יש שגיאה בנוסחה הזו.';
+
+  @override
   String get editAddRow => 'הוספת שורה';
 
   @override

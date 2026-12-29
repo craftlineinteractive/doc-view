@@ -958,6 +958,7 @@
   "editSaveFailed": "无法保存副本。您的更改仍在这里。",
   "editSwitchedToUtf8": "已保存为 UTF-8，以保留所有字符。",
   "editCellStale": "在 Excel 或 Google 表格中打开副本时会更新。",
+  "editFormulaInvalid": "此公式有错误。",
   "editAddRow": "添加行",
   "editDeleteRow": "删除行",
   "editClearRow": "清空行",

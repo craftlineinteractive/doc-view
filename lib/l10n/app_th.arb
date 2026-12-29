@@ -958,6 +958,7 @@
   "editSaveFailed": "บันทึกสำเนาไม่ได้ การเปลี่ยนแปลงของคุณยังอยู่ที่นี่",
   "editSwitchedToUtf8": "บันทึกเป็น UTF-8 เพื่อเก็บอักขระทั้งหมดไว้",
   "editCellStale": "จะอัปเดตเมื่อคุณเปิดสำเนาใน Excel หรือ Google ชีต",
+  "editFormulaInvalid": "สูตรนี้มีข้อผิดพลาด",
   "editAddRow": "เพิ่มแถว",
   "editDeleteRow": "ลบแถว",
   "editClearRow": "ล้างแถว",

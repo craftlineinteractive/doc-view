@@ -958,6 +958,7 @@
   "editSaveFailed": "प्रत सेव्ह करता आली नाही. तुमचे बदल अजूनही येथेच आहेत.",
   "editSwitchedToUtf8": "सर्व अक्षरे टिकून राहावीत म्हणून UTF-8 मध्ये सेव्ह केले.",
   "editCellStale": "प्रत Excel किंवा Google Sheets मध्ये उघडल्यावर हे अपडेट होईल.",
+  "editFormulaInvalid": "या सूत्रात एक चूक आहे.",
   "editAddRow": "ओळ जोडा",
   "editDeleteRow": "ओळ हटवा",
   "editClearRow": "ओळ रिकामी करा",

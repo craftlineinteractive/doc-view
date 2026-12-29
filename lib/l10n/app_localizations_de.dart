@@ -3829,6 +3829,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Wird aktualisiert, wenn du die Kopie in Excel oder Google Sheets öffnest.';
 
   @override
+  String get editFormulaInvalid => 'Diese Formel enthält einen Fehler.';
+
+  @override
   String get editAddRow => 'Zeile hinzufügen';
 
   @override

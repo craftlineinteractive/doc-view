@@ -3813,6 +3813,9 @@ class AppLocalizationsNl extends AppLocalizations {
       'Wordt bijgewerkt als je de kopie opent in Excel of Google Spreadsheets.';
 
   @override
+  String get editFormulaInvalid => 'Deze formule bevat een fout.';
+
+  @override
   String get editAddRow => 'Rij toevoegen';
 
   @override

@@ -4904,6 +4904,10 @@
   "@editCellStale": {
     "description": "Shown for a cell whose formula this app can't calculate"
   },
+  "editFormulaInvalid": "This formula has a mistake.",
+  "@editFormulaInvalid": {
+    "description": "Shown when a formula typed into an Excel cell can't be read, for example because a bracket is missing."
+  },
   "editAddRow": "Add row",
   "@editAddRow": {
     "description": "Adds an empty row to a table"

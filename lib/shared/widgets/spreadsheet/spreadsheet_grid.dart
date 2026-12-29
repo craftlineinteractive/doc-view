@@ -34,6 +34,13 @@ class SpreadsheetGrid extends StatefulWidget {
   final ScrollController? horizontalScrollController;
   final ScrollController? verticalScrollController;
 
+  /// Cells with a result that is out of date. They get a small mark.
+  final Set<CellCoordinate> staleCells;
+
+  /// A tap picks the cell under the finger, also an empty one that the text of
+  /// another cell covers, and a second tap does not zoom.
+  final bool isEditing;
+
   const SpreadsheetGrid({
     super.key,
     required this.sheet,
@@ -46,7 +53,13 @@ class SpreadsheetGrid extends StatefulWidget {
     this.allSearchMatches,
     this.horizontalScrollController,
     this.verticalScrollController,
+    this.staleCells = const {},
+    this.isEditing = false,
   });
+
+  /// Sizes of the pinned headers at zoom 1.0.
+  static const double headerWidth = 48.0;
+  static const double headerHeight = 28.0;
 
   /// Factor for all sizes in the grid: the zoom and the system text size.
   static double scaleOf(BuildContext context, double zoomScale) =>
@@ -60,9 +73,6 @@ class SpreadsheetGrid extends StatefulWidget {
 class _SpreadsheetGridState extends State<SpreadsheetGrid> {
   int _activePointerCount = 0;
   double _baseScale = 1.0;
-
-  static const double _kHeaderColWidth = 48.0;
-  static const double _kHeaderRowHeight = 28.0;
 
   void _onPointerDown(PointerDownEvent event) {
     setState(() {
@@ -121,7 +131,7 @@ class _SpreadsheetGridState extends State<SpreadsheetGrid> {
                 widget.onZoomChanged!(targetScale);
               }
             },
-            onDoubleTap: widget.onZoomChanged != null
+            onDoubleTap: widget.onZoomChanged != null && !widget.isEditing
                 ? () {
                     final nextScale = (widget.zoomScale > 1.15) ? 1.0 : 1.35;
                     widget.onZoomChanged!(nextScale);
@@ -202,7 +212,7 @@ class _SpreadsheetGridState extends State<SpreadsheetGrid> {
       columnBuilder: (colIndex) {
         if (colIndex == 0) {
           return TableSpan(
-            extent: FixedTableSpanExtent(_kHeaderColWidth * scale),
+            extent: FixedTableSpanExtent(SpreadsheetGrid.headerWidth * scale),
           );
         }
         final dataCol = colIndex - 1;
@@ -213,7 +223,7 @@ class _SpreadsheetGridState extends State<SpreadsheetGrid> {
       rowBuilder: (rowIndex) {
         if (rowIndex == 0) {
           return TableSpan(
-            extent: FixedTableSpanExtent(_kHeaderRowHeight * scale),
+            extent: FixedTableSpanExtent(SpreadsheetGrid.headerHeight * scale),
           );
         }
         final dataRow = rowIndex - 1;
@@ -251,8 +261,8 @@ class _SpreadsheetGridState extends State<SpreadsheetGrid> {
         // 4. Data Cell
         final dataRow = r - 1;
         final dataCol = c - 1;
-        final merged = sheet.findMergedRange(dataRow, dataCol) ??
-            sheet.overflows[CellCoordinate(dataRow, dataCol)];
+        final overflow = _overflowAt(dataRow, dataCol);
+        final merged = sheet.findMergedRange(dataRow, dataCol) ?? overflow;
 
         if (merged != null) {
           final cell = sheet.cellAt(merged.startRow, merged.startColumn);
@@ -270,6 +280,8 @@ class _SpreadsheetGridState extends State<SpreadsheetGrid> {
               rowSpan: merged.rowSpan,
               cell: cell,
               scale: scale,
+              coveredColumns:
+                  identical(merged, overflow) ? merged.columnSpan : 1,
             ),
           );
         }
@@ -287,6 +299,30 @@ class _SpreadsheetGridState extends State<SpreadsheetGrid> {
         );
       },
     );
+  }
+
+  /// The cells that the text at this place continues over. While one of the
+  /// covered cells is selected for editing, the text ends before it.
+  MergedCellRange? _overflowAt(int row, int column) {
+    final range = widget.sheet.overflows[CellCoordinate(row, column)];
+    if (range == null || !widget.isEditing) return range;
+    final selection = widget.selection;
+    final isCoveredSelected = selection.selectedRow == row &&
+        selection.selectedColumn != null &&
+        !range.isOrigin(row, selection.selectedColumn!) &&
+        range.contains(row, selection.selectedColumn!);
+    return isCoveredSelected ? null : range;
+  }
+
+  /// The column at [x] of a text that starts in [column] and continues over the
+  /// next columns.
+  int _columnAt(double x, int column, int columns, double scale) {
+    var end = 0.0;
+    for (var c = column; c < column + columns; c++) {
+      end += widget.sheet.columnWidth(c) * scale;
+      if (x < end) return c;
+    }
+    return column + columns - 1;
   }
 
   Widget _buildCornerCell(DocViewTokens tokens) {
@@ -408,6 +444,7 @@ class _SpreadsheetGridState extends State<SpreadsheetGrid> {
     required SpreadsheetCell? cell,
     required double scale,
     int rowSpan = 1,
+    int coveredColumns = 1,
   }) {
     final isSelected = widget.selection.isCellSelected(row, col);
     final isSearchMatch = widget.allSearchMatches != null &&
@@ -489,11 +526,14 @@ class _SpreadsheetGridState extends State<SpreadsheetGrid> {
 
     final cellWidget = GestureDetector(
       behavior: HitTestBehavior.opaque,
-      onTap: () {
-        if (isSelected && !widget.selection.isEntireRow && !widget.selection.isEntireColumn && !widget.selection.isEntireSheet) {
+      onTapUp: (details) {
+        final column = widget.isEditing
+            ? _columnAt(details.localPosition.dx, col, coveredColumns, scale)
+            : col;
+        if (column == col && isSelected && !widget.selection.isEntireRow && !widget.selection.isEntireColumn && !widget.selection.isEntireSheet) {
           widget.onSelectionChanged(const SpreadsheetSelection.none());
         } else {
-          widget.onSelectionChanged(SpreadsheetSelection.cell(row, col));
+          widget.onSelectionChanged(SpreadsheetSelection.cell(row, column));
         }
       },
       child: Container(
@@ -514,17 +554,25 @@ class _SpreadsheetGridState extends State<SpreadsheetGrid> {
       ),
     );
 
+    final Widget marked = widget.staleCells.contains(CellCoordinate(row, col))
+        ? CustomPaint(
+            key: ValueKey('stale-$row-$col'),
+            foregroundPainter: _StaleMark(tokens.ppt.solid, 7 * scale),
+            child: cellWidget,
+          )
+        : cellWidget;
+
     if (isSelected) {
       final colLetter = columnIndexToLetter(col);
       final spokenVal = displayValue.isEmpty ? l10n.viewerSpreadsheetEmptyCell : displayValue;
       return Semantics(
         label: l10n.viewerSpreadsheetCellSemantics(colLetter, row + 1, spokenVal),
         selected: true,
-        child: cellWidget,
+        child: marked,
       );
     }
 
-    return ExcludeSemantics(child: cellWidget);
+    return ExcludeSemantics(child: marked);
   }
 
   Alignment _getAlignmentForCell(SpreadsheetCell? cell) {
@@ -543,6 +591,7 @@ class _SpreadsheetGridState extends State<SpreadsheetGrid> {
     }
   }
 }
+
 
 /// [color], or a lighter or darker shade of it where it could not be read on
 /// [background].
@@ -565,4 +614,25 @@ Color _readableOn(Color background, Color color) {
     }
   }
   return toLight ? Colors.white : Colors.black;
+}
+
+/// A corner of the cell in [color], as Excel marks cells with a remark.
+class _StaleMark extends CustomPainter {
+  const _StaleMark(this.color, this.size);
+
+  final Color color;
+  final double size;
+
+  @override
+  void paint(Canvas canvas, Size cell) => canvas.drawPath(
+        Path()
+          ..moveTo(cell.width - size, 0)
+          ..lineTo(cell.width, 0)
+          ..lineTo(cell.width, size)
+          ..close(),
+        Paint()..color = color,
+      );
+
+  @override
+  bool shouldRepaint(_StaleMark old) => old.color != color || old.size != size;
 }

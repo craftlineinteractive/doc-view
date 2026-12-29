@@ -958,6 +958,7 @@
   "editSaveFailed": "Impossibile salvare la copia. Le tue modifiche sono ancora qui.",
   "editSwitchedToUtf8": "Salvato in UTF-8 per conservare tutti i caratteri.",
   "editCellStale": "Si aggiorna quando apri la copia in Excel o Fogli Google.",
+  "editFormulaInvalid": "Questa formula contiene un errore.",
   "editAddRow": "Aggiungi riga",
   "editDeleteRow": "Elimina riga",
   "editClearRow": "Svuota riga",

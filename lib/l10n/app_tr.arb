@@ -958,6 +958,7 @@
   "editSaveFailed": "Kopya kaydedilemedi. Değişiklikleriniz hâlâ burada.",
   "editSwitchedToUtf8": "Tüm karakterlerin korunması için UTF-8 olarak kaydedildi.",
   "editCellStale": "Kopyayı Excel'de veya Google E-Tablolar'da açtığınızda güncellenir.",
+  "editFormulaInvalid": "Bu formülde bir hata var.",
   "editAddRow": "Satır ekle",
   "editDeleteRow": "Satırı sil",
   "editClearRow": "Satırı temizle",

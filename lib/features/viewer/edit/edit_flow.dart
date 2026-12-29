@@ -24,9 +24,26 @@ bool canEditFormat(String extension) => const {
       'xlsx', 'xlsm', 'docx', 'docm', 'pptx', 'pptm',
     }.contains(extension.toLowerCase());
 
+bool _isStarting = false;
+
 /// Opens [file] for editing. Null when that is not possible or the person
-/// decided against it; a message has then been shown.
+/// decided against it; a message has then been shown. Null too for a second
+/// tap while the first one is still opening the file.
 Future<EditSessionController?> startEditing(
+  BuildContext context,
+  WidgetRef ref,
+  DocFile file,
+) async {
+  if (_isStarting) return null;
+  _isStarting = true;
+  try {
+    return await _start(context, ref, file);
+  } finally {
+    _isStarting = false;
+  }
+}
+
+Future<EditSessionController?> _start(
   BuildContext context,
   WidgetRef ref,
   DocFile file,

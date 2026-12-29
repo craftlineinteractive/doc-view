@@ -3636,6 +3636,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get editCellStale => '사본을 Excel 또는 Google 스프레드시트에서 열면 업데이트됩니다.';
 
   @override
+  String get editFormulaInvalid => '이 수식에 오류가 있습니다.';
+
+  @override
   String get editAddRow => '행 추가';
 
   @override

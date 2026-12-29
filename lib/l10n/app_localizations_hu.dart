@@ -3789,6 +3789,9 @@ class AppLocalizationsHu extends AppLocalizations {
       'Akkor frissül, amikor a másolatot Excelben vagy a Google Táblázatokban megnyitod.';
 
   @override
+  String get editFormulaInvalid => 'Ebben a képletben hiba van.';
+
+  @override
   String get editAddRow => 'Sor hozzáadása';
 
   @override

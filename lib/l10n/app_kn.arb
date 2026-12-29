@@ -958,6 +958,7 @@
   "editSaveFailed": "ಪ್ರತಿಯನ್ನು ಉಳಿಸಲು ಆಗಲಿಲ್ಲ. ನಿಮ್ಮ ಬದಲಾವಣೆಗಳು ಇನ್ನೂ ಇಲ್ಲೇ ಇವೆ.",
   "editSwitchedToUtf8": "ಎಲ್ಲಾ ಅಕ್ಷರಗಳು ಉಳಿಯಲು UTF-8 ಆಗಿ ಉಳಿಸಲಾಗಿದೆ.",
   "editCellStale": "ನೀವು ಪ್ರತಿಯನ್ನು Excel ಅಥವಾ Google Sheets ನಲ್ಲಿ ತೆರೆದಾಗ ಅಪ್‌ಡೇಟ್ ಆಗುತ್ತದೆ.",
+  "editFormulaInvalid": "ಈ ಸೂತ್ರದಲ್ಲಿ ಒಂದು ತಪ್ಪಿದೆ.",
   "editAddRow": "ಸಾಲು ಸೇರಿಸಿ",
   "editDeleteRow": "ಸಾಲು ಅಳಿಸಿ",
   "editClearRow": "ಸಾಲು ಖಾಲಿ ಮಾಡಿ",

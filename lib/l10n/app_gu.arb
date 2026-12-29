@@ -1036,6 +1036,7 @@
   "editSaveFailed": "નકલ સેવ થઈ શકી નહીં. તમારા ફેરફારો હજી અહીં જ છે.",
   "editSwitchedToUtf8": "બધા અક્ષરો સચવાય તે માટે UTF-8 તરીકે સેવ કર્યું.",
   "editCellStale": "તમે નકલને Excel અથવા Google Sheetsમાં ખોલશો ત્યારે અપડેટ થશે.",
+  "editFormulaInvalid": "આ સૂત્રમાં એક ભૂલ છે.",
   "editAddRow": "હરોળ ઉમેરો",
   "editDeleteRow": "હરોળ કાઢી નાખો",
   "editClearRow": "હરોળ ખાલી કરો",

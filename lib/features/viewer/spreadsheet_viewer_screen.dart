@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:isolate';
+import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -11,17 +12,29 @@ import '../../core/extensions/l10n_extension.dart';
 import '../../core/theme/doc_view_colors.dart';
 import '../../core/theme/doc_view_tokens.dart';
 import '../../core/theme/doc_view_typography.dart';
+import '../../core/utils/app_log.dart';
 import '../../core/utils/format_utils.dart';
 import '../../core/utils/spreadsheet_helpers.dart';
 import '../../data/models/doc_file.dart';
+import '../../data/models/document_edit.dart';
 import '../../data/models/spreadsheet_data.dart';
+import '../../data/services/edit/formula_engine.dart' show typedFormulaForFile;
+import '../../data/services/edit/xlsx_editor.dart';
 import '../../data/services/spreadsheet_parser_service.dart';
 import '../providers/providers.dart';
+import 'edit/cell_input.dart';
+import 'edit/cell_panel.dart';
+import 'edit/edit_flow.dart';
+import 'edit/edit_panel.dart';
+import 'edit/edit_session_controller.dart';
+import 'edit/edit_top_bar.dart';
+import 'edit/sheet_after_edit.dart';
 import 'widgets/viewer_more_sheet.dart';
 import '../../shared/widgets/reader/reader_bottom_row.dart';
 import '../../shared/widgets/reader/reader_loading.dart';
 import '../../shared/widgets/reader/reader_orientation.dart';
 import '../../shared/widgets/reader/reader_search_bar.dart';
+import '../../shared/widgets/sheets/doc_bottom_sheet.dart';
 import '../../shared/widgets/spreadsheet/formula_bar.dart';
 import '../../shared/widgets/spreadsheet/sheet_tab_bar.dart';
 import '../../shared/widgets/spreadsheet/spreadsheet_grid.dart';
@@ -123,6 +136,29 @@ class _SpreadsheetViewerScreenState
   Set<CellCoordinate> _allMatchCoords = const {};
   int? _currentMatchIndex;
 
+  EditSessionController? _session;
+
+  /// The open cell and what its panel started with.
+  CellCoordinate? _cell;
+  String _cellStart = '';
+  String? _cellError;
+  bool _hasInput = false;
+  final TextEditingController _cellInput = TextEditingController();
+  final Map<int, Future<SheetLocks>> _locks = {};
+
+  /// The sheet that the person chose; [_cachedWorkbook] follows.
+  int _sheetIndex = 0;
+
+  /// What [_cachedWorkbook] was read from, while editing.
+  Uint8List? _shownBytes;
+  List<DocumentEdit> _shownEdits = const [];
+  bool _isUpdating = false;
+  int? _addedRow;
+  Size? _gridSize;
+
+  bool get _isExcel =>
+      const {'xlsx', 'xlsm'}.contains(widget.file.extension.toLowerCase());
+
   @override
   void initState() {
     super.initState();
@@ -136,6 +172,8 @@ class _SpreadsheetViewerScreenState
     _horizontalScrollController.dispose();
     _verticalScrollController.dispose();
     _searchController.dispose();
+    _session?.removeListener(_onSession);
+    _cellInput.dispose();
     super.dispose();
   }
 
@@ -154,6 +192,15 @@ class _SpreadsheetViewerScreenState
 
   void _onSheetTabSelected(int index) {
     if (_cachedWorkbook != null && _cachedWorkbook!.activeSheetIndex == index) {
+      return;
+    }
+    if (_session != null) {
+      if (!_takeCell()) return;
+      setState(() {
+        _selection = const SpreadsheetSelection.none();
+        _sheetIndex = index;
+      });
+      _showEdited();
       return;
     }
     setState(() {
@@ -257,6 +304,346 @@ class _SpreadsheetViewerScreenState
     }
   }
 
+  Future<void> _startEditing(DocFile file) async {
+    final session = await startEditing(context, ref, file);
+    if (session == null) return;
+    if (!mounted) return session.dispose();
+    if (_isSearching) _stopSearch();
+    session.addListener(_onSession);
+    setState(() {
+      _session = session;
+      _selection = const SpreadsheetSelection.none();
+      _sheetIndex = _cachedWorkbook!.activeSheetIndex;
+      _shownBytes = session.edits.isEmpty ? session.bytes : null;
+      _shownEdits = const [];
+    });
+    _onSession();
+  }
+
+  void _endEditing() {
+    _session!.removeListener(_onSession);
+    final index = _cachedWorkbook!.activeSheetIndex;
+    setState(() {
+      _session = null;
+      _cell = null;
+      _selection = const SpreadsheetSelection.none();
+      _locks.clear();
+      _shownBytes = null;
+      _loadWorkbook(index);
+    });
+  }
+
+  void _onSession() {
+    if (!identical(_session?.bytes, _shownBytes)) _showEdited();
+  }
+
+  /// Reads the edited document into the grid. One at a time, because that takes
+  /// seconds for a large workbook; the old grid stays until then.
+  Future<void> _showEdited() async {
+    if (_isUpdating) return;
+    setState(() => _isUpdating = true);
+    while (mounted) {
+      final session = _session;
+      if (session == null) break;
+      final bytes = session.bytes;
+      final edits = session.edits;
+      final index = _sheetIndex;
+      if (identical(bytes, _shownBytes) &&
+          index == _cachedWorkbook!.activeSheetIndex) {
+        break;
+      }
+      WorkbookData? workbook;
+      try {
+        workbook = await SpreadsheetParserService.instance.parseWorkbook(
+          filePath: widget.file.path,
+          sheetIndex: index,
+          content: bytes,
+        );
+      } catch (e, st) {
+        AppLog.e('Edit', 'show_failed', e, st);
+      }
+      if (!mounted || _session != session) break;
+      // Something newer is on its way.
+      if (!identical(bytes, session.bytes) || index != _sheetIndex) continue;
+      final hasMoved = index != _cachedWorkbook!.activeSheetIndex ||
+          _movedRows(edits) != _movedRows(_shownEdits);
+      setState(() {
+        _shownBytes = bytes;
+        _shownEdits = edits;
+        if (workbook == null) {
+          _sheetIndex = _cachedWorkbook!.activeSheetIndex;
+          return;
+        }
+        // The open cell is at another place now.
+        if (hasMoved) _cell = null;
+        _cachedWorkbook = workbook;
+      });
+      _showAddedRow();
+    }
+    if (mounted) setState(() => _isUpdating = false);
+  }
+
+  /// The added and deleted rows of a text table. While they are not the same
+  /// for the grid and the session, a row number of the grid means another row.
+  String _movedRows(List<DocumentEdit> edits) => _isExcel
+      ? ''
+      : [
+          for (final edit in edits)
+            if (edit is InsertRow || edit is DeleteRow) edit.toJson(),
+        ].toString();
+
+  Future<void> _add(DocumentEdit edit) async {
+    final session = _session!;
+    final workbook = _cachedWorkbook!;
+    setState(() {
+      if (edit case InsertRow(:final row)) _addedRow = row;
+      _cachedWorkbook = WorkbookData(
+        fileName: workbook.fileName,
+        sheetNames: workbook.sheetNames,
+        activeSheetIndex: workbook.activeSheetIndex,
+        activeSheet:
+            sheetAfterEdit(workbook.activeSheet, edit, isExcel: _isExcel),
+        isTruncated: workbook.isTruncated,
+        fileSizeBytes: workbook.fileSizeBytes,
+      );
+    });
+    _showAddedRow();
+    try {
+      await session.add(edit);
+    } on EditRefused catch (e) {
+      if (!mounted || _session != session) return;
+      _addedRow = null;
+      _shownBytes = null;
+      _showEdited();
+      final isFormula = edit is SetCell && edit.input.startsWith('=');
+      showEditMessage(
+        context,
+        isFormula && e.reason == EditRefusal.mismatch
+            ? context.l10n.editFormulaInvalid
+            : context.l10n.editPartLocked,
+      );
+    }
+  }
+
+  void _showAddedRow() {
+    final row = _addedRow;
+    if (row == null || row >= _cachedWorkbook!.activeSheet.rowCount) return;
+    _addedRow = null;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _scrollToCell(CellCoordinate(row, 0));
+    });
+  }
+
+  void _onSelectionChanged(SpreadsheetSelection selection) {
+    if (_session == null) {
+      setState(() => _selection = selection);
+      return;
+    }
+    if (_movedRows(_session!.edits) != _movedRows(_shownEdits)) return;
+    // The grid takes away the selection with a second tap.
+    final target = selection.hasSelection ? selection : _selection;
+    if (target.isEntireRow) {
+      if (_takeCell()) _showRowActions(target.selectedRow!);
+    } else if (target.selectedRow != null && target.selectedColumn != null) {
+      _openCell(CellCoordinate(target.selectedRow!, target.selectedColumn!));
+    } else if (_takeCell()) {
+      setState(() => _selection = selection);
+    }
+  }
+
+  Future<void> _openCell(CellCoordinate cell) async {
+    if (cell == _cell || !_takeCell()) return;
+    final session = _session!;
+    final index = _cachedWorkbook!.activeSheetIndex;
+    final selection = SpreadsheetSelection.cell(cell.row, cell.column);
+    setState(() => _selection = selection);
+    if (session.editor case final XlsxEditor editor) {
+      final locks = await (_locks[index] ??= _locksOf(editor, index));
+      if (!mounted ||
+          _session != session ||
+          _selection != selection ||
+          _cachedWorkbook!.activeSheetIndex != index) {
+        return;
+      }
+      if (locks.contains(cell.row, cell.column)) {
+        showEditMessage(context, context.l10n.editPartLocked);
+        return;
+      }
+    }
+    final text = inputForCell(
+      _cachedWorkbook!.activeSheet.cellAt(cell.row, cell.column),
+      isExcel: _isExcel,
+      locale: Localizations.localeOf(context),
+    );
+    // It would cover the panel.
+    ScaffoldMessenger.of(context).removeCurrentSnackBar();
+    setState(() {
+      _cell = cell;
+      _cellStart = text;
+      _cellError = null;
+      _hasInput = false;
+    });
+    _cellInput.value = TextEditingValue(
+      text: text,
+      selection: TextSelection.collapsed(offset: text.length),
+    );
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _scrollToCell(cell);
+    });
+  }
+
+  static Future<SheetLocks> _locksOf(XlsxEditor editor, int sheet) =>
+      Isolate.run(() => editor.locksOf(sheet));
+
+  /// Puts what is typed in the panel into the document and closes the panel.
+  /// False when it is a formula with a mistake; the panel then stays.
+  bool _takeCell() {
+    final cell = _cell;
+    if (cell == null) return true;
+    final typed = _cellInput.text;
+    if (typed == _cellStart) {
+      _closeCell();
+      return true;
+    }
+    final input = _isExcel
+        ? typedForExcel(typed, Localizations.localeOf(context))
+        : typed;
+    if (_isExcel &&
+        input.startsWith('=') &&
+        typedFormulaForFile(input.substring(1).trim()) == null) {
+      setState(() => _cellError = context.l10n.editFormulaInvalid);
+      return false;
+    }
+    _closeCell();
+    _add(SetCell(
+      sheet: _cachedWorkbook!.activeSheetIndex,
+      row: cell.row,
+      column: cell.column,
+      input: input,
+    ));
+    return true;
+  }
+
+  Future<void> _takeInput() async => _takeCell();
+
+  void _closeCell() => setState(() {
+        _cell = null;
+        _cellError = null;
+        _hasInput = false;
+      });
+
+  void _onCellTyped(String text) {
+    final hasInput = text != _cellStart;
+    if (hasInput == _hasInput && _cellError == null) return;
+    setState(() {
+      _hasInput = hasInput;
+      _cellError = null;
+    });
+  }
+
+  Future<void> _showRowActions(int row) async {
+    final session = _session!;
+    final l10n = context.l10n;
+    final workbook = _cachedWorkbook!;
+    final sheet = workbook.activeSheetIndex;
+    setState(() => _selection = SpreadsheetSelection.row(row));
+
+    Widget action(IconData icon, String label, DocumentEdit edit) => Builder(
+          builder: (context) => ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: Icon(icon, color: context.tokens.textPrimary),
+            title: Text(
+              label,
+              style: DocViewTypography.bodyMedium.copyWith(
+                color: context.tokens.textPrimary,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            onTap: () => Navigator.of(context).pop(edit),
+          ),
+        );
+
+    final edit = await showModalBottomSheet<DocumentEdit>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (_) => DocBottomSheet(
+        title: l10n.viewerSpreadsheetRowLabel(row + 1),
+        child: Material(
+          type: MaterialType.transparency,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (!_isExcel || row == workbook.activeSheet.rowCount - 1)
+                action(
+                  Icons.add_rounded,
+                  l10n.editAddRow,
+                  InsertRow(sheet: sheet, row: row + 1),
+                ),
+              if (_isExcel)
+                action(
+                  Icons.backspace_outlined,
+                  l10n.editClearRow,
+                  ClearRow(sheet: sheet, row: row),
+                )
+              else
+                action(AppIcons.delete, l10n.editDeleteRow, DeleteRow(row)),
+            ],
+          ),
+        ),
+      ),
+    );
+    if (!mounted || _session != session) return;
+    setState(() => _selection = const SpreadsheetSelection.none());
+    if (edit != null) _add(edit);
+  }
+
+  /// Moves the grid as little as needed to show all of [cell].
+  void _scrollToCell(CellCoordinate cell) {
+    final sheet = _cachedWorkbook!.activeSheet;
+    final scale = SpreadsheetGrid.scaleOf(context, _zoomScale);
+    void show(
+      ScrollController controller,
+      double header,
+      double start,
+      double size,
+    ) {
+      if (!controller.hasClients) return;
+      final position = controller.position;
+      // The headers stay in place and cover this much.
+      final first = start * scale;
+      final last = (header + start + size) * scale - position.viewportDimension;
+      var target = position.pixels;
+      if (target < last) target = last;
+      if (target > first) target = first;
+      target = target.clamp(0.0, position.maxScrollExtent);
+      if (target != position.pixels) controller.jumpTo(target);
+    }
+
+    show(
+      _verticalScrollController,
+      SpreadsheetGrid.headerHeight,
+      sheet.rowOffset(cell.row),
+      sheet.rowHeight(cell.row),
+    );
+    show(
+      _horizontalScrollController,
+      SpreadsheetGrid.headerWidth,
+      sheet.columnOffset(cell.column),
+      sheet.columnWidth(cell.column),
+    );
+  }
+
+  /// Opening the panel and the keyboard makes the grid smaller.
+  void _onGridSize(Size size) {
+    if (size == _gridSize) return;
+    _gridSize = size;
+    if (_cell == null) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && _cell != null) _scrollToCell(_cell!);
+    });
+  }
+
   void _nextMatch() {
     if (_matches.isEmpty) return;
     final next = ((_currentMatchIndex ?? 0) + 1) % _matches.length;
@@ -270,7 +657,14 @@ class _SpreadsheetViewerScreenState
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => EditScope(
+        session: _session,
+        onEnded: _endEditing,
+        onBeforeLeave: _takeInput,
+        child: _buildScreen(context),
+      );
+
+  Widget _buildScreen(BuildContext context) {
     if (_useBasicViewerFallback) {
       return OfficeViewerScreen(file: widget.file);
     }
@@ -306,12 +700,24 @@ class _SpreadsheetViewerScreenState
 
           final workbook = _cachedWorkbook ?? snapshot.data!;
           final activeSheet = workbook.activeSheet;
+          final session = _session;
+          final staleCells =
+              session?.staleCells(workbook.activeSheetIndex) ?? const {};
 
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               // 1. Top Bar / Search Bar
-              if (_isSearching)
+              if (session != null)
+                if (_cell != null && EditPanel.isTight(context))
+                  SizedBox(height: topInset)
+                else
+                  EditTopBar(
+                    session: session,
+                    hasInput: _hasInput,
+                    onBeforeAction: _takeInput,
+                  )
+              else if (_isSearching)
                 ReaderSearchBar(
                   controller: _searchController,
                   onQueryChanged: _onSearchQueryChanged,
@@ -328,10 +734,11 @@ class _SpreadsheetViewerScreenState
                 _buildTopBar(tokens, l10n, isDark, topInset, currentFile),
 
               // 2. Formula Bar
-              FormulaBar(
-                sheet: activeSheet,
-                selection: _selection,
-              ),
+              if (session == null)
+                FormulaBar(
+                  sheet: activeSheet,
+                  selection: _selection,
+                ),
 
               // 3. Truncation notice banner
               if ((workbook.isTruncated || activeSheet.isTruncated) && !_dismissedTruncationBanner)
@@ -401,21 +808,35 @@ class _SpreadsheetViewerScreenState
                 child: Stack(
                   children: [
                     Positioned.fill(
-                      child: SpreadsheetGrid(
-                        sheet: activeSheet,
-                        selection: _selection,
-                        onSelectionChanged: (sel) => setState(() => _selection = sel),
-                        zoomScale: _zoomScale,
-                        onZoomChanged: (z) => setState(() => _zoomScale = z),
-                        isTableInverted: _isTableInverted,
-                        currentSearchMatch: _currentMatchIndex != null && _matches.isNotEmpty
-                            ? _matches[_currentMatchIndex!]
-                            : null,
-                        allSearchMatches: _allMatchCoords,
-                        horizontalScrollController: _horizontalScrollController,
-                        verticalScrollController: _verticalScrollController,
+                      child: LayoutBuilder(
+                        builder: (context, constraints) {
+                          _onGridSize(constraints.biggest);
+                          return SpreadsheetGrid(
+                            sheet: activeSheet,
+                            selection: _selection,
+                            onSelectionChanged: _onSelectionChanged,
+                            zoomScale: _zoomScale,
+                            onZoomChanged: (z) => setState(() => _zoomScale = z),
+                            isTableInverted: _isTableInverted,
+                            currentSearchMatch: _currentMatchIndex != null && _matches.isNotEmpty
+                                ? _matches[_currentMatchIndex!]
+                                : null,
+                            allSearchMatches: _allMatchCoords,
+                            horizontalScrollController: _horizontalScrollController,
+                            verticalScrollController: _verticalScrollController,
+                            staleCells: staleCells,
+                            isEditing: session != null,
+                          );
+                        },
                       ),
                     ),
+                    if (_isUpdating && session != null)
+                      const Positioned(
+                        top: 0,
+                        left: 0,
+                        right: 0,
+                        child: LinearProgressIndicator(minHeight: 2),
+                      ),
                     if ((_zoomScale - 1.0).abs() > 0.05)
                       Positioned(
                         right: 16,
@@ -429,59 +850,102 @@ class _SpreadsheetViewerScreenState
                 ),
               ),
 
+              if (_cell case final cell?)
+                CellPanel(
+                  name: cellCoordinateToA1(cell.row, cell.column),
+                  controller: _cellInput,
+                  note: staleCells.contains(cell) ? l10n.editCellStale : null,
+                  error: _cellError,
+                  onChanged: _onCellTyped,
+                  onCancel: _closeCell,
+                  onDone: _takeCell,
+                ),
+
               // 6. Sheet Tab Bar (Multi-sheet workbooks)
-              SheetTabBar(
-                sheetNames: workbook.sheetNames,
-                activeIndex: workbook.activeSheetIndex,
-                onSheetSelected: _onSheetTabSelected,
-              ),
+              if (_cell == null)
+                SheetTabBar(
+                  sheetNames: workbook.sheetNames,
+                  activeIndex: workbook.activeSheetIndex,
+                  onSheetSelected: _onSheetTabSelected,
+                ),
+
+              if (session != null && _cell == null)
+                EditHintBar(
+                  // The end of a sheet that is cut off is not here.
+                  action: activeSheet.isTruncated
+                      ? null
+                      : TextButton.icon(
+                          style: TextButton.styleFrom(
+                            minimumSize: const Size(48, 48),
+                            foregroundColor: tokens.primaryBlue,
+                          ),
+                          icon: const Icon(Icons.add_rounded, size: 20),
+                          label: Text(
+                            l10n.editAddRow,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          onPressed: () => _add(InsertRow(
+                            sheet: workbook.activeSheetIndex,
+                            row: activeSheet.rowCount,
+                          )),
+                        ),
+                ),
 
               // 7. Floating Bottom Action Toolbar
-              Padding(
-                padding: EdgeInsets.fromLTRB(
-                  ReaderBottomRow.sideMargin,
-                  6,
-                  ReaderBottomRow.sideMargin,
-                  8 + bottomInset,
+              if (session == null)
+                Padding(
+                  padding: EdgeInsets.fromLTRB(
+                    ReaderBottomRow.sideMargin,
+                    6,
+                    ReaderBottomRow.sideMargin,
+                    8 + bottomInset,
+                  ),
+                  child: ReaderBottomRow(
+                    items: [
+                      if (canEditFormat(currentFile.extension))
+                        ReaderBottomRowItem(
+                          icon: AppIcons.edit,
+                          label: l10n.editAction,
+                          tooltip: l10n.editAction,
+                          onTap: () => _startEditing(currentFile),
+                        ),
+                      // 1. Rotate
+                      ReaderBottomRowItem(
+                        icon: Icons.screen_rotation_outlined,
+                        label: l10n.readerActionRotate,
+                        tooltip: l10n.readerActionRotate,
+                        onTap: () => _orientationController.toggle(context),
+                      ),
+                      // 2. Search
+                      ReaderBottomRowItem(
+                        icon: Icons.search_rounded,
+                        label: l10n.readerActionSearch,
+                        tooltip: l10n.readerActionSearch,
+                        onTap: _startSearch,
+                      ),
+                      // 3. Invert
+                      ReaderBottomRowItem(
+                        icon: Icons.invert_colors_rounded,
+                        label: l10n.readerActionInvert,
+                        tooltip: l10n.readerActionInvert,
+                        isSelected: _isTableInverted,
+                        onTap: () => setState(() => _isTableInverted = !_isTableInverted),
+                      ),
+                      // 4. Share
+                      ReaderBottomRowItem(
+                        icon: AppIcons.share,
+                        label: l10n.readerActionShare,
+                        tooltip: l10n.readerActionShare,
+                        onTap: () {
+                          ref
+                              .read(fileActionsControllerProvider)
+                              .shareFiles([currentFile]);
+                        },
+                      ),
+                    ],
+                  ),
                 ),
-                child: ReaderBottomRow(
-                  items: [
-                    // 1. Rotate
-                    ReaderBottomRowItem(
-                      icon: Icons.screen_rotation_outlined,
-                      label: l10n.readerActionRotate,
-                      tooltip: l10n.readerActionRotate,
-                      onTap: () => _orientationController.toggle(context),
-                    ),
-                    // 2. Search
-                    ReaderBottomRowItem(
-                      icon: Icons.search_rounded,
-                      label: l10n.readerActionSearch,
-                      tooltip: l10n.readerActionSearch,
-                      onTap: _startSearch,
-                    ),
-                    // 3. Invert
-                    ReaderBottomRowItem(
-                      icon: Icons.invert_colors_rounded,
-                      label: l10n.readerActionInvert,
-                      tooltip: l10n.readerActionInvert,
-                      isSelected: _isTableInverted,
-                      onTap: () => setState(() => _isTableInverted = !_isTableInverted),
-                    ),
-                    // 4. Share
-                    ReaderBottomRowItem(
-                      icon: AppIcons.share,
-                      label: l10n.readerActionShare,
-                      tooltip: l10n.readerActionShare,
-                      onTap: () {
-                        ref
-                            .read(fileActionsControllerProvider)
-                            .shareFiles([currentFile]);
-                      },
-                    ),
-                  ],
-                ),
-              ),
             ],
           );
         },
