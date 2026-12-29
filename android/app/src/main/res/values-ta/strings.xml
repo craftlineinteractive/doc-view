@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_recent_files_title">சமீபத்திய ஃபைல்கள்</string>
+    <string name="widget_recent_files_empty">இங்கே காண ஒரு கோப்பைத் திறக்கவும்</string>
+    <string name="widget_recent_files_description">சமீபத்திய கோப்புகள் ஒரே தட்டலில்</string>
+    <string name="widget_bookmarks_title">புக்மார்க்குகள்</string>
+    <string name="widget_bookmarks_empty">இங்கே காண ஒரு கோப்பைப் புக்மார்க் செய்யவும்</string>
+    <string name="widget_bookmarks_description">புக்மார்க் செய்த கோப்புகள் ஒரே தட்டலில்</string>
+    <string name="widget_quick_tools_title">விரைவுக் கருவிகள்</string>
+    <string name="widget_quick_tools_description">ஸ்கேன், மாற்றம், தேடல், இறக்குமதி</string>
+    <string name="widget_continue_title">தொடர்ந்து படி</string>
+    <string name="widget_continue_empty">உங்கள் கடைசி ஆவணம் இங்கே தோன்றும்</string>
+    <string name="widget_continue_description">கடைசியாகத் திறந்த ஆவணத்திற்குத் திரும்பலாம்</string>
+    <string name="widget_search_title">தேடல் பட்டி</string>
+    <string name="widget_search_hint">ஆவணங்களைத் தேடு</string>
+    <string name="widget_search_description">முகப்புத் திரையிலிருந்து தேடலாம் அல்லது ஸ்கேன் செய்யலாம்</string>
+    <string name="widget_hub_title">எல்லாம் ஒன்றில்</string>
+    <string name="widget_hub_description">தேடல், கருவிகள், சமீபத்திய ஃபைல்கள் ஒரே இடத்தில்</string>
+    <string name="widget_tool_scan">ஸ்கேன்</string>
+    <string name="widget_tool_image_to_pdf">படம் → PDF</string>
+    <string name="widget_tool_search">தேடு</string>
+    <string name="widget_tool_import">இறக்குமதி</string>
+    <string name="widget_premium_text">Premium-இல் அடங்கும்</string>
+</resources>

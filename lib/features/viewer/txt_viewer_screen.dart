@@ -828,9 +828,9 @@ class _TxtViewerScreenState extends ConsumerState<TxtViewerScreen> {
     final subtitle = _cachedLines.isNotEmpty
         ? l10n.txtViewerLinesSubtitle(
             _cachedLines.length,
-            FormatUtils.formatFileSize(widget.file.sizeBytes),
+            FormatUtils.formatFileSize(widget.file.sizeBytes, context.l10n.localeName),
           )
-        : FormatUtils.formatFileSize(widget.file.sizeBytes);
+        : FormatUtils.formatFileSize(widget.file.sizeBytes, context.l10n.localeName);
 
     return Container(
       padding: EdgeInsets.fromLTRB(8, topInset + 4, 8, 8),

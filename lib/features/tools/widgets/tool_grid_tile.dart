@@ -6,6 +6,7 @@ import '../../../core/theme/doc_view_tokens.dart';
 import '../../../core/theme/doc_view_typography.dart';
 import '../../../data/services/billing/billing_providers.dart';
 import '../../../shared/widgets/badges/crown_badge.dart';
+import '../../../shared/widgets/text/fitted_label.dart';
 import '../tool_registry.dart';
 
 /// Compact, accessible grid tile for tools on the redesigned Tools tab.
@@ -76,11 +77,10 @@ class ToolGridTile extends ConsumerWidget {
                   ConstrainedBox(
                     constraints: const BoxConstraints(minHeight: 32),
                     child: Center(
-                      child: Text(
+                      child: FittedLabel(
                         title,
                         textAlign: TextAlign.center,
                         maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
                         style: DocViewTypography.captionXs.copyWith(
                           fontWeight: FontWeight.w600,
                           fontSize: 12,

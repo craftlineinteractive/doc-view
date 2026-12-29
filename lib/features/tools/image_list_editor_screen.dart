@@ -498,7 +498,7 @@ class _ImageListEditorScreenState extends ConsumerState<ImageListEditorScreen> {
                             final file = File(path);
                             final fileName = path.split(Platform.pathSeparator).last;
                             final sizeBytes = _fileSizes[path] ?? 0;
-                            final sizeStr = FormatUtils.formatFileSize(sizeBytes);
+                            final sizeStr = FormatUtils.formatFileSize(sizeBytes, context.l10n.localeName);
 
                             return Container(
                               key: ValueKey('page_${path}_$index'),
@@ -627,7 +627,7 @@ class _ImageListEditorScreenState extends ConsumerState<ImageListEditorScreen> {
                   children: [
                     Expanded(
                       child: Text(
-                        context.l10n.toolsImageSummary(_imagePaths.length, FormatUtils.formatFileSize(_totalBytes)),
+                        context.l10n.toolsImageSummary(_imagePaths.length, FormatUtils.formatFileSize(_totalBytes, context.l10n.localeName)),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: DocViewTypography.bodySm.copyWith(

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_recent_files_title">حالیہ فائلیں</string>
+    <string name="widget_recent_files_empty">یہاں دیکھنے کے لیے کوئی فائل کھولیں</string>
+    <string name="widget_recent_files_description">حالیہ فائلیں ایک ٹیپ میں</string>
+    <string name="widget_bookmarks_title">بک مارکس</string>
+    <string name="widget_bookmarks_empty">یہاں دیکھنے کے لیے کسی فائل کو بک مارک کریں</string>
+    <string name="widget_bookmarks_description">بک مارک کی گئی فائلیں ایک ٹیپ میں</string>
+    <string name="widget_quick_tools_title">فوری ٹولز</string>
+    <string name="widget_quick_tools_description">اسکین، تبدیل، تلاش اور درآمد</string>
+    <string name="widget_continue_title">پڑھنا جاری رکھیں</string>
+    <string name="widget_continue_empty">آپ کی آخری دستاویز یہاں نظر آئے گی</string>
+    <string name="widget_continue_description">اپنی آخری کھولی ہوئی دستاویز پر واپس جائیں</string>
+    <string name="widget_search_title">تلاش بار</string>
+    <string name="widget_search_hint">دستاویزات تلاش کریں</string>
+    <string name="widget_search_description">ہوم اسکرین سے تلاش یا اسکین کریں</string>
+    <string name="widget_hub_title">سب ایک ساتھ</string>
+    <string name="widget_hub_description">تلاش، ٹولز اور حالیہ فائلیں ایک ساتھ</string>
+    <string name="widget_tool_scan">اسکین</string>
+    <string name="widget_tool_image_to_pdf">تصویر سے PDF</string>
+    <string name="widget_tool_search">تلاش</string>
+    <string name="widget_tool_import">درآمد</string>
+    <string name="widget_premium_text">Premium میں شامل</string>
+</resources>

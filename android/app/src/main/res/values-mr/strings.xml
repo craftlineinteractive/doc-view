@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_recent_files_title">अलीकडील फाइल</string>
+    <string name="widget_recent_files_empty">येथे पाहण्यासाठी फाइल उघडा</string>
+    <string name="widget_recent_files_description">अलीकडील फाइल एका टॅपवर</string>
+    <string name="widget_bookmarks_title">बुकमार्क</string>
+    <string name="widget_bookmarks_empty">येथे पाहण्यासाठी फाइल बुकमार्क करा</string>
+    <string name="widget_bookmarks_description">बुकमार्क केलेल्या फाइल एका टॅपवर</string>
+    <string name="widget_quick_tools_title">झटपट टूल</string>
+    <string name="widget_quick_tools_description">स्कॅन, रूपांतर, शोध आणि इंपोर्ट</string>
+    <string name="widget_continue_title">वाचन सुरू ठेवा</string>
+    <string name="widget_continue_empty">तुमचा शेवटचा दस्तऐवज येथे दिसेल</string>
+    <string name="widget_continue_description">शेवटी उघडलेल्या दस्तऐवजावर परत जा</string>
+    <string name="widget_search_title">शोध बार</string>
+    <string name="widget_search_hint">दस्तऐवज शोधा</string>
+    <string name="widget_search_description">होम स्क्रीनवरून शोधा किंवा स्कॅन करा</string>
+    <string name="widget_hub_title">सर्व एकत्र</string>
+    <string name="widget_hub_description">शोध, टूल आणि अलीकडील फाइल एकत्र</string>
+    <string name="widget_tool_scan">स्कॅन</string>
+    <string name="widget_tool_image_to_pdf">इमेज ते PDF</string>
+    <string name="widget_tool_search">शोधा</string>
+    <string name="widget_tool_import">इंपोर्ट</string>
+    <string name="widget_premium_text">Premium मध्ये समाविष्ट</string>
+</resources>

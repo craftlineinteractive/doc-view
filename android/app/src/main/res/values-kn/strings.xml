@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_recent_files_title">ಇತ್ತೀಚಿನ ಫೈಲ್‌ಗಳು</string>
+    <string name="widget_recent_files_empty">ಇಲ್ಲಿ ನೋಡಲು ಫೈಲ್ ತೆರೆಯಿರಿ</string>
+    <string name="widget_recent_files_description">ಇತ್ತೀಚಿನ ಫೈಲ್‌ಗಳು ಒಂದೇ ಟ್ಯಾಪ್‌ನಲ್ಲಿ</string>
+    <string name="widget_bookmarks_title">ಬುಕ್‌ಮಾರ್ಕ್‌ಗಳು</string>
+    <string name="widget_bookmarks_empty">ಇಲ್ಲಿ ನೋಡಲು ಫೈಲ್ ಬುಕ್‌ಮಾರ್ಕ್ ಮಾಡಿ</string>
+    <string name="widget_bookmarks_description">ಬುಕ್‌ಮಾರ್ಕ್ ಮಾಡಿದ ಫೈಲ್‌ಗಳು ಒಂದೇ ಟ್ಯಾಪ್‌ನಲ್ಲಿ</string>
+    <string name="widget_quick_tools_title">ತ್ವರಿತ ಪರಿಕರಗಳು</string>
+    <string name="widget_quick_tools_description">ಸ್ಕ್ಯಾನ್, ಪರಿವರ್ತನೆ, ಹುಡುಕಾಟ ಮತ್ತು ಆಮದು</string>
+    <string name="widget_continue_title">ಓದುವುದನ್ನು ಮುಂದುವರಿಸಿ</string>
+    <string name="widget_continue_empty">ನಿಮ್ಮ ಕೊನೆಯ ಡಾಕ್ಯುಮೆಂಟ್ ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ</string>
+    <string name="widget_continue_description">ಕೊನೆಯದಾಗಿ ತೆರೆದ ಡಾಕ್ಯುಮೆಂಟ್‌ಗೆ ಹಿಂತಿರುಗಿ</string>
+    <string name="widget_search_title">ಹುಡುಕಾಟ ಪಟ್ಟಿ</string>
+    <string name="widget_search_hint">ಡಾಕ್ಯುಮೆಂಟ್‌ಗಳನ್ನು ಹುಡುಕಿ</string>
+    <string name="widget_search_description">ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ನಿಂದ ಹುಡುಕಿ ಅಥವಾ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ</string>
+    <string name="widget_hub_title">ಎಲ್ಲವೂ ಒಂದರಲ್ಲಿ</string>
+    <string name="widget_hub_description">ಹುಡುಕಾಟ, ಪರಿಕರಗಳು ಮತ್ತು ಇತ್ತೀಚಿನ ಫೈಲ್‌ಗಳು ಒಟ್ಟಿಗೆ</string>
+    <string name="widget_tool_scan">ಸ್ಕ್ಯಾನ್</string>
+    <string name="widget_tool_image_to_pdf">ಚಿತ್ರದಿಂದ PDF</string>
+    <string name="widget_tool_search">ಹುಡುಕಿ</string>
+    <string name="widget_tool_import">ಆಮದು</string>
+    <string name="widget_premium_text">Premium ನಲ್ಲಿ ಸೇರಿದೆ</string>
+</resources>

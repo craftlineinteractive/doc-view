@@ -598,9 +598,9 @@ class _PdfViewerScreenState extends ConsumerState<PdfViewerScreen> {
     final subtitle = _pageCount > 0
         ? l10n.readerTopPagesSubtitle(
             _pageCount,
-            FormatUtils.formatFileSize(widget.file.sizeBytes),
+            FormatUtils.formatFileSize(widget.file.sizeBytes, context.l10n.localeName),
           )
-        : FormatUtils.formatFileSize(widget.file.sizeBytes);
+        : FormatUtils.formatFileSize(widget.file.sizeBytes, context.l10n.localeName);
 
     return Container(
       padding: EdgeInsets.fromLTRB(8, topInset + 4, 8, 8),

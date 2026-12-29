@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_recent_files_title">Fail terkini</string>
+    <string name="widget_recent_files_empty">Buka fail untuk melihatnya di sini</string>
+    <string name="widget_recent_files_description">Fail terkini anda dengan satu ketikan</string>
+    <string name="widget_bookmarks_title">Penanda</string>
+    <string name="widget_bookmarks_empty">Tandakan fail untuk melihatnya di sini</string>
+    <string name="widget_bookmarks_description">Fail bertanda anda dengan satu ketikan</string>
+    <string name="widget_quick_tools_title">Alatan pantas</string>
+    <string name="widget_quick_tools_description">Imbas, tukar, cari dan import</string>
+    <string name="widget_continue_title">Teruskan membaca</string>
+    <string name="widget_continue_empty">Dokumen terakhir anda muncul di sini</string>
+    <string name="widget_continue_description">Kembali ke dokumen terakhir yang anda buka</string>
+    <string name="widget_search_title">Bar carian</string>
+    <string name="widget_search_hint">Cari dokumen</string>
+    <string name="widget_search_description">Cari atau imbas dari skrin utama anda</string>
+    <string name="widget_hub_title">Semua dalam satu</string>
+    <string name="widget_hub_description">Carian, alatan dan fail terkini bersama</string>
+    <string name="widget_tool_scan">Imbas</string>
+    <string name="widget_tool_image_to_pdf">Imej ke PDF</string>
+    <string name="widget_tool_search">Cari</string>
+    <string name="widget_tool_import">Import</string>
+    <string name="widget_premium_text">Termasuk dalam Premium</string>
+</resources>

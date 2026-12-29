@@ -444,8 +444,8 @@ class _MergePdfPickerScreenState extends ConsumerState<MergePdfPickerScreen> {
         PdfPageCountService.instance.isFlaggedError(file.path);
     final pageCount =
         PdfPageCountService.instance.getCachedCount(file.path);
-    final sizeStr = FormatUtils.formatFileSize(file.sizeBytes);
-    final dateStr = FormatUtils.formatDate(file.modified);
+    final sizeStr = FormatUtils.formatFileSize(file.sizeBytes, context.l10n.localeName);
+    final dateStr = FormatUtils.formatDate(file.modified, context.l10n.localeName);
 
     return InkWell(
       onTap: () => _toggleSelection(file),

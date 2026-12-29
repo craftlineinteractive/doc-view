@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_recent_files_title">Legutóbbi fájlok</string>
+    <string name="widget_recent_files_empty">Nyisson meg egy fájlt, hogy itt lássa</string>
+    <string name="widget_recent_files_description">Legutóbbi fájljai egy koppintásra</string>
+    <string name="widget_bookmarks_title">Könyvjelzők</string>
+    <string name="widget_bookmarks_empty">Tegyen könyvjelzőt egy fájlhoz, hogy itt lássa</string>
+    <string name="widget_bookmarks_description">Könyvjelzős fájljai egy koppintásra</string>
+    <string name="widget_quick_tools_title">Gyors eszközök</string>
+    <string name="widget_quick_tools_description">Szkennelés, átalakítás, keresés és importálás</string>
+    <string name="widget_continue_title">Olvasás folytatása</string>
+    <string name="widget_continue_empty">Itt jelenik meg a legutóbbi dokumentuma</string>
+    <string name="widget_continue_description">Vissza a legutóbb megnyitott dokumentumhoz</string>
+    <string name="widget_search_title">Keresősáv</string>
+    <string name="widget_search_hint">Dokumentumok keresése</string>
+    <string name="widget_search_description">Keresés vagy szkennelés a kezdőképernyőről</string>
+    <string name="widget_hub_title">Minden egyben</string>
+    <string name="widget_hub_description">Keresés, eszközök és legutóbbi fájlok együtt</string>
+    <string name="widget_tool_scan">Szkennelés</string>
+    <string name="widget_tool_image_to_pdf">Kép PDF-be</string>
+    <string name="widget_tool_search">Keresés</string>
+    <string name="widget_tool_import">Importálás</string>
+    <string name="widget_premium_text">A Premium része</string>
+</resources>

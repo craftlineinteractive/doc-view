@@ -127,8 +127,8 @@ class TrashOptionsSheet extends ConsumerWidget {
     final l10n = context.l10n;
     final deletedDate = DateTime.fromMillisecondsSinceEpoch(item.deletedMs);
     final subtitle = l10n.trashSubtitle(
-      FormatUtils.formatDate(deletedDate),
-      FormatUtils.formatFileSize(item.sizeBytes),
+      FormatUtils.formatDate(deletedDate, context.l10n.localeName),
+      FormatUtils.formatFileSize(item.sizeBytes, context.l10n.localeName),
     );
 
     return SafeArea(

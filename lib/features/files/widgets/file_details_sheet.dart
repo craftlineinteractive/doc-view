@@ -192,11 +192,11 @@ class FileDetailsSheet extends ConsumerWidget {
     final tokens = context.tokens;
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
-    final formattedBytes = '${FormatUtils.formatFileSize(file.sizeBytes)} '
+    final formattedBytes = '${FormatUtils.formatFileSize(file.sizeBytes, context.l10n.localeName)} '
         '${context.l10n.fileDetailsBytes(_formatBytesWithCommas(file.sizeBytes))}';
 
     final formattedDate =
-        '${FormatUtils.formatDate(file.modified)} '
+        '${FormatUtils.formatDate(file.modified, context.l10n.localeName)} '
         '${file.modified.hour.toString().padLeft(2, '0')}:${file.modified.minute.toString().padLeft(2, '0')}';
 
     return Container(

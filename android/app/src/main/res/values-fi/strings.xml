@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_recent_files_title">Viimeisimmät tiedostot</string>
+    <string name="widget_recent_files_empty">Avaa tiedosto, niin näet sen täällä</string>
+    <string name="widget_recent_files_description">Viimeisimmät tiedostosi yhdellä napautuksella</string>
+    <string name="widget_bookmarks_title">Kirjanmerkit</string>
+    <string name="widget_bookmarks_empty">Lisää tiedosto kirjanmerkkeihin, niin näet sen täällä</string>
+    <string name="widget_bookmarks_description">Kirjanmerkkitiedostosi yhdellä napautuksella</string>
+    <string name="widget_quick_tools_title">Pikatyökalut</string>
+    <string name="widget_quick_tools_description">Skannaa, muunna, hae ja tuo</string>
+    <string name="widget_continue_title">Jatka lukemista</string>
+    <string name="widget_continue_empty">Viimeisin asiakirjasi näkyy täällä</string>
+    <string name="widget_continue_description">Takaisin viimeksi avaamaasi asiakirjaan</string>
+    <string name="widget_search_title">Hakupalkki</string>
+    <string name="widget_search_hint">Hae asiakirjoja</string>
+    <string name="widget_search_description">Hae tai skannaa aloitusnäytöltä</string>
+    <string name="widget_hub_title">Kaikki yhdessä</string>
+    <string name="widget_hub_description">Haku, työkalut ja viimeisimmät tiedostot yhdessä</string>
+    <string name="widget_tool_scan">Skannaa</string>
+    <string name="widget_tool_image_to_pdf">Kuva PDF:ksi</string>
+    <string name="widget_tool_search">Hae</string>
+    <string name="widget_tool_import">Tuo</string>
+    <string name="widget_premium_text">Sisältyy Premiumiin</string>
+</resources>

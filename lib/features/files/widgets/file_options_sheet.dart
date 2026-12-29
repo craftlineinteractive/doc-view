@@ -101,7 +101,7 @@ class FileOptionsSheet extends ConsumerWidget {
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          FormatUtils.formatSubtitle(file.modified, file.sizeBytes),
+                          FormatUtils.formatSubtitle(file.modified, file.sizeBytes, context.l10n.localeName),
                           style: theme.textTheme.bodySmall?.copyWith(
                             color: theme.textTheme.bodySmall?.color?.withValues(alpha: 0.7),
                           ),

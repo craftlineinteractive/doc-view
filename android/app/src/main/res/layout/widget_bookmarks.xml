@@ -27,6 +27,10 @@
 
         <TextView
             android:id="@+id/widget_title"
+            android:autoSizeMaxTextSize="14sp"
+            android:autoSizeMinTextSize="10sp"
+            android:autoSizeStepGranularity="0.5sp"
+            android:autoSizeTextType="uniform"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="10dp"
@@ -34,6 +38,7 @@
             android:ellipsize="end"
             android:maxLines="1"
             android:text="@string/widget_bookmarks_title"
+            android:textAlignment="viewStart"
             android:textColor="@color/widget_text_primary"
             android:textSize="14sp"
             android:textStyle="bold" />

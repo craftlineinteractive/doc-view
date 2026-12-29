@@ -57,75 +57,68 @@ class LanguageCatalog {
     return normalizeCode(a) == normalizeCode(b);
   }
 
-  static bool _isCodeShipped(String code) {
-    final normalized = normalizeCode(code);
-    return shippedCodes.contains(normalized);
-  }
+  /// Code, name in the language itself, and English name, in English order.
+  static const List<(String, String, String)> _languages = [
+    ('ar', 'العربية', 'Arabic'),
+    ('bn', 'বাংলা', 'Bengali'),
+    ('zh', '简体中文', 'Chinese (Simplified)'),
+    ('zh-TW', '繁體中文', 'Chinese (Traditional)'),
+    ('cs', 'Čeština', 'Czech'),
+    ('da', 'Dansk', 'Danish'),
+    ('nl', 'Nederlands', 'Dutch'),
+    ('en', 'English', 'English'),
+    ('fil', 'Filipino', 'Filipino'),
+    ('fi', 'Suomi', 'Finnish'),
+    ('fr', 'Français', 'French'),
+    ('de', 'Deutsch', 'German'),
+    ('el', 'Ελληνικά', 'Greek'),
+    ('gu', 'ગુજરાતી', 'Gujarati'),
+    ('he', 'עברית', 'Hebrew'),
+    ('hi', 'हिन्दी', 'Hindi'),
+    ('hu', 'Magyar', 'Hungarian'),
+    ('id', 'Bahasa Indonesia', 'Indonesian'),
+    ('it', 'Italiano', 'Italian'),
+    ('ja', '日本語', 'Japanese'),
+    ('kn', 'ಕನ್ನಡ', 'Kannada'),
+    ('ko', '한국어', 'Korean'),
+    ('ms', 'Bahasa Melayu', 'Malay'),
+    ('ml', 'മലയാളം', 'Malayalam'),
+    ('mr', 'मराठी', 'Marathi'),
+    ('nb', 'Norsk', 'Norwegian'),
+    ('fa', 'فارسی', 'Persian'),
+    ('pl', 'Polski', 'Polish'),
+    ('pt-BR', 'Português (Brasil)', 'Portuguese (Brazil)'),
+    ('pa', 'ਪੰਜਾਬੀ', 'Punjabi'),
+    ('ro', 'Română', 'Romanian'),
+    ('ru', 'Русский', 'Russian'),
+    ('es', 'Español', 'Spanish'),
+    ('sw', 'Kiswahili', 'Swahili'),
+    ('sv', 'Svenska', 'Swedish'),
+    ('ta', 'தமிழ்', 'Tamil'),
+    ('te', 'తెలుగు', 'Telugu'),
+    ('th', 'ไทย', 'Thai'),
+    ('tr', 'Türkçe', 'Turkish'),
+    ('uk', 'Українська', 'Ukrainian'),
+    ('ur', 'اردو', 'Urdu'),
+    ('vi', 'Tiếng Việt', 'Vietnamese'),
+  ];
+
+  static const Set<String> _rtlCodes = {'ar', 'fa', 'he', 'ur'};
 
   /// All planned Doc View languages with live [isShipped] detection.
-  static List<AppLanguage> get plannedLanguages => <AppLanguage>[
+  static List<AppLanguage> get plannedLanguages {
+    final shipped = shippedCodes;
+    return [
+      for (final (code, nativeName, englishName) in _languages)
         AppLanguage(
-          code: 'en',
-          nativeName: 'English',
-          englishName: 'English',
-          isShipped: _isCodeShipped('en'),
+          code: code,
+          nativeName: nativeName,
+          englishName: englishName,
+          isRtl: _rtlCodes.contains(code),
+          isShipped: shipped.contains(normalizeCode(code)),
         ),
-        AppLanguage(
-          code: 'hi',
-          nativeName: 'हिन्दी',
-          englishName: 'Hindi',
-          isShipped: _isCodeShipped('hi'),
-        ),
-        AppLanguage(
-          code: 'gu',
-          nativeName: 'ગુજરાતી',
-          englishName: 'Gujarati',
-          isShipped: _isCodeShipped('gu'),
-        ),
-        AppLanguage(
-          code: 'es',
-          nativeName: 'Español',
-          englishName: 'Spanish',
-          isShipped: _isCodeShipped('es'),
-        ),
-        AppLanguage(
-          code: 'pt-BR',
-          nativeName: 'Português (Brasil)',
-          englishName: 'Portuguese (Brazil)',
-          isShipped: _isCodeShipped('pt-BR'),
-        ),
-        AppLanguage(
-          code: 'fr',
-          nativeName: 'Français',
-          englishName: 'French',
-          isShipped: _isCodeShipped('fr'),
-        ),
-        AppLanguage(
-          code: 'de',
-          nativeName: 'Deutsch',
-          englishName: 'German',
-          isShipped: _isCodeShipped('de'),
-        ),
-        AppLanguage(
-          code: 'ar',
-          nativeName: 'العربية',
-          englishName: 'Arabic',
-          isRtl: true,
-          isShipped: _isCodeShipped('ar'),
-        ),
-        AppLanguage(
-          code: 'id',
-          nativeName: 'Bahasa Indonesia',
-          englishName: 'Indonesian',
-          isShipped: _isCodeShipped('id'),
-        ),
-        AppLanguage(
-          code: 'ru',
-          nativeName: 'Русский',
-          englishName: 'Russian',
-          isShipped: _isCodeShipped('ru'),
-        ),
-      ];
+    ];
+  }
 
   /// Only languages whose ARB files are actually shipped.
   static List<AppLanguage> get shippedLanguages =>

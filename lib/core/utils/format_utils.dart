@@ -4,14 +4,25 @@ import 'package:intl/intl.dart';
 class FormatUtils {
   const FormatUtils._();
 
-  /// Formats a [DateTime] into `MM/dd/yyyy` (or per-locale format if specified).
-  static String formatDate(DateTime date, [String? locale]) {
-    try {
-      return DateFormat('MM/dd/yyyy', locale).format(date);
-    } catch (_) {
-      // Fallback if locale data is not loaded in current environment
-      return DateFormat('MM/dd/yyyy').format(date);
+  /// Formats a [DateTime] as `MM/dd/yyyy` in English, and in the order and
+  /// digits people are used to in every other language (e.g. `17.11.2026` in de).
+  static String formatDate(DateTime date, [String? locale]) =>
+      _format(date, locale, 'MM/dd/yyyy', DateFormat.yMd);
+
+  static String _format(
+    DateTime date,
+    String? locale,
+    String englishPattern,
+    DateFormat Function([dynamic locale]) localFormat,
+  ) {
+    if (locale != null && !locale.startsWith('en')) {
+      try {
+        return localFormat(locale).format(date);
+      } catch (_) {
+        // The dates of this language are not loaded.
+      }
     }
+    return DateFormat(englishPattern, 'en_US').format(date);
   }
 
   /// Formats a number with locale-aware thousand and decimal separators (e.g. 1,234.5 in en vs 1.234,5 in de).
@@ -21,6 +32,14 @@ class FormatUtils {
 
   /// Formats byte count into human-readable strings (e.g. 512 B, 2.4 KB, 14.8 MB) using the active [locale].
   static String formatFileSize(int bytes, [String? locale]) {
+    final size = _fileSize(bytes, locale);
+    // Between right-to-left words the unit would jump in front of the number.
+    return locale != null && Bidi.isRtlLanguage(locale)
+        ? '\u2066$size\u2069'
+        : size;
+  }
+
+  static String _fileSize(int bytes, String? locale) {
     if (bytes <= 0) return '0 B';
     if (bytes < 1024) {
       final intFormatter = NumberFormat.decimalPattern(locale);
@@ -55,12 +74,7 @@ class FormatUtils {
   }) {
     if (date == null) return neverScannedLabel;
     final now = DateTime.now();
-    String timeStr;
-    try {
-      timeStr = DateFormat('h:mm a', locale).format(date);
-    } catch (_) {
-      timeStr = DateFormat('h:mm a').format(date);
-    }
+    final timeStr = _format(date, locale, 'h:mm a', DateFormat.jm);
     if (date.year == now.year && date.month == now.month && date.day == now.day) {
       return '$lastScanPrefix $todayLabel, $timeStr';
     }
@@ -68,12 +82,7 @@ class FormatUtils {
     if (date.year == yesterday.year && date.month == yesterday.month && date.day == yesterday.day) {
       return '$lastScanPrefix $yesterdayLabel, $timeStr';
     }
-    String dateStr;
-    try {
-      dateStr = DateFormat('MMM d', locale).format(date);
-    } catch (_) {
-      dateStr = DateFormat('MMM d').format(date);
-    }
+    final dateStr = _format(date, locale, 'MMM d', DateFormat.MMMd);
     return '$lastScanPrefix $dateStr, $timeStr';
   }
 }

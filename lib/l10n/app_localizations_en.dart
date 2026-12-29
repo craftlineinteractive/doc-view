@@ -2319,6 +2319,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get toolManagePagesSub => 'Reorder, rotate & delete';
 
   @override
+  String get widgetPreviewImport => 'Import';
+
+  @override
   String get toolImportFiles => 'Import files';
 
   @override
@@ -6112,6 +6115,9 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
   String get toolManagePagesSub => '[Řéôřđéř, řôţàţé & đéłéţé ẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
+  String get widgetPreviewImport => '[Îɱþôřţ ẋẋẋ]';
+
+  @override
   String get toolImportFiles => '[Îɱþôřţ ƒîłéš ẋẋẋẋẋ]';
 
   @override
@@ -6925,7 +6931,7 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
 
   @override
   String get premiumFeatureWidgetsSub =>
-      '[Åłł îñ ôñé, Çôñţîñûé řéàđîñĝ àñđ Ɓôôƙɱàřƙš ôñ ýôûř ĥôɱé šçřééñ ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+      '[Åłł îñ ôñé, Çôñţîñûé řéàđîñĝ àñđ Ɓôôƙɱàřƙš ôñ ýôûř ĥôɱé šçřééñ ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 
   @override
   String get premiumFeaturePrivacyFirst =>

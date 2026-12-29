@@ -3091,6 +3091,10 @@
   "@toolManagePagesSub": {
     "description": "Tool subtitle for Manage Pages"
   },
+  "widgetPreviewImport": "[Îɱþôřţ ẋẋẋ]",
+  "@widgetPreviewImport": {
+    "description": "Short import label in the widget preview, same as widget_tool_import in strings.xml"
+  },
   "toolImportFiles": "[Îɱþôřţ ƒîłéš ẋẋẋẋẋ]",
   "@toolImportFiles": {
     "description": "Tool title for importing files from other apps or cloud storage"
@@ -4079,7 +4083,7 @@
   "@premiumFeatureWidgets": {
     "description": "Title of the Premium benefit about home screen widgets"
   },
-  "premiumFeatureWidgetsSub": "[Åłł îñ ôñé, Çôñţîñûé řéàđîñĝ àñđ Ɓôôƙɱàřƙš ôñ ýôûř ĥôɱé šçřééñ ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "premiumFeatureWidgetsSub": "[Åłł îñ ôñé, Çôñţîñûé řéàđîñĝ àñđ Ɓôôƙɱàřƙš ôñ ýôûř ĥôɱé šçřééñ ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
   "@premiumFeatureWidgetsSub": {
     "description": "Names of the home screen widgets that belong to Premium. Use the same names as widgetHubTitle, widgetContinueTitle and tabBookmarks"
   },

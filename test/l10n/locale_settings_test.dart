@@ -133,6 +133,33 @@ void main() {
       );
     });
 
+    test('resolveAppLocale finds the right Chinese, Norwegian and Filipino', () {
+      const supported = AppLocalizations.supportedLocales;
+      Locale resolve(Locale device) =>
+          DocReaderApp.resolveAppLocale(device, supported);
+      Locale chinese(String? script, String? country) => Locale.fromSubtags(
+            languageCode: 'zh',
+            scriptCode: script,
+            countryCode: country,
+          );
+
+      const traditional = Locale('zh', 'TW');
+      expect(resolve(chinese('Hant', 'TW')), traditional);
+      expect(resolve(chinese('Hant', 'HK')), traditional);
+      expect(resolve(chinese('Hant', null)), traditional);
+      expect(resolve(chinese(null, 'HK')), traditional);
+      expect(resolve(chinese(null, 'TW')), traditional);
+      expect(resolve(chinese('Hans', 'CN')), const Locale('zh'));
+      expect(resolve(chinese('Hans', 'HK')), const Locale('zh'));
+      expect(resolve(chinese(null, 'CN')), const Locale('zh'));
+
+      expect(resolve(const Locale('no', 'NO')), const Locale('nb'));
+      expect(resolve(const Locale('nn', 'NO')), const Locale('nb'));
+      expect(resolve(const Locale('tl', 'PH')), const Locale('fil'));
+      expect(resolve(const Locale('iw', 'IL')), const Locale('he'));
+      expect(resolve(const Locale('is', 'IS')), const Locale('en'));
+    });
+
     testWidgets(
       'switching localeProvider updates MaterialApp localized strings live in release mode',
       (tester) async {

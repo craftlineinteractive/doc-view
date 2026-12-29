@@ -117,6 +117,7 @@ class ViewerMoreSheet extends ConsumerWidget {
                             FormatUtils.formatSubtitle(
                               liveFile.modified,
                               liveFile.sizeBytes,
+                              context.l10n.localeName,
                             ),
                             style: DocViewTypography.bodySm.copyWith(
                               color: tokens.textSecondary,

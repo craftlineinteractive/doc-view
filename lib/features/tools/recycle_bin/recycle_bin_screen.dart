@@ -428,8 +428,8 @@ class _RecycleBinScreenState extends ConsumerState<RecycleBinScreen> {
                             item.deletedMs,
                           );
                           final metadata = l10n.trashSubtitle(
-                            FormatUtils.formatDate(deletedDate),
-                            FormatUtils.formatFileSize(item.sizeBytes),
+                            FormatUtils.formatDate(deletedDate, context.l10n.localeName),
+                            FormatUtils.formatFileSize(item.sizeBytes, context.l10n.localeName),
                           );
 
                           final isLast = index == items.length - 1;

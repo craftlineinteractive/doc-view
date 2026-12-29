@@ -338,6 +338,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                             metadata: FormatUtils.formatSubtitle(
                               file.modified,
                               file.sizeBytes,
+                              context.l10n.localeName,
                             ),
                             category: file.category,
                             filePath: file.path,
@@ -392,6 +393,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                             metadata: FormatUtils.formatSubtitle(
                               file.modified,
                               file.sizeBytes,
+                              context.l10n.localeName,
                             ),
                             category: file.category,
                             filePath: file.path,

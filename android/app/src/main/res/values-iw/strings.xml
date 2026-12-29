@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_recent_files_title">קבצים אחרונים</string>
+    <string name="widget_recent_files_empty">פותחים קובץ כדי לראות אותו כאן</string>
+    <string name="widget_recent_files_description">הקבצים האחרונים שלך בהקשה אחת</string>
+    <string name="widget_bookmarks_title">סימניות</string>
+    <string name="widget_bookmarks_empty">מוסיפים סימנייה לקובץ כדי לראות אותו כאן</string>
+    <string name="widget_bookmarks_description">הקבצים עם הסימניות שלך בהקשה אחת</string>
+    <string name="widget_quick_tools_title">כלים מהירים</string>
+    <string name="widget_quick_tools_description">סריקה, המרה, חיפוש וייבוא</string>
+    <string name="widget_continue_title">המשך קריאה</string>
+    <string name="widget_continue_empty">המסמך האחרון שלך יופיע כאן</string>
+    <string name="widget_continue_description">חזרה למסמך האחרון שפתחת</string>
+    <string name="widget_search_title">סרגל חיפוש</string>
+    <string name="widget_search_hint">חיפוש מסמכים</string>
+    <string name="widget_search_description">חיפוש או סריקה ממסך הבית</string>
+    <string name="widget_hub_title">הכול באחד</string>
+    <string name="widget_hub_description">חיפוש, כלים וקבצים אחרונים יחד</string>
+    <string name="widget_tool_scan">סריקה</string>
+    <string name="widget_tool_image_to_pdf">תמונה ל-PDF</string>
+    <string name="widget_tool_search">חיפוש</string>
+    <string name="widget_tool_import">ייבוא</string>
+    <string name="widget_premium_text">כלול ב-Premium</string>
+</resources>

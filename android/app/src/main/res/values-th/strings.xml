@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_recent_files_title">ไฟล์ล่าสุด</string>
+    <string name="widget_recent_files_empty">เปิดไฟล์เพื่อดูที่นี่</string>
+    <string name="widget_recent_files_description">ไฟล์ล่าสุดของคุณในแตะเดียว</string>
+    <string name="widget_bookmarks_title">บุ๊กมาร์ก</string>
+    <string name="widget_bookmarks_empty">บุ๊กมาร์กไฟล์เพื่อดูที่นี่</string>
+    <string name="widget_bookmarks_description">ไฟล์ที่บุ๊กมาร์กไว้ในแตะเดียว</string>
+    <string name="widget_quick_tools_title">เครื่องมือด่วน</string>
+    <string name="widget_quick_tools_description">สแกน แปลง ค้นหา และนำเข้า</string>
+    <string name="widget_continue_title">อ่านต่อ</string>
+    <string name="widget_continue_empty">เอกสารล่าสุดของคุณจะแสดงที่นี่</string>
+    <string name="widget_continue_description">กลับไปที่เอกสารล่าสุดที่คุณเปิด</string>
+    <string name="widget_search_title">แถบค้นหา</string>
+    <string name="widget_search_hint">ค้นหาเอกสาร</string>
+    <string name="widget_search_description">ค้นหาหรือสแกนจากหน้าจอหลัก</string>
+    <string name="widget_hub_title">ครบในหนึ่งเดียว</string>
+    <string name="widget_hub_description">ค้นหา เครื่องมือ และไฟล์ล่าสุดรวมกัน</string>
+    <string name="widget_tool_scan">สแกน</string>
+    <string name="widget_tool_image_to_pdf">รูปภาพเป็น PDF</string>
+    <string name="widget_tool_search">ค้นหา</string>
+    <string name="widget_tool_import">นำเข้า</string>
+    <string name="widget_premium_text">รวมอยู่ใน Premium</string>
+</resources>

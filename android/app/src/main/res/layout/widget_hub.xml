@@ -34,6 +34,7 @@
             android:ellipsize="end"
             android:maxLines="1"
             android:text="@string/widget_search_hint"
+            android:textAlignment="viewStart"
             android:textColor="@color/widget_text_secondary"
             android:textSize="15sp" />    </LinearLayout>
 
@@ -51,6 +52,7 @@
         android:ellipsize="end"
         android:maxLines="1"
         android:text="@string/widget_recent_files_title"
+        android:textAlignment="viewStart"
         android:textColor="@color/widget_text_primary"
         android:textSize="15sp"
         android:textStyle="bold" />

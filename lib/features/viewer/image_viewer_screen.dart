@@ -169,9 +169,9 @@ class _ImageViewerScreenState extends ConsumerState<ImageViewerScreen>
         ? context.l10n.imageViewerDimensionsSubtitle(
             _imageWidth!,
             _imageHeight!,
-            FormatUtils.formatFileSize(widget.file.sizeBytes),
+            FormatUtils.formatFileSize(widget.file.sizeBytes, context.l10n.localeName),
           )
-        : FormatUtils.formatFileSize(widget.file.sizeBytes);
+        : FormatUtils.formatFileSize(widget.file.sizeBytes, context.l10n.localeName);
 
     return Scaffold(
       backgroundColor: Colors.black,
@@ -248,6 +248,7 @@ class _ImageViewerScreenState extends ConsumerState<ImageViewerScreen>
                           ),
                           Text(
                             infoText,
+                            textDirection: TextDirection.ltr,
                             style: DocViewTypography.captionXs.copyWith(
                               color: Colors.white70,
                             ),
@@ -374,6 +375,7 @@ class _ImageViewerScreenState extends ConsumerState<ImageViewerScreen>
                 ),
                 child: Text(
                   infoText,
+                  textDirection: TextDirection.ltr,
                   style: DocViewTypography.captionXs.copyWith(
                     color: Colors.white,
                     fontWeight: FontWeight.w600,

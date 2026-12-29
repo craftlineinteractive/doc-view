@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_recent_files_title">最近のファイル</string>
+    <string name="widget_recent_files_empty">ファイルを開くとここに表示されます</string>
+    <string name="widget_recent_files_description">最近のファイルをワンタップで</string>
+    <string name="widget_bookmarks_title">ブックマーク</string>
+    <string name="widget_bookmarks_empty">ブックマークしたファイルがここに表示されます</string>
+    <string name="widget_bookmarks_description">ブックマークしたファイルをワンタップで</string>
+    <string name="widget_quick_tools_title">クイックツール</string>
+    <string name="widget_quick_tools_description">スキャン、変換、検索、インポート</string>
+    <string name="widget_continue_title">続きを読む</string>
+    <string name="widget_continue_empty">最後に開いたドキュメントがここに表示されます</string>
+    <string name="widget_continue_description">最後に開いたドキュメントに戻ります</string>
+    <string name="widget_search_title">検索バー</string>
+    <string name="widget_search_hint">ドキュメントを検索</string>
+    <string name="widget_search_description">ホーム画面から検索やスキャン</string>
+    <string name="widget_hub_title">オールインワン</string>
+    <string name="widget_hub_description">検索、ツール、最近のファイルをまとめて表示</string>
+    <string name="widget_tool_scan">スキャン</string>
+    <string name="widget_tool_image_to_pdf">画像をPDFに</string>
+    <string name="widget_tool_search">検索</string>
+    <string name="widget_tool_import">インポート</string>
+    <string name="widget_premium_text">Premium に含まれています</string>
+</resources>

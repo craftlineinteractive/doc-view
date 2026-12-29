@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_recent_files_title">ਹਾਲੀਆ ਫ਼ਾਈਲਾਂ</string>
+    <string name="widget_recent_files_empty">ਇੱਥੇ ਦੇਖਣ ਲਈ ਕੋਈ ਫ਼ਾਈਲ ਖੋਲ੍ਹੋ</string>
+    <string name="widget_recent_files_description">ਹਾਲੀਆ ਫ਼ਾਈਲਾਂ ਇੱਕ ਟੈਪ \'ਤੇ</string>
+    <string name="widget_bookmarks_title">ਬੁੱਕਮਾਰਕ</string>
+    <string name="widget_bookmarks_empty">ਇੱਥੇ ਦੇਖਣ ਲਈ ਕਿਸੇ ਫ਼ਾਈਲ ਨੂੰ ਬੁੱਕਮਾਰਕ ਕਰੋ</string>
+    <string name="widget_bookmarks_description">ਬੁੱਕਮਾਰਕ ਕੀਤੀਆਂ ਫ਼ਾਈਲਾਂ ਇੱਕ ਟੈਪ \'ਤੇ</string>
+    <string name="widget_quick_tools_title">ਤੇਜ਼ ਟੂਲ</string>
+    <string name="widget_quick_tools_description">ਸਕੈਨ, ਬਦਲੋ, ਖੋਜੋ ਅਤੇ ਆਯਾਤ ਕਰੋ</string>
+    <string name="widget_continue_title">ਪੜ੍ਹਨਾ ਜਾਰੀ ਰੱਖੋ</string>
+    <string name="widget_continue_empty">ਤੁਹਾਡਾ ਆਖਰੀ ਦਸਤਾਵੇਜ਼ ਇੱਥੇ ਦਿਖਾਈ ਦੇਵੇਗਾ</string>
+    <string name="widget_continue_description">ਆਖਰੀ ਖੋਲ੍ਹੇ ਦਸਤਾਵੇਜ਼ \'ਤੇ ਵਾਪਸ ਜਾਓ</string>
+    <string name="widget_search_title">ਖੋਜ ਪੱਟੀ</string>
+    <string name="widget_search_hint">ਦਸਤਾਵੇਜ਼ ਖੋਜੋ</string>
+    <string name="widget_search_description">ਹੋਮ ਸਕ੍ਰੀਨ ਤੋਂ ਖੋਜੋ ਜਾਂ ਸਕੈਨ ਕਰੋ</string>
+    <string name="widget_hub_title">ਸਭ ਇੱਕ ਵਿੱਚ</string>
+    <string name="widget_hub_description">ਖੋਜ, ਟੂਲ ਅਤੇ ਹਾਲੀਆ ਫ਼ਾਈਲਾਂ ਇਕੱਠੇ</string>
+    <string name="widget_tool_scan">ਸਕੈਨ</string>
+    <string name="widget_tool_image_to_pdf">ਤਸਵੀਰ ਤੋਂ PDF</string>
+    <string name="widget_tool_search">ਖੋਜੋ</string>
+    <string name="widget_tool_import">ਆਯਾਤ</string>
+    <string name="widget_premium_text">Premium ਵਿੱਚ ਸ਼ਾਮਲ</string>
+</resources>

@@ -3,6 +3,7 @@ import '../../../core/constants/file_types.dart';
 import '../../../core/extensions/l10n_extension.dart';
 import '../../../core/theme/doc_view_tokens.dart';
 import '../../../core/theme/doc_view_typography.dart';
+import '../text/fitted_label.dart';
 import 'doc_folded_icon.dart';
 
 /// 4-column category grid item on the Home screen: coloured document icon,
@@ -81,10 +82,8 @@ class CategoryTile extends StatelessWidget {
                 const SizedBox(height: 4),
                 // Category label
                 Flexible(
-                  child: Text(
+                  child: FittedLabel(
                     label,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
                     style: DocViewTypography.labelMd.copyWith(
                       color: tokens.textPrimary,
                       fontSize: 13,
@@ -96,10 +95,8 @@ class CategoryTile extends StatelessWidget {
                 // Document count / subtitle
                 if (subText.isNotEmpty)
                   Flexible(
-                    child: Text(
+                    child: FittedLabel(
                       subText,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
                       style: DocViewTypography.bodySm.copyWith(
                         color: tokens.textSecondary,
                         fontSize: 11,

@@ -2351,6 +2351,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get toolManagePagesSub => 'Neu anordnen, drehen & löschen';
 
   @override
+  String get widgetPreviewImport => 'Import';
+
+  @override
   String get toolImportFiles => 'Dateien importieren';
 
   @override
@@ -3407,41 +3410,41 @@ class AppLocalizationsDe extends AppLocalizations {
   String get toolHelpGotIt => 'Verstanden';
 
   @override
-  String get toolHelpAnnotateTitle => 'Annotate PDF Guide';
+  String get toolHelpAnnotateTitle => 'Anleitung: PDF markieren';
 
   @override
   String get toolHelpAnnotateMarkupTitle =>
-      'Highlight, Underline & Strikethrough';
+      'Hervorheben, unterstreichen und durchstreichen';
 
   @override
   String get toolHelpAnnotateMarkupDesc =>
-      'Press and hold or drag across any text in the document. A menu appears to apply Underline, Highlight, or Strikethrough. Note: Requires selectable text in the PDF.';
+      'Halte Text im Dokument gedrückt oder ziehe darüber. Ein Menü zum Unterstreichen, Hervorheben oder Durchstreichen erscheint. Hinweis: Das PDF muss auswählbaren Text enthalten.';
 
   @override
-  String get toolHelpAnnotatePenTitle => 'Pen & Drawing Tool';
+  String get toolHelpAnnotatePenTitle => 'Stift und Zeichenwerkzeug';
 
   @override
   String get toolHelpAnnotatePenDesc =>
-      'Draw freehand anywhere on the page. Ideal for signatures, handwriting notes, or annotating scanned image documents.';
+      'Zeichne frei an jeder Stelle der Seite. Ideal für Unterschriften, handschriftliche Notizen oder Markierungen in gescannten Dokumenten.';
 
   @override
-  String get toolHelpAnnotateColorsTitle => 'Colors & Eraser';
+  String get toolHelpAnnotateColorsTitle => 'Farben und Radierer';
 
   @override
   String get toolHelpAnnotateColorsDesc =>
-      'Pick colors from the bottom bar. Open pen settings to change stroke thickness or switch to eraser mode.';
+      'Wähle Farben in der unteren Leiste. In den Stifteinstellungen änderst du die Strichstärke oder wechselst zum Radierer.';
 
   @override
   String get annotateGuidanceUnderline =>
-      'Underline mode: Long-press or drag across any text on the page to underline it. (For scanned documents, use Pen.)';
+      'Unterstreichen: Halte Text auf der Seite gedrückt oder ziehe darüber, um ihn zu unterstreichen. (Nutze für gescannte Dokumente den Stift.)';
 
   @override
   String get annotateGuidanceHighlight =>
-      'Highlight mode: Long-press or drag across any text on the page to highlight it. (For scanned documents, use Pen.)';
+      'Hervorheben: Halte Text auf der Seite gedrückt oder ziehe darüber, um ihn hervorzuheben. (Nutze für gescannte Dokumente den Stift.)';
 
   @override
   String get annotateGuidanceStrikethrough =>
-      'Strikethrough mode: Long-press or drag across any text on the page to strikethrough it. (For scanned documents, use Pen.)';
+      'Durchstreichen: Halte Text auf der Seite gedrückt oder ziehe darüber, um ihn durchzustreichen. (Nutze für gescannte Dokumente den Stift.)';
 
   @override
   String get toolHelpAddTextTitle => 'Anleitung: Text hinzufügen';

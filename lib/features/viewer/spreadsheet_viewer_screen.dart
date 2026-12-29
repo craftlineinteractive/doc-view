@@ -543,7 +543,7 @@ class _SpreadsheetViewerScreenState
                   ),
                 ),
                 Text(
-                  FormatUtils.formatFileSize(widget.file.sizeBytes),
+                  FormatUtils.formatFileSize(widget.file.sizeBytes, context.l10n.localeName),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: DocViewTypography.captionXs.copyWith(

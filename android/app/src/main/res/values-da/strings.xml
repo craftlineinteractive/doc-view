@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_recent_files_title">Seneste filer</string>
+    <string name="widget_recent_files_empty">Åbn en fil for at se den her</string>
+    <string name="widget_recent_files_description">Dine seneste filer med ét tryk</string>
+    <string name="widget_bookmarks_title">Bogmærker</string>
+    <string name="widget_bookmarks_empty">Bogmærk en fil for at se den her</string>
+    <string name="widget_bookmarks_description">Dine bogmærkede filer med ét tryk</string>
+    <string name="widget_quick_tools_title">Hurtige værktøjer</string>
+    <string name="widget_quick_tools_description">Scan, konvertér, søg og importér</string>
+    <string name="widget_continue_title">Fortsæt med at læse</string>
+    <string name="widget_continue_empty">Dit seneste dokument vises her</string>
+    <string name="widget_continue_description">Tilbage til det sidst åbnede dokument</string>
+    <string name="widget_search_title">Søgelinje</string>
+    <string name="widget_search_hint">Søg i dokumenter</string>
+    <string name="widget_search_description">Søg eller scan fra startskærmen</string>
+    <string name="widget_hub_title">Alt i ét</string>
+    <string name="widget_hub_description">Søgning, værktøjer og seneste filer samlet</string>
+    <string name="widget_tool_scan">Scan</string>
+    <string name="widget_tool_image_to_pdf">Billede til PDF</string>
+    <string name="widget_tool_search">Søg</string>
+    <string name="widget_tool_import">Importér</string>
+    <string name="widget_premium_text">Inkluderet i Premium</string>
+</resources>

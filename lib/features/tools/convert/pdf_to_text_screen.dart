@@ -143,7 +143,7 @@ class _PdfToTextScreenState extends ConsumerState<PdfToTextScreen> {
             child: ResultSheet(
               title: l10n.convertSuccessTitle,
               fileName: convertedDoc.name,
-              metadata: FormatUtils.formatFileSize(convertedDoc.sizeBytes),
+              metadata: FormatUtils.formatFileSize(convertedDoc.sizeBytes, context.l10n.localeName),
               onOpen: () {
                 Navigator.of(ctx).pop();
                 context.push('/viewer', extra: convertedDoc);

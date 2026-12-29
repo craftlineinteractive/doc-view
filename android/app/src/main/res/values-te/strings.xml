@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_recent_files_title">ఇటీవలి ఫైల్‌లు</string>
+    <string name="widget_recent_files_empty">ఇక్కడ చూడటానికి ఫైల్ తెరవండి</string>
+    <string name="widget_recent_files_description">ఇటీవలి ఫైల్‌లు ఒక్క ట్యాప్‌లో</string>
+    <string name="widget_bookmarks_title">బుక్‌మార్క్‌లు</string>
+    <string name="widget_bookmarks_empty">ఇక్కడ చూడటానికి ఫైల్‌ను బుక్‌మార్క్ చేయండి</string>
+    <string name="widget_bookmarks_description">బుక్‌మార్క్ చేసిన ఫైల్‌లు ఒక్క ట్యాప్‌లో</string>
+    <string name="widget_quick_tools_title">త్వరిత టూల్స్</string>
+    <string name="widget_quick_tools_description">స్కాన్, మార్పిడి, వెతకడం, దిగుమతి</string>
+    <string name="widget_continue_title">చదవడం కొనసాగించండి</string>
+    <string name="widget_continue_empty">మీ చివరి డాక్యుమెంట్ ఇక్కడ కనిపిస్తుంది</string>
+    <string name="widget_continue_description">చివరిగా తెరిచిన డాక్యుమెంట్‌కు తిరిగి వెళ్లండి</string>
+    <string name="widget_search_title">శోధన బార్</string>
+    <string name="widget_search_hint">డాక్యుమెంట్‌లను వెతకండి</string>
+    <string name="widget_search_description">హోమ్ స్క్రీన్ నుండి వెతకండి లేదా స్కాన్ చేయండి</string>
+    <string name="widget_hub_title">అన్నీ ఒకేచోట</string>
+    <string name="widget_hub_description">శోధన, టూల్స్, ఇటీవలి ఫైల్‌లు కలిసి</string>
+    <string name="widget_tool_scan">స్కాన్</string>
+    <string name="widget_tool_image_to_pdf">ఇమేజ్ నుండి PDF</string>
+    <string name="widget_tool_search">వెతకండి</string>
+    <string name="widget_tool_import">దిగుమతి</string>
+    <string name="widget_premium_text">Premiumలో ఉంది</string>
+</resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_recent_files_title">Son dosyalar</string>
+    <string name="widget_recent_files_empty">Burada görmek için bir dosya açın</string>
+    <string name="widget_recent_files_description">Son dosyalarınız bir dokunuş uzakta</string>
+    <string name="widget_bookmarks_title">Yer işaretleri</string>
+    <string name="widget_bookmarks_empty">Burada görmek için bir dosyaya yer işareti koyun</string>
+    <string name="widget_bookmarks_description">Yer işaretli dosyalarınız bir dokunuş uzakta</string>
+    <string name="widget_quick_tools_title">Hızlı araçlar</string>
+    <string name="widget_quick_tools_description">Tarayın, dönüştürün, arayın ve içe aktarın</string>
+    <string name="widget_continue_title">Okumaya devam et</string>
+    <string name="widget_continue_empty">Son belgeniz burada görünür</string>
+    <string name="widget_continue_description">Son açtığınız belgeye geri dönün</string>
+    <string name="widget_search_title">Arama çubuğu</string>
+    <string name="widget_search_hint">Belge ara</string>
+    <string name="widget_search_description">Ana ekranınızdan arayın veya tarayın</string>
+    <string name="widget_hub_title">Hepsi bir arada</string>
+    <string name="widget_hub_description">Arama, araçlar ve son dosyalar bir arada</string>
+    <string name="widget_tool_scan">Tara</string>
+    <string name="widget_tool_image_to_pdf">Görselden PDF\'ye</string>
+    <string name="widget_tool_search">Ara</string>
+    <string name="widget_tool_import">İçe aktar</string>
+    <string name="widget_premium_text">Premium\'a dahil</string>
+</resources>

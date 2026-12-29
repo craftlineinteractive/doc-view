@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_recent_files_title">Nedávné soubory</string>
+    <string name="widget_recent_files_empty">Otevřete soubor a uvidíte ho tady</string>
+    <string name="widget_recent_files_description">Nedávné soubory na jedno klepnutí</string>
+    <string name="widget_bookmarks_title">Záložky</string>
+    <string name="widget_bookmarks_empty">Přidejte soubor do záložek a uvidíte ho tady</string>
+    <string name="widget_bookmarks_description">Soubory v záložkách na jedno klepnutí</string>
+    <string name="widget_quick_tools_title">Rychlé nástroje</string>
+    <string name="widget_quick_tools_description">Skenování, převod, hledání a import</string>
+    <string name="widget_continue_title">Pokračovat ve čtení</string>
+    <string name="widget_continue_empty">Tady se zobrazí váš poslední dokument</string>
+    <string name="widget_continue_description">Vraťte se k naposledy otevřenému dokumentu</string>
+    <string name="widget_search_title">Vyhledávací lišta</string>
+    <string name="widget_search_hint">Hledat dokumenty</string>
+    <string name="widget_search_description">Hledejte nebo skenujte z plochy</string>
+    <string name="widget_hub_title">Vše v jednom</string>
+    <string name="widget_hub_description">Hledání, nástroje a nedávné soubory pohromadě</string>
+    <string name="widget_tool_scan">Skenovat</string>
+    <string name="widget_tool_image_to_pdf">Obrázek do PDF</string>
+    <string name="widget_tool_search">Hledat</string>
+    <string name="widget_tool_import">Importovat</string>
+    <string name="widget_premium_text">Součást Premium</string>
+</resources>

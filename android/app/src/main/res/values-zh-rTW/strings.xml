@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_recent_files_title">最近的檔案</string>
+    <string name="widget_recent_files_empty">開啟檔案後會顯示在這裡</string>
+    <string name="widget_recent_files_description">輕觸一下即可開啟最近的檔案</string>
+    <string name="widget_bookmarks_title">書籤</string>
+    <string name="widget_bookmarks_empty">為檔案加上書籤後會顯示在這裡</string>
+    <string name="widget_bookmarks_description">輕觸一下即可開啟加了書籤的檔案</string>
+    <string name="widget_quick_tools_title">快速工具</string>
+    <string name="widget_quick_tools_description">掃描、轉換、搜尋和匯入</string>
+    <string name="widget_continue_title">繼續閱讀</string>
+    <string name="widget_continue_empty">您上次的文件會顯示在這裡</string>
+    <string name="widget_continue_description">回到您上次開啟的文件</string>
+    <string name="widget_search_title">搜尋列</string>
+    <string name="widget_search_hint">搜尋文件</string>
+    <string name="widget_search_description">從主畫面搜尋或掃描</string>
+    <string name="widget_hub_title">多合一</string>
+    <string name="widget_hub_description">搜尋、工具和最近的檔案集於一處</string>
+    <string name="widget_tool_scan">掃描</string>
+    <string name="widget_tool_image_to_pdf">圖片轉 PDF</string>
+    <string name="widget_tool_search">搜尋</string>
+    <string name="widget_tool_import">匯入</string>
+    <string name="widget_premium_text">包含在 Premium 中</string>
+</resources>

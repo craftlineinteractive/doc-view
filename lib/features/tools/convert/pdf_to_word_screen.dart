@@ -295,7 +295,7 @@ class _PdfToWordScreenState extends ConsumerState<PdfToWordScreen> {
                   ResultSheet(
                     title: l10n.pdfToWordSuccess,
                     fileName: convertedDoc.name,
-                    metadata: FormatUtils.formatFileSize(convertedDoc.sizeBytes),
+                    metadata: FormatUtils.formatFileSize(convertedDoc.sizeBytes, context.l10n.localeName),
                     onOpen: () {
                       Navigator.of(ctx).pop();
                       context.push('/viewer', extra: convertedDoc);
@@ -568,7 +568,7 @@ class _PdfToWordScreenState extends ConsumerState<PdfToWordScreen> {
                           ),
                           const SizedBox(height: 4),
                           Text(
-                            FormatUtils.formatFileSize(file.sizeBytes),
+                            FormatUtils.formatFileSize(file.sizeBytes, context.l10n.localeName),
                             style: DocViewTypography.bodySm.copyWith(
                               color: tokens.textSecondary,
                             ),

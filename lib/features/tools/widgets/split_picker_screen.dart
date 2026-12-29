@@ -272,7 +272,7 @@ class _SplitPickerScreenState extends ConsumerState<SplitPickerScreen> {
   Widget _buildFileItem(DocViewTokens tokens, DocFile file, bool isSelected) {
     final pageCount = PdfPageCountService.instance.getCachedCount(file.path);
     final isFlagged = PdfPageCountService.instance.isFlaggedError(file.path);
-    final sizeStr = FormatUtils.formatFileSize(file.sizeBytes);
+    final sizeStr = FormatUtils.formatFileSize(file.sizeBytes, context.l10n.localeName);
 
     return InkWell(
       onTap: () {

@@ -2340,6 +2340,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get toolManagePagesSub => 'Susun ulang, putar & hapus';
 
   @override
+  String get widgetPreviewImport => 'Impor';
+
+  @override
   String get toolImportFiles => 'Impor file';
 
   @override
@@ -3383,41 +3386,40 @@ class AppLocalizationsId extends AppLocalizations {
   String get toolHelpGotIt => 'Mengerti';
 
   @override
-  String get toolHelpAnnotateTitle => 'Annotate PDF Guide';
+  String get toolHelpAnnotateTitle => 'Panduan Menandai PDF';
 
   @override
-  String get toolHelpAnnotateMarkupTitle =>
-      'Highlight, Underline & Strikethrough';
+  String get toolHelpAnnotateMarkupTitle => 'Sorot, garis bawah, dan coret';
 
   @override
   String get toolHelpAnnotateMarkupDesc =>
-      'Press and hold or drag across any text in the document. A menu appears to apply Underline, Highlight, or Strikethrough. Note: Requires selectable text in the PDF.';
+      'Tekan lama atau geser jari pada teks di dokumen. Menu akan muncul untuk memberi garis bawah, sorotan, atau coretan. Catatan: PDF harus berisi teks yang bisa dipilih.';
 
   @override
-  String get toolHelpAnnotatePenTitle => 'Pen & Drawing Tool';
+  String get toolHelpAnnotatePenTitle => 'Pena dan alat gambar';
 
   @override
   String get toolHelpAnnotatePenDesc =>
-      'Draw freehand anywhere on the page. Ideal for signatures, handwriting notes, or annotating scanned image documents.';
+      'Gambar bebas di mana saja pada halaman. Cocok untuk tanda tangan, catatan tangan, atau menandai dokumen hasil pindai.';
 
   @override
-  String get toolHelpAnnotateColorsTitle => 'Colors & Eraser';
+  String get toolHelpAnnotateColorsTitle => 'Warna dan penghapus';
 
   @override
   String get toolHelpAnnotateColorsDesc =>
-      'Pick colors from the bottom bar. Open pen settings to change stroke thickness or switch to eraser mode.';
+      'Pilih warna dari bilah bawah. Buka pengaturan pena untuk mengubah tebal garis atau memakai penghapus.';
 
   @override
   String get annotateGuidanceUnderline =>
-      'Underline mode: Long-press or drag across any text on the page to underline it. (For scanned documents, use Pen.)';
+      'Mode garis bawah: tekan lama atau geser jari pada teks di halaman untuk memberi garis bawah. (Untuk dokumen hasil pindai, gunakan Pena.)';
 
   @override
   String get annotateGuidanceHighlight =>
-      'Highlight mode: Long-press or drag across any text on the page to highlight it. (For scanned documents, use Pen.)';
+      'Mode sorot: tekan lama atau geser jari pada teks di halaman untuk menyorotnya. (Untuk dokumen hasil pindai, gunakan Pena.)';
 
   @override
   String get annotateGuidanceStrikethrough =>
-      'Strikethrough mode: Long-press or drag across any text on the page to strikethrough it. (For scanned documents, use Pen.)';
+      'Mode coret: tekan lama atau geser jari pada teks di halaman untuk mencoretnya. (Untuk dokumen hasil pindai, gunakan Pena.)';
 
   @override
   String get toolHelpAddTextTitle => 'Panduan Tambah Teks';

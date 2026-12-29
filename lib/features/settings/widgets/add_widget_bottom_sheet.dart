@@ -229,6 +229,7 @@ class _AddWidgetBottomSheetState extends ConsumerState<AddWidgetBottomSheet> {
                 ),
                 child: Text(
                   kind.size(l10n),
+                  textDirection: TextDirection.ltr,
                   style: DocViewTypography.labelMd.copyWith(
                     color: tokens.primaryBlue,
                     fontWeight: FontWeight.bold,

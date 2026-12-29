@@ -575,7 +575,7 @@ class _ToolFilePickerScreenState extends ConsumerState<ToolFilePickerScreen> {
                     runSpacing: 2,
                     children: [
                       Text(
-                        '${FormatUtils.formatDate(file.modified)} · ${FormatUtils.formatFileSize(file.sizeBytes)}',
+                        '${FormatUtils.formatDate(file.modified, context.l10n.localeName)} · ${FormatUtils.formatFileSize(file.sizeBytes, context.l10n.localeName)}',
                         style: DocViewTypography.captionXs.copyWith(
                           color: tokens.textSecondary,
                         ),

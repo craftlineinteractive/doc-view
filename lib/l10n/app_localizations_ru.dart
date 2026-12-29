@@ -2343,6 +2343,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get toolManagePagesSub => 'Порядок, поворот и удаление';
 
   @override
+  String get widgetPreviewImport => 'Импорт';
+
+  @override
   String get toolImportFiles => 'Импорт файлов';
 
   @override
@@ -3387,41 +3390,41 @@ class AppLocalizationsRu extends AppLocalizations {
   String get toolHelpGotIt => 'Понятно';
 
   @override
-  String get toolHelpAnnotateTitle => 'Annotate PDF Guide';
+  String get toolHelpAnnotateTitle => 'Как делать пометки в PDF';
 
   @override
   String get toolHelpAnnotateMarkupTitle =>
-      'Highlight, Underline & Strikethrough';
+      'Маркер, подчёркивание и зачёркивание';
 
   @override
   String get toolHelpAnnotateMarkupDesc =>
-      'Press and hold or drag across any text in the document. A menu appears to apply Underline, Highlight, or Strikethrough. Note: Requires selectable text in the PDF.';
+      'Нажмите и удерживайте текст в документе или проведите по нему. Появится меню: подчеркнуть, выделить маркером или зачеркнуть. Важно: в PDF должен быть текст, который можно выделить.';
 
   @override
-  String get toolHelpAnnotatePenTitle => 'Pen & Drawing Tool';
+  String get toolHelpAnnotatePenTitle => 'Перо и рисование';
 
   @override
   String get toolHelpAnnotatePenDesc =>
-      'Draw freehand anywhere on the page. Ideal for signatures, handwriting notes, or annotating scanned image documents.';
+      'Рисуйте от руки в любом месте страницы. Удобно для подписей, рукописных заметок и пометок в отсканированных документах.';
 
   @override
-  String get toolHelpAnnotateColorsTitle => 'Colors & Eraser';
+  String get toolHelpAnnotateColorsTitle => 'Цвета и ластик';
 
   @override
   String get toolHelpAnnotateColorsDesc =>
-      'Pick colors from the bottom bar. Open pen settings to change stroke thickness or switch to eraser mode.';
+      'Выберите цвет на нижней панели. В настройках пера можно изменить толщину линии или включить ластик.';
 
   @override
   String get annotateGuidanceUnderline =>
-      'Underline mode: Long-press or drag across any text on the page to underline it. (For scanned documents, use Pen.)';
+      'Подчёркивание: нажмите и удерживайте текст на странице или проведите по нему, чтобы подчеркнуть. (Для отсканированных документов используйте перо.)';
 
   @override
   String get annotateGuidanceHighlight =>
-      'Highlight mode: Long-press or drag across any text on the page to highlight it. (For scanned documents, use Pen.)';
+      'Маркер: нажмите и удерживайте текст на странице или проведите по нему, чтобы выделить. (Для отсканированных документов используйте перо.)';
 
   @override
   String get annotateGuidanceStrikethrough =>
-      'Strikethrough mode: Long-press or drag across any text on the page to strikethrough it. (For scanned documents, use Pen.)';
+      'Зачёркивание: нажмите и удерживайте текст на странице или проведите по нему, чтобы зачеркнуть. (Для отсканированных документов используйте перо.)';
 
   @override
   String get toolHelpAddTextTitle => 'Как добавить текст';

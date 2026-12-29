@@ -534,18 +534,24 @@ void main() {
         expect(find.text('(not translated)'), findsNothing);
 
         // Select English -> applies live and persists
+        await tester.ensureVisible(find.byKey(const Key('lang_en')));
+        await tester.pumpAndSettle();
         await tester.tap(find.byKey(const Key('lang_en')));
         await tester.pumpAndSettle();
         expect(container.read(localeProvider), equals(const Locale('en')));
         expect(await SettingsRepository().getLocaleCode(), equals('en'));
 
         // Select Hindi -> applies live and persists
+        await tester.ensureVisible(find.byKey(const Key('lang_hi')));
+        await tester.pumpAndSettle();
         await tester.tap(find.byKey(const Key('lang_hi')));
         await tester.pumpAndSettle();
         expect(container.read(localeProvider), equals(const Locale('hi')));
         expect(await SettingsRepository().getLocaleCode(), equals('hi'));
 
         // Select Portuguese (Brazil) -> applies live and persists
+        await tester.ensureVisible(find.byKey(const Key('lang_pt-BR')));
+        await tester.pumpAndSettle();
         await tester.tap(find.byKey(const Key('lang_pt-BR')));
         await tester.pumpAndSettle();
         expect(
@@ -554,7 +560,7 @@ void main() {
         );
         expect(await SettingsRepository().getLocaleCode(), equals('pt-BR'));
 
-        // Select en_XA (scroll into view below the 10 shipped languages) -> applies live and persists
+        // Select en_XA (scroll into view below the shipped languages) -> applies live and persists
         await tester.ensureVisible(find.byKey(const Key('lang_en_XA')));
         await tester.pumpAndSettle();
         await tester.tap(find.byKey(const Key('lang_en_XA')));

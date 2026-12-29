@@ -120,8 +120,8 @@ class _CreatedFileCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final tokens = context.tokens;
-    final dateStr = FormatUtils.formatDate(file.modified);
-    final sizeStr = FormatUtils.formatFileSize(file.sizeBytes);
+    final dateStr = FormatUtils.formatDate(file.modified, context.l10n.localeName);
+    final sizeStr = FormatUtils.formatFileSize(file.sizeBytes, context.l10n.localeName);
 
     return Semantics(
       button: true,

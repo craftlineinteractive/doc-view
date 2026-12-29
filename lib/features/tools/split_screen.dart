@@ -405,7 +405,7 @@ class _SplitScreenState extends ConsumerState<SplitScreen> {
   }
 
   Widget _buildDocumentCard(DocViewTokens tokens) {
-    final sizeStr = FormatUtils.formatFileSize(widget.file.sizeBytes);
+    final sizeStr = FormatUtils.formatFileSize(widget.file.sizeBytes, context.l10n.localeName);
     final count = _pageCount ?? 0;
 
     return Container(
@@ -809,7 +809,7 @@ class _SplitScreenState extends ConsumerState<SplitScreen> {
     final fileCount = _generatedRanges.length;
     final extracted = _totalExtractedPages;
     final estBytes = _estimatedOutputBytes;
-    final estStr = FormatUtils.formatFileSize(estBytes);
+    final estStr = FormatUtils.formatFileSize(estBytes, context.l10n.localeName);
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),

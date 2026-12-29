@@ -3055,6 +3055,10 @@
   "@toolManagePagesSub": {
     "description": "Tool subtitle for Manage Pages"
   },
+  "widgetPreviewImport": "Import",
+  "@widgetPreviewImport": {
+    "description": "Short import label in the widget preview, same as widget_tool_import in strings.xml"
+  },
   "toolImportFiles": "Import files",
   "@toolImportFiles": {
     "description": "Tool title for importing files from other apps or cloud storage"

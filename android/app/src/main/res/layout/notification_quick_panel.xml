@@ -22,10 +22,15 @@
 
         <TextView
             android:id="@+id/panel_home_label"
-            android:layout_width="wrap_content"
+            android:autoSizeMaxTextSize="11sp"
+            android:autoSizeMinTextSize="8sp"
+            android:autoSizeStepGranularity="0.5sp"
+            android:autoSizeTextType="uniform"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="3dp"
             android:ellipsize="end"
+            android:gravity="center_horizontal"
             android:maxLines="1"
             android:textColor="@color/panel_text"
             android:textSize="11sp" />
@@ -48,10 +53,15 @@
 
         <TextView
             android:id="@+id/panel_recent_label"
-            android:layout_width="wrap_content"
+            android:autoSizeMaxTextSize="11sp"
+            android:autoSizeMinTextSize="8sp"
+            android:autoSizeStepGranularity="0.5sp"
+            android:autoSizeTextType="uniform"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="3dp"
             android:ellipsize="end"
+            android:gravity="center_horizontal"
             android:maxLines="1"
             android:textColor="@color/panel_text"
             android:textSize="11sp" />
@@ -74,10 +84,15 @@
 
         <TextView
             android:id="@+id/panel_bookmarks_label"
-            android:layout_width="wrap_content"
+            android:autoSizeMaxTextSize="11sp"
+            android:autoSizeMinTextSize="8sp"
+            android:autoSizeStepGranularity="0.5sp"
+            android:autoSizeTextType="uniform"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="3dp"
             android:ellipsize="end"
+            android:gravity="center_horizontal"
             android:maxLines="1"
             android:textColor="@color/panel_text"
             android:textSize="11sp" />
@@ -100,10 +115,15 @@
 
         <TextView
             android:id="@+id/panel_scan_label"
-            android:layout_width="wrap_content"
+            android:autoSizeMaxTextSize="11sp"
+            android:autoSizeMinTextSize="8sp"
+            android:autoSizeStepGranularity="0.5sp"
+            android:autoSizeTextType="uniform"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="3dp"
             android:ellipsize="end"
+            android:gravity="center_horizontal"
             android:maxLines="1"
             android:textColor="@color/panel_text"
             android:textSize="11sp" />
@@ -126,10 +146,15 @@
 
         <TextView
             android:id="@+id/panel_search_label"
-            android:layout_width="wrap_content"
+            android:autoSizeMaxTextSize="11sp"
+            android:autoSizeMinTextSize="8sp"
+            android:autoSizeStepGranularity="0.5sp"
+            android:autoSizeTextType="uniform"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="3dp"
             android:ellipsize="end"
+            android:gravity="center_horizontal"
             android:maxLines="1"
             android:textColor="@color/panel_text"
             android:textSize="11sp" />

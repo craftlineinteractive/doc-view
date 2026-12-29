@@ -43,7 +43,7 @@ class FileTile extends ConsumerWidget {
     final selectionLabel =
         selectionMode ? (selected ? ', ${context.l10n.semanticSelected}' : ', ${context.l10n.semanticNotSelected}') : '';
     final formattedSubtitle =
-        FormatUtils.formatSubtitle(file.modified, file.sizeBytes);
+        FormatUtils.formatSubtitle(file.modified, file.sizeBytes, context.l10n.localeName);
     final semanticDescription =
         '${file.category.label}, ${file.name}, $formattedSubtitle$bookmarkLabel$selectionLabel';
     final tapHint = selectionMode

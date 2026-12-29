@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_recent_files_title">فایل‌های اخیر</string>
+    <string name="widget_recent_files_empty">برای دیدن فایل در اینجا، آن را باز کنید</string>
+    <string name="widget_recent_files_description">فایل‌های اخیر شما با یک ضربه</string>
+    <string name="widget_bookmarks_title">نشانک‌ها</string>
+    <string name="widget_bookmarks_empty">برای دیدن فایل در اینجا، آن را نشانک کنید</string>
+    <string name="widget_bookmarks_description">فایل‌های نشانک‌شدهٔ شما با یک ضربه</string>
+    <string name="widget_quick_tools_title">ابزارهای سریع</string>
+    <string name="widget_quick_tools_description">اسکن، تبدیل، جستجو و وارد کردن</string>
+    <string name="widget_continue_title">ادامه خواندن</string>
+    <string name="widget_continue_empty">آخرین سند شما اینجا نمایش داده می‌شود</string>
+    <string name="widget_continue_description">بازگشت به آخرین سندی که باز کردید</string>
+    <string name="widget_search_title">نوار جستجو</string>
+    <string name="widget_search_hint">جستجوی اسناد</string>
+    <string name="widget_search_description">جستجو یا اسکن از صفحه اصلی گوشی</string>
+    <string name="widget_hub_title">همه در یک جا</string>
+    <string name="widget_hub_description">جستجو، ابزارها و فایل‌های اخیر با هم</string>
+    <string name="widget_tool_scan">اسکن</string>
+    <string name="widget_tool_image_to_pdf">تصویر به PDF</string>
+    <string name="widget_tool_search">جستجو</string>
+    <string name="widget_tool_import">وارد کردن</string>
+    <string name="widget_premium_text">شامل Premium</string>
+</resources>

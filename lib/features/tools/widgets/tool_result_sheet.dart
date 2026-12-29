@@ -227,8 +227,8 @@ class _SingleFilePreviewCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tokens = context.tokens;
-    final sizeStr = FormatUtils.formatFileSize(file.sizeBytes);
-    final dateStr = FormatUtils.formatDate(file.modified);
+    final sizeStr = FormatUtils.formatFileSize(file.sizeBytes, context.l10n.localeName);
+    final dateStr = FormatUtils.formatDate(file.modified, context.l10n.localeName);
 
     return Container(
       padding: EdgeInsets.all(compact ? 12 : 14),

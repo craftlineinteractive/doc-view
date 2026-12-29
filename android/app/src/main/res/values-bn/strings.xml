@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_recent_files_title">সাম্প্রতিক ফাইল</string>
+    <string name="widget_recent_files_empty">এখানে দেখতে একটি ফাইল খুলুন</string>
+    <string name="widget_recent_files_description">এক ট্যাপেই সাম্প্রতিক ফাইল</string>
+    <string name="widget_bookmarks_title">বুকমার্ক</string>
+    <string name="widget_bookmarks_empty">এখানে দেখতে একটি ফাইল বুকমার্ক করুন</string>
+    <string name="widget_bookmarks_description">এক ট্যাপেই বুকমার্ক করা ফাইল</string>
+    <string name="widget_quick_tools_title">দ্রুত টুল</string>
+    <string name="widget_quick_tools_description">স্ক্যান, রূপান্তর, খোঁজা ও ইমপোর্ট</string>
+    <string name="widget_continue_title">পড়া চালিয়ে যান</string>
+    <string name="widget_continue_empty">আপনার শেষ ডকুমেন্ট এখানে দেখা যাবে</string>
+    <string name="widget_continue_description">শেষ যে ডকুমেন্ট খুলেছিলেন সেখানে ফিরে যান</string>
+    <string name="widget_search_title">সার্চ বার</string>
+    <string name="widget_search_hint">ডকুমেন্ট খুঁজুন</string>
+    <string name="widget_search_description">হোম স্ক্রিন থেকে সার্চ বা স্ক্যান করুন</string>
+    <string name="widget_hub_title">সব একসাথে</string>
+    <string name="widget_hub_description">সার্চ, টুল ও সাম্প্রতিক ফাইল একসঙ্গে</string>
+    <string name="widget_tool_scan">স্ক্যান</string>
+    <string name="widget_tool_image_to_pdf">ছবি থেকে PDF</string>
+    <string name="widget_tool_search">খুঁজুন</string>
+    <string name="widget_tool_import">ইমপোর্ট</string>
+    <string name="widget_premium_text">Premium-এ অন্তর্ভুক্ত</string>
+</resources>

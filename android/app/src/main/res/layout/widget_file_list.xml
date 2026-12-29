@@ -51,6 +51,7 @@
                     android:ellipsize="end"
                     android:maxLines="1"
                     android:text="@string/widget_sample_pdf"
+                    android:textAlignment="viewStart"
                     android:textColor="@color/widget_text_primary"
                     android:textSize="14sp" />
 
@@ -60,6 +61,7 @@
                     android:ellipsize="end"
                     android:maxLines="1"
                     android:text="2.4 MB"
+                    android:textAlignment="viewStart"
                     android:textColor="@color/widget_text_secondary"
                     android:textSize="11sp" />
             </LinearLayout>
@@ -106,6 +108,7 @@
                     android:ellipsize="end"
                     android:maxLines="1"
                     android:text="@string/widget_sample_excel"
+                    android:textAlignment="viewStart"
                     android:textColor="@color/widget_text_primary"
                     android:textSize="14sp" />
 
@@ -115,6 +118,7 @@
                     android:ellipsize="end"
                     android:maxLines="1"
                     android:text="86 KB"
+                    android:textAlignment="viewStart"
                     android:textColor="@color/widget_text_secondary"
                     android:textSize="11sp" />
             </LinearLayout>
@@ -161,6 +165,7 @@
                     android:ellipsize="end"
                     android:maxLines="1"
                     android:text="@string/widget_sample_word"
+                    android:textAlignment="viewStart"
                     android:textColor="@color/widget_text_primary"
                     android:textSize="14sp" />
 
@@ -170,6 +175,7 @@
                     android:ellipsize="end"
                     android:maxLines="1"
                     android:text="340 KB"
+                    android:textAlignment="viewStart"
                     android:textColor="@color/widget_text_secondary"
                     android:textSize="11sp" />
             </LinearLayout>

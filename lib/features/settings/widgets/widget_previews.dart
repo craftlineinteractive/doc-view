@@ -7,6 +7,7 @@ import '../../../core/theme/doc_view_tokens.dart';
 import '../../../core/theme/doc_view_typography.dart';
 import '../../../core/theme/tool_colors.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../../shared/widgets/text/fitted_label.dart';
 
 /// A home screen widget the user can add. [id] is the name MainActivity.kt knows.
 enum HomeWidgetKind {
@@ -62,9 +63,9 @@ class HomeWidgetPreview extends StatelessWidget {
   final HomeWidgetKind kind;
 
   static const List<_Sample> _samples = [
-    (type: 'PDF', color: DocViewColors.pdfSolid, name: 'Rental agreement.pdf', info: '2.4 MB'),
-    (type: 'XLSX', color: DocViewColors.excelSolid, name: 'Budget.xlsx', info: '86 KB'),
-    (type: 'DOCX', color: DocViewColors.wordSolid, name: 'Resume.docx', info: '340 KB'),
+    (type: 'PDF', color: DocViewColors.pdfSolid, name: 'Rental agreement.pdf', info: '\u20662.4 MB\u2069'),
+    (type: 'XLSX', color: DocViewColors.excelSolid, name: 'Budget.xlsx', info: '\u206686 KB\u2069'),
+    (type: 'DOCX', color: DocViewColors.wordSolid, name: 'Resume.docx', info: '\u2066340 KB\u2069'),
   ];
 
   @override
@@ -126,10 +127,9 @@ class HomeWidgetPreview extends StatelessWidget {
         child: child,
       );
 
-  Widget _title(BuildContext context, String text) => Text(
+  Widget _title(BuildContext context, String text) => FittedLabel(
         text,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
+        minFontSize: 11,
         style: DocViewTypography.titleMd.copyWith(
           color: context.tokens.textPrimary,
           fontWeight: FontWeight.w700,
@@ -217,17 +217,16 @@ class HomeWidgetPreview extends StatelessWidget {
           (AppIcons.scanner, ToolColors.scanToPdf, l10n.notificationActionScan),
           (AppIcons.image, ToolColors.imageToPdf, l10n.toolImageToPdf),
           (AppIcons.search, ToolColors.managePages, l10n.notificationActionSearch),
-          (Icons.cloud_upload_outlined, ToolColors.importFiles, l10n.toolImportFiles),
+          (Icons.cloud_upload_outlined, ToolColors.importFiles, l10n.widgetPreviewImport),
         ])
           Expanded(
             child: Column(
               children: [
                 _Tile(icon: icon, color: color, size: 44),
                 const SizedBox(height: 4),
-                Text(
+                FittedLabel(
                   label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+                  minFontSize: 7.5,
                   style: DocViewTypography.captionXs.copyWith(
                     color: context.tokens.textPrimary,
                     fontSize: 11,

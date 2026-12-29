@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_recent_files_title">Ostatnie pliki</string>
+    <string name="widget_recent_files_empty">Otwórz plik, aby zobaczyć go tutaj</string>
+    <string name="widget_recent_files_description">Ostatnie pliki pod ręką</string>
+    <string name="widget_bookmarks_title">Zakładki</string>
+    <string name="widget_bookmarks_empty">Dodaj plik do zakładek, aby zobaczyć go tutaj</string>
+    <string name="widget_bookmarks_description">Pliki z zakładek pod ręką</string>
+    <string name="widget_quick_tools_title">Szybkie narzędzia</string>
+    <string name="widget_quick_tools_description">Skanuj, konwertuj, szukaj i importuj</string>
+    <string name="widget_continue_title">Czytaj dalej</string>
+    <string name="widget_continue_empty">Tutaj pojawi się ostatni dokument</string>
+    <string name="widget_continue_description">Wróć do ostatnio otwartego dokumentu</string>
+    <string name="widget_search_title">Pasek wyszukiwania</string>
+    <string name="widget_search_hint">Szukaj dokumentów</string>
+    <string name="widget_search_description">Szukaj lub skanuj z ekranu głównego</string>
+    <string name="widget_hub_title">Wszystko w jednym</string>
+    <string name="widget_hub_description">Wyszukiwanie, narzędzia i ostatnie pliki razem</string>
+    <string name="widget_tool_scan">Skanuj</string>
+    <string name="widget_tool_image_to_pdf">Obraz do PDF</string>
+    <string name="widget_tool_search">Szukaj</string>
+    <string name="widget_tool_import">Importuj</string>
+    <string name="widget_premium_text">Dostępne w Premium</string>
+</resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_recent_files_title">Mga kamakailang file</string>
+    <string name="widget_recent_files_empty">Magbukas ng file para makita ito rito</string>
+    <string name="widget_recent_files_description">Mga kamakailang file mo sa isang tap</string>
+    <string name="widget_bookmarks_title">Mga bookmark</string>
+    <string name="widget_bookmarks_empty">Mag-bookmark ng file para makita ito rito</string>
+    <string name="widget_bookmarks_description">Mga naka-bookmark na file mo sa isang tap</string>
+    <string name="widget_quick_tools_title">Mga mabilisang tool</string>
+    <string name="widget_quick_tools_description">Mag-scan, mag-convert, maghanap at mag-import</string>
+    <string name="widget_continue_title">Magpatuloy sa pagbabasa</string>
+    <string name="widget_continue_empty">Dito lalabas ang huli mong dokumento</string>
+    <string name="widget_continue_description">Bumalik sa huling dokumentong binuksan mo</string>
+    <string name="widget_search_title">Search bar</string>
+    <string name="widget_search_hint">Maghanap ng mga dokumento</string>
+    <string name="widget_search_description">Maghanap o mag-scan mula sa home screen</string>
+    <string name="widget_hub_title">Lahat sa isa</string>
+    <string name="widget_hub_description">Paghahanap, mga tool at kamakailang file nang magkakasama</string>
+    <string name="widget_tool_scan">Mag-scan</string>
+    <string name="widget_tool_image_to_pdf">Larawan sa PDF</string>
+    <string name="widget_tool_search">Maghanap</string>
+    <string name="widget_tool_import">Mag-import</string>
+    <string name="widget_premium_text">Kasama sa Premium</string>
+</resources>

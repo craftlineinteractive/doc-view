@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_recent_files_title">Πρόσφατα αρχεία</string>
+    <string name="widget_recent_files_empty">Ανοίξτε ένα αρχείο για να το δείτε εδώ</string>
+    <string name="widget_recent_files_description">Τα πρόσφατα αρχεία σας με ένα πάτημα</string>
+    <string name="widget_bookmarks_title">Σελιδοδείκτες</string>
+    <string name="widget_bookmarks_empty">Προσθέστε σελιδοδείκτη σε ένα αρχείο για να το δείτε εδώ</string>
+    <string name="widget_bookmarks_description">Τα αρχεία με σελιδοδείκτη με ένα πάτημα</string>
+    <string name="widget_quick_tools_title">Γρήγορα εργαλεία</string>
+    <string name="widget_quick_tools_description">Σάρωση, μετατροπή, αναζήτηση και εισαγωγή</string>
+    <string name="widget_continue_title">Συνέχεια ανάγνωσης</string>
+    <string name="widget_continue_empty">Το τελευταίο σας έγγραφο εμφανίζεται εδώ</string>
+    <string name="widget_continue_description">Επιστροφή στο τελευταίο έγγραφο που ανοίξατε</string>
+    <string name="widget_search_title">Γραμμή αναζήτησης</string>
+    <string name="widget_search_hint">Αναζήτηση εγγράφων</string>
+    <string name="widget_search_description">Αναζήτηση ή σάρωση από την αρχική οθόνη</string>
+    <string name="widget_hub_title">Όλα σε ένα</string>
+    <string name="widget_hub_description">Αναζήτηση, εργαλεία και πρόσφατα αρχεία μαζί</string>
+    <string name="widget_tool_scan">Σάρωση</string>
+    <string name="widget_tool_image_to_pdf">Εικόνα σε PDF</string>
+    <string name="widget_tool_search">Αναζήτηση</string>
+    <string name="widget_tool_import">Εισαγωγή</string>
+    <string name="widget_premium_text">Περιλαμβάνεται στο Premium</string>
+</resources>

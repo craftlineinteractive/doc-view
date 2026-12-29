@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_recent_files_title">Recente bestanden</string>
+    <string name="widget_recent_files_empty">Open een bestand om het hier te zien</string>
+    <string name="widget_recent_files_description">Je recente bestanden met één tik</string>
+    <string name="widget_bookmarks_title">Bladwijzers</string>
+    <string name="widget_bookmarks_empty">Maak een bladwijzer om het bestand hier te zien</string>
+    <string name="widget_bookmarks_description">Je bestanden met bladwijzer met één tik</string>
+    <string name="widget_quick_tools_title">Snelle tools</string>
+    <string name="widget_quick_tools_description">Scannen, converteren, zoeken en importeren</string>
+    <string name="widget_continue_title">Verder lezen</string>
+    <string name="widget_continue_empty">Je laatste document verschijnt hier</string>
+    <string name="widget_continue_description">Ga terug naar het laatst geopende document</string>
+    <string name="widget_search_title">Zoekbalk</string>
+    <string name="widget_search_hint">Documenten zoeken</string>
+    <string name="widget_search_description">Zoek of scan vanaf je startscherm</string>
+    <string name="widget_hub_title">Alles in één</string>
+    <string name="widget_hub_description">Zoeken, tools en recente bestanden samen</string>
+    <string name="widget_tool_scan">Scannen</string>
+    <string name="widget_tool_image_to_pdf">Afbeelding naar pdf</string>
+    <string name="widget_tool_search">Zoeken</string>
+    <string name="widget_tool_import">Importeren</string>
+    <string name="widget_premium_text">Inbegrepen bij Premium</string>
+</resources>

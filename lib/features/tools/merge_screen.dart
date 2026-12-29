@@ -455,7 +455,7 @@ class _MergeScreenState extends ConsumerState<MergeScreen> {
                     PdfPageCountService.instance.isFlaggedError(file.path);
                 final pageCount =
                     PdfPageCountService.instance.getCachedCount(file.path);
-                final sizeStr = FormatUtils.formatFileSize(file.sizeBytes);
+                final sizeStr = FormatUtils.formatFileSize(file.sizeBytes, context.l10n.localeName);
 
                 if (isFlagged) {
                   // Flagged Error Row
@@ -618,7 +618,7 @@ class _MergeScreenState extends ConsumerState<MergeScreen> {
     bool canMerge,
     bool hasErrors,
   ) {
-    final sizeFormatted = FormatUtils.formatFileSize(_totalSizeBytes);
+    final sizeFormatted = FormatUtils.formatFileSize(_totalSizeBytes, context.l10n.localeName);
     final totalPages = _totalCalculatedPages;
 
     return Container(

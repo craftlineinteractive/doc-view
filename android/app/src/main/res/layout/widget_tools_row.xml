@@ -22,10 +22,15 @@
             android:src="@drawable/ic_widget_scan" />
 
         <TextView
-            android:layout_width="wrap_content"
+            android:autoSizeMaxTextSize="11sp"
+            android:autoSizeMinTextSize="8sp"
+            android:autoSizeStepGranularity="0.5sp"
+            android:autoSizeTextType="uniform"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:ellipsize="end"
+            android:gravity="center_horizontal"
             android:maxLines="1"
             android:text="@string/widget_tool_scan"
             android:textColor="@color/widget_text_primary"
@@ -49,10 +54,15 @@
             android:src="@drawable/ic_widget_image" />
 
         <TextView
-            android:layout_width="wrap_content"
+            android:autoSizeMaxTextSize="11sp"
+            android:autoSizeMinTextSize="8sp"
+            android:autoSizeStepGranularity="0.5sp"
+            android:autoSizeTextType="uniform"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:ellipsize="end"
+            android:gravity="center_horizontal"
             android:maxLines="1"
             android:text="@string/widget_tool_image_to_pdf"
             android:textColor="@color/widget_text_primary"
@@ -76,10 +86,15 @@
             android:src="@drawable/ic_widget_search" />
 
         <TextView
-            android:layout_width="wrap_content"
+            android:autoSizeMaxTextSize="11sp"
+            android:autoSizeMinTextSize="8sp"
+            android:autoSizeStepGranularity="0.5sp"
+            android:autoSizeTextType="uniform"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:ellipsize="end"
+            android:gravity="center_horizontal"
             android:maxLines="1"
             android:text="@string/widget_tool_search"
             android:textColor="@color/widget_text_primary"
@@ -103,10 +118,15 @@
             android:src="@drawable/ic_widget_import" />
 
         <TextView
-            android:layout_width="wrap_content"
+            android:autoSizeMaxTextSize="11sp"
+            android:autoSizeMinTextSize="8sp"
+            android:autoSizeStepGranularity="0.5sp"
+            android:autoSizeTextType="uniform"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:ellipsize="end"
+            android:gravity="center_horizontal"
             android:maxLines="1"
             android:text="@string/widget_tool_import"
             android:textColor="@color/widget_text_primary"

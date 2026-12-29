@@ -365,7 +365,7 @@ class _OfficeViewerScreenState extends ConsumerState<OfficeViewerScreen> {
             _controller.info!.unitCount,
             ext.toUpperCase(),
           )
-        : FormatUtils.formatFileSize(widget.file.sizeBytes);
+        : FormatUtils.formatFileSize(widget.file.sizeBytes, context.l10n.localeName);
 
     return Container(
       padding: EdgeInsets.fromLTRB(8, topInset + 4, 8, 8),

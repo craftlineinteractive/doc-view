@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_recent_files_title">സമീപകാല ഫയലുകൾ</string>
+    <string name="widget_recent_files_empty">ഇവിടെ കാണാൻ ഒരു ഫയൽ തുറക്കുക</string>
+    <string name="widget_recent_files_description">സമീപകാല ഫയലുകൾ ഒറ്റ ടാപ്പിൽ</string>
+    <string name="widget_bookmarks_title">ബുക്ക്‌മാർക്കുകൾ</string>
+    <string name="widget_bookmarks_empty">ഇവിടെ കാണാൻ ഒരു ഫയൽ ബുക്ക്‌മാർക്ക് ചെയ്യുക</string>
+    <string name="widget_bookmarks_description">ബുക്ക്‌മാർക്ക് ചെയ്ത ഫയലുകൾ ഒറ്റ ടാപ്പിൽ</string>
+    <string name="widget_quick_tools_title">ദ്രുത ടൂളുകൾ</string>
+    <string name="widget_quick_tools_description">സ്കാൻ, മാറ്റൽ, തിരയൽ, ഇമ്പോർട്ട്</string>
+    <string name="widget_continue_title">വായന തുടരുക</string>
+    <string name="widget_continue_empty">നിങ്ങളുടെ അവസാന ഡോക്യുമെന്റ് ഇവിടെ കാണാം</string>
+    <string name="widget_continue_description">അവസാനം തുറന്ന ഡോക്യുമെന്റിലേക്ക് മടങ്ങുക</string>
+    <string name="widget_search_title">തിരയൽ ബാർ</string>
+    <string name="widget_search_hint">ഡോക്യുമെന്റുകൾ തിരയുക</string>
+    <string name="widget_search_description">ഹോം സ്ക്രീനിൽ നിന്ന് തിരയുക അല്ലെങ്കിൽ സ്കാൻ ചെയ്യുക</string>
+    <string name="widget_hub_title">എല്ലാം ഒന്നിൽ</string>
+    <string name="widget_hub_description">തിരയൽ, ടൂളുകൾ, സമീപകാല ഫയലുകൾ ഒരുമിച്ച്</string>
+    <string name="widget_tool_scan">സ്കാൻ</string>
+    <string name="widget_tool_image_to_pdf">ചിത്രം PDF ആക്കുക</string>
+    <string name="widget_tool_search">തിരയുക</string>
+    <string name="widget_tool_import">ഇമ്പോർട്ട്</string>
+    <string name="widget_premium_text">Premium-ൽ ഉൾപ്പെടുന്നു</string>
+</resources>

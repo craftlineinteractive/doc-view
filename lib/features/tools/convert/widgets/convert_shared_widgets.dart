@@ -135,7 +135,7 @@ class ConvertSourceFileCard extends StatelessWidget {
                           ),
                           const SizedBox(height: 2),
                           Text(
-                            FormatUtils.formatFileSize(file!.sizeBytes),
+                            FormatUtils.formatFileSize(file!.sizeBytes, context.l10n.localeName),
                             style: DocViewTypography.bodySm.copyWith(
                               color: tokens.textSecondary,
                             ),

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_recent_files_title">Tệp gần đây</string>
+    <string name="widget_recent_files_empty">Mở một tệp để xem tại đây</string>
+    <string name="widget_recent_files_description">Tệp gần đây, chỉ một lần chạm</string>
+    <string name="widget_bookmarks_title">Dấu trang</string>
+    <string name="widget_bookmarks_empty">Đánh dấu một tệp để xem tại đây</string>
+    <string name="widget_bookmarks_description">Tệp đã đánh dấu, chỉ một lần chạm</string>
+    <string name="widget_quick_tools_title">Công cụ nhanh</string>
+    <string name="widget_quick_tools_description">Quét, chuyển đổi, tìm kiếm và nhập</string>
+    <string name="widget_continue_title">Đọc tiếp</string>
+    <string name="widget_continue_empty">Tài liệu gần nhất của bạn hiện ở đây</string>
+    <string name="widget_continue_description">Quay lại tài liệu bạn mở gần nhất</string>
+    <string name="widget_search_title">Thanh tìm kiếm</string>
+    <string name="widget_search_hint">Tìm tài liệu</string>
+    <string name="widget_search_description">Tìm kiếm hoặc quét từ màn hình chính</string>
+    <string name="widget_hub_title">Tất cả trong một</string>
+    <string name="widget_hub_description">Tìm kiếm, công cụ và tệp gần đây cùng một chỗ</string>
+    <string name="widget_tool_scan">Quét</string>
+    <string name="widget_tool_image_to_pdf">Ảnh sang PDF</string>
+    <string name="widget_tool_search">Tìm</string>
+    <string name="widget_tool_import">Nhập</string>
+    <string name="widget_premium_text">Có trong Premium</string>
+</resources>

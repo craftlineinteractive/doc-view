@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_recent_files_title">Fișiere recente</string>
+    <string name="widget_recent_files_empty">Deschide un fișier ca să apară aici</string>
+    <string name="widget_recent_files_description">Fișierele recente, la o atingere distanță</string>
+    <string name="widget_bookmarks_title">Marcaje</string>
+    <string name="widget_bookmarks_empty">Marchează un fișier ca să apară aici</string>
+    <string name="widget_bookmarks_description">Fișierele marcate, la o atingere distanță</string>
+    <string name="widget_quick_tools_title">Instrumente rapide</string>
+    <string name="widget_quick_tools_description">Scanează, convertește, caută și importă</string>
+    <string name="widget_continue_title">Continuă lectura</string>
+    <string name="widget_continue_empty">Ultimul tău document apare aici</string>
+    <string name="widget_continue_description">Revino la ultimul document deschis</string>
+    <string name="widget_search_title">Bară de căutare</string>
+    <string name="widget_search_hint">Caută documente</string>
+    <string name="widget_search_description">Caută sau scanează din ecranul de pornire</string>
+    <string name="widget_hub_title">Totul într-unul</string>
+    <string name="widget_hub_description">Căutare, instrumente și fișiere recente împreună</string>
+    <string name="widget_tool_scan">Scanează</string>
+    <string name="widget_tool_image_to_pdf">Imagine în PDF</string>
+    <string name="widget_tool_search">Caută</string>
+    <string name="widget_tool_import">Importă</string>
+    <string name="widget_premium_text">Inclus în Premium</string>
+</resources>

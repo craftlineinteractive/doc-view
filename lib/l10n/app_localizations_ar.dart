@@ -2314,6 +2314,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get toolManagePagesSub => 'إعادة الترتيب والتدوير والحذف';
 
   @override
+  String get widgetPreviewImport => 'استيراد';
+
+  @override
   String get toolImportFiles => 'استيراد الملفات';
 
   @override
@@ -3346,41 +3349,40 @@ class AppLocalizationsAr extends AppLocalizations {
   String get toolHelpGotIt => 'فهمت';
 
   @override
-  String get toolHelpAnnotateTitle => 'Annotate PDF Guide';
+  String get toolHelpAnnotateTitle => 'دليل وضع العلامات على PDF';
 
   @override
-  String get toolHelpAnnotateMarkupTitle =>
-      'Highlight, Underline & Strikethrough';
+  String get toolHelpAnnotateMarkupTitle => 'التظليل والتسطير وخط الوسط';
 
   @override
   String get toolHelpAnnotateMarkupDesc =>
-      'Press and hold or drag across any text in the document. A menu appears to apply Underline, Highlight, or Strikethrough. Note: Requires selectable text in the PDF.';
+      'اضغط مطولًا على أي نص في المستند أو اسحب فوقه. تظهر قائمة لتسطيره أو تظليله أو شطبه. ملاحظة: يجب أن يحتوي PDF على نص قابل للتحديد.';
 
   @override
-  String get toolHelpAnnotatePenTitle => 'Pen & Drawing Tool';
+  String get toolHelpAnnotatePenTitle => 'القلم وأداة الرسم';
 
   @override
   String get toolHelpAnnotatePenDesc =>
-      'Draw freehand anywhere on the page. Ideal for signatures, handwriting notes, or annotating scanned image documents.';
+      'ارسم بحرية في أي مكان على الصفحة. مثالي للتوقيعات والملاحظات بخط اليد ووضع العلامات على المستندات الممسوحة ضوئيًا.';
 
   @override
-  String get toolHelpAnnotateColorsTitle => 'Colors & Eraser';
+  String get toolHelpAnnotateColorsTitle => 'الألوان والممحاة';
 
   @override
   String get toolHelpAnnotateColorsDesc =>
-      'Pick colors from the bottom bar. Open pen settings to change stroke thickness or switch to eraser mode.';
+      'اختر الألوان من الشريط السفلي. افتح إعدادات القلم لتغيير سُمك الخط أو استخدام الممحاة.';
 
   @override
   String get annotateGuidanceUnderline =>
-      'Underline mode: Long-press or drag across any text on the page to underline it. (For scanned documents, use Pen.)';
+      'وضع التسطير: اضغط مطولًا على أي نص في الصفحة أو اسحب فوقه لتسطيره. (استخدم القلم للمستندات الممسوحة ضوئيًا.)';
 
   @override
   String get annotateGuidanceHighlight =>
-      'Highlight mode: Long-press or drag across any text on the page to highlight it. (For scanned documents, use Pen.)';
+      'وضع التظليل: اضغط مطولًا على أي نص في الصفحة أو اسحب فوقه لتظليله. (استخدم القلم للمستندات الممسوحة ضوئيًا.)';
 
   @override
   String get annotateGuidanceStrikethrough =>
-      'Strikethrough mode: Long-press or drag across any text on the page to strikethrough it. (For scanned documents, use Pen.)';
+      'وضع الشطب: اضغط مطولًا على أي نص في الصفحة أو اسحب فوقه لشطبه. (استخدم القلم للمستندات الممسوحة ضوئيًا.)';
 
   @override
   String get toolHelpAddTextTitle => 'دليل إضافة نص';

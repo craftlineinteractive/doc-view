@@ -528,6 +528,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                         metadata: FormatUtils.formatSubtitle(
                           file.modified,
                           file.sizeBytes,
+                          context.l10n.localeName,
                         ),
                         category: file.category,
                         filePath: file.path,

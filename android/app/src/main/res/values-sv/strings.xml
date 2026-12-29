@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_recent_files_title">Senaste filer</string>
+    <string name="widget_recent_files_empty">Öppna en fil för att se den här</string>
+    <string name="widget_recent_files_description">Dina senaste filer med ett tryck</string>
+    <string name="widget_bookmarks_title">Bokmärken</string>
+    <string name="widget_bookmarks_empty">Bokmärk en fil för att se den här</string>
+    <string name="widget_bookmarks_description">Dina bokmärkta filer med ett tryck</string>
+    <string name="widget_quick_tools_title">Snabbverktyg</string>
+    <string name="widget_quick_tools_description">Skanna, konvertera, sök och importera</string>
+    <string name="widget_continue_title">Fortsätt läsa</string>
+    <string name="widget_continue_empty">Ditt senaste dokument visas här</string>
+    <string name="widget_continue_description">Tillbaka till det senast öppnade dokumentet</string>
+    <string name="widget_search_title">Sökfält</string>
+    <string name="widget_search_hint">Sök dokument</string>
+    <string name="widget_search_description">Sök eller skanna från startskärmen</string>
+    <string name="widget_hub_title">Allt i ett</string>
+    <string name="widget_hub_description">Sök, verktyg och senaste filer tillsammans</string>
+    <string name="widget_tool_scan">Skanna</string>
+    <string name="widget_tool_image_to_pdf">Bild till PDF</string>
+    <string name="widget_tool_search">Sök</string>
+    <string name="widget_tool_import">Importera</string>
+    <string name="widget_premium_text">Ingår i Premium</string>
+</resources>

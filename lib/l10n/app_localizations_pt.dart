@@ -2349,6 +2349,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get toolManagePagesSub => 'Reordenar, girar e excluir';
 
   @override
+  String get widgetPreviewImport => 'Importar';
+
+  @override
   String get toolImportFiles => 'Importar arquivos';
 
   @override
@@ -3403,41 +3406,40 @@ class AppLocalizationsPt extends AppLocalizations {
   String get toolHelpGotIt => 'Entendi';
 
   @override
-  String get toolHelpAnnotateTitle => 'Annotate PDF Guide';
+  String get toolHelpAnnotateTitle => 'Guia para marcar PDF';
 
   @override
-  String get toolHelpAnnotateMarkupTitle =>
-      'Highlight, Underline & Strikethrough';
+  String get toolHelpAnnotateMarkupTitle => 'Destacar, sublinhar e tachar';
 
   @override
   String get toolHelpAnnotateMarkupDesc =>
-      'Press and hold or drag across any text in the document. A menu appears to apply Underline, Highlight, or Strikethrough. Note: Requires selectable text in the PDF.';
+      'Toque e segure ou arraste sobre qualquer texto do documento. Um menu aparece para sublinhar, destacar ou tachar. Observação: o PDF precisa ter texto selecionável.';
 
   @override
-  String get toolHelpAnnotatePenTitle => 'Pen & Drawing Tool';
+  String get toolHelpAnnotatePenTitle => 'Caneta e ferramenta de desenho';
 
   @override
   String get toolHelpAnnotatePenDesc =>
-      'Draw freehand anywhere on the page. Ideal for signatures, handwriting notes, or annotating scanned image documents.';
+      'Desenhe à mão livre em qualquer lugar da página. Ideal para assinaturas, anotações à mão ou para marcar documentos digitalizados.';
 
   @override
-  String get toolHelpAnnotateColorsTitle => 'Colors & Eraser';
+  String get toolHelpAnnotateColorsTitle => 'Cores e borracha';
 
   @override
   String get toolHelpAnnotateColorsDesc =>
-      'Pick colors from the bottom bar. Open pen settings to change stroke thickness or switch to eraser mode.';
+      'Escolha as cores na barra inferior. Abra as configurações da caneta para mudar a espessura do traço ou usar a borracha.';
 
   @override
   String get annotateGuidanceUnderline =>
-      'Underline mode: Long-press or drag across any text on the page to underline it. (For scanned documents, use Pen.)';
+      'Modo sublinhar: toque e segure ou arraste sobre qualquer texto da página para sublinhá-lo. (Em documentos digitalizados, use a caneta.)';
 
   @override
   String get annotateGuidanceHighlight =>
-      'Highlight mode: Long-press or drag across any text on the page to highlight it. (For scanned documents, use Pen.)';
+      'Modo destacar: toque e segure ou arraste sobre qualquer texto da página para destacá-lo. (Em documentos digitalizados, use a caneta.)';
 
   @override
   String get annotateGuidanceStrikethrough =>
-      'Strikethrough mode: Long-press or drag across any text on the page to strikethrough it. (For scanned documents, use Pen.)';
+      'Modo tachado: toque e segure ou arraste sobre qualquer texto da página para tachá-lo. (Em documentos digitalizados, use a caneta.)';
 
   @override
   String get toolHelpAddTextTitle => 'Guia para adicionar texto';
@@ -6111,6 +6113,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get toolManagePagesSub => 'Reordenar, girar e excluir';
 
   @override
+  String get widgetPreviewImport => 'Importar';
+
+  @override
   String get toolImportFiles => 'Importar arquivos';
 
   @override
@@ -7163,6 +7168,42 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get toolHelpGotIt => 'Entendi';
+
+  @override
+  String get toolHelpAnnotateTitle => 'Guia para marcar PDF';
+
+  @override
+  String get toolHelpAnnotateMarkupTitle => 'Destacar, sublinhar e tachar';
+
+  @override
+  String get toolHelpAnnotateMarkupDesc =>
+      'Toque e segure ou arraste sobre qualquer texto do documento. Um menu aparece para sublinhar, destacar ou tachar. Observação: o PDF precisa ter texto selecionável.';
+
+  @override
+  String get toolHelpAnnotatePenTitle => 'Caneta e ferramenta de desenho';
+
+  @override
+  String get toolHelpAnnotatePenDesc =>
+      'Desenhe à mão livre em qualquer lugar da página. Ideal para assinaturas, anotações à mão ou para marcar documentos digitalizados.';
+
+  @override
+  String get toolHelpAnnotateColorsTitle => 'Cores e borracha';
+
+  @override
+  String get toolHelpAnnotateColorsDesc =>
+      'Escolha as cores na barra inferior. Abra as configurações da caneta para mudar a espessura do traço ou usar a borracha.';
+
+  @override
+  String get annotateGuidanceUnderline =>
+      'Modo sublinhar: toque e segure ou arraste sobre qualquer texto da página para sublinhá-lo. (Em documentos digitalizados, use a caneta.)';
+
+  @override
+  String get annotateGuidanceHighlight =>
+      'Modo destacar: toque e segure ou arraste sobre qualquer texto da página para destacá-lo. (Em documentos digitalizados, use a caneta.)';
+
+  @override
+  String get annotateGuidanceStrikethrough =>
+      'Modo tachado: toque e segure ou arraste sobre qualquer texto da página para tachá-lo. (Em documentos digitalizados, use a caneta.)';
 
   @override
   String get toolHelpAddTextTitle => 'Guia para adicionar texto';

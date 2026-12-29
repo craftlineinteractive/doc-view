@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_recent_files_title">최근 파일</string>
+    <string name="widget_recent_files_empty">파일을 열면 여기에 표시됩니다</string>
+    <string name="widget_recent_files_description">최근 파일을 한 번의 탭으로</string>
+    <string name="widget_bookmarks_title">북마크</string>
+    <string name="widget_bookmarks_empty">파일을 북마크하면 여기에 표시됩니다</string>
+    <string name="widget_bookmarks_description">북마크한 파일을 한 번의 탭으로</string>
+    <string name="widget_quick_tools_title">빠른 도구</string>
+    <string name="widget_quick_tools_description">스캔, 변환, 검색, 가져오기</string>
+    <string name="widget_continue_title">이어서 읽기</string>
+    <string name="widget_continue_empty">마지막 문서가 여기에 표시됩니다</string>
+    <string name="widget_continue_description">마지막으로 연 문서로 돌아가기</string>
+    <string name="widget_search_title">검색창</string>
+    <string name="widget_search_hint">문서 검색</string>
+    <string name="widget_search_description">홈 화면에서 검색하거나 스캔</string>
+    <string name="widget_hub_title">올인원</string>
+    <string name="widget_hub_description">검색, 도구, 최근 파일을 한곳에</string>
+    <string name="widget_tool_scan">스캔</string>
+    <string name="widget_tool_image_to_pdf">이미지를 PDF로</string>
+    <string name="widget_tool_search">검색</string>
+    <string name="widget_tool_import">가져오기</string>
+    <string name="widget_premium_text">Premium에 포함됨</string>
+</resources>

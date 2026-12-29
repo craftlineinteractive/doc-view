@@ -2327,6 +2327,9 @@ class AppLocalizationsGu extends AppLocalizations {
   String get toolManagePagesSub => 'ક્રમ બદલો, ફેરવો અને કાઢી નાખો';
 
   @override
+  String get widgetPreviewImport => 'આયાત';
+
+  @override
   String get toolImportFiles => 'ફાઇલો આયાત કરો';
 
   @override
@@ -3368,41 +3371,41 @@ class AppLocalizationsGu extends AppLocalizations {
   String get toolHelpGotIt => 'સમજાઈ ગયું';
 
   @override
-  String get toolHelpAnnotateTitle => 'Annotate PDF Guide';
+  String get toolHelpAnnotateTitle => 'PDF માર્ક કરવાની માર્ગદર્શિકા';
 
   @override
   String get toolHelpAnnotateMarkupTitle =>
-      'Highlight, Underline & Strikethrough';
+      'હાઇલાઇટ, અંડરલાઇન અને સ્ટ્રાઇકથ્રુ';
 
   @override
   String get toolHelpAnnotateMarkupDesc =>
-      'Press and hold or drag across any text in the document. A menu appears to apply Underline, Highlight, or Strikethrough. Note: Requires selectable text in the PDF.';
+      'ડોક્યુમેન્ટના કોઈપણ ટેક્સ્ટ પર દબાવી રાખો અથવા ખેંચો. અંડરલાઇન, હાઇલાઇટ કે સ્ટ્રાઇકથ્રુ માટે મેનૂ દેખાશે. નોંધ: PDF માં પસંદ કરી શકાય તેવું ટેક્સ્ટ હોવું જોઈએ.';
 
   @override
-  String get toolHelpAnnotatePenTitle => 'Pen & Drawing Tool';
+  String get toolHelpAnnotatePenTitle => 'પેન અને ડ્રોઇંગ ટૂલ';
 
   @override
   String get toolHelpAnnotatePenDesc =>
-      'Draw freehand anywhere on the page. Ideal for signatures, handwriting notes, or annotating scanned image documents.';
+      'પેજ પર ગમે ત્યાં મુક્તપણે દોરો. સહી, હાથે લખેલી નોંધ અથવા સ્કેન કરેલા ડોક્યુમેન્ટ પર નિશાન કરવા માટે ઉત્તમ.';
 
   @override
-  String get toolHelpAnnotateColorsTitle => 'Colors & Eraser';
+  String get toolHelpAnnotateColorsTitle => 'રંગો અને ઇરેઝર';
 
   @override
   String get toolHelpAnnotateColorsDesc =>
-      'Pick colors from the bottom bar. Open pen settings to change stroke thickness or switch to eraser mode.';
+      'નીચેના બારમાંથી રંગ પસંદ કરો. લાઇનની જાડાઈ બદલવા અથવા ઇરેઝર વાપરવા માટે પેન સેટિંગ્સ ખોલો.';
 
   @override
   String get annotateGuidanceUnderline =>
-      'Underline mode: Long-press or drag across any text on the page to underline it. (For scanned documents, use Pen.)';
+      'અંડરલાઇન મોડ: પેજના કોઈપણ ટેક્સ્ટને અંડરલાઇન કરવા તેના પર દબાવી રાખો અથવા ખેંચો. (સ્કેન કરેલા ડોક્યુમેન્ટ માટે પેન વાપરો.)';
 
   @override
   String get annotateGuidanceHighlight =>
-      'Highlight mode: Long-press or drag across any text on the page to highlight it. (For scanned documents, use Pen.)';
+      'હાઇલાઇટ મોડ: પેજના કોઈપણ ટેક્સ્ટને હાઇલાઇટ કરવા તેના પર દબાવી રાખો અથવા ખેંચો. (સ્કેન કરેલા ડોક્યુમેન્ટ માટે પેન વાપરો.)';
 
   @override
   String get annotateGuidanceStrikethrough =>
-      'Strikethrough mode: Long-press or drag across any text on the page to strikethrough it. (For scanned documents, use Pen.)';
+      'સ્ટ્રાઇકથ્રુ મોડ: પેજના કોઈપણ ટેક્સ્ટ પર લીટી દોરવા તેના પર દબાવી રાખો અથવા ખેંચો. (સ્કેન કરેલા ડોક્યુમેન્ટ માટે પેન વાપરો.)';
 
   @override
   String get toolHelpAddTextTitle => 'ટેક્સ્ટ ઉમેરવાની માર્ગદર્શિકા';

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_recent_files_title">Faili za hivi karibuni</string>
+    <string name="widget_recent_files_empty">Fungua faili ili uione hapa</string>
+    <string name="widget_recent_files_description">Faili zako za hivi karibuni kwa mguso mmoja</string>
+    <string name="widget_bookmarks_title">Alamisho</string>
+    <string name="widget_bookmarks_empty">Weka alamisho kwenye faili ili uione hapa</string>
+    <string name="widget_bookmarks_description">Faili zako zenye alamisho kwa mguso mmoja</string>
+    <string name="widget_quick_tools_title">Zana za haraka</string>
+    <string name="widget_quick_tools_description">Changanua, badilisha, tafuta na uingize</string>
+    <string name="widget_continue_title">Endelea kusoma</string>
+    <string name="widget_continue_empty">Hati yako ya mwisho itaonekana hapa</string>
+    <string name="widget_continue_description">Rudi kwenye hati uliyofungua mwisho</string>
+    <string name="widget_search_title">Upau wa kutafutia</string>
+    <string name="widget_search_hint">Tafuta hati</string>
+    <string name="widget_search_description">Tafuta au changanua kutoka skrini ya kwanza</string>
+    <string name="widget_hub_title">Zote kwa pamoja</string>
+    <string name="widget_hub_description">Utafutaji, zana na faili za hivi karibuni pamoja</string>
+    <string name="widget_tool_scan">Changanua</string>
+    <string name="widget_tool_image_to_pdf">Picha hadi PDF</string>
+    <string name="widget_tool_search">Tafuta</string>
+    <string name="widget_tool_import">Ingiza</string>
+    <string name="widget_premium_text">Imejumuishwa katika Premium</string>
+</resources>

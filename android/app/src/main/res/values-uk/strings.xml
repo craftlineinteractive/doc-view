@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_recent_files_title">Нещодавні файли</string>
+    <string name="widget_recent_files_empty">Відкрийте файл, щоб побачити його тут</string>
+    <string name="widget_recent_files_description">Останні файли в один дотик</string>
+    <string name="widget_bookmarks_title">Закладки</string>
+    <string name="widget_bookmarks_empty">Додайте файл у закладки, щоб побачити його тут</string>
+    <string name="widget_bookmarks_description">Файли із закладок в один дотик</string>
+    <string name="widget_quick_tools_title">Швидкі інструменти</string>
+    <string name="widget_quick_tools_description">Сканування, конвертація, пошук та імпорт</string>
+    <string name="widget_continue_title">Продовжити читання</string>
+    <string name="widget_continue_empty">Тут з’явиться ваш останній документ</string>
+    <string name="widget_continue_description">Поверніться до останнього відкритого документа</string>
+    <string name="widget_search_title">Рядок пошуку</string>
+    <string name="widget_search_hint">Пошук документів</string>
+    <string name="widget_search_description">Шукайте або скануйте з головного екрана</string>
+    <string name="widget_hub_title">Усе в одному</string>
+    <string name="widget_hub_description">Пошук, інструменти й нещодавні файли разом</string>
+    <string name="widget_tool_scan">Сканувати</string>
+    <string name="widget_tool_image_to_pdf">Зображення в PDF</string>
+    <string name="widget_tool_search">Пошук</string>
+    <string name="widget_tool_import">Імпорт</string>
+    <string name="widget_premium_text">Входить у Premium</string>
+</resources>

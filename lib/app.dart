@@ -33,6 +33,13 @@ import 'l10n/app_localizations.dart';
 class DocReaderApp extends ConsumerStatefulWidget {
   const DocReaderApp({super.key});
 
+  /// Languages that some phones report under another code.
+  static const Map<String, String> _languageAliases = {
+    'nn': 'nb',
+    'no': 'nb',
+    'tl': 'fil',
+  };
+
   /// Resolves [deviceLocale] against [supportedLocales], prioritizing exact
   /// language+country matches (e.g. `en_XA`, `pt_BR`) before language-only fallback.
   static Locale resolveAppLocale(
@@ -40,27 +47,36 @@ class DocReaderApp extends ConsumerStatefulWidget {
     Iterable<Locale> supportedLocales,
   ) {
     if (deviceLocale != null) {
+      final language =
+          _languageAliases[deviceLocale.languageCode] ?? deviceLocale.languageCode;
+      final country =
+          _usesTraditionalChinese(deviceLocale) ? 'TW' : deviceLocale.countryCode;
       for (final supported in supportedLocales) {
-        if (supported.languageCode == deviceLocale.languageCode &&
-            supported.countryCode == deviceLocale.countryCode) {
+        if (supported.languageCode == language &&
+            supported.countryCode == country) {
           return supported;
         }
       }
       for (final supported in supportedLocales) {
-        if (supported.languageCode == deviceLocale.languageCode &&
-            supported.countryCode == null) {
+        if (supported.languageCode == language && supported.countryCode == null) {
           return supported;
         }
       }
       for (final supported in supportedLocales) {
-        if (supported.languageCode == deviceLocale.languageCode &&
-            supported.countryCode != 'XA') {
+        if (supported.languageCode == language && supported.countryCode != 'XA') {
           return supported;
         }
       }
     }
     return const Locale('en');
   }
+
+  /// Hong Kong and Macau read the same script as Taiwan.
+  static bool _usesTraditionalChinese(Locale locale) =>
+      locale.languageCode == 'zh' &&
+      (locale.scriptCode == 'Hant' ||
+          locale.scriptCode == null &&
+              const {'HK', 'MO', 'TW'}.contains(locale.countryCode));
 
   @override
   ConsumerState<DocReaderApp> createState() => _DocReaderAppState();

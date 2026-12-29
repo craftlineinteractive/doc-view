@@ -64,7 +64,7 @@ class TrashDetailsSheet extends StatelessWidget {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        FormatUtils.formatFileSize(item.sizeBytes),
+                        FormatUtils.formatFileSize(item.sizeBytes, context.l10n.localeName),
                         style: DocViewTypography.bodySm.copyWith(
                           color: tokens.textSecondary,
                         ),
@@ -88,6 +88,7 @@ class TrashDetailsSheet extends StatelessWidget {
               label: l10n.fileDetailsLabelModified,
               value: FormatUtils.formatDate(
                 DateTime.fromMillisecondsSinceEpoch(item.originalModifiedMs),
+                context.l10n.localeName,
               ),
             ),
             const SizedBox(height: 12),
@@ -100,7 +101,7 @@ class TrashDetailsSheet extends StatelessWidget {
             _buildDetailRow(
               context,
               label: l10n.trashDetailsDateDeleted,
-              value: FormatUtils.formatDate(deletedDate),
+              value: FormatUtils.formatDate(deletedDate, context.l10n.localeName),
             ),
             const SizedBox(height: 12),
             _buildDetailRow(

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/theme/doc_view_tokens.dart';
 import '../../../core/theme/doc_view_typography.dart';
+import '../text/fitted_label.dart';
 
 /// Specification for a single action button inside [ReaderBottomRow].
 class ReaderBottomRowItem {
@@ -158,10 +159,9 @@ class _ReaderBottomRowButton extends StatelessWidget {
                 children: [
                   Icon(item.icon, size: 19, color: effectiveColor),
                   const SizedBox(height: 2),
-                  Text(
+                  FittedLabel(
                     item.label,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+                    minFontSize: 7.5,
                     textAlign: TextAlign.center,
                     // Larger text would not fit; the tooltip has the full label.
                     textScaler: MediaQuery.textScalerOf(
