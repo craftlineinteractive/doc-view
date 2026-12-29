@@ -39,7 +39,13 @@ class EditSessionController extends ChangeNotifier {
        ) {
     _lifecycle = AppLifecycleListener(
       onStateChange: (state) {
-        if (state != AppLifecycleState.resumed) keepDraft();
+        if (state != AppLifecycleState.resumed) {
+          _keepDraftWithInput();
+        } else if (_hasDraftWithInput) {
+          // The panel may be closed with Cancel.
+          _hasDraftWithInput = false;
+          _changed();
+        }
       },
     );
   }
@@ -66,6 +72,12 @@ class EditSessionController extends ChangeNotifier {
   Future<void> _last = Future.value();
   int _waiting = 0;
   Timer? _draftTimer;
+  bool _hasDraftWithInput = false;
+
+  /// What is typed in an open panel and not in [edits] yet, or null. Android
+  /// may close the app before the person taps Done.
+  DocumentEdit? Function()? openInput;
+
   bool _isDisposed = false;
 
   List<DocumentEdit> get edits => _session.current;
@@ -153,9 +165,18 @@ class EditSessionController extends ChangeNotifier {
       try {
         await _apply();
       } on EditRefused {
-        _session = before;
-        await _drafts.delete(file.path);
-        return false;
+        // The last one may come from an open panel, where nothing checks it.
+        final rest = draft.sublist(0, draft.length - 1);
+        try {
+          _session = rest.isEmpty ? before : before.push(rest);
+          await _apply();
+        } on EditRefused {
+          _session = before;
+        }
+        if (_session == before) {
+          await _drafts.delete(file.path);
+          return false;
+        }
       }
       _notify();
       return true;
@@ -179,6 +200,22 @@ class EditSessionController extends ChangeNotifier {
     return hasUnsavedChanges
         ? _drafts.save(file.path, edits)
         : _drafts.delete(file.path);
+  }
+
+  void _keepDraftWithInput() {
+    final input = openInput?.call();
+    if (input == null) {
+      keepDraft();
+      return;
+    }
+    _draftTimer?.cancel();
+    _draftTimer = null;
+    _hasDraftWithInput = true;
+    _drafts.save(file.path, [
+      // An earlier edit of the same paragraph goes, one of a cell stays in case
+      // the new one does not fit.
+      ...input is SetParagraph ? _joined(edits, input) : [...edits, input],
+    ]);
   }
 
   @override

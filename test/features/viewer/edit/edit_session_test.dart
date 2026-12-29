@@ -155,6 +155,30 @@ void main() {
     binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
   });
 
+  test('the draft has what is typed in an open panel', () async {
+    final s = session();
+    await s.add(cell(0, 0, 'x'));
+    DocumentEdit? typed = cell(0, 1, 'y');
+    s.openInput = () => typed;
+    binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    expect(await environment.drafts.load(file.path), hasLength(2));
+    expect(s.edits, hasLength(1));
+
+    // Back in the app, the person closes the panel with Cancel.
+    typed = null;
+    binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await Future<void>.delayed(const Duration(milliseconds: 2500));
+    expect(await environment.drafts.load(file.path), hasLength(1));
+  });
+
+  test('a draft whose last edit does not fit keeps the others', () async {
+    await environment.drafts
+        .save(file.path, [cell(0, 0, 'x'), cell(50, 0, 'y')]);
+    final s = session();
+    expect(await s.restoreDraft(), isTrue);
+    expect(text(s), 'x,b\nc,d\n');
+  });
+
   test('a draft brings the edits back, and discard removes it', () async {
     await environment.drafts.save(file.path, [cell(0, 0, 'x')]);
     final s = session();

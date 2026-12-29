@@ -319,6 +319,11 @@ void main() {
         await tester.pump(const Duration(seconds: 1));
         await tester.enterText(find.byType(TextField), 'Changed text');
         await tester.pump();
+        final typed = tester
+            .widget<EditTopBar>(find.byType(EditTopBar))
+            .session
+            .openInput!() as SetParagraph;
+        expect((typed.id, typed.runs.first.text), (id, 'Changed text'));
         page.messages.clear();
         await tester.tap(find.text('Done'));
         await pumpUntil(

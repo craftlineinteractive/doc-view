@@ -162,6 +162,25 @@ void main() {
       });
     }
 
+    testWidgets('looks the same while it is edited', (tester) async {
+      final file = environment.addFile('a.txt', utf8.encode('one'));
+      await open(tester, file);
+      await tester.pumpUntilFound(find.text('one'));
+      final read = tester
+          .widget<RichText>(find.descendant(
+            of: find.text('one'),
+            matching: find.byType(RichText),
+          ))
+          .text
+          .style!;
+      await startEditing(tester);
+      final edited =
+          tester.widget<EditableText>(find.byType(EditableText)).style;
+      expect(edited.fontWeight, read.fontWeight);
+      expect(edited.fontFamily, read.fontFamily);
+      expect(edited.fontSize, read.fontSize);
+    });
+
     testWidgets('is typed in, undone, redone and saved', (tester) async {
       final original = utf8.encode('one\r\ntwo\r\nthree');
       final file = environment.addFile('a.txt', original);
@@ -589,7 +608,11 @@ void main() {
       );
       final session = await startEditing(tester);
       await openCell(tester, 1, 3);
+      expect(session.openInput!(), isNull);
+      await tester.enterText(input(), '7');
+      expect((session.openInput!() as SetCell).input, '7');
       await tester.enterText(input(), '=SUM(B2');
+      expect(session.openInput!(), isNull, reason: 'for the draft');
       await tester.tap(find.text('Done'));
       await tester.pump();
       expect(find.text('This formula has a mistake.'), findsOneWidget);

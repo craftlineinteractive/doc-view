@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:isolate';
 
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
@@ -27,7 +28,7 @@ class EditDraftStore {
       final temporary = File('${file.path}.tmp');
       await temporary.writeAsString(
         jsonEncode({
-          'original': _identity(path),
+          'original': await _identity(path),
           'edits': [for (final edit in edits) edit.toJson()],
         }),
         flush: true,
@@ -44,7 +45,7 @@ class EditDraftStore {
       final file = await _fileFor(path);
       if (!file.existsSync()) return null;
       final json = jsonDecode(await file.readAsString()) as Map;
-      if (json['original'] != _identity(path)) return null;
+      if (json['original'] != await _identity(path)) return null;
       return [
         for (final edit in json['edits'] as List)
           DocumentEdit.fromJson((edit as Map).cast<String, Object?>()),
@@ -73,18 +74,36 @@ class EditDraftStore {
           (await getApplicationSupportDirectory()).path,
           'document_edit_drafts',
         ));
-    return File(p.join(folder.path, '${_hash(path)}.json'));
+    final key = await _shared(path) ?? path;
+    return File(p.join(folder.path, '${_hash(utf8.encode(key))}.json'));
   }
 
-  static String _identity(String path) {
+  /// The names of files from other apps, which never change.
+  final Map<String, String> _names = {};
+
+  /// Each time a file from another app is opened, it is a new copy in a new
+  /// folder. So its name and content stand for it. Null for all other files.
+  Future<String?> _shared(String path) async {
+    if (p.basename(p.dirname(p.dirname(path))) != 'opened_with') return null;
+    return _names[path] ??= await _nameWithContent(path);
+  }
+
+  static Future<String> _nameWithContent(String path) => Isolate.run(() {
+        final bytes = File(path).readAsBytesSync();
+        return '${p.basename(path)}|${bytes.length}|${_hash(bytes)}';
+      });
+
+  Future<String> _identity(String path) async {
+    final shared = await _shared(path);
+    if (shared != null) return shared;
     final stat = File(path).statSync();
     return '$path|${stat.size}|${stat.modified.millisecondsSinceEpoch}';
   }
 
   /// FNV-1a. Unlike [String.hashCode] it is the same in every app version.
-  static String _hash(String path) {
+  static String _hash(List<int> bytes) {
     var hash = 0xcbf29ce484222325;
-    for (final byte in utf8.encode(path)) {
+    for (final byte in bytes) {
       hash = (hash ^ byte) * 0x100000001b3;
     }
     return hash.toUnsigned(64).toRadixString(16);

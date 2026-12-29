@@ -309,7 +309,9 @@ class _SpreadsheetViewerScreenState
     if (session == null) return;
     if (!mounted) return session.dispose();
     if (_isSearching) _stopSearch();
-    session.addListener(_onSession);
+    session
+      ..addListener(_onSession)
+      ..openInput = _openInput;
     setState(() {
       _session = session;
       _selection = const SpreadsheetSelection.none();
@@ -495,35 +497,41 @@ class _SpreadsheetViewerScreenState
   static Future<SheetLocks> _locksOf(XlsxEditor editor, int sheet) =>
       Isolate.run(() => editor.locksOf(sheet));
 
-  /// Puts what is typed in the panel into the document and closes the panel.
-  /// False when it is a formula with a mistake; the panel then stays.
-  Future<void>? _adding;
-
-  /// False when the formula in the panel has a mistake.
-  bool _takeCell() {
+  /// What is typed in the panel. Null when nothing is, or when it is a formula
+  /// with a mistake.
+  SetCell? _openInput() {
     final cell = _cell;
-    if (cell == null) return true;
     final typed = _cellInput.text;
-    if (typed == _cellStart) {
-      _closeCell();
-      return true;
-    }
+    if (cell == null || typed == _cellStart) return null;
     final input = _isExcel
         ? typedForExcel(typed, Localizations.localeOf(context))
         : typed;
     if (_isExcel &&
         input.startsWith('=') &&
         typedFormulaForFile(input.substring(1).trim()) == null) {
-      setState(() => _cellError = context.l10n.editFormulaInvalid);
-      return false;
+      return null;
     }
-    _closeCell();
-    _adding = _add(SetCell(
+    return SetCell(
       sheet: _cachedWorkbook!.activeSheetIndex,
       row: cell.row,
       column: cell.column,
       input: input,
-    ));
+    );
+  }
+
+  Future<void>? _adding;
+
+  /// Puts what is typed in the panel into the document and closes the panel.
+  /// False when it is a formula with a mistake; the panel then stays.
+  bool _takeCell() {
+    if (_cell == null) return true;
+    final edit = _openInput();
+    if (edit == null && _cellInput.text != _cellStart) {
+      setState(() => _cellError = context.l10n.editFormulaInvalid);
+      return false;
+    }
+    _closeCell();
+    if (edit != null) _adding = _add(edit);
     return true;
   }
 

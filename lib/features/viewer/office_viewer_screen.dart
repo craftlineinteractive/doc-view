@@ -154,7 +154,9 @@ class _OfficeViewerScreenState extends ConsumerState<OfficeViewerScreen> {
       session.dispose();
       return showEditMessage(context, context.l10n.editUnavailable);
     }
-    session.addListener(_onSessionChanged);
+    session
+      ..addListener(_onSessionChanged)
+      ..openInput = _openInput;
     setState(() {
       _session = session;
       _showChrome = true;
@@ -260,6 +262,10 @@ class _OfficeViewerScreenState extends ConsumerState<OfficeViewerScreen> {
     final open = _open;
     return open != null && !listEquals(open.text.runs, open.paragraph.runs);
   }
+
+  DocumentEdit? _openInput() => _hasInput
+      ? SetParagraph(_open!.paragraph.id, _open!.text.runs)
+      : null;
 
   /// Closes the panel and hands its text to the session.
   Future<bool> _takeInput() async {

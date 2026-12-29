@@ -223,6 +223,22 @@ void main() {
       expect(await store().load(source.path), isNull);
     });
 
+    test('of a file from another app are found when it is opened again',
+        () async {
+      File opened(String folder, String text) => File(
+            p.join(root.path, 'opened_with', folder, 'letter.txt'),
+          )
+            ..createSync(recursive: true)
+            ..writeAsStringSync(text);
+      await store().save(opened('1', 'same').path, edits);
+
+      expect(await store().load(opened('2', 'other').path), isNull);
+      final loaded = await store().load(opened('3', 'same').path);
+      expect((loaded!.single as ReplaceText).text, 'draft');
+      await store().delete(opened('4', 'same').path);
+      expect(await store().load(opened('3', 'same').path), isNull);
+    });
+
     test('a broken draft file gives null', () async {
       await store().save(source.path, edits);
       (drafts.listSync().single as File).writeAsStringSync('{"edits": [');
