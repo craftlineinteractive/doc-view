@@ -182,6 +182,69 @@ void main() {
       expect(sheet.cellAt(0, 2)!.rawValue, 'a & b');
     });
 
+    test('Shows cells aligned as in the file', () async {
+      final file = File('${tempDir.path}/aligned.xlsx')
+        ..writeAsBytesSync(_workbook(
+          styles: '<xf/><xf applyAlignment="1"><alignment horizontal="right"/></xf>'
+              '<xf><alignment wrapText="1" horizontal="center"/></xf>'
+              '<xf><alignment vertical="center"/></xf>',
+          rows: '<row r="1">'
+              '<c r="A1" t="inlineStr"><is><t>plain</t></is></c>'
+              '<c r="B1" s="1" t="inlineStr"><is><t>right</t></is></c>'
+              '<c r="C1" s="2"><v>5</v></c>'
+              '<c r="D1" s="3"><v>5</v></c>'
+              '<c r="E1" s="3" t="inlineStr"><is><t>plain</t></is></c>'
+              '</row>',
+        ));
+      final sheet = (await parser.parseWorkbook(filePath: file.path)).activeSheet;
+      TextAlign? align(int c) => sheet.cellAt(0, c)!.style?.textAlign;
+
+      expect(align(0) ?? TextAlign.start, TextAlign.start);
+      expect(align(1), TextAlign.end);
+      expect(align(2), TextAlign.center);
+      expect(align(3), TextAlign.end);
+      expect(align(4), TextAlign.start);
+      expect(sheet.cellAt(0, 2)!.style!.wrapText, isTrue);
+    });
+
+    test('Calculates formulas that were saved without a result', () async {
+      final file = File('${tempDir.path}/formulas.xlsx')
+        ..writeAsBytesSync(_workbook(
+          styles: '<xf/>',
+          rows: '<row r="1"><c r="A1"><v>2</v></c><c r="B1"><v>3</v></c></row>'
+              '<row r="2">'
+              // Reads a formula that has no result either.
+              '<c r="A2"><f>B2*2</f></c>'
+              '<c r="B2"><f>SUM(A1:B1)</f><v></v></c>'
+              '<c r="C2"><f>A1/0</f><v/></c>'
+              '<c r="D2"><f>A1&lt;B1</f></c>'
+              '<c r="E2"><f>IF(A1&gt;5,"big","small")</f></c>'
+              '</row>'
+              '<row r="3">'
+              // Saved results stay, and what the app can't calculate stays a
+              // formula.
+              '<c r="A3"><f>SUM(A1:B1)</f><v>99</v></c>'
+              '<c r="B3"><f>TODAY()</f></c>'
+              '<c r="C3" t="str"><f>IF(A1=2,"","x")</f><v></v></c>'
+              '<c r="D3"><f>D3+1</f></c>'
+              '</row>',
+        ));
+      final sheet = (await parser.parseWorkbook(filePath: file.path)).activeSheet;
+      String shown(int r, int c) => sheet.cellAt(r, c)?.rawValue ?? '';
+
+      expect(shown(1, 0), '10');
+      expect(sheet.cellAt(1, 0)!.formula, 'B2*2');
+      expect(sheet.cellAt(1, 0)!.type, CellDataType.number);
+      expect(shown(1, 1), '5');
+      expect(shown(1, 2), '#DIV/0!');
+      expect(shown(1, 3), 'TRUE');
+      expect(shown(1, 4), 'small');
+      expect(shown(2, 0), '99');
+      expect(shown(2, 1), 'TODAY()');
+      expect(shown(2, 2), '');
+      expect(shown(2, 3), 'D3+1');
+    });
+
     test('Reads colors like Excel, which ignores the alpha byte', () async {
       final excel = Excel.createExcel();
       final sheet = excel[excel.getDefaultSheet()!];
@@ -410,4 +473,37 @@ void main() {
       expect(workbook.activeSheet.cells, isEmpty);
     });
   });
+}
+
+/// A workbook with one sheet, as programs other than Excel write it.
+List<int> _workbook({required String styles, required String rows}) {
+  const main = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+  const office =
+      'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+  const packages = 'http://schemas.openxmlformats.org/package/2006';
+  final archive = Archive();
+  <String, String>{
+    '[Content_Types].xml': '<Types xmlns="$packages/content-types">'
+        '<Default Extension="xml" ContentType="application/xml"/></Types>',
+    '_rels/.rels': '<Relationships xmlns="$packages/relationships">'
+        '<Relationship Id="rId1" Type="$office/officeDocument" '
+        'Target="xl/workbook.xml"/></Relationships>',
+    'xl/workbook.xml': '<workbook xmlns="$main" xmlns:r="$office"><sheets>'
+        '<sheet name="A" sheetId="1" r:id="rId1"/></sheets></workbook>',
+    'xl/_rels/workbook.xml.rels':
+        '<Relationships xmlns="$packages/relationships">'
+            '<Relationship Id="rId1" Type="$office/worksheet" '
+            'Target="worksheets/sheet1.xml"/>'
+            '<Relationship Id="rId2" Type="$office/styles" Target="styles.xml"/>'
+            '</Relationships>',
+    'xl/styles.xml': '<styleSheet xmlns="$main"><fonts><font/></fonts>'
+        '<fills><fill><patternFill patternType="none"/></fill></fills>'
+        '<borders><border/></borders><cellXfs>$styles</cellXfs></styleSheet>',
+    'xl/worksheets/sheet1.xml':
+        '<worksheet xmlns="$main"><sheetData>$rows</sheetData></worksheet>',
+  }.forEach((name, xml) {
+    final data = utf8.encode(xml);
+    archive.addFile(ArchiveFile(name, data.length, data));
+  });
+  return ZipEncoder().encode(archive)!;
 }

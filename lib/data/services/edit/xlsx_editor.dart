@@ -1042,6 +1042,36 @@ class _FormulaCell {
   bool isDone = false;
 }
 
+/// The workbook with results for the formulas that were saved without one, as
+/// many programs other than Excel do. Without such formulas, or when the file
+/// can't be read, gives [bytes] back.
+Uint8List withMissingResults(Uint8List bytes) {
+  try {
+    final workbook = _Workbook(OoxmlPackage(bytes));
+    for (final sheet in workbook.sheets) {
+      if (workbook.package.read(sheet.path)?.contains('<sheetData') != true) {
+        continue;
+      }
+      for (final row in sheet.rows) {
+        if (!row.hasFormulas) continue;
+        for (final cell in row.cells) {
+          // An empty text is a result too.
+          if (cell.hasFormula &&
+              cell._type != 'str' &&
+              (cell._valueText ?? '').isEmpty) {
+            workbook.changed.add((sheet.index, row.index, cell.column));
+          }
+        }
+      }
+    }
+    if (workbook.changed.isEmpty) return bytes;
+    _Recalculation(workbook).run();
+    return workbook.encode();
+  } catch (_) {
+    return bytes;
+  }
+}
+
 /// Finds the formulas that depend on the changed cells and calculates them in
 /// the right order.
 class _Recalculation {

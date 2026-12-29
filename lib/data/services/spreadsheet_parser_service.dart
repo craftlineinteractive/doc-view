@@ -10,6 +10,7 @@ import '../../core/utils/spreadsheet_helpers.dart';
 import '../models/spreadsheet_data.dart';
 import 'edit/delimited_editor.dart';
 import 'edit/formula_engine.dart';
+import 'edit/xlsx_editor.dart' show withMissingResults;
 import 'edit/ooxml_package.dart';
 import 'edit/text_codec.dart';
 
@@ -137,6 +138,13 @@ List<int> _prepared(List<int> bytes) {
         dotAll: true,
       ),
       (match) => '${match[1]} patternType="none"/>',
+    ).replaceAllMapped(
+      // The excel package looks for the alignment one element too high.
+      RegExp(
+        r'''(<(?:\w+:)?xf\b)([^>]*[^>/])?(>\s*<(?:\w+:)?alignment\b[^>]*?\shorizontal\s*=\s*["'](center|right)["'])''',
+      ),
+      (match) =>
+          '${match[1]} horizontal="${match[4]}"${match[2] ?? ''}${match[3]}',
     ),
   );
   if (changed.isEmpty) return bytes;
@@ -239,6 +247,13 @@ WorkbookData _parseExcelWorker({
 
   final sheetXml = _readSheetXml(bytes, activeSheetName);
   final formulas = _formulaCells(sheetXml);
+  if (formulas.values.any((cell) => cell.result == null)) {
+    final calculated = _formulaCells(
+      _readSheetXml(withMissingResults(bytes), activeSheetName),
+    );
+    formulas.updateAll((name, cell) =>
+        cell.result == null ? calculated[name] ?? cell : cell);
+  }
 
   // Sparse cell store
   final cells = <CellCoordinate, SpreadsheetCell>{};
@@ -440,7 +455,10 @@ Map<String, ({String? formula, String? result})> _formulaCells(
         );
       }
     }
-    final result = value.firstMatch(body)?.group(1);
+    var result = value.firstMatch(body)?.group(1);
+    if (result != null && _attribute(' ${cell.group(1)}', 't') == 'b') {
+      result = result == '1' ? 'TRUE' : 'FALSE';
+    }
     cells[name!] = (
       formula: text.isEmpty ? null : text,
       result: result == null ? null : unescapeXml(result),
