@@ -32,7 +32,9 @@ enum ParagraphDialect { word, slide }
 /// their XML. All other paragraphs and parts stay as they are.
 ///
 /// In Word files the id of a paragraph is its number among all elements with
-/// the local name "p" of the document, from 0. The viewer counts the same way.
+/// the local name "p" of the document, from 0. On slides it is the part of the
+/// slide and the number in that part: "ppt/slides/slide2.xml#0". The viewer
+/// counts the same way.
 class ParagraphEditor implements DocumentEditor {
   /// Throws [EditRefused] for a file with a password and for a damaged file.
   ParagraphEditor(this._bytes, this._dialect)
@@ -46,7 +48,7 @@ class ParagraphEditor implements DocumentEditor {
 
   _Format _formatOf(OoxmlPackage package) => switch (_dialect) {
         ParagraphDialect.word => _WordFormat(package),
-        ParagraphDialect.slide => throw UnimplementedError(),
+        ParagraphDialect.slide => _SlideFormat(package),
       };
 
   /// The paragraph [id] after [edits]. [shownText] is what the viewer shows
@@ -1120,4 +1122,120 @@ class _WordFormat extends _Format {
     );
     return _look([for (final property in properties) property.raw]);
   }
+}
+
+/// Paragraphs on the slides of a PowerPoint file.
+class _SlideFormat extends _Format {
+  _SlideFormat(super.package);
+
+  static final _id = RegExp(r'^(ppt/slides/[^/#]+\.xml)#(\d+)$');
+
+  @override
+  (String, int) placeOf(String id) {
+    final match = _id.firstMatch(id);
+    if (match == null) throw const EditRefused(EditRefusal.mismatch);
+    return (match[1]!, int.parse(match[2]!));
+  }
+
+  @override
+  bool isLocked(String xml, _Place place) =>
+      RegExp(r'<a:p[\s/>]').matchAsPrefix(xml, place.start) == null;
+
+  @override
+  _Paragraph parse(String xml) {
+    final paragraph = _elementsOf(xml).single;
+    var head = '';
+    var end = '';
+    var emptyLook = '';
+    final pieces = <_Piece>[];
+    for (final element in paragraph.children) {
+      switch (element.name) {
+        case 'a:pPr':
+          head = element.raw;
+        case 'a:endParaRPr':
+          end = element.raw;
+          emptyLook = element.raw.replaceAll('a:endParaRPr', 'a:rPr');
+        case 'a:r':
+          final run = _Run(element.tag, element.raw);
+          final look = element.child('a:rPr')?.raw ?? '';
+          final text = unescapeXml(element.child('a:t')?.inner ?? '');
+          for (final rune in text.runes) {
+            run.pieces.add(_Piece(
+              text: String.fromCharCode(rune),
+              look: look,
+              run: run,
+            ));
+          }
+          pieces.addAll(run.pieces);
+        case 'a:br':
+          pieces.add(_break(element.child('a:rPr')?.raw ?? '', element.raw));
+        default:
+          pieces.add(_Piece(
+            text: atomCharacter,
+            raw: element.raw,
+            isOutside: true,
+            label: RegExp('<(?:a|m):t(?:\\s[^>]*)?>([^<]*)</')
+                .allMatches(element.raw)
+                .map((match) => unescapeXml(match[1]!))
+                .join(),
+          ));
+      }
+    }
+    final isEmpty = paragraph.tag.endsWith('/>');
+    return _Paragraph(
+      this,
+      tag: isEmpty
+          ? '${paragraph.tag.substring(0, paragraph.tag.length - 2)}>'
+          : paragraph.tag,
+      head: head,
+      pieces: pieces,
+      emptyLook: emptyLook,
+      end: '$end</a:p>',
+    );
+  }
+
+  static _Piece _break(String look, String raw) =>
+      _Piece(text: '\n', look: look, raw: raw, isOutside: true);
+
+  @override
+  _Piece? typed(String character, String look, _Run? run) =>
+      character == '\n' ? _break(look, '<a:br>$look</a:br>') : null;
+
+  @override
+  String writeRun(_Run? run, String look, Iterable<_Piece> pieces) =>
+      '${run?.tag ?? '<a:r>'}$look<a:t>'
+      '${escapeXml(pieces.map((piece) => piece.text).join())}</a:t></a:r>';
+
+  /// Only what the text itself says. Bold from the layout of the slide shows
+  /// as not bold in the panel, and stays as it is when nobody changes it.
+  @override
+  _Flags flagsOf(String look, String head) {
+    final tag = look.substring(0, look.indexOf('>') + 1);
+    bool isOn(String name) =>
+        !const {null, '0', 'false', 'none'}.contains(attributeOf(tag, name));
+    return (bold: isOn('b'), italic: isOn('i'), underline: isOn('u'));
+  }
+
+  @override
+  String withFlags(String look, String head, _Flags flags) {
+    var result = look.isEmpty ? '<a:rPr/>' : look;
+    final now = flagsOf(look, head);
+    void set(bool wanted, bool current, String name, String on, String off) {
+      if (wanted == current) return;
+      final value = '$name="${wanted ? on : off}"';
+      final tag = result.substring(0, result.indexOf('>') + 1);
+      final old = RegExp('(?<=\\s)$name="[^"]*"');
+      final changed = tag.contains(old)
+          ? tag.replaceFirst(old, value)
+          : tag.replaceFirst(RegExp(r'\s*/?>$'), ' $value${_ending(tag)}');
+      result = changed + result.substring(tag.length);
+    }
+
+    set(flags.bold, now.bold, 'b', '1', '0');
+    set(flags.italic, now.italic, 'i', '1', '0');
+    set(flags.underline, now.underline, 'u', 'sng', 'none');
+    return result;
+  }
+
+  static String _ending(String tag) => tag.endsWith('/>') ? '/>' : '>';
 }

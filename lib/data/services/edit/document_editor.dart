@@ -31,5 +31,6 @@ DocumentEditor? editorFor(String extension, Uint8List bytes) =>
       'tsv' => DelimitedEditor(bytes, isTsv: true),
       'xlsx' || 'xlsm' => XlsxEditor(bytes),
       'docx' || 'docm' => ParagraphEditor(bytes, ParagraphDialect.word),
+      'pptx' || 'pptm' => ParagraphEditor(bytes, ParagraphDialect.slide),
       _ => null,
     };
