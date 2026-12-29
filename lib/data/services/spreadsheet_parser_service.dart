@@ -3,11 +3,12 @@ import 'dart:io';
 import 'dart:isolate';
 import 'dart:ui';
 import 'package:archive/archive.dart';
-import 'package:csv/csv.dart';
 import 'package:excel/excel.dart';
 import '../../core/utils/sheet_layout.dart';
 import '../../core/utils/spreadsheet_helpers.dart';
 import '../models/spreadsheet_data.dart';
+import 'edit/delimited_editor.dart';
+import 'edit/text_codec.dart';
 
 /// Service responsible for parsing XLSX, XLSM, CSV, and TSV spreadsheets in background isolates.
 class SpreadsheetParserService {
@@ -444,38 +445,16 @@ WorkbookData _parseDelimitedWorker({
   final file = File(filePath);
   final bytes = file.readAsBytesSync();
 
-  String text;
-  try {
-    text = utf8.decode(bytes);
-  } catch (_) {
-    text = latin1.decode(bytes);
-  }
-
-  String delimiter = isTsv ? '\t' : ',';
-  if (!isTsv) {
-    // Detect ';' if the first line has more ';' than ','
-    final firstNewline = text.indexOf('\n');
-    final firstLine = firstNewline != -1 ? text.substring(0, firstNewline) : text;
-    final semicolonCount = ';'.allMatches(firstLine).length;
-    final commaCount = ','.allMatches(firstLine).length;
-    if (semicolonCount > commaCount) {
-      delimiter = ';';
-    }
-  }
-
-  final converter = CsvToListConverter(
-    fieldDelimiter: delimiter,
-    eol: '\n',
-    // Keep the text as written: "007" and long account numbers must not change.
-    shouldParseNumbers: false,
-  );
-
-  final List<List<dynamic>> rows;
-  try {
-    rows = converter.convert(text);
-  } catch (e) {
-    throw SpreadsheetCorruptException('Failed to parse delimited file: $e');
-  }
+  // The editor reads the file the same way, so a cell that is tapped here is
+  // the cell that changes.
+  final text = decodeText(bytes).raw;
+  final rows = [
+    for (final row in DelimitedText.parse(
+      text,
+      detectDelimiter(text, isTsv: isTsv),
+    ).rows)
+      row.values,
+  ];
 
   final totalRows = rows.length;
   var totalCols = 0;
@@ -496,23 +475,15 @@ WorkbookData _parseDelimitedWorker({
   for (var r = 0; r < cappedRows && r < rows.length; r++) {
     final rowList = rows[r];
     for (var c = 0; c < cappedCols && c < rowList.length; c++) {
-      final val = rowList[c];
-      if (val == null) continue;
-      final rawStr = val.toString().trim();
+      // Keep the text as written: "007" and long account numbers must not change.
+      final rawStr = rowList[c].trim();
       if (rawStr.isEmpty) continue;
 
-      CellDataType type = CellDataType.text;
-      if (val is num) {
-        type = CellDataType.number;
-      } else if (val is bool) {
-        type = CellDataType.boolean;
-      } else if (num.tryParse(rawStr) != null) {
-        type = CellDataType.number;
-      }
-
-      final align = type == CellDataType.number
-          ? TextAlign.end
-          : (type == CellDataType.boolean ? TextAlign.center : TextAlign.start);
+      final type = num.tryParse(rawStr) != null
+          ? CellDataType.number
+          : CellDataType.text;
+      final align =
+          type == CellDataType.number ? TextAlign.end : TextAlign.start;
 
       cells[CellCoordinate(r, c)] = SpreadsheetCell(
         rawValue: rawStr,

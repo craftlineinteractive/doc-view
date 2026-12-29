@@ -9,11 +9,15 @@ enum TextEncodingKind { utf8, utf8Bom, utf16le, utf16be, windows1252 }
 /// The text of a file and how the file writes it.
 class DecodedText {
   const DecodedText._({
+    required this.raw,
     required this.text,
     required this.encoding,
     required this.lineEndings,
     this.isLossy = false,
   });
+
+  /// The text with the line endings of the file.
+  final String raw;
 
   /// The text with "\n" after every line except the last one.
   final String text;
@@ -138,6 +142,7 @@ DecodedText _decoded(
   bool isLossy = false,
 }) =>
     DecodedText._(
+      raw: raw,
       text: _withPlainLineEndings(raw),
       encoding: encoding,
       lineEndings: [for (final match in _lineEnding.allMatches(raw)) match[0]!],
@@ -182,14 +187,11 @@ class TextFileEditor implements DocumentEditor {
   String get text => _original.text;
 
   @override
-  Uint8List apply(List<DocumentEdit> edits) => encode(edits).bytes;
-
-  ({Uint8List bytes, bool switchedToUtf8}) encode(List<DocumentEdit> edits) =>
-      encodeText(
+  Uint8List apply(List<DocumentEdit> edits) => encodeText(
         _withOriginalLineEndings(_textAfter(edits)),
         _original.encoding,
         '\n',
-      );
+      ).bytes;
 
   @override
   void verify(Uint8List saved, List<DocumentEdit> edits) {

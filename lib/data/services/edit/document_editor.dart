@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import '../../models/document_edit.dart';
+import 'delimited_editor.dart';
 import 'text_codec.dart';
 
 /// Makes the new content of one document. Pure Dart, so it can run in an
@@ -24,5 +25,7 @@ abstract interface class DocumentEditor {
 DocumentEditor? editorFor(String extension, Uint8List bytes) =>
     switch (extension.toLowerCase()) {
       'txt' || 'md' || 'log' => TextFileEditor(bytes),
+      'csv' => DelimitedEditor(bytes, isTsv: false),
+      'tsv' => DelimitedEditor(bytes, isTsv: true),
       _ => null,
     };
