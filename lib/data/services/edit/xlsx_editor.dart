@@ -122,7 +122,10 @@ class XlsxEditor implements DocumentEditor {
         case SetCell(:final sheet, :final row, :final column, :final input):
           edited[(sheet, row, column)] = input;
         case ClearRow(:final sheet, :final row):
-          edited.removeWhere((key, _) => key.$1 == sheet && key.$2 == row);
+          edited.removeWhere((key, _) {
+            final (cellSheet, cellRow, _) = key;
+            return cellSheet == sheet && cellRow == row;
+          });
           for (final cell in old.sheets[sheet].cellsOf(row)) {
             edited[(sheet, row, cell.column)] = '';
           }

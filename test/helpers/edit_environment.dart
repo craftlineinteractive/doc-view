@@ -82,7 +82,15 @@ class _Output extends PdfOutputService {
 /// removed after the test.
 class EditEnvironment {
   EditEnvironment() {
-    addTearDown(() => root.deleteSync(recursive: true));
+    addTearDown(() {
+      try {
+        root.deleteSync(recursive: true);
+      } on FileSystemException {
+        // Windows keeps a file that a finished test was still reading or
+        // writing. It is in the temporary folder, so it may stay.
+        if (!Platform.isWindows) rethrow;
+      }
+    });
   }
 
   final root = Directory.systemTemp.createTempSync('edit_test_');
