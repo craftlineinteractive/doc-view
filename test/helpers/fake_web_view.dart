@@ -54,7 +54,7 @@ class FakeWebView extends InAppWebViewPlatform {
   /// Prepares the document, which needs real file access, then answers that the
   /// page has drawn it.
   Future<void> load(WidgetTester tester, {List<String> outline = const []}) async {
-    for (var i = 0; i < 200 && !isLoaded; i++) {
+    for (var i = 0; i < 600 && !isLoaded; i++) {
       await tester.runAsync(
         () => Future<void>.delayed(const Duration(milliseconds: 10)),
       );

@@ -21,6 +21,7 @@
   const chunks = [];
   let expectedBytes = 0;
   let isEditing = false;
+  let editedId = null;
 
   function toDart(type, payload) {
     const message = JSON.stringify({ type: type, payload: payload || {} });
@@ -74,26 +75,42 @@
     if (!tapped) {
       return;
     }
-    const id = tapped.getAttribute('data-p');
-    let text = '';
-    global.document.querySelectorAll('[data-p].editing-now').forEach(function (old) {
-      old.classList.remove('editing-now');
-    });
+    editedId = tapped.getAttribute('data-p');
+    const text = markEdited().map(function (element) {
+      return element.textContent;
+    }).join('');
+    toDart('editTap', { id: editedId, text: text });
+  }
+
+  /** Marks the paragraph that is being changed, and returns its elements. */
+  function markEdited() {
+    const elements = [];
     global.document.querySelectorAll('[data-p]').forEach(function (element) {
-      if (element.getAttribute('data-p') === id) {
-        text += element.textContent;
-        element.classList.add('editing-now');
+      const isEdited = element.getAttribute('data-p') === editedId;
+      element.classList.toggle('editing-now', isEdited);
+      if (isEdited) {
+        elements.push(element);
       }
     });
-    toDart('editTap', { id: id, text: text });
+    return elements;
   }
+
+  /* The keyboard takes a part of the page. The next frame, because the shells
+     fit the page to its new size first. */
+  global.addEventListener('resize', function () {
+    global.requestAnimationFrame(function () {
+      const edited = global.document.querySelector('.editing-now');
+      if (edited) {
+        edited.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      }
+    });
+  });
 
   handlers.editMode = function (payload) {
     isEditing = !!payload.on;
     global.document.documentElement.classList.toggle('editing', isEditing);
-    global.document.querySelectorAll('.editing-now').forEach(function (old) {
-      old.classList.remove('editing-now');
-    });
+    editedId = null;
+    markEdited();
   };
 
   const Bridge = {
@@ -103,7 +120,13 @@
     },
 
     /** Dart'a mesaj gönderir. */
-    send: toDart,
+    send: function (type, payload) {
+      // A changed document has new elements.
+      if (type === 'rendered' && editedId !== null) {
+        markEdited();
+      }
+      toDart(type, payload);
+    },
 
     /** Dart'ın çağırdığı tek giriş noktası. */
     receive: function (raw) {

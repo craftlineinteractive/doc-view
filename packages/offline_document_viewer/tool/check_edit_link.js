@@ -158,8 +158,42 @@ async function common(view, format, first, edited, isRight) {
   check(format + ': the new text is shown', changed.length > 0, 'nothing changed');
   check(format + ': the place in the document stays', y > 0 && Math.abs(yAfter - y) <= 4, y + ' → ' + yAfter);
   check(format + ': the marks stay on', await view.page.evaluate(function () {
-    return getComputedStyle(document.querySelector('[data-p]')).outlineStyle === 'dashed';
+    return getComputedStyle(document.querySelector('[data-p]:not(.editing-now)')).outlineStyle === 'dashed';
   }), 'no outline');
+  const marked = function () {
+    return view.page.evaluate(function () {
+      return Array.from(document.querySelectorAll('.editing-now')).map(function (e) { return e.getAttribute('data-p'); });
+    });
+  };
+  const now = await marked();
+  check(format + ': the tapped paragraph stays marked', now.length > 0 && now.every(function (id) { return id === target.id; }), now);
+
+  // The keyboard takes the lower half of the page.
+  const size = view.page.viewportSize();
+  const low = await view.page.evaluate(function () {
+    const seen = Array.from(document.querySelectorAll('[data-p]')).map(function (e) {
+      const r = e.getBoundingClientRect();
+      return { id: e.getAttribute('data-p'), text: e.textContent.trim(), x: r.x + 4, y: r.y + r.height / 2, bottom: r.bottom };
+    }).filter(function (e) { return e.text && e.y > innerHeight * 0.55 && e.bottom < innerHeight; });
+    return seen.pop();
+  });
+  if (low) {
+    await view.page.mouse.click(low.x, low.y);
+    await view.page.setViewportSize({ width: size.width, height: Math.round(size.height * 0.4) });
+    await view.page.waitForTimeout(100);
+    const place = await view.page.evaluate(function () {
+      const r = document.querySelector('.editing-now').getBoundingClientRect();
+      return { top: Math.round(r.top), bottom: Math.round(r.bottom), height: innerHeight };
+    });
+    check(format + ': the keyboard does not cover the tapped paragraph', place.top >= -1 && place.bottom <= place.height + 1, JSON.stringify(place));
+    await view.page.setViewportSize(size);
+    await view.page.waitForTimeout(100);
+  } else {
+    check(format + ': has a paragraph low on the page', false, 'none');
+  }
+  await view.receive('editMode', { on: true });
+  check(format + ': closing the panel takes the mark off', (await marked()).length === 0, 'still marked');
+
   console.log('        ' + format + ' drew the change in ' + again.payload.ms + ' ms (message after ' + again.waited + ' ms)');
 
   const broken = await view.draw(Buffer.from('not a document'));

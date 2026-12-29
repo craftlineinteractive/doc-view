@@ -24,6 +24,7 @@ import '../../shared/widgets/reader/reader_loading.dart';
 import '../../shared/widgets/reader/reader_orientation.dart';
 import '../../shared/widgets/reader/reader_search_bar.dart';
 import '../providers/providers.dart';
+import 'edit/pdf_edit_menu.dart';
 import 'widgets/pdf_goto_page_dialog.dart';
 import 'widgets/pdf_password_dialog.dart';
 import 'widgets/viewer_more_sheet.dart';
@@ -170,6 +171,16 @@ class _PdfViewerScreenState extends ConsumerState<PdfViewerScreen> {
       _controller.goToPage(pageNumber: targetPage);
       _onInteractionOrScroll();
     }
+  }
+
+  void _openEditMenu(DocFile liveFile) {
+    if (_hasError || _isMissing) return;
+    showPdfEditMenu(
+      context,
+      path: liveFile.path,
+      hasPassword: _cachedPassword != null,
+      onManagePages: () => _openPagesScreen(liveFile),
+    );
   }
 
   Future<void> _openPagesScreen(DocFile liveFile) async {
@@ -529,7 +540,14 @@ class _PdfViewerScreenState extends ConsumerState<PdfViewerScreen> {
               ignoring: !_showChrome,
               child: ReaderBottomRow(
               items: [
-                // 1. Scroll direction
+                // 1. Edit
+                ReaderBottomRowItem(
+                  icon: AppIcons.edit,
+                  label: l10n.editAction,
+                  tooltip: l10n.editAction,
+                  onTap: () => _openEditMenu(liveFile),
+                ),
+                // 2. Scroll direction
                 ReaderBottomRowItem(
                   icon: _isHorizontal
                       ? Icons.swap_vert_rounded
@@ -542,21 +560,21 @@ class _PdfViewerScreenState extends ConsumerState<PdfViewerScreen> {
                       : l10n.readerActionHorizontal,
                   onTap: _toggleScrollDirection,
                 ),
-                // 2. Rotate orientation
+                // 3. Rotate orientation
                 ReaderBottomRowItem(
                   icon: Icons.screen_rotation_outlined,
                   label: l10n.readerActionRotate,
                   tooltip: l10n.readerActionRotate,
                   onTap: _toggleOrientation,
                 ),
-                // 3. Search
+                // 4. Search
                 ReaderBottomRowItem(
                   icon: Icons.search_rounded,
                   label: l10n.readerActionSearch,
                   tooltip: l10n.readerActionSearch,
                   onTap: _openSearch,
                 ),
-                // 4. Invert
+                // 5. Invert
                 ReaderBottomRowItem(
                   icon: Icons.invert_colors_rounded,
                   label: l10n.readerActionInvert,
@@ -568,7 +586,7 @@ class _PdfViewerScreenState extends ConsumerState<PdfViewerScreen> {
                     });
                   },
                 ),
-                // 5. Share
+                // 6. Share
                 ReaderBottomRowItem(
                   icon: AppIcons.share,
                   label: l10n.readerActionShare,

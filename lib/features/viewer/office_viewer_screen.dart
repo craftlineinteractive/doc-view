@@ -1,3 +1,7 @@
+import 'dart:async';
+import 'dart:isolate';
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:offline_document_viewer/offline_document_viewer.dart';
@@ -9,14 +13,23 @@ import '../../core/extensions/l10n_extension.dart';
 import '../../core/theme/doc_view_colors.dart';
 import '../../core/theme/doc_view_tokens.dart';
 import '../../core/theme/doc_view_typography.dart';
+import '../../core/utils/app_log.dart';
 import '../../core/utils/format_utils.dart';
 import '../../data/models/doc_file.dart';
+import '../../data/models/document_edit.dart';
+import '../../data/services/edit/paragraph_editor.dart';
 import '../../shared/widgets/buttons/doc_buttons.dart';
 import '../../shared/widgets/reader/reader_bottom_row.dart';
 import '../../shared/widgets/reader/reader_loading.dart';
 import '../../shared/widgets/reader/reader_orientation.dart';
 import '../../shared/widgets/reader/reader_search_bar.dart';
 import '../providers/providers.dart';
+import 'edit/edit_flow.dart';
+import 'edit/edit_panel.dart';
+import 'edit/edit_session_controller.dart';
+import 'edit/edit_top_bar.dart';
+import 'edit/paragraph_panel.dart';
+import 'edit/styled_text_controller.dart';
 import 'widgets/office_outline_sheet.dart';
 import 'widgets/viewer_more_sheet.dart';
 
@@ -50,6 +63,17 @@ class _OfficeViewerScreenState extends ConsumerState<OfficeViewerScreen> {
   int _lastSearchHits = 0;
   int? _lastCurrentHit;
 
+  EditSessionController? _session;
+
+  /// The paragraph that is open in the panel.
+  ({EditableParagraph paragraph, StyledTextController text})? _open;
+
+  /// The version of the document that the page shows, and the one it should
+  /// show. Null for the file as it is on the phone.
+  Uint8List? _drawn;
+  Uint8List? _wanted;
+  bool _isDrawing = false;
+
   @override
   void initState() {
     super.initState();
@@ -73,6 +97,8 @@ class _OfficeViewerScreenState extends ConsumerState<OfficeViewerScreen> {
     _controller.dispose();
     _searchController.dispose();
     _orientationController.dispose();
+    _session?.removeListener(_onSessionChanged);
+    _open?.text.dispose();
     super.dispose();
   }
 
@@ -111,8 +137,153 @@ class _OfficeViewerScreenState extends ConsumerState<OfficeViewerScreen> {
     }
   }
 
+  /// Only the formats of [ParagraphEditor]: a workbook comes here when the
+  /// spreadsheet viewer can't show it, and has no paragraphs.
+  static bool _canEdit(String extension) =>
+      canEditFormat(extension) &&
+      const {'docx', 'docm', 'pptx', 'pptm'}.contains(extension.toLowerCase());
+
+  Future<void> _startEditing(DocFile file) async {
+    // Not while the page is loading. A file that can't be shown goes on: the
+    // person then reads why it can't be edited either.
+    if (_controller.info == null && _controller.failure == null) return;
+    final session = await startEditing(context, ref, file);
+    if (session == null) return;
+    if (!mounted) return session.dispose();
+    if (_controller.info == null) {
+      session.dispose();
+      return showEditMessage(context, context.l10n.editUnavailable);
+    }
+    session.addListener(_onSessionChanged);
+    setState(() {
+      _session = session;
+      _showChrome = true;
+      _drawn = null;
+    });
+    unawaited(_controller.setEditing(true));
+    // The edits of a restored draft.
+    if (session.edits.isNotEmpty) unawaited(_draw(session.bytes));
+  }
+
+  void _onSessionChanged() {
+    final session = _session;
+    if (session == null || session.isBusy) return;
+    if (session.edits.isEmpty && _drawn == null && !_isDrawing) return;
+    unawaited(_draw(session.bytes));
+  }
+
+  /// Shows [bytes]. Of several versions in a short time only the last one is
+  /// drawn.
+  Future<void> _draw(Uint8List bytes) async {
+    _wanted = bytes;
+    if (_isDrawing) return;
+    _isDrawing = true;
+    try {
+      while (mounted && !identical(_drawn, _wanted)) {
+        final next = _wanted!;
+        try {
+          await _controller.replaceBytes(next);
+        } on DocumentFailure catch (e, st) {
+          AppLog.e('Edit', 'draw_failed', e, st);
+          if (!mounted) return;
+          showEditMessage(context, context.l10n.editPartLocked);
+          // Back to what the page still shows.
+          final session = _session;
+          if (session != null && session.canUndo) await session.undo();
+          _drawn = _wanted = session?.bytes ?? next;
+          return;
+        }
+        _drawn = next;
+      }
+    } finally {
+      _isDrawing = false;
+    }
+  }
+
+  Future<void> _onEditTap(String id, String shownText) async {
+    final session = _session;
+    if (session == null || _open?.paragraph.id == id) return;
+    // An older version of the text may be on the screen.
+    final isOld = _isDrawing || session.isBusy;
+    await _takeInput();
+    if (!mounted || _session != session) return;
+    final EditableParagraph paragraph;
+    try {
+      paragraph = await _openParagraph(
+        session.editor as ParagraphEditor,
+        id,
+        shownText,
+        session.edits,
+      );
+    } on EditRefused catch (_) {
+      if (!mounted || isOld) return;
+      unawaited(_controller.setEditing(true));
+      return showEditMessage(context, context.l10n.editPartLocked);
+    }
+    if (!mounted || _session != session || _open != null) return;
+    ScaffoldMessenger.of(context).removeCurrentSnackBar();
+    setState(() {
+      _open = (
+        paragraph: paragraph,
+        text: StyledTextController(paragraph.runs, paragraph.atomLabels),
+      );
+    });
+  }
+
+  static Future<EditableParagraph> _openParagraph(
+    ParagraphEditor editor,
+    String id,
+    String shownText,
+    List<DocumentEdit> edits,
+  ) =>
+      Isolate.run(() => editor.open(id, shownText, edits));
+
+  void _closePanel() {
+    final open = _open;
+    if (open == null) return;
+    setState(() => _open = null);
+    // The panel still uses it in this frame.
+    WidgetsBinding.instance.addPostFrameCallback((_) => open.text.dispose());
+    // Takes the mark off the paragraph.
+    if (_session != null) unawaited(_controller.setEditing(true));
+  }
+
+  bool get _hasInput {
+    final open = _open;
+    return open != null && !listEquals(open.text.runs, open.paragraph.runs);
+  }
+
+  /// Closes the panel and hands its text to the session.
+  Future<void> _takeInput() async {
+    final open = _open;
+    final session = _session;
+    if (open == null || session == null) return;
+    final hasInput = _hasInput;
+    final edit = SetParagraph(open.paragraph.id, open.text.runs);
+    _closePanel();
+    if (!hasInput) return;
+    try {
+      await session.add(edit);
+    } on EditRefused catch (_) {
+      if (mounted) showEditMessage(context, context.l10n.editPartLocked);
+    }
+  }
+
+  void _endEditing() {
+    final session = _session;
+    if (session == null) return;
+    session.removeListener(_onSessionChanged);
+    _closePanel();
+    setState(() => _session = null);
+    unawaited(_controller.setEditing(false));
+    // With a saved copy, that one is opening in place of this screen.
+    if (session.saved == null && (_drawn != null || _isDrawing)) {
+      unawaited(_draw(session.editor.apply(const [])));
+    }
+  }
+
   void _toggleChrome() {
-    if (_isSearching) return;
+    if (_isSearching || _session != null) return;
     setState(() {
       _showChrome = !_showChrome;
     });
@@ -128,7 +299,14 @@ class _OfficeViewerScreenState extends ConsumerState<OfficeViewerScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => EditScope(
+        session: _session,
+        onEnded: _endEditing,
+        onBeforeLeave: _takeInput,
+        child: _buildScreen(context),
+      );
+
+  Widget _buildScreen(BuildContext context) {
     final tokens = context.tokens;
     final l10n = context.l10n;
     final isDark = Theme.of(context).brightness == Brightness.dark;
@@ -157,6 +335,14 @@ class _OfficeViewerScreenState extends ConsumerState<OfficeViewerScreen> {
     final topInset = MediaQuery.paddingOf(context).top;
     final bottomInset = MediaQuery.paddingOf(context).bottom;
 
+    final session = _session;
+    final open = _open;
+    // Builds again when the keyboard opens or closes.
+    final hasKeyboard = MediaQuery.viewInsetsOf(context).bottom > 0;
+    final isTight =
+        open != null && hasKeyboard && EditPanel.isTight(context);
+    final showsTopBar = (_showChrome || _isSearching) && !isTight;
+
     return Scaffold(
       backgroundColor: tokens.readerCanvas,
       body: Stack(
@@ -173,7 +359,9 @@ class _OfficeViewerScreenState extends ConsumerState<OfficeViewerScreen> {
                   AnimatedContainer(
                     duration: const Duration(milliseconds: 200),
                     curve: Curves.easeOut,
-                    height: (_showChrome || _isSearching) ? (topInset + 60) : 0,
+                    height: showsTopBar
+                        ? topInset + 60
+                        : (isTight ? topInset : 0),
                   ),
 
                   // 1. Simplified view banner (older and OpenDocument files)
@@ -270,6 +458,7 @@ class _OfficeViewerScreenState extends ConsumerState<OfficeViewerScreen> {
                       source: _source,
                       controller: _controller,
                       onTap: _toggleChrome,
+                      onEditTap: _onEditTap,
                       bottomInset: ReaderBottomRow.coveredHeight(bottomInset),
                       placeholderBuilder: (_) => const ReaderLoading(),
                       errorBuilder: (context, failure) {
@@ -277,6 +466,15 @@ class _OfficeViewerScreenState extends ConsumerState<OfficeViewerScreen> {
                       },
                     ),
                   ),
+                  if (open != null)
+                    ParagraphPanel(
+                      key: ObjectKey(open.text),
+                      controller: open.text,
+                      onCancel: _closePanel,
+                      onDone: _takeInput,
+                    )
+                  else if (session != null)
+                    const EditHintBar(),
                 ],
               ),
             ),
@@ -286,10 +484,19 @@ class _OfficeViewerScreenState extends ConsumerState<OfficeViewerScreen> {
           AnimatedPositioned(
             duration: const Duration(milliseconds: 200),
             curve: Curves.easeOut,
-            top: (_showChrome || _isSearching) ? 0 : -(100 + topInset),
+            top: showsTopBar ? 0 : -(100 + topInset),
             left: 0,
             right: 0,
-            child: _isSearching
+            child: session != null
+                ? ListenableBuilder(
+                    listenable: Listenable.merge([session, open?.text]),
+                    builder: (context, _) => EditTopBar(
+                      session: session,
+                      hasInput: _hasInput,
+                      onBeforeAction: _takeInput,
+                    ),
+                  )
+                : _isSearching
                 ? ReaderSearchBar(
                     controller: _searchController,
                     onQueryChanged: _onSearchChanged,
@@ -307,7 +514,7 @@ class _OfficeViewerScreenState extends ConsumerState<OfficeViewerScreen> {
           ),
 
           // 3. Animated Floating Bottom Toolbar ([ReaderBottomRow])
-          AnimatedPositioned(
+          if (session == null) AnimatedPositioned(
             duration: const Duration(milliseconds: 200),
             curve: Curves.easeOut,
             bottom: ReaderBottomRow.bottomOffset(
@@ -318,6 +525,13 @@ class _OfficeViewerScreenState extends ConsumerState<OfficeViewerScreen> {
             right: ReaderBottomRow.sideMargin,
             child: ReaderBottomRow(
               items: [
+                if (_canEdit(currentFile.extension))
+                  ReaderBottomRowItem(
+                    icon: AppIcons.edit,
+                    label: l10n.editAction,
+                    tooltip: l10n.editAction,
+                    onTap: () => _startEditing(currentFile),
+                  ),
                 // 1. Rotate
                 ReaderBottomRowItem(
                   icon: Icons.screen_rotation_outlined,

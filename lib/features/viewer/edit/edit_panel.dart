@@ -102,14 +102,18 @@ class EditPanel extends StatelessWidget {
                 ),
               Row(
                 children: [
+                  tools,
+                  // The buttons for the text keep their size; long names of
+                  // these two get shorter.
                   Expanded(
-                    child: Align(
-                      alignment: AlignmentDirectional.centerStart,
-                      child: tools,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        button(l10n.actionCancel, FontWeight.w500, onCancel),
+                        button(l10n.actionDone, FontWeight.w700, onDone),
+                      ],
                     ),
                   ),
-                  button(l10n.actionCancel, FontWeight.w500, onCancel),
-                  button(l10n.actionDone, FontWeight.w700, onDone),
                 ],
               ),
             ],
