@@ -105,28 +105,59 @@ WorkbookData _parseWorker({
   }
 }
 
-/// Some programs write the place of a sheet as a full path inside the file
-/// ("/xl/worksheets/sheet1.xml"). That is allowed, but the excel package only
-/// finds sheets by the short form ("worksheets/sheet1.xml").
-List<int> _withRelativeSheetPaths(List<int> bytes) {
-  const relsPath = 'xl/_rels/workbook.xml.rels';
+/// Two things that are allowed in a workbook mislead the excel package, so they
+/// are written another way before it reads the file:
+/// - The place of a sheet as a full path ("/xl/worksheets/sheet1.xml"). It only
+///   finds sheets by the short form ("worksheets/sheet1.xml").
+/// - A cell without a fill that names a color all the same. It returns that
+///   color as if the cell were filled.
+List<int> _prepared(List<int> bytes) {
   final archive = ZipDecoder().decodeBytes(bytes);
-  final rels = archive.findFile(relsPath);
-  if (rels == null) return bytes;
-  final xml = utf8.decode(rels.content as List<int>);
-  final fixed = xml.replaceAllMapped(
-    RegExp(r'''(Target\s*=\s*["'])/xl/'''),
-    (match) => match[1]!,
+  final changed = <String, List<int>>{};
+  void rewrite(String path, String Function(String xml) edit) {
+    final part = archive.findFile(path);
+    if (part == null) return;
+    final xml = utf8.decode(part.content as List<int>);
+    final edited = edit(xml);
+    if (edited != xml) changed[path] = utf8.encode(edited);
+  }
+
+  rewrite(
+    'xl/_rels/workbook.xml.rels',
+    (xml) => xml.replaceAllMapped(
+      RegExp(r'''(Target\s*=\s*["'])/xl/'''),
+      (match) => match[1]!,
+    ),
   );
-  if (fixed == xml) return bytes;
+  rewrite(
+    'xl/styles.xml',
+    (xml) => xml.replaceAllMapped(
+      RegExp(
+        r'''(<(?:\w+:)?patternFill)(?:\s+patternType\s*=\s*["']none["'])?\s*>.*?</(?:\w+:)?patternFill>''',
+        dotAll: true,
+      ),
+      (match) => '${match[1]} patternType="none"/>',
+    ),
+  );
+  if (changed.isEmpty) return bytes;
 
   final result = Archive();
   for (final file in archive.files) {
-    if (file.name != relsPath) result.addFile(file);
+    if (!changed.containsKey(file.name)) result.addFile(file);
   }
-  final fixedBytes = utf8.encode(fixed);
-  result.addFile(ArchiveFile(relsPath, fixedBytes.length, fixedBytes));
+  changed.forEach(
+    (path, content) =>
+        result.addFile(ArchiveFile(path, content.length, content)),
+  );
   return ZipEncoder().encode(result)!;
+}
+
+/// A color as the file names it, or null if it names none. The first two of
+/// eight digits are no transparency: Excel ignores them, and many programs
+/// write 00 there.
+Color? _fileColor(String hex) {
+  final value = int.tryParse(hex.replaceAll('#', ''), radix: 16);
+  return value == null ? null : Color(0xFF000000 | (value & 0xFFFFFF));
 }
 
 /// Worker for parsing XLSX and XLSM files.
@@ -153,7 +184,7 @@ WorkbookData _parseExcelWorker({
 
   Excel excel;
   try {
-    excel = Excel.decodeBytes(_withRelativeSheetPaths(bytes));
+    excel = Excel.decodeBytes(_prepared(bytes));
   } catch (e) {
     final errStr = e.toString().toLowerCase();
     if (errStr.contains('password') || errStr.contains('encrypted')) {
@@ -261,27 +292,6 @@ WorkbookData _parseExcelWorker({
       CellStyleData? styleData;
       final cs = cellData.cellStyle;
       if (cs != null) {
-        Color? fontColor;
-        Color? bgColor;
-
-        final fontHex = cs.fontColor.colorHex;
-        if (fontHex.isNotEmpty && fontHex.toLowerCase() != 'none') {
-          final hex = fontHex.replaceAll('#', '');
-          final intVal = int.tryParse(hex, radix: 16);
-          if (intVal != null) {
-            fontColor = Color(hex.length <= 6 ? 0xFF000000 | intVal : intVal);
-          }
-        }
-
-        final bgHex = cs.backgroundColor.colorHex;
-        if (bgHex.isNotEmpty && bgHex.toLowerCase() != 'none') {
-          final hex = bgHex.replaceAll('#', '');
-          final intVal = int.tryParse(hex, radix: 16);
-          if (intVal != null) {
-            bgColor = Color(hex.length <= 6 ? 0xFF000000 | intVal : intVal);
-          }
-        }
-
         TextAlign align = TextAlign.start;
         if (cs.horizontalAlignment == HorizontalAlign.Center) {
           align = TextAlign.center;
@@ -296,8 +306,8 @@ WorkbookData _parseExcelWorker({
         styleData = CellStyleData(
           isBold: cs.isBold,
           isItalic: cs.isItalic,
-          fontColor: fontColor,
-          backgroundColor: bgColor,
+          fontColor: _fileColor(cs.fontColor.colorHex),
+          backgroundColor: _fileColor(cs.backgroundColor.colorHex),
           fontSize: cs.fontSize,
           numberFormat: cs.numberFormat.formatCode,
           textAlign: align,

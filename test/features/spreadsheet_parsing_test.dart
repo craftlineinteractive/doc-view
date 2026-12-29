@@ -182,6 +182,67 @@ void main() {
       expect(sheet.cellAt(0, 2)!.rawValue, 'a & b');
     });
 
+    test('Reads colors like Excel, which ignores the alpha byte', () async {
+      final excel = Excel.createExcel();
+      final sheet = excel[excel.getDefaultSheet()!];
+      void put(String at, String font, String fill) {
+        sheet.cell(CellIndex.indexByString(at))
+          ..value = TextCellValue(at)
+          ..cellStyle = CellStyle(
+            fontColorHex: ExcelColor.fromHexString(font),
+            backgroundColorHex: ExcelColor.fromHexString(fill),
+          );
+      }
+
+      put('A1', 'FFFFFFFF', 'FF1A66E8');
+      put('B1', 'FFFFFFFF', 'FF000000');
+      put('C1', 'FF111827', 'FF123456');
+      put('D1', 'FF112233', 'FFEEF4FF');
+      put('E1', 'FF111827', 'FF654321');
+
+      // Python tools write 00 in front of every color, here in all but D1.
+      // C1 and E1 name a color, but their cells have no fill.
+      final edited = Archive();
+      for (final file in ZipDecoder().decodeBytes(excel.encode()!)) {
+        var bytes = file.content as List<int>;
+        if (file.name == 'xl/styles.xml') {
+          final xml = utf8
+              .decode(bytes)
+              .replaceAll(RegExp('rgb="FF(?!112233|EEF4FF)'), 'rgb="00')
+              .replaceFirst(
+                'patternType="solid"><fgColor rgb="00123456"',
+                'patternType="none"><fgColor rgb="00123456"',
+              )
+              .replaceFirst(
+                ' patternType="solid"><fgColor rgb="00654321"',
+                '><fgColor rgb="00654321"',
+              );
+          expect(xml, contains('<patternFill><fgColor rgb="00654321"'));
+          expect(xml, contains('"none"><fgColor rgb="00123456"'));
+          expect(xml, contains('"solid"><fgColor rgb="00000000"'));
+          expect(xml, contains('<color rgb="00FFFFFF"'));
+          bytes = utf8.encode(xml);
+        }
+        edited.addFile(ArchiveFile(file.name, bytes.length, bytes));
+      }
+      final file = File('${tempDir.path}/colors.xlsx')
+        ..writeAsBytesSync(ZipEncoder().encode(edited)!);
+
+      final cells = (await parser.parseWorkbook(filePath: file.path)).activeSheet;
+      Color? font(int c) => cells.cellAt(0, c)!.style!.fontColor;
+      Color? fill(int c) => cells.cellAt(0, c)!.style!.backgroundColor;
+
+      expect(font(0), const Color(0xFFFFFFFF));
+      expect(fill(0), const Color(0xFF1A66E8));
+      expect(font(1), const Color(0xFFFFFFFF));
+      expect(fill(1), const Color(0xFF000000));
+      expect(font(2), const Color(0xFF111827));
+      expect(fill(2), isNull);
+      expect(font(3), const Color(0xFF112233));
+      expect(fill(3), const Color(0xFFEEF4FF));
+      expect(fill(4), isNull);
+    });
+
     test('Opens a workbook that names its sheets with full paths', () async {
       // Files made with openpyxl look like this.
       final excel = Excel.createExcel();
