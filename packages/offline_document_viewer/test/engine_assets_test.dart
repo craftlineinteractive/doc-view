@@ -65,6 +65,18 @@ void main() {
     expect(engine, contains('{ left: "start", right: "end" }'));
   });
 
+  // With no-break spaces a line of a slide has no place to break, so it breaks
+  // inside a word.
+  test('lines of a slide break between words', () {
+    final String engine =
+        File('assets/engines/pptx/pptxjs.js').readAsStringSync();
+    expect(engine, isNot(contains(r'.replace(/\s/g, "&nbsp;")')));
+    expect(
+      File('assets/viewers/slides.css').readAsStringSync(),
+      matches(RegExp(r'\.slide \.text-block \{[^}]*white-space: pre-wrap')),
+    );
+  });
+
   // The charts keep a click to themselves, so the editor has to be first.
   test('a tap on a chart reaches the editor', () {
     final String bridge = File('assets/viewers/bridge.js').readAsStringSync();

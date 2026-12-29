@@ -8733,7 +8733,7 @@
                     var prgr_text = genSpanElement(pNode, undefined, spNode, textBodyNode, pFontStyle, slideLayoutSpNode, idx, type, 1, warpObj, isBullate);
                     if (isBullate) {
                         var txt_obj = $(prgr_text)
-                            .css({ 'position': 'absolute', 'float': 'left', 'white-space': 'nowrap', 'visibility': 'hidden' })
+                            .css({ 'position': 'absolute', 'float': 'left', 'white-space': 'pre', 'visibility': 'hidden' })
                             .appendTo($('body'));
                         total_text_len += txt_obj.outerWidth();
                         txt_obj.remove();
@@ -8745,7 +8745,7 @@
                         var prgr_text = genSpanElement(rNode[j], j, pNode, textBodyNode, pFontStyle, slideLayoutSpNode, idx, type, rNode.length, warpObj, isBullate);
                         if (isBullate) {
                             var txt_obj = $(prgr_text)
-                                .css({ 'position': 'absolute', 'float': 'left', 'white-space': 'nowrap', 'visibility': 'hidden'})
+                                .css({ 'position': 'absolute', 'float': 'left', 'white-space': 'pre', 'visibility': 'hidden'})
                                 .appendTo($('body'));
                             total_text_len += txt_obj.outerWidth();
                             txt_obj.remove();
@@ -9645,9 +9645,9 @@
                 var linkURL = warpObj["slideResObj"][linkID]["target"];
                 linkURL = escapeHtml(linkURL);
                 return openElemnt + " class='text-block " + cssName + "' style='" + text_style + "'><a href='" + linkURL + "' " + linkColorSyle + "  " + linkTooltip + " target='_blank'>" +
-                        text.replace(/\t/g, '&nbsp;&nbsp;&nbsp;&nbsp;').replace(/\s/g, "&nbsp;") + "</a>" + closeElemnt;
+                        text.replace(/\t/g, '&nbsp;&nbsp;&nbsp;&nbsp;').replace(/[\r\n]/g, " ") + "</a>" + closeElemnt;
             } else {
-                return openElemnt + " class='text-block " + cssName + "' style='" + text_style + "'>" + text.replace(/\t/g, '&nbsp;&nbsp;&nbsp;&nbsp;').replace(/\s/g, "&nbsp;") + closeElemnt;//"</bdi>";
+                return openElemnt + " class='text-block " + cssName + "' style='" + text_style + "'>" + text.replace(/\t/g, '&nbsp;&nbsp;&nbsp;&nbsp;').replace(/[\r\n]/g, " ") + closeElemnt;//"</bdi>";
             }
 
         }

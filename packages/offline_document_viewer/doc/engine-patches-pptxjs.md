@@ -108,6 +108,20 @@ page. The reason and the check are the same as in
 
 ---
 
+## Lines break between words
+
+**Symptom:** a line of a slide broke inside a word, such as "Mill St / reet".
+
+**Cause:** `genSpanElement` wrote every space as `&nbsp;`, so a line had no
+place to break and `overflow-wrap: break-word` cut the word.
+
+**Patch:** the spaces stay as they are, and `slides.css` gives `.text-block`
+`white-space: pre-wrap`, which also keeps several spaces in a row. The text next
+to a bullet is measured with `pre` instead of `nowrap`, so that its spaces count.
+Only a word that is longer than its line still breaks.
+
+---
+
 ## Ayrıca: `dingbat.js` yüklenmeli
 
 Yama değil ama kolay atlanan bir nokta — upstream'in kendi `index.html` demosu
@@ -116,9 +130,6 @@ ve tüm sembol dönüşümü sessizce devre dışı olur.
 
 ## Kapatılmayan sınırlar
 
-- Uzun satırlarda ara sıra kelime ortadan bölünüyor (`word-wrap: break-word`
-  pptxjs.js'te sabit kodlu, `~satır 8700`). Metrik-uyumlu fontlar bunu büyük
-  ölçüde azaltıyor ama tamamen bitirmiyor.
 - `normAutofit` (metni kutuya sığdırmak için otomatik küçültme) uygulanmıyor —
   taşan metin taşmaya devam ediyor.
 - Konuşmacı notları render edilmiyor (görüntüleyici için doğru davranış).
