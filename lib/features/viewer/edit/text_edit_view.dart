@@ -275,15 +275,18 @@ class TextEditViewState extends State<TextEditView> {
     return height;
   }
 
+  /// As in the reader. A text field and a painter have other defaults.
+  TextStyle get _style => DefaultTextStyle.of(context).style.merge(widget.style);
+
   TextPainter _painter(String text) => TextPainter(
-        text: TextSpan(text: text, style: widget.style),
+        text: TextSpan(text: text, style: _style),
         textDirection: Directionality.of(context),
         textScaler: MediaQuery.textScalerOf(context),
         strutStyle: _strut,
       )..layout(maxWidth: math.max(0, _width));
 
   StrutStyle get _strut =>
-      StrutStyle.fromTextStyle(widget.style, forceStrutHeight: true);
+      StrutStyle.fromTextStyle(_style, forceStrutHeight: true);
 
   /// A line outside of the field was tapped. [before] is the length of the
   /// lines before it.
@@ -361,7 +364,7 @@ class TextEditViewState extends State<TextEditView> {
             maxLines: null,
             keyboardType: TextInputType.multiline,
             scrollPhysics: const NeverScrollableScrollPhysics(),
-            style: widget.style,
+            style: _style,
             strutStyle: _strut,
             cursorColor: tokens.primaryBlue,
             cursorWidth: _cursorWidth,
@@ -427,7 +430,7 @@ class TextEditViewState extends State<TextEditView> {
             details.localPosition,
           );
         },
-        child: Text(line, style: widget.style, strutStyle: _strut),
+        child: Text(line, style: _style, strutStyle: _strut),
       ),
     );
   }
