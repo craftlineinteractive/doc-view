@@ -348,12 +348,15 @@ class _FrameAView extends StatelessWidget {
                       _miniCatalogItem('XLS', DocViewColors.excelSolid, '1.4 MB', tokens),
                       const Spacer(),
                       Center(
-                        child: Text(
-                          'Indexed Offline',
-                          style: TextStyle(
-                            fontSize: 8,
-                            fontWeight: FontWeight.bold,
-                            color: tokens.primaryBlue,
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                            context.l10n.permissionReassuranceNoUploadsTitle,
+                            style: TextStyle(
+                              fontSize: 8,
+                              fontWeight: FontWeight.bold,
+                              color: tokens.primaryBlue,
+                            ),
                           ),
                         ),
                       ),

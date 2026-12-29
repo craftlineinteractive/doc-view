@@ -82,6 +82,16 @@ void main() {
     expect(find.text('START PRO'), findsOneWidget);
   });
 
+  testWidgets('the picture on the storage step uses translated text',
+      (tester) async {
+    await pumpSetup(tester, _Android(notificationsAllowed: true));
+    expect(find.text('Indexed Offline'), findsNothing);
+    expect(
+      find.text(AppLocalizationsEn().permissionReassuranceNoUploadsTitle),
+      findsNWidgets(2),
+    );
+  });
+
   testWidgets('skips the question when notifications are allowed already',
       (tester) async {
     await pumpSetup(tester, _Android(notificationsAllowed: true));
