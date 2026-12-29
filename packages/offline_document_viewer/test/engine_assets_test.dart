@@ -56,6 +56,17 @@ void main() {
     }
   });
 
+  // The charts keep a click to themselves, so the editor has to be first.
+  test('a tap on a chart reaches the editor', () {
+    final String bridge = File('assets/viewers/bridge.js').readAsStringSync();
+    expect(
+      bridge,
+      matches(RegExp(
+          r'if \(isEditing\) \{[^}]*stopPropagation\(\);[^}]*'
+          r'sendEditTap\(event\.target\);\s*\}\s*\}, true\);')),
+    );
+  });
+
   group('shells declare the CSP placeholder and load their logic externally',
       () {
     final List<File> shells = Directory('assets/viewers')

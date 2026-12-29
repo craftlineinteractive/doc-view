@@ -214,16 +214,22 @@
          gerektiğinde kontroller geri geliyor. Seçim yapılıyorsa sinyal
          gönderilmiyor; kullanıcı metin seçerken kabuk zıplamamalı. */
       global.document.addEventListener('click', function (event) {
-        if (isEditing) {
-          event.preventDefault();
-          return sendEditTap(event.target);
-        }
         const selection = global.getSelection();
         if (selection && String(selection).length > 0) {
           return;
         }
         toDart('toggleChrome', {});
       });
+
+      /* While editing, before the page gets the click: the charts of a slide
+         keep it to themselves. */
+      global.document.addEventListener('click', function (event) {
+        if (isEditing) {
+          event.preventDefault();
+          event.stopPropagation();
+          sendEditTap(event.target);
+        }
+      }, true);
 
       toDart('ready', {});
     }
