@@ -159,7 +159,9 @@ class FileRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = context.tokens;
 
-    final semanticsLabel = '${category.label}, $title, $metadata, ${isBookmarked ? "bookmarked" : "not bookmarked"}';
+    final bookmarkLabel =
+        isBookmarked ? ', ${context.l10n.semanticBookmarked}' : '';
+    final semanticsLabel = '${category.label}, $title, $metadata$bookmarkLabel';
 
     return Semantics(
       label: semanticsLabel,

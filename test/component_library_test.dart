@@ -11,6 +11,7 @@ import 'package:docview/shared/widgets/tiles/category_tile.dart';
 import 'package:docview/shared/widgets/tiles/file_and_folder_rows.dart';
 import 'package:docview/shared/widgets/tiles/file_thumbnail.dart';
 import 'package:docview/shared/widgets/tiles/file_type_badge.dart';
+import 'package:docview/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -43,6 +44,38 @@ void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
   group('Doc View Component Library Tests', () {
+    testWidgets('a screen reader hears the bookmark in the language of the app', (tester) async {
+      final handle = tester.ensureSemantics();
+      for (final bookmarked in [true, false]) {
+        await tester.pumpWidget(
+          MaterialApp(
+            locale: const Locale('hi'),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: Scaffold(
+              body: FileRow(
+                title: 'Test_Doc.pdf',
+                metadata: '2.4 MB',
+                category: FileCategory.pdf,
+                filePath: '/path/test.pdf',
+                isBookmarked: bookmarked,
+                onTap: () {},
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        final hindi = lookupAppLocalizations(const Locale('hi')).semanticBookmarked;
+        expect(hindi, isNot('bookmarked'));
+        expect(find.bySemanticsLabel(RegExp('bookmarked')), findsNothing);
+        expect(
+          find.bySemanticsLabel(RegExp('2.4 MB, $hindi')),
+          bookmarked ? findsOneWidget : findsNothing,
+        );
+      }
+      handle.dispose();
+    });
+
     // 1. FileRow States
     testWidgets('FileRow renders default, bookmarked, and selection states', (tester) async {
       bool bookmarked = false;
