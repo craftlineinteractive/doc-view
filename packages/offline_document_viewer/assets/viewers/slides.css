@@ -39,3 +39,23 @@ body {
 }
 
 .slides-loadnig-msg { display: none !important; }
+
+/* While the user changes the text: every paragraph that can be tapped. */
+.editing [data-p] {
+  outline: 1px dashed rgba(0, 122, 255, .45);
+  outline-offset: 1px;
+}
+
+.editing [data-p].editing-now {
+  outline: 2px solid rgb(0, 122, 255);
+}
+
+/* The version before a change, until the new one is drawn. */
+.previous {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  box-sizing: border-box;
+  pointer-events: none;
+}

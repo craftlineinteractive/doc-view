@@ -97,6 +97,17 @@ match, the old order stays.
 
 ---
 
+## Place of a paragraph in the file (`data-p`)
+
+Every drawn paragraph of a slide has the attribute `data-p`, for example
+`ppt/slides/slide2.xml#0`: the part of the slide and the number of the `<a:p>`
+there. Text from layouts, masters and diagrams has none. `readXmlFile` puts the
+place into the XML before it is parsed, and the paragraph writes it into the
+page. The reason and the check are the same as in
+`engine-patches-docx-preview.md`.
+
+---
+
 ## Ayrıca: `dingbat.js` yüklenmeli
 
 Yama değil ama kolay atlanan bir nokta — upstream'in kendi `index.html` demosu
@@ -115,6 +126,6 @@ ve tüm sembol dönüşümü sessizce devre dışı olur.
 
 ## Bakım maliyeti
 
-PPTXjs güncellenirse altı yamanın hepsi yeniden uygulanmalı. Upstream yavaş
+PPTXjs güncellenirse yamaların hepsi yeniden uygulanmalı. Upstream yavaş
 ilerliyor (26 açık issue), yani yama yükü kalıcı. 1, 2, 3 ve 4 numaralı yamalar
 net spec uygunluk düzeltmeleri — upstream'e PR olarak gönderilmeye değer.

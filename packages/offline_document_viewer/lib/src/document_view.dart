@@ -40,6 +40,7 @@ class DocumentView extends StatefulWidget {
     this.onReady,
     this.onFailure,
     this.onTap,
+    this.onEditTap,
     this.bottomInset = 0,
     super.key,
   });
@@ -86,6 +87,15 @@ class DocumentView extends StatefulWidget {
   /// Called when the user taps the document surface without selecting text.
   final VoidCallback? onTap;
 
+  /// Called when the user taps a paragraph while
+  /// [DocumentViewController.setEditing] is on.
+  ///
+  /// [id] is the place of the paragraph in the file. In a Word file it is its
+  /// number among all paragraphs of the text, from 0. On a slide it is the part
+  /// of the slide and the number there: `ppt/slides/slide2.xml#0`. `shownText`
+  /// is the text that the page shows, with the number or bullet of a list.
+  final void Function(String id, String shownText)? onEditTap;
+
   /// Height that a floating toolbar covers at the bottom of the view. The
   /// document gets this much free space below its last line.
   final double bottomInset;
@@ -109,6 +119,9 @@ class _DocumentViewState extends State<DocumentView> {
   Timer? _timeout;
   Stopwatch? _clock;
 
+  /// Set while changed bytes are drawn.
+  Completer<void>? _replacement;
+
   @override
   void initState() {
     super.initState();
@@ -116,6 +129,8 @@ class _DocumentViewState extends State<DocumentView> {
       onSearch: _search,
       onSearchStep: _searchStep,
       onGoto: _goTo,
+      onSetEditing: _setEditing,
+      onReplaceBytes: _replaceBytes,
     );
     unawaited(_prepare());
   }
@@ -133,6 +148,9 @@ class _DocumentViewState extends State<DocumentView> {
 
   @override
   void dispose() {
+    if (_replacement != null) {
+      _endReplacement(const RendererFailure(timedOut: false, detail: 'closed'));
+    }
     _timeout?.cancel();
     _controller.detach();
     _ownController?.dispose();
@@ -140,6 +158,9 @@ class _DocumentViewState extends State<DocumentView> {
   }
 
   void _reset() {
+    if (_replacement != null) {
+      _endReplacement(const RendererFailure(timedOut: false, detail: 'closed'));
+    }
     _timeout?.cancel();
     _workspace = null;
     _pdfBytes = null;
@@ -149,6 +170,9 @@ class _DocumentViewState extends State<DocumentView> {
   }
 
   void _fail(DocumentFailure failure) {
+    if (_replacement != null) {
+      _endReplacement(failure);
+    }
     if (!mounted) {
       return;
     }
@@ -251,7 +275,9 @@ class _DocumentViewState extends State<DocumentView> {
         if (!mounted) {
           return;
         }
-        setState(() => _rendered = true);
+        if (!_rendered) {
+          setState(() => _rendered = true);
+        }
         unawaited(_applyBottomInset());
         _reportReady(
           unitCount: (message.payload['units'] as int?) ?? 0,
@@ -260,6 +286,13 @@ class _DocumentViewState extends State<DocumentView> {
               .whereType<String>()
               .toList(),
           truncated: (message.payload['truncated'] as bool?) ?? false,
+        );
+        _endReplacement();
+
+      case 'editTap':
+        widget.onEditTap?.call(
+          message.payload['id'].toString(),
+          (message.payload['text'] as String?) ?? '',
         );
 
       case 'located':
@@ -276,13 +309,69 @@ class _DocumentViewState extends State<DocumentView> {
         );
 
       case 'error':
-        _fail(
-          RendererFailure(
-            timedOut: false,
-            detail: '${message.payload['code']}: ${message.payload['detail']}',
-          ),
+        final RendererFailure failure = RendererFailure(
+          timedOut: false,
+          detail: '${message.payload['code']}: ${message.payload['detail']}',
         );
+        if (_replacement != null) {
+          _endReplacement(failure);
+        } else {
+          _fail(failure);
+        }
     }
+  }
+
+  void _endReplacement([DocumentFailure? failure]) {
+    final Completer<void>? replacement = _replacement;
+    _replacement = null;
+    _timeout?.cancel();
+    if (failure == null) {
+      replacement?.complete();
+    } else {
+      replacement?.completeError(failure);
+    }
+  }
+
+  Future<void> _replaceBytes(Uint8List bytes) async {
+    // One at a time: the page can't tell which version it has drawn.
+    while (_replacement != null) {
+      try {
+        await _replacement!.future;
+      } on DocumentFailure catch (_) {
+        // That is for the caller who asked for it.
+      }
+    }
+    final InAppWebViewController? controller = _webView;
+    if (controller == null || !_rendered) {
+      throw const RendererFailure(timedOut: false, detail: 'not ready');
+    }
+    final Completer<void> replacement = _replacement = Completer<void>();
+    _clock = Stopwatch()..start();
+    _timeout = Timer(
+      widget.renderTimeout,
+      () => _endReplacement(const RendererFailure(timedOut: true)),
+    );
+    unawaited(
+      ViewerBridge.pushBytes(controller, bytes).catchError((Object error) {
+        if (identical(_replacement, replacement)) {
+          _endReplacement(
+            RendererFailure(timedOut: false, detail: error.toString()),
+          );
+        }
+      }),
+    );
+    return replacement.future;
+  }
+
+  Future<void> _setEditing(bool on) async {
+    final InAppWebViewController? controller = _webView;
+    if (controller == null) {
+      return;
+    }
+    await ViewerBridge.send(
+      controller,
+      BridgeMessage('editMode', <String, Object?>{'on': on}),
+    );
   }
 
   Future<void> _applyBottomInset() async {

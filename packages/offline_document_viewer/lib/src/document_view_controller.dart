@@ -32,6 +32,8 @@ class DocumentViewController extends ChangeNotifier {
   Future<void> Function(String query)? _searchHandler;
   Future<void> Function(int delta)? _searchStepHandler;
   Future<void> Function(int index)? _gotoHandler;
+  Future<void> Function(bool on)? _editingHandler;
+  Future<void> Function(Uint8List bytes)? _replaceHandler;
 
   /// Current lifecycle state.
   DocumentViewStatus get status => _status;
@@ -63,6 +65,18 @@ class DocumentViewController extends ChangeNotifier {
   /// Scrolls to the page, sheet or slide at [index].
   Future<void> goTo(int index) async => _gotoHandler?.call(index);
 
+  /// Turns taps on paragraphs into [DocumentView.onEditTap] and marks the
+  /// paragraphs. Only Word (.docx) and PowerPoint (.pptx) files have them.
+  Future<void> setEditing(bool on) async => _editingHandler?.call(on);
+
+  /// Draws [bytes], a changed version of the same document, in place of the
+  /// current ones. The place in the document stays.
+  ///
+  /// Completes when they are drawn. Throws a [RendererFailure] when that is not
+  /// possible; the view then keeps showing the earlier version.
+  Future<void> replaceBytes(Uint8List bytes) async =>
+      _replaceHandler?.call(bytes);
+
   // ── wiring used by DocumentView ──────────────────────────────────────
 
   /// @nodoc
@@ -71,7 +85,11 @@ class DocumentViewController extends ChangeNotifier {
     required Future<void> Function(String query) onSearch,
     required Future<void> Function(int delta) onSearchStep,
     required Future<void> Function(int index) onGoto,
+    required Future<void> Function(bool on) onSetEditing,
+    required Future<void> Function(Uint8List bytes) onReplaceBytes,
   }) {
+    _editingHandler = onSetEditing;
+    _replaceHandler = onReplaceBytes;
     _searchStepHandler = onSearchStep;
     _searchHandler = onSearch;
     _gotoHandler = onGoto;
@@ -83,6 +101,8 @@ class DocumentViewController extends ChangeNotifier {
     _searchHandler = null;
     _searchStepHandler = null;
     _gotoHandler = null;
+    _editingHandler = null;
+    _replaceHandler = null;
   }
 
   /// @nodoc

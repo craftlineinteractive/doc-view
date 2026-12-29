@@ -13,6 +13,49 @@
   const stage = document.getElementById('stage');
   let settleTimer = null;
   let startedAt = 0;
+  let previous = null;
+  let scroll = { x: 0, y: 0 };
+
+  /* A change is drawn while the slides from before stay on top of it, so that
+     the page does not blink. PPTXjs finds its elements by id and takes the
+     first one, so the old slides come after the stage. */
+  function keepPrevious() {
+    scroll = { x: window.scrollX, y: window.scrollY };
+    previous = document.createElement('div');
+    previous.className = 'stage previous';
+    previous.append.apply(previous, Array.from(stage.childNodes));
+    previous.querySelector('#all_slides_warpper').removeAttribute('id');
+    document.body.appendChild(previous);
+  }
+
+  function dropPrevious() {
+    if (previous) {
+      previous.remove();
+      previous = null;
+    }
+  }
+
+  function fail(code, detail) {
+    if (!startedAt) {
+      return;
+    }
+    startedAt = 0;
+    clearTimeout(settleTimer);
+    if (previous) {
+      stage.replaceChildren.apply(stage, Array.from(previous.childNodes));
+      stage.querySelector('.slides').id = 'all_slides_warpper';
+      dropPrevious();
+      window.scrollTo(scroll.x, scroll.y);
+    }
+    Bridge.send('error', { code: code, detail: detail });
+  }
+
+  // PPTXjs reads the file in a callback, so its faults only arrive here.
+  window.addEventListener('error', function (event) {
+    if (previous) {
+      fail('render_failed', event.message);
+    }
+  });
 
   /* PPTXjs senkron bir "bitti" sinyali vermiyor: slaytlar DOM'a düştükçe
      sayacı sıfırlıyoruz, 400 ms sessizlik render'ın bittiği anlamına geliyor. */
@@ -25,14 +68,14 @@
       settleTimer = setTimeout(function () {
         const slides = stage.querySelectorAll('.slide');
         if (!slides.length) {
-          Bridge.send('error', {
-            code: 'no_slides',
-            detail: 'PPTXjs DOM\'a slayt basmadı'
-          });
-          startedAt = 0;
-          return;
+          return fail('no_slides', 'PPTXjs DOM\'a slayt basmadı');
         }
+        const isChange = !!previous;
+        dropPrevious();
         fitToWidth(slides);
+        if (isChange) {
+          window.scrollTo(scroll.x, scroll.y);
+        }
         const outline = [];
         slides.forEach(function (slide, index) {
           slide.setAttribute('data-slide', String(index));
@@ -60,10 +103,11 @@
           outline: outline
         });
         startedAt = 0;
-      }, 400);
+      }, previous ? 60 : 400);
     });
     observer.observe(stage, { childList: true, subtree: true });
   }
+  watchForCompletion();
 
   /* Slaytları ekrana sığdır ve CSS ölçeklemeden kaynaklanan hayali
      kaydırma boşluklarını/beyaz boşlukları yok et.
@@ -120,6 +164,14 @@
   });
 
   function render(bytes) {
+    // PPTXjs would find the input of the version before, with the old file.
+    const old = document.getElementById('pptx-source');
+    if (old) {
+      old.remove();
+    }
+    if (stage.querySelector('.slide')) {
+      keepPrevious();
+    }
     startedAt = performance.now();
 
     const input = document.createElement('input');
@@ -135,8 +187,6 @@
     const transfer = new DataTransfer();
     transfer.items.add(file);
     input.files = transfer.files;
-
-    watchForCompletion();
 
     window.jQuery('#stage').pptxToHtml({
       fileInputId: 'pptx-source',

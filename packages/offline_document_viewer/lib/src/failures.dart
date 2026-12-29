@@ -6,7 +6,7 @@
 /// Failures carry no user-facing text on purpose. Wording and translation
 /// belong to the host application; the package only reports *what* happened
 /// and what the user could do about it ([recovery]).
-sealed class DocumentFailure {
+sealed class DocumentFailure implements Exception {
   /// Creates a failure with an optional diagnostic [detail].
   const DocumentFailure({this.detail});
 

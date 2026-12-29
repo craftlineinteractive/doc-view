@@ -1493,6 +1493,9 @@
         }
         parseDocumentFile(xmlDoc) {
             var xbody = globalXmlParser.element(xmlDoc, "body");
+            /* PATCH: every drawn paragraph of the text carries its number in the file,
+               so that the app can change it. Headers, footers and notes have none. */
+            Array.from(xmlDoc.getElementsByTagNameNS("*", "p")).forEach((p, i) => p.placeInFile = i);
             var background = globalXmlParser.element(xmlDoc, "background");
             var sectPr = globalXmlParser.element(xbody, "sectPr");
             return {
@@ -1825,7 +1828,9 @@
             return { type: DomType.AltChunk, children: [], id: globalXmlParser.attr(node, "id") };
         }
         parseParagraph(node) {
-            var result = { type: DomType.Paragraph, children: [] };
+            /* PATCH: see parseDocumentFile. Tracked changes come here too, without being
+               a paragraph. */
+            var result = { type: DomType.Paragraph, children: [], placeInFile: node.localName == "p" ? node.placeInFile : undefined };
             for (let el of globalXmlParser.elements(node)) {
                 switch (el.localName) {
                     case "pPr":
@@ -3492,6 +3497,10 @@ section.${c}>footer { z-index: 1; }
         }
         renderParagraph(elem) {
             var result = this.renderContainer(elem, "p");
+            /* PATCH: see parseDocumentFile. */
+            if (elem.placeInFile !== undefined) {
+                result.setAttribute("data-p", elem.placeInFile);
+            }
             const style = this.findStyle(elem.styleName);
             elem.tabs ?? (elem.tabs = style?.paragraphProps?.tabs);
             this.renderClass(elem, result);

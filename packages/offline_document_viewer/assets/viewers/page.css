@@ -52,6 +52,26 @@ mark.hit.current {
   background: #ff9f0a;
 }
 
+/* While the user changes the text: every paragraph that can be tapped. */
+.editing [data-p] {
+  outline: 1px dashed rgba(0, 122, 255, .45);
+  outline-offset: 1px;
+}
+
+.editing [data-p].editing-now {
+  outline: 2px solid rgb(0, 122, 255);
+}
+
+/* A new version of the document, laid out but not shown yet. */
+.fresh {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  visibility: hidden;
+  pointer-events: none;
+}
+
 /* Documents converted on the Dart side reflow instead of paginating: there is
    no page geometry to preserve, and forcing one would be a fiction. */
 .stage.reflow {

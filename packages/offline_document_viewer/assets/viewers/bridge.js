@@ -20,6 +20,7 @@
   let onBytes = null;
   const chunks = [];
   let expectedBytes = 0;
+  let isEditing = false;
 
   function toDart(type, payload) {
     const message = JSON.stringify({ type: type, payload: payload || {} });
@@ -65,6 +66,35 @@
       fail('render_failed', (e && e.stack) || e);
     }
   }
+
+  /* The engines write the place of a paragraph in the file as data-p. One that
+     goes on on the next page is there twice; the app needs its whole text. */
+  function sendEditTap(target) {
+    const tapped = target.closest && target.closest('[data-p]');
+    if (!tapped) {
+      return;
+    }
+    const id = tapped.getAttribute('data-p');
+    let text = '';
+    global.document.querySelectorAll('[data-p].editing-now').forEach(function (old) {
+      old.classList.remove('editing-now');
+    });
+    global.document.querySelectorAll('[data-p]').forEach(function (element) {
+      if (element.getAttribute('data-p') === id) {
+        text += element.textContent;
+        element.classList.add('editing-now');
+      }
+    });
+    toDart('editTap', { id: id, text: text });
+  }
+
+  handlers.editMode = function (payload) {
+    isEditing = !!payload.on;
+    global.document.documentElement.classList.toggle('editing', isEditing);
+    global.document.querySelectorAll('.editing-now').forEach(function (old) {
+      old.classList.remove('editing-now');
+    });
+  };
 
   const Bridge = {
     /** Dart'tan gelen mesaj tipine dinleyici bağlar. */
@@ -147,7 +177,11 @@
       /* Belgeye dokunmak kabuğu açıp kapatıyor — okurken metin kahraman,
          gerektiğinde kontroller geri geliyor. Seçim yapılıyorsa sinyal
          gönderilmiyor; kullanıcı metin seçerken kabuk zıplamamalı. */
-      global.document.addEventListener('click', function () {
+      global.document.addEventListener('click', function (event) {
+        if (isEditing) {
+          event.preventDefault();
+          return sendEditTap(event.target);
+        }
         const selection = global.getSelection();
         if (selection && String(selection).length > 0) {
           return;

@@ -68,9 +68,40 @@
 
   async function render(bytes) {
     const started = performance.now();
-    stage.innerHTML = '';
 
-    await docx.renderAsync(bytes, stage, null, {
+    /* Drawn next to the shown document and then put in its place, so that a
+       change does not make the page blink, and a file that can't be drawn
+       leaves the old one. */
+    const fresh = document.createElement('div');
+    fresh.className = 'fresh';
+    document.body.appendChild(fresh);
+    try {
+      await draw(bytes, fresh);
+    } catch (e) {
+      fresh.remove();
+      throw e;
+    }
+    const x = window.scrollX;
+    const y = window.scrollY;
+    stage.replaceChildren.apply(stage, Array.from(fresh.childNodes));
+    fresh.remove();
+
+    fitToWidth();
+    window.scrollTo(x, y);
+    const outline = collectOutline();
+
+    Bridge.send('rendered', {
+      ms: Math.round(performance.now() - started),
+      units: stage.querySelectorAll('.docx-wrapper > section').length || 1,
+      styled: true,
+      outline: outline
+    });
+  }
+
+  window.addEventListener('resize', fitToWidth);
+
+  function draw(bytes, into) {
+    return docx.renderAsync(bytes, into, null, {
       className: 'docx',
       inWrapper: true,
       breakPages: true,
@@ -81,17 +112,6 @@
       renderHeaders: true,
       renderFooters: true,
       renderFootnotes: true
-    });
-
-    fitToWidth();
-    window.addEventListener('resize', fitToWidth);
-    const outline = collectOutline();
-
-    Bridge.send('rendered', {
-      ms: Math.round(performance.now() - started),
-      units: stage.querySelectorAll('.docx-wrapper > section').length || 1,
-      styled: true,
-      outline: outline
     });
   }
 

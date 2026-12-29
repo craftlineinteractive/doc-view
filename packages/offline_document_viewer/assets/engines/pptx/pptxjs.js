@@ -400,6 +400,14 @@
                     //remove "<![CDATA[ ... ]]>" tag
                     fileContent = fileContent.replace(/<!\[CDATA\[(.*?)\]\]>/g, '$1');
                 }
+                /* PATCH: every paragraph of a slide carries its place in the file, so that
+                   the app can change it. Text from layouts and masters has none. */
+                if (/^ppt\/slides\/[^\/]+$/.test(filename)) {
+                    var paragraphNumber = 0;
+                    fileContent = fileContent.replace(/<a:p(?=[\s>\/])/g, function (start) {
+                        return start + ' placeInFile="' + filename + '#' + (paragraphNumber++) + '"';
+                    });
+                }
                 var xmlData = tXml(fileContent, { simplify: 1 });
                 if (xmlData["?xml"] !== undefined) {
                     return xmlData["?xml"];
@@ -8700,7 +8708,9 @@
                 var sld_prg_width = ((prg_width_node !== undefined) ? ("width:" + (parseInt(prg_width_node) * slideFactor) + "px;") : "width:inherit;");
                 var sld_prg_height = ((prg_height_node !== undefined) ? ("height:" + (parseInt(prg_height_node) * slideFactor) + "px;") : "");
                 var prg_dir = getPregraphDir(pNode, textBodyNode, idx, type, warpObj);
-                text += "<div style='display: flex;" + sld_prg_width + sld_prg_height + "' class='slide-prgrph " + getHorizontalAlign(pNode, textBodyNode, idx, type, prg_dir, warpObj) + " " +
+                /* PATCH: see readXmlFile. */
+                var placeInFile = getTextByPathList(pNode, ["attrs", "placeInFile"]);
+                text += "<div " + (placeInFile !== undefined ? "data-p='" + placeInFile + "' " : "") + "style='display: flex;" + sld_prg_width + sld_prg_height + "' class='slide-prgrph " + getHorizontalAlign(pNode, textBodyNode, idx, type, prg_dir, warpObj) + " " +
                     prg_dir + " " + cssName + "' >";
                 var buText_ary = genBuChar(pNode, i, spNode, textBodyNode, pFontStyle, idx, type, warpObj);
                 var isBullate = (buText_ary[0] !== undefined && buText_ary[0] !== null && buText_ary[0] != "" ) ? true : false;

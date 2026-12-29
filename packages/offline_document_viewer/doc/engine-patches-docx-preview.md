@@ -56,6 +56,19 @@ değil, "rengi temadan al" demektir.
 
 **Yama:** `"auto"` erken dönüşü yalnızca tema referansı **yokken** çalışıyor.
 
+## Place of a paragraph in the file (`data-p`)
+
+The app changes the text of a paragraph in the file itself. For that, every
+drawn paragraph of the text has the attribute `data-p`: its number among all
+elements with the local name `p` in `word/document.xml`, from 0. A paragraph
+that goes on on the next page is drawn twice with the same number. Headers,
+footers, foot- and endnotes come from other files and have no number.
+
+`parseDocumentFile` counts, `parseParagraph` keeps the number and
+`renderParagraph` writes it. The app counts the same way in
+`lib/data/services/edit/paragraph_editor.dart`. After an update of the engine,
+run `node tool/check_edit_link.js` (needs Playwright).
+
 ## Etki
 
 Bu üçü kapatılmadan, modern Word şablonlarının neredeyse tamamı renksiz

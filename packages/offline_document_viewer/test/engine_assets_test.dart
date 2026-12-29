@@ -43,6 +43,19 @@ void main() {
     }
   });
 
+  // An update of an engine without these leaves the Edit button without effect.
+  // tool/check_edit_link.js checks in a browser that they work.
+  test('the engines write the place of every paragraph', () {
+    for (final String path in <String>[
+      'assets/engines/docx/docx-preview.js',
+      'assets/engines/pptx/pptxjs.js',
+    ]) {
+      final String engine = File(path).readAsStringSync();
+      expect(engine, contains('placeInFile'), reason: path);
+      expect(engine, contains('data-p'), reason: path);
+    }
+  });
+
   group('shells declare the CSP placeholder and load their logic externally',
       () {
     final List<File> shells = Directory('assets/viewers')
