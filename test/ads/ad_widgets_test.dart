@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:docview/data/services/ads/ad_service.dart';
 import 'package:docview/data/services/ads/ads_gateway.dart';
 import 'package:docview/data/services/ads/consent_gateway.dart';
@@ -8,8 +10,13 @@ import 'package:docview/core/theme/app_theme.dart';
 import 'package:docview/core/utils/external_activity_guard.dart';
 import 'package:docview/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
+// The plugin does not export its codec.
+// ignore: implementation_imports
+import 'package:google_mobile_ads/src/ad_instance_manager.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'fake_ads.dart';
@@ -63,26 +70,32 @@ void main() {
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
       await show(tester, const Column(children: [AdBannerSlot()]));
+      expect(tester.takeException(), isNull);
       expect(tester.getSize(banner), Size(width, gateway.banners.last.size.height));
     }
-    // A new width replaced the ad each time.
-    expect(gateway.banners.map((ad) => ad.disposeCalls), [1, 1, 0]);
+    // It fits every width, so turning the phone asks for no other ad.
+    expect(gateway.banners.single.disposeCalls, 0);
   });
 
-  testWidgets('turning the phone while a banner loads leaves no ad behind', (tester) async {
-    tester.view.devicePixelRatio = 1;
-    tester.view.physicalSize = const Size(400, 800);
-    addTearDown(tester.view.reset);
-    gateway.hold();
-    await show(tester, const Column(children: [AdBannerSlot()]));
-    tester.view.physicalSize = const Size(800, 400);
-    await tester.pumpAndSettle();
-    expect(gateway.banners, hasLength(2));
-    expect(banner, findsNothing);
-    gateway.release();
-    await tester.pumpAndSettle();
-    expect(gateway.banners.map((ad) => ad.disposeCalls), [1, 0]);
-    expect(tester.getSize(banner).width, 800);
+  test('Google is asked for the low banner', () async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    final calls = <MethodCall>[];
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    final channel = MethodChannel(
+      'plugins.flutter.io/google_mobile_ads',
+      StandardMethodCodec(AdMessageCodec()),
+    );
+    messenger.setMockMethodCallHandler(channel, (call) async {
+      calls.add(call);
+      return call.method.startsWith('AdSize#') ? 132 : null;
+    });
+    addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+    unawaited(GoogleAdsGateway().loadBanner(onClicked: () {}));
+    await pumpEventQueue();
+    final request = calls.singleWhere((call) => call.method == 'loadBannerAd');
+    final size = (request.arguments as Map)['size'] as AdSize;
+    expect((size.width, size.height), (320, 50));
   });
 
   testWidgets('a banner that arrives after the page was closed is disposed', (tester) async {

@@ -42,7 +42,6 @@ abstract class AdsGateway {
   Future<FullScreenAd?> loadInterstitial();
 
   Future<InlineAd?> loadBanner({
-    required int width,
     required VoidCallback onClicked,
   });
 
@@ -110,11 +109,11 @@ class GoogleAdsGateway implements AdsGateway {
 
   @override
   Future<InlineAd?> loadBanner({
-    required int width,
     required VoidCallback onClicked,
   }) async {
-    // The plugin has deprecated the calls for the lower anchored size.
-    final size = await AdSize.getLargeAnchoredAdaptiveBannerAdSize(width) ?? AdSize.banner;
+    // Not the adaptive size: Google makes that one up to a fifth of the screen
+    // high, which leaves too little for the documents.
+    const size = AdSize.banner;
     final result = Completer<InlineAd?>();
     await BannerAd(
       adUnitId: AdConfig.getAdUnitId(AdType.banner),

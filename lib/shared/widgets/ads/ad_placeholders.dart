@@ -95,7 +95,7 @@ mixin _InlineAdLoader<W extends ConsumerStatefulWidget> on ConsumerState<W> {
   }
 }
 
-/// Docked adaptive banner slot, as high as the ad itself.
+/// Docked banner slot, as high as the ad itself.
 /// Automatically collapses to 0 height with smooth animation when empty, failed, or premium.
 class AdBannerSlot extends ConsumerStatefulWidget {
   final bool isLoaded;
@@ -116,7 +116,7 @@ class AdBannerSlot extends ConsumerStatefulWidget {
 }
 
 class _AdBannerSlotState extends ConsumerState<AdBannerSlot> with _InlineAdLoader {
-  double? _lastWidth;
+  bool _hasAsked = false;
 
   @override
   AdType get _type => AdType.banner;
@@ -124,15 +124,13 @@ class _AdBannerSlotState extends ConsumerState<AdBannerSlot> with _InlineAdLoade
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final width = MediaQuery.sizeOf(context).width;
-    if (_lastWidth == width) return;
-    _lastWidth = width;
+    if (_hasAsked) return;
+    _hasAsked = true;
     if (widget.adsAllowed != false) unawaited(_loadAd());
   }
 
   @override
   Future<InlineAd?> _requestAd(AdsGateway gateway) => gateway.loadBanner(
-        width: _lastWidth!.truncate(),
         onClicked: ExternalActivityGuard.skipNextReturn,
       );
 

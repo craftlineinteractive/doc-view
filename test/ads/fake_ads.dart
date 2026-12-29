@@ -50,10 +50,9 @@ class FakeAdsGateway implements AdsGateway {
 
   @override
   Future<InlineAd?> loadBanner({
-    required int width,
     required VoidCallback onClicked,
   }) =>
-      _load(banners, FakeInlineAd(Size(width.toDouble(), 113), onClicked));
+      _load(banners, FakeInlineAd(const Size(320, 50), onClicked));
 
   @override
   Future<InlineAd?> loadNative({
