@@ -16,11 +16,16 @@ class PdfOutputService {
     required this.repository,
     required this.actionsController,
     this.permissionService,
+    this._publicDirectory,
   });
 
   final FileRepository repository;
   final FileActionsController actionsController;
   final PermissionService? permissionService;
+
+  /// Folder for the copies that other apps can see. Null means the DocView
+  /// folder in the phone's Documents, which exists only on Android.
+  final Directory? _publicDirectory;
 
   /// Returns the `created/` output directory in application documents, creating it if missing.
   Future<Directory> getOutputDir() async {
@@ -94,31 +99,40 @@ class PdfOutputService {
 
   /// Builds a [DocFile] for any converted/created output file, copies to public Documents/DocView
   /// best-effort, upserts into SQLite, invalidates caches, and returns the persisted record.
+  ///
+  /// [onPublicCopy] receives the path of the public copy. Pass that path as
+  /// [replacePublicPath] to update the same copy later.
   Future<DocFile> registerConvertedFile(
     File file, {
     required String extension,
     required FileCategory category,
+    String? replacePublicPath,
+    void Function(String path)? onPublicCopy,
   }) async {
     final stat = await file.stat();
     final fileName = p.basename(file.path);
 
     // Best-effort copy to public Documents directory when All files permission is granted
-    if (permissionService != null && Platform.isAndroid) {
+    if (permissionService != null &&
+        (Platform.isAndroid || _publicDirectory != null)) {
       try {
         final hasAccess = await permissionService!.hasAllFilesAccess();
         if (hasAccess) {
-          final publicDir = Directory('/storage/emulated/0/Documents/DocView');
+          final publicDir = _publicDirectory ??
+              Directory('/storage/emulated/0/Documents/DocView');
           if (!await publicDir.exists()) {
             await publicDir.create(recursive: true);
           }
           // Never overwrite: after a reinstall this folder can still hold the
           // user's earlier documents with the same name.
-          final publicFile = uniqueFileWithExtensionInDir(
-            publicDir,
-            p.basenameWithoutExtension(fileName),
-            extension,
-          );
-          await file.copy(publicFile.path);
+          final publicPath = replacePublicPath ??
+              uniqueFileWithExtensionInDir(
+                publicDir,
+                p.basenameWithoutExtension(fileName),
+                extension,
+              ).path;
+          await file.copy(publicPath);
+          onPublicCopy?.call(publicPath);
         }
       } catch (e, st) {
         AppLog.e('PdfOutput', 'public_copy_failed', e, st);

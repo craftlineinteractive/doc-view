@@ -19,6 +19,8 @@ import '../../data/services/convert/pdf_to_image_service.dart';
 import '../../data/services/convert/pdf_to_text_service.dart';
 import '../../data/services/convert/pdf_to_word_service.dart';
 import '../../data/services/convert/text_to_pdf_service.dart';
+import '../../data/services/edit/edit_draft_store.dart';
+import '../../data/services/edit/edited_copy_service.dart';
 import '../../data/services/file_manager_service.dart';
 import '../../data/services/file_operations_service.dart';
 import '../../data/services/import_service.dart';
@@ -123,6 +125,16 @@ final pdfOutputServiceProvider = Provider<PdfOutputService>((ref) {
     permissionService: permissionService,
   );
 });
+
+/// Saves edited documents as copies.
+final editedCopyServiceProvider = Provider<EditedCopyService>(
+  (ref) => EditedCopyService(output: ref.watch(pdfOutputServiceProvider)),
+);
+
+/// Unsaved edits, kept until they are saved or discarded.
+final editDraftStoreProvider = Provider<EditDraftStore>(
+  (ref) => EditDraftStore(),
+);
 
 /// Image to PDF service provider.
 final imageToPdfServiceProvider = Provider<ImageToPdfService>((ref) {
