@@ -3674,4 +3674,73 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get categoryImage => 'Hình ảnh';
+
+  @override
+  String get editAction => 'Chỉnh sửa';
+
+  @override
+  String get editHint => 'Chạm vào phần bạn muốn thay đổi.';
+
+  @override
+  String editSavedAs(String name) {
+    return 'Đã lưu thành $name';
+  }
+
+  @override
+  String get editLeaveTitle => 'Lưu các thay đổi của bạn?';
+
+  @override
+  String get editLeaveBody =>
+      'Các thay đổi được lưu thành một bản sao mới. Tệp gốc vẫn giữ nguyên.';
+
+  @override
+  String get editRestoreTitle => 'Tiếp tục các thay đổi gần nhất?';
+
+  @override
+  String get editRestoreBody => 'Bạn có thay đổi trong tệp này chưa được lưu.';
+
+  @override
+  String get editSignedWarning =>
+      'Tệp này có chữ ký số. Bản sao đã chỉnh sửa sẽ không còn chữ ký.';
+
+  @override
+  String get editUnavailable => 'Không thể chỉnh sửa tệp này tại đây.';
+
+  @override
+  String get editUnavailableTooLarge => 'Tệp này quá lớn để chỉnh sửa tại đây.';
+
+  @override
+  String get editUnavailableProtected =>
+      'Không thể chỉnh sửa tệp có mật khẩu tại đây.';
+
+  @override
+  String get editPartLocked => 'Không thể chỉnh sửa phần này tại đây.';
+
+  @override
+  String get editSaveFailed =>
+      'Không thể lưu bản sao. Các thay đổi của bạn vẫn còn ở đây.';
+
+  @override
+  String get editSwitchedToUtf8 =>
+      'Đã lưu dưới dạng UTF-8 để giữ lại mọi ký tự.';
+
+  @override
+  String get editCellStale =>
+      'Sẽ cập nhật khi bạn mở bản sao trong Excel hoặc Google Trang tính.';
+
+  @override
+  String get editAddRow => 'Thêm hàng';
+
+  @override
+  String get editDeleteRow => 'Xóa hàng';
+
+  @override
+  String get editClearRow => 'Xóa nội dung hàng';
+
+  @override
+  String get faqQuestion11 => 'Tôi có thể chỉnh sửa tệp của mình không?';
+
+  @override
+  String get faqAnswer11 =>
+      'Có. Mở tệp Word, Excel, PowerPoint, CSV hoặc văn bản rồi chạm vào “Chỉnh sửa”. Các thay đổi được lưu thành một bản sao mới và tệp gốc vẫn giữ nguyên. Không thể thay đổi hình ảnh, biểu đồ và thiết kế trang tại đây.\n\nVới PDF, “Chỉnh sửa” có Thêm văn bản, Ký tên và Quản lý trang.';
 }

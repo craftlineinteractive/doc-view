@@ -3738,4 +3738,75 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get categoryImage => 'Kuva';
+
+  @override
+  String get editAction => 'Muokkaa';
+
+  @override
+  String get editHint => 'Napauta kohtaa, jota haluat muuttaa.';
+
+  @override
+  String editSavedAs(String name) {
+    return 'Tallennettu nimellä $name';
+  }
+
+  @override
+  String get editLeaveTitle => 'Tallennetaanko muutokset?';
+
+  @override
+  String get editLeaveBody =>
+      'Muutokset tallennetaan uutena kopiona. Alkuperäinen pysyy ennallaan.';
+
+  @override
+  String get editRestoreTitle => 'Jatketaanko viimeisimpiä muutoksia?';
+
+  @override
+  String get editRestoreBody =>
+      'Sinulla on tähän tiedostoon muutoksia, joita ei tallennettu.';
+
+  @override
+  String get editSignedWarning =>
+      'Tässä tiedostossa on digitaalinen allekirjoitus. Muokattu kopio ei ole enää allekirjoitettu.';
+
+  @override
+  String get editUnavailable => 'Tätä tiedostoa ei voi muokata täällä.';
+
+  @override
+  String get editUnavailableTooLarge =>
+      'Tämä tiedosto on liian suuri muokattavaksi täällä.';
+
+  @override
+  String get editUnavailableProtected =>
+      'Salasanalla suojattuja tiedostoja ei voi muokata täällä.';
+
+  @override
+  String get editPartLocked => 'Tätä osaa ei voi muokata täällä.';
+
+  @override
+  String get editSaveFailed =>
+      'Kopiota ei voitu tallentaa. Muutoksesi ovat yhä täällä.';
+
+  @override
+  String get editSwitchedToUtf8 =>
+      'Tallennettu UTF-8-muodossa, jotta kaikki merkit säilyvät.';
+
+  @override
+  String get editCellStale =>
+      'Päivittyy, kun avaat kopion Excelissä tai Google Sheetsissä.';
+
+  @override
+  String get editAddRow => 'Lisää rivi';
+
+  @override
+  String get editDeleteRow => 'Poista rivi';
+
+  @override
+  String get editClearRow => 'Tyhjennä rivi';
+
+  @override
+  String get faqQuestion11 => 'Voinko muokata tiedostojani?';
+
+  @override
+  String get faqAnswer11 =>
+      'Kyllä. Avaa Word-, Excel-, PowerPoint-, CSV- tai tekstitiedosto ja napauta ”Muokkaa”. Muutokset tallennetaan uutena kopiona, ja alkuperäinen pysyy ennallaan. Kuvia, kaavioita ja sivun ulkoasua ei voi muuttaa täällä.\n\nPDF-tiedostossa ”Muokkaa” tarjoaa työkalut Lisää teksti, Allekirjoita ja Hallinnoi sivuja.';
 }

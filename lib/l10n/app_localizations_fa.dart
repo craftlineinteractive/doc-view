@@ -3711,4 +3711,73 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get categoryImage => 'تصویر';
+
+  @override
+  String get editAction => 'ویرایش';
+
+  @override
+  String get editHint => 'روی چیزی که می‌خواهید تغییر دهید بزنید.';
+
+  @override
+  String editSavedAs(String name) {
+    return 'با نام $name ذخیره شد';
+  }
+
+  @override
+  String get editLeaveTitle => 'تغییرات ذخیره شود؟';
+
+  @override
+  String get editLeaveBody =>
+      'تغییرات شما به‌صورت یک نسخهٔ جدید ذخیره می‌شود و فایل اصلی همان‌طور که هست می‌ماند.';
+
+  @override
+  String get editRestoreTitle => 'آخرین تغییرات خود را ادامه می‌دهید؟';
+
+  @override
+  String get editRestoreBody => 'در این فایل تغییراتی دارید که ذخیره نشده‌اند.';
+
+  @override
+  String get editSignedWarning =>
+      'این فایل امضای دیجیتال دارد. نسخهٔ ویرایش‌شده دیگر امضا نخواهد داشت.';
+
+  @override
+  String get editUnavailable => 'این فایل را نمی‌توان اینجا ویرایش کرد.';
+
+  @override
+  String get editUnavailableTooLarge =>
+      'این فایل برای ویرایش در اینجا خیلی بزرگ است.';
+
+  @override
+  String get editUnavailableProtected =>
+      'فایل‌های دارای گذرواژه را نمی‌توان اینجا ویرایش کرد.';
+
+  @override
+  String get editPartLocked => 'این بخش را نمی‌توان اینجا ویرایش کرد.';
+
+  @override
+  String get editSaveFailed => 'نسخه ذخیره نشد. تغییرات شما هنوز اینجاست.';
+
+  @override
+  String get editSwitchedToUtf8 =>
+      'با UTF-8 ذخیره شد تا همهٔ نویسه‌ها حفظ شوند.';
+
+  @override
+  String get editCellStale =>
+      'وقتی نسخه را در Excel یا Google Sheets باز کنید به‌روز می‌شود.';
+
+  @override
+  String get editAddRow => 'افزودن سطر';
+
+  @override
+  String get editDeleteRow => 'حذف سطر';
+
+  @override
+  String get editClearRow => 'خالی کردن سطر';
+
+  @override
+  String get faqQuestion11 => 'می‌توانم فایل‌هایم را ویرایش کنم؟';
+
+  @override
+  String get faqAnswer11 =>
+      'بله. یک فایل Word، Excel، PowerPoint، CSV یا متنی را باز کنید و روی «ویرایش» بزنید. تغییرات شما به‌صورت یک نسخهٔ جدید ذخیره می‌شود و فایل اصلی همان‌طور که هست می‌ماند. تصویرها، نمودارها و طرح صفحه را نمی‌توان اینجا تغییر داد.\n\nبرای PDF، «ویرایش» این ابزارها را نشان می‌دهد: افزودن متن، امضا و مدیریت صفحه‌ها.';
 }

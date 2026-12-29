@@ -3760,4 +3760,75 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get categoryImage => 'Immagine';
+
+  @override
+  String get editAction => 'Modifica';
+
+  @override
+  String get editHint => 'Tocca ciò che vuoi modificare.';
+
+  @override
+  String editSavedAs(String name) {
+    return 'Salvato come $name';
+  }
+
+  @override
+  String get editLeaveTitle => 'Salvare le modifiche?';
+
+  @override
+  String get editLeaveBody =>
+      'Le modifiche vengono salvate come nuova copia. L\'originale resta com\'è.';
+
+  @override
+  String get editRestoreTitle => 'Continuare con le ultime modifiche?';
+
+  @override
+  String get editRestoreBody =>
+      'Hai modifiche a questo file che non sono state salvate.';
+
+  @override
+  String get editSignedWarning =>
+      'Questo file ha una firma digitale. La copia modificata non sarà più firmata.';
+
+  @override
+  String get editUnavailable => 'Questo file non può essere modificato qui.';
+
+  @override
+  String get editUnavailableTooLarge =>
+      'Questo file è troppo grande per essere modificato qui.';
+
+  @override
+  String get editUnavailableProtected =>
+      'I file con password non possono essere modificati qui.';
+
+  @override
+  String get editPartLocked => 'Questa parte non può essere modificata qui.';
+
+  @override
+  String get editSaveFailed =>
+      'Impossibile salvare la copia. Le tue modifiche sono ancora qui.';
+
+  @override
+  String get editSwitchedToUtf8 =>
+      'Salvato in UTF-8 per conservare tutti i caratteri.';
+
+  @override
+  String get editCellStale =>
+      'Si aggiorna quando apri la copia in Excel o Fogli Google.';
+
+  @override
+  String get editAddRow => 'Aggiungi riga';
+
+  @override
+  String get editDeleteRow => 'Elimina riga';
+
+  @override
+  String get editClearRow => 'Svuota riga';
+
+  @override
+  String get faqQuestion11 => 'Posso modificare i miei file?';
+
+  @override
+  String get faqAnswer11 =>
+      'Sì. Apri un file Word, Excel, PowerPoint, CSV o di testo e tocca «Modifica». Le modifiche vengono salvate come nuova copia e l\'originale resta com\'è. Immagini, grafici e layout della pagina non si possono modificare qui.\n\nPer un PDF, «Modifica» offre Aggiungi testo, Firma e Gestisci pagine.';
 }

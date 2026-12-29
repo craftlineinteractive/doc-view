@@ -3770,4 +3770,77 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get categoryImage => 'Εικόνα';
+
+  @override
+  String get editAction => 'Επεξεργασία';
+
+  @override
+  String get editHint => 'Πατήστε αυτό που θέλετε να αλλάξετε.';
+
+  @override
+  String editSavedAs(String name) {
+    return 'Αποθηκεύτηκε ως $name';
+  }
+
+  @override
+  String get editLeaveTitle => 'Αποθήκευση των αλλαγών σας;';
+
+  @override
+  String get editLeaveBody =>
+      'Οι αλλαγές σας αποθηκεύονται ως νέο αντίγραφο. Το αρχικό αρχείο μένει όπως είναι.';
+
+  @override
+  String get editRestoreTitle => 'Συνέχεια με τις τελευταίες αλλαγές σας;';
+
+  @override
+  String get editRestoreBody =>
+      'Έχετε αλλαγές σε αυτό το αρχείο που δεν αποθηκεύτηκαν.';
+
+  @override
+  String get editSignedWarning =>
+      'Αυτό το αρχείο έχει ψηφιακή υπογραφή. Το επεξεργασμένο αντίγραφο δεν θα είναι πλέον υπογεγραμμένο.';
+
+  @override
+  String get editUnavailable =>
+      'Δεν είναι δυνατή η επεξεργασία αυτού του αρχείου εδώ.';
+
+  @override
+  String get editUnavailableTooLarge =>
+      'Αυτό το αρχείο είναι πολύ μεγάλο για επεξεργασία εδώ.';
+
+  @override
+  String get editUnavailableProtected =>
+      'Δεν είναι δυνατή η επεξεργασία αρχείων με κωδικό πρόσβασης εδώ.';
+
+  @override
+  String get editPartLocked =>
+      'Δεν είναι δυνατή η επεξεργασία αυτού του τμήματος εδώ.';
+
+  @override
+  String get editSaveFailed =>
+      'Δεν ήταν δυνατή η αποθήκευση του αντιγράφου. Οι αλλαγές σας είναι ακόμα εδώ.';
+
+  @override
+  String get editSwitchedToUtf8 =>
+      'Αποθηκεύτηκε ως UTF-8 ώστε να διατηρηθούν όλοι οι χαρακτήρες.';
+
+  @override
+  String get editCellStale =>
+      'Ενημερώνεται όταν ανοίξετε το αντίγραφο στο Excel ή στα Υπολογιστικά φύλλα Google.';
+
+  @override
+  String get editAddRow => 'Προσθήκη γραμμής';
+
+  @override
+  String get editDeleteRow => 'Διαγραφή γραμμής';
+
+  @override
+  String get editClearRow => 'Εκκαθάριση γραμμής';
+
+  @override
+  String get faqQuestion11 => 'Μπορώ να επεξεργαστώ τα αρχεία μου;';
+
+  @override
+  String get faqAnswer11 =>
+      'Ναι. Ανοίξτε ένα αρχείο Word, Excel, PowerPoint, CSV ή κειμένου και πατήστε «Επεξεργασία». Οι αλλαγές σας αποθηκεύονται ως νέο αντίγραφο και το αρχικό αρχείο μένει όπως είναι. Οι εικόνες, τα γραφήματα και η διάταξη σελίδας δεν αλλάζουν εδώ.\n\nΓια PDF, η επιλογή «Επεξεργασία» προσφέρει: Προσθήκη κειμένου, Υπογραφή και Διαχείριση σελίδων.';
 }

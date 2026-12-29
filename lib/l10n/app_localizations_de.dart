@@ -3771,4 +3771,76 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get categoryImage => 'Bilder';
+
+  @override
+  String get editAction => 'Bearbeiten';
+
+  @override
+  String get editHint => 'Tippe auf das, was du ändern möchtest.';
+
+  @override
+  String editSavedAs(String name) {
+    return 'Gespeichert als $name';
+  }
+
+  @override
+  String get editLeaveTitle => 'Änderungen speichern?';
+
+  @override
+  String get editLeaveBody =>
+      'Deine Änderungen werden als neue Kopie gespeichert. Das Original bleibt, wie es ist.';
+
+  @override
+  String get editRestoreTitle => 'Letzte Änderungen fortsetzen?';
+
+  @override
+  String get editRestoreBody =>
+      'Du hast Änderungen an dieser Datei, die nicht gespeichert wurden.';
+
+  @override
+  String get editSignedWarning =>
+      'Diese Datei hat eine digitale Signatur. Die bearbeitete Kopie ist nicht mehr signiert.';
+
+  @override
+  String get editUnavailable =>
+      'Diese Datei kann hier nicht bearbeitet werden.';
+
+  @override
+  String get editUnavailableTooLarge =>
+      'Diese Datei ist zu groß, um sie hier zu bearbeiten.';
+
+  @override
+  String get editUnavailableProtected =>
+      'Dateien mit Passwort können hier nicht bearbeitet werden.';
+
+  @override
+  String get editPartLocked => 'Dieser Teil kann hier nicht bearbeitet werden.';
+
+  @override
+  String get editSaveFailed =>
+      'Die Kopie konnte nicht gespeichert werden. Deine Änderungen sind noch da.';
+
+  @override
+  String get editSwitchedToUtf8 =>
+      'Als UTF-8 gespeichert, damit alle Zeichen erhalten bleiben.';
+
+  @override
+  String get editCellStale =>
+      'Wird aktualisiert, wenn du die Kopie in Excel oder Google Sheets öffnest.';
+
+  @override
+  String get editAddRow => 'Zeile hinzufügen';
+
+  @override
+  String get editDeleteRow => 'Zeile löschen';
+
+  @override
+  String get editClearRow => 'Zeile leeren';
+
+  @override
+  String get faqQuestion11 => 'Kann ich meine Dateien bearbeiten?';
+
+  @override
+  String get faqAnswer11 =>
+      'Ja. Öffne eine Word-, Excel-, PowerPoint-, CSV- oder Textdatei und tippe auf „Bearbeiten“. Deine Änderungen werden als neue Kopie gespeichert, das Original bleibt, wie es ist. Bilder, Diagramme und Seitenlayout können hier nicht geändert werden.\n\nBei einer PDF bietet „Bearbeiten“ Text hinzufügen, Signieren und Seiten verwalten.';
 }

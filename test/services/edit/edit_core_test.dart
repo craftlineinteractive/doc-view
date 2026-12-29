@@ -5,63 +5,13 @@ import 'dart:typed_data';
 import 'package:docview/core/constants/file_types.dart';
 import 'package:docview/data/models/doc_file.dart';
 import 'package:docview/data/models/document_edit.dart';
-import 'package:docview/data/repositories/file_repository.dart';
 import 'package:docview/data/services/edit/document_editor.dart';
 import 'package:docview/data/services/edit/edit_draft_store.dart';
 import 'package:docview/data/services/edit/edited_copy_service.dart';
-import 'package:docview/data/services/pdf/pdf_output_service.dart';
-import 'package:docview/data/services/permission_service.dart';
-import 'package:docview/features/providers/providers.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 
-class _Repository implements FileRepository {
-  final saved = <String, DocFile>{};
-
-  @override
-  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
-
-  @override
-  Future<void> upsertBatch(List<DocFile> files) async {
-    for (final file in files) {
-      saved[file.path] = file;
-    }
-  }
-
-  @override
-  Future<DocFile?> getFileByPath(String path) async => saved[path];
-}
-
-class _Actions implements FileActionsController {
-  @override
-  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
-
-  @override
-  void invalidateAll() {}
-}
-
-class _Permissions implements PermissionService {
-  @override
-  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
-
-  @override
-  Future<bool> hasAllFilesAccess() async => true;
-}
-
-class _Output extends PdfOutputService {
-  _Output(this.dir, Directory public, _Repository repository)
-      : super(
-          repository: repository,
-          actionsController: _Actions(),
-          permissionService: _Permissions(),
-          publicDirectory: public,
-        );
-
-  final Directory dir;
-
-  @override
-  Future<Directory> getOutputDir() async => dir;
-}
+import '../../helpers/edit_environment.dart';
 
 /// Replaces the whole content. A text that contains "broken" fails the check.
 class _Editor implements DocumentEditor {
@@ -88,13 +38,14 @@ void main() {
   late Directory public;
   late File source;
   late DocFile original;
-  late _Repository repository;
+  late MemoryRepository repository;
   late EditedCopyService service;
 
   setUp(() {
-    root = Directory.systemTemp.createTempSync('edit_core_');
-    created = Directory(p.join(root.path, 'created'))..createSync();
-    public = Directory(p.join(root.path, 'public'))..createSync();
+    final environment = EditEnvironment();
+    root = environment.root;
+    created = environment.created;
+    public = environment.public;
     source = File(p.join(root.path, 'Report.docx'))
       ..writeAsStringSync('original');
     original = DocFile(
@@ -105,11 +56,9 @@ void main() {
       modified: source.lastModifiedSync(),
       category: FileCategory.word,
     );
-    repository = _Repository();
-    service = EditedCopyService(output: _Output(created, public, repository));
+    repository = environment.repository;
+    service = environment.copies;
   });
-
-  tearDown(() => root.deleteSync(recursive: true));
 
   Future<SavedCopy> save(String text, {SavedCopy? previous, DocFile? of}) =>
       service.save(

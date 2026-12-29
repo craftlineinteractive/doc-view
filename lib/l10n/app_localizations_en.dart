@@ -3718,6 +3718,76 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get categoryImage => 'Image';
+
+  @override
+  String get editAction => 'Edit';
+
+  @override
+  String get editHint => 'Tap what you want to change.';
+
+  @override
+  String editSavedAs(String name) {
+    return 'Saved as $name';
+  }
+
+  @override
+  String get editLeaveTitle => 'Save your changes?';
+
+  @override
+  String get editLeaveBody =>
+      'Your changes are saved as a new copy. The original stays as it is.';
+
+  @override
+  String get editRestoreTitle => 'Continue your last changes?';
+
+  @override
+  String get editRestoreBody =>
+      'You have changes to this file that were not saved.';
+
+  @override
+  String get editSignedWarning =>
+      'This file has a digital signature. The edited copy will no longer be signed.';
+
+  @override
+  String get editUnavailable => 'This file can\'t be edited here.';
+
+  @override
+  String get editUnavailableTooLarge => 'This file is too large to edit here.';
+
+  @override
+  String get editUnavailableProtected =>
+      'Files with a password can\'t be edited here.';
+
+  @override
+  String get editPartLocked => 'This part can\'t be edited here.';
+
+  @override
+  String get editSaveFailed =>
+      'The copy couldn\'t be saved. Your changes are still here.';
+
+  @override
+  String get editSwitchedToUtf8 =>
+      'Saved as UTF-8 so that all characters are kept.';
+
+  @override
+  String get editCellStale =>
+      'Updates when you open the copy in Excel or Google Sheets.';
+
+  @override
+  String get editAddRow => 'Add row';
+
+  @override
+  String get editDeleteRow => 'Delete row';
+
+  @override
+  String get editClearRow => 'Clear row';
+
+  @override
+  String get faqQuestion11 => 'Can I edit my files?';
+
+  @override
+  String get faqAnswer11 =>
+      'Yes. Open a Word, Excel, PowerPoint, CSV or text file and tap Edit. Your changes are saved as a new copy, and the original stays as it is. Pictures, charts and page design can\'t be changed here.\n\nFor a PDF, Edit offers Add text, Sign and Manage pages.';
 }
 
 /// The translations for English (`en_XA`).
@@ -7561,4 +7631,77 @@ class AppLocalizationsEnXa extends AppLocalizationsEn {
 
   @override
   String get categoryImage => '[Îɱàĝé ẋẋ]';
+
+  @override
+  String get editAction => '[Éđîţ ẋẋ]';
+
+  @override
+  String get editHint => '[Ťàþ ŵĥàţ ýôû ŵàñţ ţô çĥàñĝé. ẋẋẋẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String editSavedAs(String name) {
+    return '[Šàṽéđ àš $name ẋẋẋẋẋẋ]';
+  }
+
+  @override
+  String get editLeaveTitle => '[Šàṽé ýôûř çĥàñĝéš? ẋẋẋẋẋẋẋ]';
+
+  @override
+  String get editLeaveBody =>
+      '[Ýôûř çĥàñĝéš àřé šàṽéđ àš à ñéŵ çôþý. Ťĥé ôřîĝîñàł šţàýš àš îţ îš. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get editRestoreTitle => '[Çôñţîñûé ýôûř łàšţ çĥàñĝéš? ẋẋẋẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get editRestoreBody =>
+      '[Ýôû ĥàṽé çĥàñĝéš ţô ţĥîš ƒîłé ţĥàţ ŵéřé ñôţ šàṽéđ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get editSignedWarning =>
+      '[Ťĥîš ƒîłé ĥàš à đîĝîţàł šîĝñàţûřé. Ťĥé éđîţéđ çôþý ŵîłł ñô łôñĝéř ƀé šîĝñéđ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get editUnavailable =>
+      '[Ťĥîš ƒîłé çàñ\'ţ ƀé éđîţéđ ĥéřé. ẋẋẋẋẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get editUnavailableTooLarge =>
+      '[Ťĥîš ƒîłé îš ţôô łàřĝé ţô éđîţ ĥéřé. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get editUnavailableProtected =>
+      '[Ƒîłéš ŵîţĥ à þàššŵôřđ çàñ\'ţ ƀé éđîţéđ ĥéřé. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get editPartLocked =>
+      '[Ťĥîš þàřţ çàñ\'ţ ƀé éđîţéđ ĥéřé. ẋẋẋẋẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get editSaveFailed =>
+      '[Ťĥé çôþý çôûłđñ\'ţ ƀé šàṽéđ. Ýôûř çĥàñĝéš àřé šţîłł ĥéřé. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get editSwitchedToUtf8 =>
+      '[Šàṽéđ àš ÛŤƑ-8 šô ţĥàţ àłł çĥàřàçţéřš àřé ƙéþţ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get editCellStale =>
+      '[Ûþđàţéš ŵĥéñ ýôû ôþéñ ţĥé çôþý îñ Éẋçéł ôř Ĝôôĝłé Šĥééţš. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get editAddRow => '[Åđđ řôŵ ẋẋẋ]';
+
+  @override
+  String get editDeleteRow => '[Ðéłéţé řôŵ ẋẋẋẋ]';
+
+  @override
+  String get editClearRow => '[Çłéàř řôŵ ẋẋẋẋ]';
+
+  @override
+  String get faqQuestion11 => '[Çàñ Î éđîţ ɱý ƒîłéš? ẋẋẋẋẋẋẋẋ]';
+
+  @override
+  String get faqAnswer11 =>
+      '[Ýéš. Öþéñ à Ŵôřđ, Éẋçéł, ÞôŵéřÞôîñţ, ÇŠṼ ôř ţéẋţ ƒîłé àñđ ţàþ Éđîţ. Ýôûř çĥàñĝéš àřé šàṽéđ àš à ñéŵ çôþý, àñđ ţĥé ôřîĝîñàł šţàýš àš îţ îš. Þîçţûřéš, çĥàřţš àñđ þàĝé đéšîĝñ çàñ\'ţ ƀé çĥàñĝéđ ĥéřé.\n\nƑôř à ÞÐƑ, Éđîţ ôƒƒéřš Åđđ ţéẋţ, Šîĝñ àñđ Ṁàñàĝé þàĝéš. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]';
 }

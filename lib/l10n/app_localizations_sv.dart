@@ -3723,4 +3723,76 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get categoryImage => 'Bild';
+
+  @override
+  String get editAction => 'Redigera';
+
+  @override
+  String get editHint => 'Tryck på det du vill ändra.';
+
+  @override
+  String editSavedAs(String name) {
+    return 'Sparad som $name';
+  }
+
+  @override
+  String get editLeaveTitle => 'Vill du spara ändringarna?';
+
+  @override
+  String get editLeaveBody =>
+      'Ändringarna sparas som en ny kopia. Originalet förblir som det är.';
+
+  @override
+  String get editRestoreTitle =>
+      'Vill du fortsätta med dina senaste ändringar?';
+
+  @override
+  String get editRestoreBody =>
+      'Du har ändringar i den här filen som inte sparades.';
+
+  @override
+  String get editSignedWarning =>
+      'Den här filen har en digital signatur. Den redigerade kopian är inte längre signerad.';
+
+  @override
+  String get editUnavailable => 'Den här filen kan inte redigeras här.';
+
+  @override
+  String get editUnavailableTooLarge =>
+      'Den här filen är för stor för att redigeras här.';
+
+  @override
+  String get editUnavailableProtected =>
+      'Filer med lösenord kan inte redigeras här.';
+
+  @override
+  String get editPartLocked => 'Den här delen kan inte redigeras här.';
+
+  @override
+  String get editSaveFailed =>
+      'Kopian kunde inte sparas. Dina ändringar finns kvar här.';
+
+  @override
+  String get editSwitchedToUtf8 =>
+      'Sparad som UTF-8 så att alla tecken behålls.';
+
+  @override
+  String get editCellStale =>
+      'Uppdateras när du öppnar kopian i Excel eller Google Kalkylark.';
+
+  @override
+  String get editAddRow => 'Lägg till rad';
+
+  @override
+  String get editDeleteRow => 'Ta bort rad';
+
+  @override
+  String get editClearRow => 'Töm rad';
+
+  @override
+  String get faqQuestion11 => 'Kan jag redigera mina filer?';
+
+  @override
+  String get faqAnswer11 =>
+      'Ja. Öppna en Word-, Excel-, PowerPoint-, CSV- eller textfil och tryck på ”Redigera”. Ändringarna sparas som en ny kopia och originalet förblir som det är. Bilder, diagram och sidlayout kan inte ändras här.\n\nFör en PDF erbjuder ”Redigera” Lägg till text, Signera och Hantera sidor.';
 }

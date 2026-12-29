@@ -3706,4 +3706,75 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get categoryImage => 'Imej';
+
+  @override
+  String get editAction => 'Edit';
+
+  @override
+  String get editHint => 'Ketik pada bahagian yang ingin anda ubah.';
+
+  @override
+  String editSavedAs(String name) {
+    return 'Disimpan sebagai $name';
+  }
+
+  @override
+  String get editLeaveTitle => 'Simpan perubahan anda?';
+
+  @override
+  String get editLeaveBody =>
+      'Perubahan anda disimpan sebagai salinan baharu. Fail asal kekal seperti sedia ada.';
+
+  @override
+  String get editRestoreTitle => 'Teruskan perubahan terakhir anda?';
+
+  @override
+  String get editRestoreBody =>
+      'Terdapat perubahan pada fail ini yang belum disimpan.';
+
+  @override
+  String get editSignedWarning =>
+      'Fail ini mempunyai tandatangan digital. Salinan yang diedit tidak lagi bertandatangan.';
+
+  @override
+  String get editUnavailable => 'Fail ini tidak dapat diedit di sini.';
+
+  @override
+  String get editUnavailableTooLarge =>
+      'Fail ini terlalu besar untuk diedit di sini.';
+
+  @override
+  String get editUnavailableProtected =>
+      'Fail dengan kata laluan tidak dapat diedit di sini.';
+
+  @override
+  String get editPartLocked => 'Bahagian ini tidak dapat diedit di sini.';
+
+  @override
+  String get editSaveFailed =>
+      'Salinan tidak dapat disimpan. Perubahan anda masih ada di sini.';
+
+  @override
+  String get editSwitchedToUtf8 =>
+      'Disimpan sebagai UTF-8 supaya semua aksara dikekalkan.';
+
+  @override
+  String get editCellStale =>
+      'Dikemas kini apabila anda membuka salinan dalam Excel atau Google Sheets.';
+
+  @override
+  String get editAddRow => 'Tambah baris';
+
+  @override
+  String get editDeleteRow => 'Padam baris';
+
+  @override
+  String get editClearRow => 'Kosongkan baris';
+
+  @override
+  String get faqQuestion11 => 'Bolehkah saya mengedit fail saya?';
+
+  @override
+  String get faqAnswer11 =>
+      'Ya. Buka fail Word, Excel, PowerPoint, CSV atau teks dan ketik “Edit”. Perubahan anda disimpan sebagai salinan baharu dan fail asal kekal seperti sedia ada. Gambar, carta dan reka bentuk halaman tidak dapat diubah di sini.\n\nUntuk PDF, “Edit” menawarkan Tambah Teks, Tandatangan dan Urus Halaman.';
 }

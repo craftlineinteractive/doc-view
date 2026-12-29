@@ -3753,4 +3753,74 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get categoryImage => 'ചിത്രം';
+
+  @override
+  String get editAction => 'എഡിറ്റ്';
+
+  @override
+  String get editHint => 'മാറ്റേണ്ട ഭാഗത്ത് ടാപ്പ് ചെയ്യുക.';
+
+  @override
+  String editSavedAs(String name) {
+    return '$name എന്ന പേരിൽ സേവ് ചെയ്തു';
+  }
+
+  @override
+  String get editLeaveTitle => 'നിങ്ങളുടെ മാറ്റങ്ങൾ സേവ് ചെയ്യണോ?';
+
+  @override
+  String get editLeaveBody =>
+      'നിങ്ങളുടെ മാറ്റങ്ങൾ പുതിയൊരു പകർപ്പായി സേവ് ചെയ്യും. യഥാർത്ഥ ഫയൽ അതേപടി തുടരും.';
+
+  @override
+  String get editRestoreTitle => 'അവസാനം വരുത്തിയ മാറ്റങ്ങൾ തുടരണോ?';
+
+  @override
+  String get editRestoreBody => 'ഈ ഫയലിൽ സേവ് ചെയ്യാത്ത മാറ്റങ്ങളുണ്ട്.';
+
+  @override
+  String get editSignedWarning =>
+      'ഈ ഫയലിൽ ഡിജിറ്റൽ ഒപ്പുണ്ട്. എഡിറ്റ് ചെയ്ത പകർപ്പിൽ ആ ഒപ്പ് ഉണ്ടാകില്ല.';
+
+  @override
+  String get editUnavailable => 'ഈ ഫയൽ ഇവിടെ എഡിറ്റ് ചെയ്യാനാകില്ല.';
+
+  @override
+  String get editUnavailableTooLarge =>
+      'ഇവിടെ എഡിറ്റ് ചെയ്യാൻ ഈ ഫയൽ വളരെ വലുതാണ്.';
+
+  @override
+  String get editUnavailableProtected =>
+      'പാസ്‌വേഡുള്ള ഫയലുകൾ ഇവിടെ എഡിറ്റ് ചെയ്യാനാകില്ല.';
+
+  @override
+  String get editPartLocked => 'ഈ ഭാഗം ഇവിടെ എഡിറ്റ് ചെയ്യാനാകില്ല.';
+
+  @override
+  String get editSaveFailed =>
+      'പകർപ്പ് സേവ് ചെയ്യാനായില്ല. നിങ്ങളുടെ മാറ്റങ്ങൾ ഇപ്പോഴും ഇവിടെയുണ്ട്.';
+
+  @override
+  String get editSwitchedToUtf8 =>
+      'എല്ലാ അക്ഷരങ്ങളും നിലനിർത്താൻ UTF-8 ആയി സേവ് ചെയ്തു.';
+
+  @override
+  String get editCellStale =>
+      'പകർപ്പ് Excel അല്ലെങ്കിൽ Google Sheets-ൽ തുറക്കുമ്പോൾ ഇത് പുതുക്കപ്പെടും.';
+
+  @override
+  String get editAddRow => 'വരി ചേർക്കുക';
+
+  @override
+  String get editDeleteRow => 'വരി ഇല്ലാതാക്കുക';
+
+  @override
+  String get editClearRow => 'വരി ശൂന്യമാക്കുക';
+
+  @override
+  String get faqQuestion11 => 'എനിക്ക് എന്റെ ഫയലുകൾ എഡിറ്റ് ചെയ്യാനാകുമോ?';
+
+  @override
+  String get faqAnswer11 =>
+      'അതെ. ഒരു Word, Excel, PowerPoint, CSV അല്ലെങ്കിൽ ടെക്സ്റ്റ് ഫയൽ തുറന്ന് “എഡിറ്റ്” ടാപ്പ് ചെയ്യുക. നിങ്ങളുടെ മാറ്റങ്ങൾ പുതിയൊരു പകർപ്പായി സേവ് ചെയ്യും, യഥാർത്ഥ ഫയൽ അതേപടി തുടരും. ചിത്രങ്ങളും ചാർട്ടുകളും പേജിന്റെ രൂപകൽപ്പനയും ഇവിടെ മാറ്റാനാകില്ല.\n\nPDF-ന് “എഡിറ്റ്” നൽകുന്നത്: ടെക്സ്റ്റ് ചേർക്കുക, ഒപ്പിടുക, പേജുകൾ നിയന്ത്രിക്കുക.';
 }

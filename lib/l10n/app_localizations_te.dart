@@ -3736,4 +3736,74 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get categoryImage => 'ఇమేజ్';
+
+  @override
+  String get editAction => 'సవరించండి';
+
+  @override
+  String get editHint => 'మార్చాలనుకున్న దానిపై నొక్కండి.';
+
+  @override
+  String editSavedAs(String name) {
+    return '$name పేరుతో సేవ్ అయింది';
+  }
+
+  @override
+  String get editLeaveTitle => 'మీ మార్పులను సేవ్ చేయాలా?';
+
+  @override
+  String get editLeaveBody =>
+      'మీ మార్పులు కొత్త కాపీగా సేవ్ అవుతాయి. అసలు ఫైల్ అలాగే ఉంటుంది.';
+
+  @override
+  String get editRestoreTitle => 'మీ చివరి మార్పులను కొనసాగించాలా?';
+
+  @override
+  String get editRestoreBody => 'ఈ ఫైల్‌లో సేవ్ కాని మార్పులు ఉన్నాయి.';
+
+  @override
+  String get editSignedWarning =>
+      'ఈ ఫైల్‌లో డిజిటల్ సంతకం ఉంది. సవరించిన కాపీలో ఆ సంతకం ఉండదు.';
+
+  @override
+  String get editUnavailable => 'ఈ ఫైల్‌ను ఇక్కడ సవరించలేరు.';
+
+  @override
+  String get editUnavailableTooLarge =>
+      'ఇక్కడ సవరించడానికి ఈ ఫైల్ చాలా పెద్దది.';
+
+  @override
+  String get editUnavailableProtected =>
+      'పాస్‌వర్డ్ ఉన్న ఫైల్‌లను ఇక్కడ సవరించలేరు.';
+
+  @override
+  String get editPartLocked => 'ఈ భాగాన్ని ఇక్కడ సవరించలేరు.';
+
+  @override
+  String get editSaveFailed =>
+      'కాపీని సేవ్ చేయలేకపోయాము. మీ మార్పులు ఇంకా ఇక్కడే ఉన్నాయి.';
+
+  @override
+  String get editSwitchedToUtf8 =>
+      'అన్ని అక్షరాలు ఉండేలా UTF-8 గా సేవ్ అయింది.';
+
+  @override
+  String get editCellStale =>
+      'మీరు కాపీని Excel లేదా Google Sheets లో తెరిచినప్పుడు ఇది అప్‌డేట్ అవుతుంది.';
+
+  @override
+  String get editAddRow => 'వరుసను జోడించండి';
+
+  @override
+  String get editDeleteRow => 'వరుసను తొలగించండి';
+
+  @override
+  String get editClearRow => 'వరుసను ఖాళీ చేయండి';
+
+  @override
+  String get faqQuestion11 => 'నేను నా ఫైల్‌లను సవరించవచ్చా?';
+
+  @override
+  String get faqAnswer11 =>
+      'అవును. Word, Excel, PowerPoint, CSV లేదా టెక్స్ట్ ఫైల్‌ను తెరిచి “సవరించండి” నొక్కండి. మీ మార్పులు కొత్త కాపీగా సేవ్ అవుతాయి, అసలు ఫైల్ అలాగే ఉంటుంది. చిత్రాలు, చార్ట్‌లు, పేజీ డిజైన్‌ను ఇక్కడ మార్చలేరు.\n\nPDF కోసం “సవరించండి” లో వచనం జోడించండి, సంతకం, పేజీలను నిర్వహించండి ఉంటాయి.';
 }

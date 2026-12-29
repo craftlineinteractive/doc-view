@@ -3743,4 +3743,74 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get categoryImage => 'इमेज';
+
+  @override
+  String get editAction => 'संपादन करें';
+
+  @override
+  String get editHint => 'जो बदलना है उस पर टैप करें।';
+
+  @override
+  String editSavedAs(String name) {
+    return '$name नाम से सेव किया गया';
+  }
+
+  @override
+  String get editLeaveTitle => 'अपने बदलाव सेव करें?';
+
+  @override
+  String get editLeaveBody =>
+      'आपके बदलाव एक नई कॉपी में सेव होते हैं। मूल फ़ाइल जैसी है वैसी ही रहती है।';
+
+  @override
+  String get editRestoreTitle => 'अपने पिछले बदलाव जारी रखें?';
+
+  @override
+  String get editRestoreBody => 'इस फ़ाइल में आपके कुछ बदलाव सेव नहीं हुए थे।';
+
+  @override
+  String get editSignedWarning =>
+      'इस फ़ाइल में डिजिटल हस्ताक्षर है। संपादित कॉपी में यह हस्ताक्षर नहीं रहेगा।';
+
+  @override
+  String get editUnavailable => 'इस फ़ाइल को यहाँ संपादित नहीं किया जा सकता।';
+
+  @override
+  String get editUnavailableTooLarge =>
+      'यह फ़ाइल यहाँ संपादित करने के लिए बहुत बड़ी है।';
+
+  @override
+  String get editUnavailableProtected =>
+      'पासवर्ड वाली फ़ाइलें यहाँ संपादित नहीं की जा सकतीं।';
+
+  @override
+  String get editPartLocked => 'इस हिस्से को यहाँ संपादित नहीं किया जा सकता।';
+
+  @override
+  String get editSaveFailed =>
+      'कॉपी सेव नहीं हो सकी। आपके बदलाव अभी भी यहीं हैं।';
+
+  @override
+  String get editSwitchedToUtf8 =>
+      'UTF-8 में सेव किया गया ताकि सभी अक्षर बने रहें।';
+
+  @override
+  String get editCellStale =>
+      'कॉपी को Excel या Google Sheets में खोलने पर यह अपडेट होगा।';
+
+  @override
+  String get editAddRow => 'पंक्ति जोड़ें';
+
+  @override
+  String get editDeleteRow => 'पंक्ति हटाएँ';
+
+  @override
+  String get editClearRow => 'पंक्ति खाली करें';
+
+  @override
+  String get faqQuestion11 => 'क्या मैं अपनी फ़ाइलें संपादित कर सकता/सकती हूँ?';
+
+  @override
+  String get faqAnswer11 =>
+      'हाँ। Word, Excel, PowerPoint, CSV या टेक्स्ट फ़ाइल खोलें और “संपादन करें” पर टैप करें। आपके बदलाव एक नई कॉपी में सेव होते हैं और मूल फ़ाइल जैसी है वैसी ही रहती है। चित्र, चार्ट और पेज का डिज़ाइन यहाँ नहीं बदला जा सकता।\n\nPDF के लिए “संपादन करें” में टेक्स्ट जोड़ें, हस्ताक्षर करें और पेज प्रबंधित करें मिलते हैं।';
 }

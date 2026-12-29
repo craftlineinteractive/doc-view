@@ -6304,6 +6304,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Image'**
   String get categoryImage;
+
+  /// Button in the bottom row of a document that starts changing its content
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get editAction;
+
+  /// Short message when editing a table, Word file or presentation starts
+  ///
+  /// In en, this message translates to:
+  /// **'Tap what you want to change.'**
+  String get editHint;
+
+  /// Message after the edited copy is saved
+  ///
+  /// In en, this message translates to:
+  /// **'Saved as {name}'**
+  String editSavedAs(String name);
+
+  /// Title of the question when leaving with unsaved changes
+  ///
+  /// In en, this message translates to:
+  /// **'Save your changes?'**
+  String get editLeaveTitle;
+
+  /// Text of the question when leaving with unsaved changes
+  ///
+  /// In en, this message translates to:
+  /// **'Your changes are saved as a new copy. The original stays as it is.'**
+  String get editLeaveBody;
+
+  /// Title of the question when unsaved changes from an earlier time are found
+  ///
+  /// In en, this message translates to:
+  /// **'Continue your last changes?'**
+  String get editRestoreTitle;
+
+  /// Text of the question when unsaved changes from an earlier time are found
+  ///
+  /// In en, this message translates to:
+  /// **'You have changes to this file that were not saved.'**
+  String get editRestoreBody;
+
+  /// Warning before editing a digitally signed file
+  ///
+  /// In en, this message translates to:
+  /// **'This file has a digital signature. The edited copy will no longer be signed.'**
+  String get editSignedWarning;
+
+  /// Message when a file can't be edited for a technical reason
+  ///
+  /// In en, this message translates to:
+  /// **'This file can\'t be edited here.'**
+  String get editUnavailable;
+
+  /// Message when a file is too large to edit
+  ///
+  /// In en, this message translates to:
+  /// **'This file is too large to edit here.'**
+  String get editUnavailableTooLarge;
+
+  /// Message when a file with a password can't be edited
+  ///
+  /// In en, this message translates to:
+  /// **'Files with a password can\'t be edited here.'**
+  String get editUnavailableProtected;
+
+  /// Message after tapping a part that can't be edited
+  ///
+  /// In en, this message translates to:
+  /// **'This part can\'t be edited here.'**
+  String get editPartLocked;
+
+  /// Message when saving the edited copy failed
+  ///
+  /// In en, this message translates to:
+  /// **'The copy couldn\'t be saved. Your changes are still here.'**
+  String get editSaveFailed;
+
+  /// Message when a text file needed another character encoding; keep UTF-8
+  ///
+  /// In en, this message translates to:
+  /// **'Saved as UTF-8 so that all characters are kept.'**
+  String get editSwitchedToUtf8;
+
+  /// Shown for a cell whose formula this app can't calculate
+  ///
+  /// In en, this message translates to:
+  /// **'Updates when you open the copy in Excel or Google Sheets.'**
+  String get editCellStale;
+
+  /// Adds an empty row to a table
+  ///
+  /// In en, this message translates to:
+  /// **'Add row'**
+  String get editAddRow;
+
+  /// Removes a row from a table
+  ///
+  /// In en, this message translates to:
+  /// **'Delete row'**
+  String get editDeleteRow;
+
+  /// Empties all cells of a row in a table
+  ///
+  /// In en, this message translates to:
+  /// **'Clear row'**
+  String get editClearRow;
+
+  /// FAQ question about editing
+  ///
+  /// In en, this message translates to:
+  /// **'Can I edit my files?'**
+  String get faqQuestion11;
+
+  /// FAQ answer about editing
+  ///
+  /// In en, this message translates to:
+  /// **'Yes. Open a Word, Excel, PowerPoint, CSV or text file and tap Edit. Your changes are saved as a new copy, and the original stays as it is. Pictures, charts and page design can\'t be changed here.\n\nFor a PDF, Edit offers Add text, Sign and Manage pages.'**
+  String get faqAnswer11;
 }
 
 class _AppLocalizationsDelegate

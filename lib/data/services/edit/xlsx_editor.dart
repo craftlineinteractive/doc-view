@@ -45,6 +45,9 @@ class XlsxEditor implements DocumentEditor {
   /// not calculate them. Filled by [apply].
   Set<CellCoordinate> staleCells(int sheet) => _stale[sheet] ?? const {};
 
+  /// [staleCells] of every sheet that has some.
+  Map<int, Set<CellCoordinate>> get allStaleCells => _stale;
+
   SheetLocks locksOf(int sheet) {
     final workbook = _Workbook(OoxmlPackage(_bytes));
     return sheet < workbook.sheets.length

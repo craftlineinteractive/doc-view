@@ -3718,4 +3718,74 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get categoryImage => 'تصویر';
+
+  @override
+  String get editAction => 'ترمیم';
+
+  @override
+  String get editHint => 'جو بدلنا ہو اس پر ٹیپ کریں۔';
+
+  @override
+  String editSavedAs(String name) {
+    return '$name کے نام سے محفوظ ہو گیا';
+  }
+
+  @override
+  String get editLeaveTitle => 'اپنی تبدیلیاں محفوظ کریں؟';
+
+  @override
+  String get editLeaveBody =>
+      'آپ کی تبدیلیاں ایک نئی کاپی کے طور پر محفوظ ہوتی ہیں۔ اصل فائل ویسی ہی رہتی ہے۔';
+
+  @override
+  String get editRestoreTitle => 'اپنی پچھلی تبدیلیاں جاری رکھیں؟';
+
+  @override
+  String get editRestoreBody =>
+      'اس فائل میں آپ کی کچھ تبدیلیاں محفوظ نہیں ہوئی تھیں۔';
+
+  @override
+  String get editSignedWarning =>
+      'اس فائل میں ڈیجیٹل دستخط ہے۔ ترمیم شدہ کاپی پر یہ دستخط نہیں رہے گا۔';
+
+  @override
+  String get editUnavailable => 'اس فائل میں یہاں ترمیم نہیں ہو سکتی۔';
+
+  @override
+  String get editUnavailableTooLarge => 'یہ فائل یہاں ترمیم کے لیے بہت بڑی ہے۔';
+
+  @override
+  String get editUnavailableProtected =>
+      'پاس ورڈ والی فائلوں میں یہاں ترمیم نہیں ہو سکتی۔';
+
+  @override
+  String get editPartLocked => 'اس حصے میں یہاں ترمیم نہیں ہو سکتی۔';
+
+  @override
+  String get editSaveFailed =>
+      'کاپی محفوظ نہیں ہو سکی۔ آپ کی تبدیلیاں اب بھی یہیں ہیں۔';
+
+  @override
+  String get editSwitchedToUtf8 =>
+      'تمام حروف برقرار رکھنے کے لیے UTF-8 میں محفوظ کیا گیا۔';
+
+  @override
+  String get editCellStale =>
+      'جب آپ کاپی کو Excel یا Google Sheets میں کھولیں گے تو یہ اپ ڈیٹ ہوگا۔';
+
+  @override
+  String get editAddRow => 'قطار شامل کریں';
+
+  @override
+  String get editDeleteRow => 'قطار حذف کریں';
+
+  @override
+  String get editClearRow => 'قطار خالی کریں';
+
+  @override
+  String get faqQuestion11 => 'کیا میں اپنی فائلوں میں ترمیم کر سکتا/سکتی ہوں؟';
+
+  @override
+  String get faqAnswer11 =>
+      'جی ہاں۔ Word، Excel، PowerPoint، CSV یا ٹیکسٹ فائل کھولیں اور ”ترمیم“ پر ٹیپ کریں۔ آپ کی تبدیلیاں ایک نئی کاپی کے طور پر محفوظ ہوتی ہیں اور اصل فائل ویسی ہی رہتی ہے۔ تصویریں، چارٹ اور صفحے کا ڈیزائن یہاں نہیں بدلا جا سکتا۔\n\nPDF کے لیے ”ترمیم“ میں متن شامل کریں، دستخط اور صفحات کا نظم ملتے ہیں۔';
 }

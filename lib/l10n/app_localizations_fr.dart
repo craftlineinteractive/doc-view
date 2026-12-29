@@ -3791,4 +3791,75 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get categoryImage => 'Images';
+
+  @override
+  String get editAction => 'Modifier';
+
+  @override
+  String get editHint => 'Touchez ce que vous voulez modifier.';
+
+  @override
+  String editSavedAs(String name) {
+    return 'Enregistré sous $name';
+  }
+
+  @override
+  String get editLeaveTitle => 'Enregistrer vos modifications ?';
+
+  @override
+  String get editLeaveBody =>
+      'Vos modifications sont enregistrées dans une nouvelle copie. L\'original reste tel quel.';
+
+  @override
+  String get editRestoreTitle => 'Reprendre vos dernières modifications ?';
+
+  @override
+  String get editRestoreBody =>
+      'Vous avez des modifications non enregistrées dans ce fichier.';
+
+  @override
+  String get editSignedWarning =>
+      'Ce fichier contient une signature numérique. La copie modifiée ne sera plus signée.';
+
+  @override
+  String get editUnavailable => 'Ce fichier ne peut pas être modifié ici.';
+
+  @override
+  String get editUnavailableTooLarge =>
+      'Ce fichier est trop volumineux pour être modifié ici.';
+
+  @override
+  String get editUnavailableProtected =>
+      'Les fichiers avec mot de passe ne peuvent pas être modifiés ici.';
+
+  @override
+  String get editPartLocked => 'Cette partie ne peut pas être modifiée ici.';
+
+  @override
+  String get editSaveFailed =>
+      'La copie n\'a pas pu être enregistrée. Vos modifications sont toujours là.';
+
+  @override
+  String get editSwitchedToUtf8 =>
+      'Enregistré en UTF-8 pour conserver tous les caractères.';
+
+  @override
+  String get editCellStale =>
+      'Se met à jour quand vous ouvrez la copie dans Excel ou Google Sheets.';
+
+  @override
+  String get editAddRow => 'Ajouter une ligne';
+
+  @override
+  String get editDeleteRow => 'Supprimer la ligne';
+
+  @override
+  String get editClearRow => 'Vider la ligne';
+
+  @override
+  String get faqQuestion11 => 'Puis-je modifier mes fichiers ?';
+
+  @override
+  String get faqAnswer11 =>
+      'Oui. Ouvrez un fichier Word, Excel, PowerPoint, CSV ou texte et touchez « Modifier ». Vos modifications sont enregistrées dans une nouvelle copie et l\'original reste tel quel. Les images, les graphiques et la mise en page ne peuvent pas être modifiés ici.\n\nPour un PDF, « Modifier » propose Ajouter du texte, Signer et Gérer les pages.';
 }

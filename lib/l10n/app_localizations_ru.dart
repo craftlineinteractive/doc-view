@@ -3751,4 +3751,74 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get categoryImage => 'Фото';
+
+  @override
+  String get editAction => 'Изменить';
+
+  @override
+  String get editHint => 'Нажмите на то, что хотите изменить.';
+
+  @override
+  String editSavedAs(String name) {
+    return 'Сохранено как $name';
+  }
+
+  @override
+  String get editLeaveTitle => 'Сохранить изменения?';
+
+  @override
+  String get editLeaveBody =>
+      'Изменения сохраняются в новой копии. Оригинал остаётся без изменений.';
+
+  @override
+  String get editRestoreTitle => 'Продолжить последние изменения?';
+
+  @override
+  String get editRestoreBody => 'В этом файле есть несохранённые изменения.';
+
+  @override
+  String get editSignedWarning =>
+      'У этого файла есть цифровая подпись. Изменённая копия больше не будет подписана.';
+
+  @override
+  String get editUnavailable => 'Этот файл нельзя изменить здесь.';
+
+  @override
+  String get editUnavailableTooLarge =>
+      'Этот файл слишком большой, чтобы изменить его здесь.';
+
+  @override
+  String get editUnavailableProtected =>
+      'Файлы с паролем нельзя изменить здесь.';
+
+  @override
+  String get editPartLocked => 'Эту часть нельзя изменить здесь.';
+
+  @override
+  String get editSaveFailed =>
+      'Не удалось сохранить копию. Ваши изменения остались здесь.';
+
+  @override
+  String get editSwitchedToUtf8 =>
+      'Сохранено в UTF-8, чтобы не потерять ни одного символа.';
+
+  @override
+  String get editCellStale =>
+      'Обновится, когда вы откроете копию в Excel или Google Таблицах.';
+
+  @override
+  String get editAddRow => 'Добавить строку';
+
+  @override
+  String get editDeleteRow => 'Удалить строку';
+
+  @override
+  String get editClearRow => 'Очистить строку';
+
+  @override
+  String get faqQuestion11 => 'Можно ли изменять файлы?';
+
+  @override
+  String get faqAnswer11 =>
+      'Да. Откройте файл Word, Excel, PowerPoint, CSV или текстовый файл и нажмите «Изменить». Изменения сохраняются в новой копии, а оригинал остаётся без изменений. Картинки, диаграммы и оформление страниц здесь изменить нельзя.\n\nДля PDF кнопка «Изменить» предлагает: «Добавить текст», «Подпись» и «Страницы PDF».';
 }

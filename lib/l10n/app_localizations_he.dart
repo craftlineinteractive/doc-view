@@ -3676,4 +3676,71 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get categoryImage => 'תמונה';
+
+  @override
+  String get editAction => 'עריכה';
+
+  @override
+  String get editHint => 'הקישו על מה שתרצו לשנות.';
+
+  @override
+  String editSavedAs(String name) {
+    return 'נשמר בשם $name';
+  }
+
+  @override
+  String get editLeaveTitle => 'לשמור את השינויים?';
+
+  @override
+  String get editLeaveBody =>
+      'השינויים נשמרים כעותק חדש. הקובץ המקורי נשאר כפי שהוא.';
+
+  @override
+  String get editRestoreTitle => 'להמשיך עם השינויים האחרונים?';
+
+  @override
+  String get editRestoreBody => 'יש לך שינויים בקובץ הזה שלא נשמרו.';
+
+  @override
+  String get editSignedWarning =>
+      'לקובץ הזה יש חתימה דיגיטלית. העותק הערוך כבר לא יהיה חתום.';
+
+  @override
+  String get editUnavailable => 'אי אפשר לערוך את הקובץ הזה כאן.';
+
+  @override
+  String get editUnavailableTooLarge => 'הקובץ הזה גדול מדי לעריכה כאן.';
+
+  @override
+  String get editUnavailableProtected => 'אי אפשר לערוך כאן קבצים עם סיסמה.';
+
+  @override
+  String get editPartLocked => 'אי אפשר לערוך את החלק הזה כאן.';
+
+  @override
+  String get editSaveFailed =>
+      'לא ניתן היה לשמור את העותק. השינויים עדיין כאן.';
+
+  @override
+  String get editSwitchedToUtf8 => 'נשמר בקידוד UTF-8 כדי לשמור על כל התווים.';
+
+  @override
+  String get editCellStale =>
+      'יתעדכן כשתפתחו את העותק ב-Excel או ב-Google Sheets.';
+
+  @override
+  String get editAddRow => 'הוספת שורה';
+
+  @override
+  String get editDeleteRow => 'מחיקת שורה';
+
+  @override
+  String get editClearRow => 'ניקוי שורה';
+
+  @override
+  String get faqQuestion11 => 'אפשר לערוך את הקבצים שלי?';
+
+  @override
+  String get faqAnswer11 =>
+      'כן. פתחו קובץ Word‏, Excel‏, PowerPoint‏, CSV או קובץ טקסט והקישו על ״עריכה״. השינויים נשמרים כעותק חדש, והקובץ המקורי נשאר כפי שהוא. אי אפשר לשנות כאן תמונות, תרשימים ועיצוב עמוד.\n\nבקובץ PDF, ״עריכה״ מציע: הוספת טקסט, חתימה וניהול עמודים.';
 }

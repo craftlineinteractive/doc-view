@@ -3705,4 +3705,73 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get categoryImage => 'صور';
+
+  @override
+  String get editAction => 'تحرير';
+
+  @override
+  String get editHint => 'اضغط على ما تريد تغييره.';
+
+  @override
+  String editSavedAs(String name) {
+    return 'تم الحفظ باسم $name';
+  }
+
+  @override
+  String get editLeaveTitle => 'هل تريد حفظ تغييراتك؟';
+
+  @override
+  String get editLeaveBody =>
+      'تُحفظ تغييراتك كنسخة جديدة، ويبقى الملف الأصلي كما هو.';
+
+  @override
+  String get editRestoreTitle => 'هل تريد متابعة تغييراتك الأخيرة؟';
+
+  @override
+  String get editRestoreBody => 'لديك تغييرات على هذا الملف لم تُحفظ.';
+
+  @override
+  String get editSignedWarning =>
+      'يحتوي هذا الملف على توقيع رقمي. لن تكون النسخة المعدّلة موقّعة بعد الآن.';
+
+  @override
+  String get editUnavailable => 'لا يمكن تحرير هذا الملف هنا.';
+
+  @override
+  String get editUnavailableTooLarge =>
+      'هذا الملف كبير جدًا ولا يمكن تحريره هنا.';
+
+  @override
+  String get editUnavailableProtected =>
+      'لا يمكن هنا تحرير الملفات المحمية بكلمة مرور.';
+
+  @override
+  String get editPartLocked => 'لا يمكن تحرير هذا الجزء هنا.';
+
+  @override
+  String get editSaveFailed => 'تعذّر حفظ النسخة. تغييراتك ما زالت هنا.';
+
+  @override
+  String get editSwitchedToUtf8 =>
+      'تم الحفظ بترميز UTF-8 للاحتفاظ بجميع الأحرف.';
+
+  @override
+  String get editCellStale =>
+      'يتحدّث عند فتح النسخة في Excel أو جداول بيانات Google.';
+
+  @override
+  String get editAddRow => 'إضافة صف';
+
+  @override
+  String get editDeleteRow => 'حذف الصف';
+
+  @override
+  String get editClearRow => 'إفراغ الصف';
+
+  @override
+  String get faqQuestion11 => 'هل يمكنني تحرير ملفاتي؟';
+
+  @override
+  String get faqAnswer11 =>
+      'نعم. افتح ملف Word أو Excel أو PowerPoint أو CSV أو ملفًا نصيًا واضغط على «تحرير». تُحفظ تغييراتك كنسخة جديدة، ويبقى الملف الأصلي كما هو. لا يمكن هنا تغيير الصور والمخططات وتصميم الصفحة.\n\nفي ملفات PDF، يعرض «تحرير» الأدوات: إضافة نص وتوقيع وإدارة الصفحات.';
 }

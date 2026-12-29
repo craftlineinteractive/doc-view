@@ -3790,4 +3790,75 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get categoryImage => 'Imagine';
+
+  @override
+  String get editAction => 'Editează';
+
+  @override
+  String get editHint => 'Atinge ce vrei să modifici.';
+
+  @override
+  String editSavedAs(String name) {
+    return 'Salvat ca $name';
+  }
+
+  @override
+  String get editLeaveTitle => 'Salvezi modificările?';
+
+  @override
+  String get editLeaveBody =>
+      'Modificările se salvează ca o copie nouă. Originalul rămâne așa cum este.';
+
+  @override
+  String get editRestoreTitle => 'Continui ultimele modificări?';
+
+  @override
+  String get editRestoreBody =>
+      'Ai modificări la acest fișier care nu au fost salvate.';
+
+  @override
+  String get editSignedWarning =>
+      'Acest fișier are o semnătură digitală. Copia editată nu va mai fi semnată.';
+
+  @override
+  String get editUnavailable => 'Acest fișier nu poate fi editat aici.';
+
+  @override
+  String get editUnavailableTooLarge =>
+      'Acest fișier este prea mare pentru a fi editat aici.';
+
+  @override
+  String get editUnavailableProtected =>
+      'Fișierele cu parolă nu pot fi editate aici.';
+
+  @override
+  String get editPartLocked => 'Această parte nu poate fi editată aici.';
+
+  @override
+  String get editSaveFailed =>
+      'Copia nu a putut fi salvată. Modificările tale sunt încă aici.';
+
+  @override
+  String get editSwitchedToUtf8 =>
+      'Salvat ca UTF-8 pentru a păstra toate caracterele.';
+
+  @override
+  String get editCellStale =>
+      'Se actualizează când deschizi copia în Excel sau Foi de calcul Google.';
+
+  @override
+  String get editAddRow => 'Adaugă rând';
+
+  @override
+  String get editDeleteRow => 'Șterge rândul';
+
+  @override
+  String get editClearRow => 'Golește rândul';
+
+  @override
+  String get faqQuestion11 => 'Pot să îmi editez fișierele?';
+
+  @override
+  String get faqAnswer11 =>
+      'Da. Deschide un fișier Word, Excel, PowerPoint, CSV sau text și atinge „Editează”. Modificările se salvează ca o copie nouă, iar originalul rămâne așa cum este. Imaginile, graficele și aspectul paginii nu pot fi modificate aici.\n\nPentru un PDF, „Editează” oferă Adaugă text, Semnează și Gestionează paginile.';
 }

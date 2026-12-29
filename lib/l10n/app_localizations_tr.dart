@@ -3724,4 +3724,75 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get categoryImage => 'Görsel';
+
+  @override
+  String get editAction => 'Düzenle';
+
+  @override
+  String get editHint => 'Değiştirmek istediğiniz yere dokunun.';
+
+  @override
+  String editSavedAs(String name) {
+    return '$name olarak kaydedildi';
+  }
+
+  @override
+  String get editLeaveTitle => 'Değişiklikleriniz kaydedilsin mi?';
+
+  @override
+  String get editLeaveBody =>
+      'Değişiklikleriniz yeni bir kopya olarak kaydedilir. Orijinal dosya olduğu gibi kalır.';
+
+  @override
+  String get editRestoreTitle => 'Son değişikliklerinize devam edilsin mi?';
+
+  @override
+  String get editRestoreBody =>
+      'Bu dosyada kaydedilmemiş değişiklikleriniz var.';
+
+  @override
+  String get editSignedWarning =>
+      'Bu dosyada dijital imza var. Düzenlenen kopya artık imzalı olmayacak.';
+
+  @override
+  String get editUnavailable => 'Bu dosya burada düzenlenemez.';
+
+  @override
+  String get editUnavailableTooLarge =>
+      'Bu dosya burada düzenlenemeyecek kadar büyük.';
+
+  @override
+  String get editUnavailableProtected =>
+      'Parolalı dosyalar burada düzenlenemez.';
+
+  @override
+  String get editPartLocked => 'Bu bölüm burada düzenlenemez.';
+
+  @override
+  String get editSaveFailed =>
+      'Kopya kaydedilemedi. Değişiklikleriniz hâlâ burada.';
+
+  @override
+  String get editSwitchedToUtf8 =>
+      'Tüm karakterlerin korunması için UTF-8 olarak kaydedildi.';
+
+  @override
+  String get editCellStale =>
+      'Kopyayı Excel\'de veya Google E-Tablolar\'da açtığınızda güncellenir.';
+
+  @override
+  String get editAddRow => 'Satır ekle';
+
+  @override
+  String get editDeleteRow => 'Satırı sil';
+
+  @override
+  String get editClearRow => 'Satırı temizle';
+
+  @override
+  String get faqQuestion11 => 'Dosyalarımı düzenleyebilir miyim?';
+
+  @override
+  String get faqAnswer11 =>
+      'Evet. Bir Word, Excel, PowerPoint, CSV veya metin dosyası açın ve “Düzenle” seçeneğine dokunun. Değişiklikleriniz yeni bir kopya olarak kaydedilir, orijinal dosya olduğu gibi kalır. Resimler, grafikler ve sayfa tasarımı burada değiştirilemez.\n\nPDF için “Düzenle” şunları sunar: Metin Ekle, İmzala ve Sayfaları Yönet.';
 }

@@ -3586,4 +3586,68 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get categoryImage => '이미지';
+
+  @override
+  String get editAction => '편집';
+
+  @override
+  String get editHint => '바꾸고 싶은 곳을 탭하세요.';
+
+  @override
+  String editSavedAs(String name) {
+    return '$name(으)로 저장했습니다';
+  }
+
+  @override
+  String get editLeaveTitle => '변경사항을 저장할까요?';
+
+  @override
+  String get editLeaveBody => '변경사항은 새 사본으로 저장됩니다. 원본은 그대로 유지됩니다.';
+
+  @override
+  String get editRestoreTitle => '마지막 변경사항을 이어서 편집할까요?';
+
+  @override
+  String get editRestoreBody => '이 파일에 저장하지 않은 변경사항이 있습니다.';
+
+  @override
+  String get editSignedWarning =>
+      '이 파일에는 디지털 서명이 있습니다. 편집한 사본에는 서명이 유지되지 않습니다.';
+
+  @override
+  String get editUnavailable => '이 파일은 여기에서 편집할 수 없습니다.';
+
+  @override
+  String get editUnavailableTooLarge => '이 파일은 너무 커서 여기에서 편집할 수 없습니다.';
+
+  @override
+  String get editUnavailableProtected => '비밀번호가 있는 파일은 여기에서 편집할 수 없습니다.';
+
+  @override
+  String get editPartLocked => '이 부분은 여기에서 편집할 수 없습니다.';
+
+  @override
+  String get editSaveFailed => '사본을 저장하지 못했습니다. 변경사항은 그대로 남아 있습니다.';
+
+  @override
+  String get editSwitchedToUtf8 => '모든 문자를 유지하기 위해 UTF-8로 저장했습니다.';
+
+  @override
+  String get editCellStale => '사본을 Excel 또는 Google 스프레드시트에서 열면 업데이트됩니다.';
+
+  @override
+  String get editAddRow => '행 추가';
+
+  @override
+  String get editDeleteRow => '행 삭제';
+
+  @override
+  String get editClearRow => '행 비우기';
+
+  @override
+  String get faqQuestion11 => '내 파일을 편집할 수 있나요?';
+
+  @override
+  String get faqAnswer11 =>
+      '네. Word, Excel, PowerPoint, CSV 또는 텍스트 파일을 열고 ‘편집’을 탭하세요. 변경사항은 새 사본으로 저장되고 원본은 그대로 유지됩니다. 사진, 차트, 페이지 디자인은 여기에서 바꿀 수 없습니다.\n\nPDF에서는 ‘편집’에서 텍스트 추가, 서명, 페이지 관리를 사용할 수 있습니다.';
 }

@@ -4838,5 +4838,90 @@
   "categoryImage": "Image",
   "@categoryImage": {
     "description": "Home screen tile that lists image files"
+  },
+  "editAction": "Edit",
+  "@editAction": {
+    "description": "Button in the bottom row of a document that starts changing its content"
+  },
+  "editHint": "Tap what you want to change.",
+  "@editHint": {
+    "description": "Short message when editing a table, Word file or presentation starts"
+  },
+  "editSavedAs": "Saved as {name}",
+  "@editSavedAs": {
+    "description": "Message after the edited copy is saved",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "editLeaveTitle": "Save your changes?",
+  "@editLeaveTitle": {
+    "description": "Title of the question when leaving with unsaved changes"
+  },
+  "editLeaveBody": "Your changes are saved as a new copy. The original stays as it is.",
+  "@editLeaveBody": {
+    "description": "Text of the question when leaving with unsaved changes"
+  },
+  "editRestoreTitle": "Continue your last changes?",
+  "@editRestoreTitle": {
+    "description": "Title of the question when unsaved changes from an earlier time are found"
+  },
+  "editRestoreBody": "You have changes to this file that were not saved.",
+  "@editRestoreBody": {
+    "description": "Text of the question when unsaved changes from an earlier time are found"
+  },
+  "editSignedWarning": "This file has a digital signature. The edited copy will no longer be signed.",
+  "@editSignedWarning": {
+    "description": "Warning before editing a digitally signed file"
+  },
+  "editUnavailable": "This file can't be edited here.",
+  "@editUnavailable": {
+    "description": "Message when a file can't be edited for a technical reason"
+  },
+  "editUnavailableTooLarge": "This file is too large to edit here.",
+  "@editUnavailableTooLarge": {
+    "description": "Message when a file is too large to edit"
+  },
+  "editUnavailableProtected": "Files with a password can't be edited here.",
+  "@editUnavailableProtected": {
+    "description": "Message when a file with a password can't be edited"
+  },
+  "editPartLocked": "This part can't be edited here.",
+  "@editPartLocked": {
+    "description": "Message after tapping a part that can't be edited"
+  },
+  "editSaveFailed": "The copy couldn't be saved. Your changes are still here.",
+  "@editSaveFailed": {
+    "description": "Message when saving the edited copy failed"
+  },
+  "editSwitchedToUtf8": "Saved as UTF-8 so that all characters are kept.",
+  "@editSwitchedToUtf8": {
+    "description": "Message when a text file needed another character encoding; keep UTF-8"
+  },
+  "editCellStale": "Updates when you open the copy in Excel or Google Sheets.",
+  "@editCellStale": {
+    "description": "Shown for a cell whose formula this app can't calculate"
+  },
+  "editAddRow": "Add row",
+  "@editAddRow": {
+    "description": "Adds an empty row to a table"
+  },
+  "editDeleteRow": "Delete row",
+  "@editDeleteRow": {
+    "description": "Removes a row from a table"
+  },
+  "editClearRow": "Clear row",
+  "@editClearRow": {
+    "description": "Empties all cells of a row in a table"
+  },
+  "faqQuestion11": "Can I edit my files?",
+  "@faqQuestion11": {
+    "description": "FAQ question about editing"
+  },
+  "faqAnswer11": "Yes. Open a Word, Excel, PowerPoint, CSV or text file and tap Edit. Your changes are saved as a new copy, and the original stays as it is. Pictures, charts and page design can't be changed here.\n\nFor a PDF, Edit offers Add text, Sign and Manage pages.",
+  "@faqAnswer11": {
+    "description": "FAQ answer about editing"
   }
 }

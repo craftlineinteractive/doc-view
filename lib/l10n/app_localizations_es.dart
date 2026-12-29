@@ -3786,4 +3786,75 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get categoryImage => 'Imagen';
+
+  @override
+  String get editAction => 'Editar';
+
+  @override
+  String get editHint => 'Toca lo que quieras cambiar.';
+
+  @override
+  String editSavedAs(String name) {
+    return 'Guardado como $name';
+  }
+
+  @override
+  String get editLeaveTitle => '¿Guardar los cambios?';
+
+  @override
+  String get editLeaveBody =>
+      'Tus cambios se guardan como una copia nueva. El original se queda como está.';
+
+  @override
+  String get editRestoreTitle => '¿Continuar con tus últimos cambios?';
+
+  @override
+  String get editRestoreBody =>
+      'Tienes cambios en este archivo que no se guardaron.';
+
+  @override
+  String get editSignedWarning =>
+      'Este archivo tiene una firma digital. La copia editada ya no estará firmada.';
+
+  @override
+  String get editUnavailable => 'Este archivo no se puede editar aquí.';
+
+  @override
+  String get editUnavailableTooLarge =>
+      'Este archivo es demasiado grande para editarlo aquí.';
+
+  @override
+  String get editUnavailableProtected =>
+      'Los archivos con contraseña no se pueden editar aquí.';
+
+  @override
+  String get editPartLocked => 'Esta parte no se puede editar aquí.';
+
+  @override
+  String get editSaveFailed =>
+      'No se pudo guardar la copia. Tus cambios siguen aquí.';
+
+  @override
+  String get editSwitchedToUtf8 =>
+      'Guardado como UTF-8 para conservar todos los caracteres.';
+
+  @override
+  String get editCellStale =>
+      'Se actualiza cuando abras la copia en Excel o en Hojas de cálculo de Google.';
+
+  @override
+  String get editAddRow => 'Añadir fila';
+
+  @override
+  String get editDeleteRow => 'Eliminar fila';
+
+  @override
+  String get editClearRow => 'Vaciar fila';
+
+  @override
+  String get faqQuestion11 => '¿Puedo editar mis archivos?';
+
+  @override
+  String get faqAnswer11 =>
+      'Sí. Abre un archivo de Word, Excel, PowerPoint, CSV o de texto y toca «Editar». Tus cambios se guardan como una copia nueva y el original se queda como está. Las imágenes, los gráficos y el diseño de página no se pueden cambiar aquí.\n\nEn un PDF, «Editar» ofrece Añadir texto, Firmar y Gestionar páginas.';
 }

@@ -3732,4 +3732,75 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get categoryImage => 'Kép';
+
+  @override
+  String get editAction => 'Szerkesztés';
+
+  @override
+  String get editHint => 'Koppints arra, amit módosítani szeretnél.';
+
+  @override
+  String editSavedAs(String name) {
+    return 'Mentve mint $name';
+  }
+
+  @override
+  String get editLeaveTitle => 'Mented a módosításokat?';
+
+  @override
+  String get editLeaveBody =>
+      'A módosítások új másolatként mentődnek. Az eredeti fájl változatlan marad.';
+
+  @override
+  String get editRestoreTitle => 'Folytatod a legutóbbi módosításokat?';
+
+  @override
+  String get editRestoreBody =>
+      'Ebben a fájlban vannak nem mentett módosításaid.';
+
+  @override
+  String get editSignedWarning =>
+      'Ez a fájl digitális aláírást tartalmaz. A szerkesztett másolat már nem lesz aláírva.';
+
+  @override
+  String get editUnavailable => 'Ez a fájl itt nem szerkeszthető.';
+
+  @override
+  String get editUnavailableTooLarge =>
+      'Ez a fájl túl nagy ahhoz, hogy itt szerkeszd.';
+
+  @override
+  String get editUnavailableProtected =>
+      'A jelszóval védett fájlok itt nem szerkeszthetők.';
+
+  @override
+  String get editPartLocked => 'Ez a rész itt nem szerkeszthető.';
+
+  @override
+  String get editSaveFailed =>
+      'A másolatot nem sikerült menteni. A módosításaid még itt vannak.';
+
+  @override
+  String get editSwitchedToUtf8 =>
+      'UTF-8 kódolással mentve, hogy minden karakter megmaradjon.';
+
+  @override
+  String get editCellStale =>
+      'Akkor frissül, amikor a másolatot Excelben vagy a Google Táblázatokban megnyitod.';
+
+  @override
+  String get editAddRow => 'Sor hozzáadása';
+
+  @override
+  String get editDeleteRow => 'Sor törlése';
+
+  @override
+  String get editClearRow => 'Sor ürítése';
+
+  @override
+  String get faqQuestion11 => 'Szerkeszthetem a fájljaimat?';
+
+  @override
+  String get faqAnswer11 =>
+      'Igen. Nyiss meg egy Word-, Excel-, PowerPoint-, CSV- vagy szövegfájlt, és koppints a „Szerkesztés” gombra. A módosítások új másolatként mentődnek, az eredeti változatlan marad. A képek, diagramok és az oldalterv itt nem módosíthatók.\n\nPDF esetén a „Szerkesztés” ezeket kínálja: Szöveg hozzáadása, Aláírás és Oldalak kezelése.';
 }

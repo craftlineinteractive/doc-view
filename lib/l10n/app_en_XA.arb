@@ -4874,5 +4874,90 @@
   "categoryImage": "[Îɱàĝé ẋẋ]",
   "@categoryImage": {
     "description": "Home screen tile that lists image files"
+  },
+  "editAction": "[Éđîţ ẋẋ]",
+  "@editAction": {
+    "description": "Button in the bottom row of a document that starts changing its content"
+  },
+  "editHint": "[Ťàþ ŵĥàţ ýôû ŵàñţ ţô çĥàñĝé. ẋẋẋẋẋẋẋẋẋẋẋ]",
+  "@editHint": {
+    "description": "Short message when editing a table, Word file or presentation starts"
+  },
+  "editSavedAs": "[Šàṽéđ àš {name} ẋẋẋẋẋẋ]",
+  "@editSavedAs": {
+    "description": "Message after the edited copy is saved",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "editLeaveTitle": "[Šàṽé ýôûř çĥàñĝéš? ẋẋẋẋẋẋẋ]",
+  "@editLeaveTitle": {
+    "description": "Title of the question when leaving with unsaved changes"
+  },
+  "editLeaveBody": "[Ýôûř çĥàñĝéš àřé šàṽéđ àš à ñéŵ çôþý. Ťĥé ôřîĝîñàł šţàýš àš îţ îš. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "@editLeaveBody": {
+    "description": "Text of the question when leaving with unsaved changes"
+  },
+  "editRestoreTitle": "[Çôñţîñûé ýôûř łàšţ çĥàñĝéš? ẋẋẋẋẋẋẋẋẋẋẋ]",
+  "@editRestoreTitle": {
+    "description": "Title of the question when unsaved changes from an earlier time are found"
+  },
+  "editRestoreBody": "[Ýôû ĥàṽé çĥàñĝéš ţô ţĥîš ƒîłé ţĥàţ ŵéřé ñôţ šàṽéđ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "@editRestoreBody": {
+    "description": "Text of the question when unsaved changes from an earlier time are found"
+  },
+  "editSignedWarning": "[Ťĥîš ƒîłé ĥàš à đîĝîţàł šîĝñàţûřé. Ťĥé éđîţéđ çôþý ŵîłł ñô łôñĝéř ƀé šîĝñéđ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "@editSignedWarning": {
+    "description": "Warning before editing a digitally signed file"
+  },
+  "editUnavailable": "[Ťĥîš ƒîłé çàñ'ţ ƀé éđîţéđ ĥéřé. ẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "@editUnavailable": {
+    "description": "Message when a file can't be edited for a technical reason"
+  },
+  "editUnavailableTooLarge": "[Ťĥîš ƒîłé îš ţôô łàřĝé ţô éđîţ ĥéřé. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "@editUnavailableTooLarge": {
+    "description": "Message when a file is too large to edit"
+  },
+  "editUnavailableProtected": "[Ƒîłéš ŵîţĥ à þàššŵôřđ çàñ'ţ ƀé éđîţéđ ĥéřé. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "@editUnavailableProtected": {
+    "description": "Message when a file with a password can't be edited"
+  },
+  "editPartLocked": "[Ťĥîš þàřţ çàñ'ţ ƀé éđîţéđ ĥéřé. ẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "@editPartLocked": {
+    "description": "Message after tapping a part that can't be edited"
+  },
+  "editSaveFailed": "[Ťĥé çôþý çôûłđñ'ţ ƀé šàṽéđ. Ýôûř çĥàñĝéš àřé šţîłł ĥéřé. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "@editSaveFailed": {
+    "description": "Message when saving the edited copy failed"
+  },
+  "editSwitchedToUtf8": "[Šàṽéđ àš ÛŤƑ-8 šô ţĥàţ àłł çĥàřàçţéřš àřé ƙéþţ. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "@editSwitchedToUtf8": {
+    "description": "Message when a text file needed another character encoding; keep UTF-8"
+  },
+  "editCellStale": "[Ûþđàţéš ŵĥéñ ýôû ôþéñ ţĥé çôþý îñ Éẋçéł ôř Ĝôôĝłé Šĥééţš. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "@editCellStale": {
+    "description": "Shown for a cell whose formula this app can't calculate"
+  },
+  "editAddRow": "[Åđđ řôŵ ẋẋẋ]",
+  "@editAddRow": {
+    "description": "Adds an empty row to a table"
+  },
+  "editDeleteRow": "[Ðéłéţé řôŵ ẋẋẋẋ]",
+  "@editDeleteRow": {
+    "description": "Removes a row from a table"
+  },
+  "editClearRow": "[Çłéàř řôŵ ẋẋẋẋ]",
+  "@editClearRow": {
+    "description": "Empties all cells of a row in a table"
+  },
+  "faqQuestion11": "[Çàñ Î éđîţ ɱý ƒîłéš? ẋẋẋẋẋẋẋẋ]",
+  "@faqQuestion11": {
+    "description": "FAQ question about editing"
+  },
+  "faqAnswer11": "[Ýéš. Öþéñ à Ŵôřđ, Éẋçéł, ÞôŵéřÞôîñţ, ÇŠṼ ôř ţéẋţ ƒîłé àñđ ţàþ Éđîţ. Ýôûř çĥàñĝéš àřé šàṽéđ àš à ñéŵ çôþý, àñđ ţĥé ôřîĝîñàł šţàýš àš îţ îš. Þîçţûřéš, çĥàřţš àñđ þàĝé đéšîĝñ çàñ'ţ ƀé çĥàñĝéđ ĥéřé.\n\nƑôř à ÞÐƑ, Éđîţ ôƒƒéřš Åđđ ţéẋţ, Šîĝñ àñđ Ṁàñàĝé þàĝéš. ẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋẋ]",
+  "@faqAnswer11": {
+    "description": "FAQ answer about editing"
   }
 }

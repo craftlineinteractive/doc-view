@@ -3765,4 +3765,75 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get categoryImage => 'படம்';
+
+  @override
+  String get editAction => 'திருத்து';
+
+  @override
+  String get editHint => 'மாற்ற விரும்புவதைத் தட்டவும்.';
+
+  @override
+  String editSavedAs(String name) {
+    return '$name என்ற பெயரில் சேமிக்கப்பட்டது';
+  }
+
+  @override
+  String get editLeaveTitle => 'உங்கள் மாற்றங்களைச் சேமிக்கவா?';
+
+  @override
+  String get editLeaveBody =>
+      'உங்கள் மாற்றங்கள் புதிய நகலாகச் சேமிக்கப்படும். அசல் கோப்பு அப்படியே இருக்கும்.';
+
+  @override
+  String get editRestoreTitle => 'உங்கள் கடைசி மாற்றங்களைத் தொடரவா?';
+
+  @override
+  String get editRestoreBody =>
+      'இந்தக் கோப்பில் சேமிக்கப்படாத மாற்றங்கள் உள்ளன.';
+
+  @override
+  String get editSignedWarning =>
+      'இந்தக் கோப்பில் டிஜிட்டல் கையொப்பம் உள்ளது. திருத்திய நகலில் அந்தக் கையொப்பம் இருக்காது.';
+
+  @override
+  String get editUnavailable => 'இந்தக் கோப்பை இங்கே திருத்த முடியாது.';
+
+  @override
+  String get editUnavailableTooLarge =>
+      'இங்கே திருத்த இந்தக் கோப்பு மிகவும் பெரியது.';
+
+  @override
+  String get editUnavailableProtected =>
+      'கடவுச்சொல் உள்ள கோப்புகளை இங்கே திருத்த முடியாது.';
+
+  @override
+  String get editPartLocked => 'இந்தப் பகுதியை இங்கே திருத்த முடியாது.';
+
+  @override
+  String get editSaveFailed =>
+      'நகலைச் சேமிக்க முடியவில்லை. உங்கள் மாற்றங்கள் இன்னும் இங்கேயே உள்ளன.';
+
+  @override
+  String get editSwitchedToUtf8 =>
+      'எல்லா எழுத்துகளும் நிலைத்திருக்க UTF-8 ஆகச் சேமிக்கப்பட்டது.';
+
+  @override
+  String get editCellStale =>
+      'நகலை Excel அல்லது Google Sheets-இல் திறக்கும்போது புதுப்பிக்கப்படும்.';
+
+  @override
+  String get editAddRow => 'வரிசையைச் சேர்';
+
+  @override
+  String get editDeleteRow => 'வரிசையை நீக்கு';
+
+  @override
+  String get editClearRow => 'வரிசையை அழி';
+
+  @override
+  String get faqQuestion11 => 'எனது கோப்புகளைத் திருத்த முடியுமா?';
+
+  @override
+  String get faqAnswer11 =>
+      'ஆம். Word, Excel, PowerPoint, CSV அல்லது உரைக் கோப்பைத் திறந்து “திருத்து” என்பதைத் தட்டவும். உங்கள் மாற்றங்கள் புதிய நகலாகச் சேமிக்கப்படும், அசல் கோப்பு அப்படியே இருக்கும். படங்கள், விளக்கப்படங்கள், பக்க வடிவமைப்பு ஆகியவற்றை இங்கே மாற்ற முடியாது.\n\nPDF-க்கு “திருத்து” வழங்குவது: உரை சேர், கையொப்பம், பக்கங்களை நிர்வகி.';
 }

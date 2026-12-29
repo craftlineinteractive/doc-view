@@ -3653,4 +3653,72 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get categoryImage => 'รูปภาพ';
+
+  @override
+  String get editAction => 'แก้ไข';
+
+  @override
+  String get editHint => 'แตะสิ่งที่คุณต้องการเปลี่ยน';
+
+  @override
+  String editSavedAs(String name) {
+    return 'บันทึกเป็น $name แล้ว';
+  }
+
+  @override
+  String get editLeaveTitle => 'บันทึกการเปลี่ยนแปลงไหม';
+
+  @override
+  String get editLeaveBody =>
+      'การเปลี่ยนแปลงจะบันทึกเป็นสำเนาใหม่ ไฟล์ต้นฉบับจะยังคงเหมือนเดิม';
+
+  @override
+  String get editRestoreTitle => 'ทำการเปลี่ยนแปลงล่าสุดต่อไหม';
+
+  @override
+  String get editRestoreBody =>
+      'คุณมีการเปลี่ยนแปลงในไฟล์นี้ที่ยังไม่ได้บันทึก';
+
+  @override
+  String get editSignedWarning =>
+      'ไฟล์นี้มีลายเซ็นดิจิทัล สำเนาที่แก้ไขจะไม่มีลายเซ็นอีกต่อไป';
+
+  @override
+  String get editUnavailable => 'แก้ไขไฟล์นี้ที่นี่ไม่ได้';
+
+  @override
+  String get editUnavailableTooLarge => 'ไฟล์นี้ใหญ่เกินกว่าจะแก้ไขที่นี่ได้';
+
+  @override
+  String get editUnavailableProtected => 'แก้ไขไฟล์ที่มีรหัสผ่านที่นี่ไม่ได้';
+
+  @override
+  String get editPartLocked => 'แก้ไขส่วนนี้ที่นี่ไม่ได้';
+
+  @override
+  String get editSaveFailed =>
+      'บันทึกสำเนาไม่ได้ การเปลี่ยนแปลงของคุณยังอยู่ที่นี่';
+
+  @override
+  String get editSwitchedToUtf8 => 'บันทึกเป็น UTF-8 เพื่อเก็บอักขระทั้งหมดไว้';
+
+  @override
+  String get editCellStale =>
+      'จะอัปเดตเมื่อคุณเปิดสำเนาใน Excel หรือ Google ชีต';
+
+  @override
+  String get editAddRow => 'เพิ่มแถว';
+
+  @override
+  String get editDeleteRow => 'ลบแถว';
+
+  @override
+  String get editClearRow => 'ล้างแถว';
+
+  @override
+  String get faqQuestion11 => 'ฉันแก้ไขไฟล์ของฉันได้ไหม';
+
+  @override
+  String get faqAnswer11 =>
+      'ได้ เปิดไฟล์ Word, Excel, PowerPoint, CSV หรือไฟล์ข้อความ แล้วแตะ “แก้ไข” การเปลี่ยนแปลงจะบันทึกเป็นสำเนาใหม่ และไฟล์ต้นฉบับจะยังคงเหมือนเดิม เปลี่ยนรูปภาพ แผนภูมิ และการออกแบบหน้าที่นี่ไม่ได้\n\nสำหรับ PDF “แก้ไข” มี เพิ่มข้อความ, ลงนาม และ จัดการหน้า';
 }

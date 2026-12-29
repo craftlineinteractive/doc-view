@@ -3760,4 +3760,75 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get categoryImage => 'Obrázek';
+
+  @override
+  String get editAction => 'Upravit';
+
+  @override
+  String get editHint => 'Klepněte na to, co chcete změnit.';
+
+  @override
+  String editSavedAs(String name) {
+    return 'Uloženo jako $name';
+  }
+
+  @override
+  String get editLeaveTitle => 'Uložit změny?';
+
+  @override
+  String get editLeaveBody =>
+      'Změny se uloží jako nová kopie. Původní soubor zůstane beze změny.';
+
+  @override
+  String get editRestoreTitle => 'Pokračovat v posledních změnách?';
+
+  @override
+  String get editRestoreBody =>
+      'V tomto souboru máte změny, které nebyly uloženy.';
+
+  @override
+  String get editSignedWarning =>
+      'Tento soubor má digitální podpis. Upravená kopie už podepsaná nebude.';
+
+  @override
+  String get editUnavailable => 'Tento soubor zde nelze upravit.';
+
+  @override
+  String get editUnavailableTooLarge =>
+      'Tento soubor je na úpravy zde příliš velký.';
+
+  @override
+  String get editUnavailableProtected =>
+      'Soubory s heslem zde nelze upravovat.';
+
+  @override
+  String get editPartLocked => 'Tuto část zde nelze upravit.';
+
+  @override
+  String get editSaveFailed =>
+      'Kopii se nepodařilo uložit. Vaše změny tu stále jsou.';
+
+  @override
+  String get editSwitchedToUtf8 =>
+      'Uloženo v kódování UTF-8, aby se zachovaly všechny znaky.';
+
+  @override
+  String get editCellStale =>
+      'Aktualizuje se, až kopii otevřete v Excelu nebo Tabulkách Google.';
+
+  @override
+  String get editAddRow => 'Přidat řádek';
+
+  @override
+  String get editDeleteRow => 'Smazat řádek';
+
+  @override
+  String get editClearRow => 'Vymazat obsah řádku';
+
+  @override
+  String get faqQuestion11 => 'Mohu své soubory upravovat?';
+
+  @override
+  String get faqAnswer11 =>
+      'Ano. Otevřete soubor Word, Excel, PowerPoint, CSV nebo textový soubor a klepněte na „Upravit“. Změny se uloží jako nová kopie a původní soubor zůstane beze změny. Obrázky, grafy a vzhled stránky zde změnit nelze.\n\nU PDF nabízí „Upravit“ nástroje Přidat text, Podepsat a Spravovat strany.';
 }

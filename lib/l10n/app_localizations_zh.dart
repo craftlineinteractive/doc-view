@@ -3556,6 +3556,69 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get categoryImage => '图片';
+
+  @override
+  String get editAction => '编辑';
+
+  @override
+  String get editHint => '点按要更改的内容。';
+
+  @override
+  String editSavedAs(String name) {
+    return '已保存为 $name';
+  }
+
+  @override
+  String get editLeaveTitle => '保存更改吗？';
+
+  @override
+  String get editLeaveBody => '更改会保存为新的副本，原文件保持不变。';
+
+  @override
+  String get editRestoreTitle => '继续上次的更改吗？';
+
+  @override
+  String get editRestoreBody => '此文件有未保存的更改。';
+
+  @override
+  String get editSignedWarning => '此文件有数字签名。编辑后的副本将不再带有签名。';
+
+  @override
+  String get editUnavailable => '无法在此编辑此文件。';
+
+  @override
+  String get editUnavailableTooLarge => '此文件太大，无法在此编辑。';
+
+  @override
+  String get editUnavailableProtected => '无法在此编辑有密码的文件。';
+
+  @override
+  String get editPartLocked => '无法在此编辑这一部分。';
+
+  @override
+  String get editSaveFailed => '无法保存副本。您的更改仍在这里。';
+
+  @override
+  String get editSwitchedToUtf8 => '已保存为 UTF-8，以保留所有字符。';
+
+  @override
+  String get editCellStale => '在 Excel 或 Google 表格中打开副本时会更新。';
+
+  @override
+  String get editAddRow => '添加行';
+
+  @override
+  String get editDeleteRow => '删除行';
+
+  @override
+  String get editClearRow => '清空行';
+
+  @override
+  String get faqQuestion11 => '我可以编辑文件吗？';
+
+  @override
+  String get faqAnswer11 =>
+      '可以。打开 Word、Excel、PowerPoint、CSV 或文本文件，然后点按“编辑”。更改会保存为新的副本，原文件保持不变。此处无法更改图片、图表和页面设计。\n\n对于 PDF，“编辑”提供添加文字、签名和管理页面。';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -6860,4 +6923,67 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get categoryImage => '圖片';
+
+  @override
+  String get editAction => '編輯';
+
+  @override
+  String get editHint => '輕觸要變更的內容。';
+
+  @override
+  String editSavedAs(String name) {
+    return '已儲存為 $name';
+  }
+
+  @override
+  String get editLeaveTitle => '要儲存變更嗎？';
+
+  @override
+  String get editLeaveBody => '變更會儲存為新的副本，原始檔案保持不變。';
+
+  @override
+  String get editRestoreTitle => '要繼續上次的變更嗎？';
+
+  @override
+  String get editRestoreBody => '這個檔案有尚未儲存的變更。';
+
+  @override
+  String get editSignedWarning => '這個檔案有數位簽章。編輯後的副本將不再有簽章。';
+
+  @override
+  String get editUnavailable => '無法在此編輯這個檔案。';
+
+  @override
+  String get editUnavailableTooLarge => '這個檔案太大，無法在此編輯。';
+
+  @override
+  String get editUnavailableProtected => '無法在此編輯有密碼的檔案。';
+
+  @override
+  String get editPartLocked => '無法在此編輯這個部分。';
+
+  @override
+  String get editSaveFailed => '無法儲存副本。您的變更仍在這裡。';
+
+  @override
+  String get editSwitchedToUtf8 => '已儲存為 UTF-8，以保留所有字元。';
+
+  @override
+  String get editCellStale => '在 Excel 或 Google 試算表中開啟副本時會更新。';
+
+  @override
+  String get editAddRow => '新增列';
+
+  @override
+  String get editDeleteRow => '刪除列';
+
+  @override
+  String get editClearRow => '清空列';
+
+  @override
+  String get faqQuestion11 => '我可以編輯檔案嗎？';
+
+  @override
+  String get faqAnswer11 =>
+      '可以。開啟 Word、Excel、PowerPoint、CSV 或文字檔案，然後輕觸「編輯」。變更會儲存為新的副本，原始檔案保持不變。這裡無法變更圖片、圖表和頁面設計。\n\n對於 PDF，「編輯」提供新增文字、簽名和管理頁面。';
 }

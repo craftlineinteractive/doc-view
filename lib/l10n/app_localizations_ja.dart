@@ -3583,4 +3583,67 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get categoryImage => '画像';
+
+  @override
+  String get editAction => '編集';
+
+  @override
+  String get editHint => '変更したいところをタップしてください。';
+
+  @override
+  String editSavedAs(String name) {
+    return '$name として保存しました';
+  }
+
+  @override
+  String get editLeaveTitle => '変更を保存しますか？';
+
+  @override
+  String get editLeaveBody => '変更は新しいコピーとして保存されます。元のファイルはそのまま残ります。';
+
+  @override
+  String get editRestoreTitle => '前回の変更を続けますか？';
+
+  @override
+  String get editRestoreBody => 'このファイルには保存されていない変更があります。';
+
+  @override
+  String get editSignedWarning => 'このファイルにはデジタル署名があります。編集したコピーの署名は無効になります。';
+
+  @override
+  String get editUnavailable => 'このファイルはここでは編集できません。';
+
+  @override
+  String get editUnavailableTooLarge => 'このファイルは大きすぎるため、ここでは編集できません。';
+
+  @override
+  String get editUnavailableProtected => 'パスワード付きのファイルはここでは編集できません。';
+
+  @override
+  String get editPartLocked => 'この部分はここでは編集できません。';
+
+  @override
+  String get editSaveFailed => 'コピーを保存できませんでした。変更はまだ残っています。';
+
+  @override
+  String get editSwitchedToUtf8 => 'すべての文字を残すため、UTF-8 で保存しました。';
+
+  @override
+  String get editCellStale => 'コピーを Excel または Google スプレッドシートで開くと更新されます。';
+
+  @override
+  String get editAddRow => '行を追加';
+
+  @override
+  String get editDeleteRow => '行を削除';
+
+  @override
+  String get editClearRow => '行を空にする';
+
+  @override
+  String get faqQuestion11 => 'ファイルを編集できますか？';
+
+  @override
+  String get faqAnswer11 =>
+      'はい。Word、Excel、PowerPoint、CSV、テキストのファイルを開いて「編集」をタップしてください。変更は新しいコピーとして保存され、元のファイルはそのまま残ります。画像、グラフ、ページのデザインはここでは変更できません。\n\nPDF では「編集」から「テキストを追加」「署名」「ページを管理」を使えます。';
 }

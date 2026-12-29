@@ -3801,4 +3801,74 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get categoryImage => 'Зображення';
+
+  @override
+  String get editAction => 'Редагувати';
+
+  @override
+  String get editHint => 'Торкніться того, що хочете змінити.';
+
+  @override
+  String editSavedAs(String name) {
+    return 'Збережено як $name';
+  }
+
+  @override
+  String get editLeaveTitle => 'Зберегти зміни?';
+
+  @override
+  String get editLeaveBody =>
+      'Зміни зберігаються як нова копія. Оригінал залишається без змін.';
+
+  @override
+  String get editRestoreTitle => 'Продовжити останні зміни?';
+
+  @override
+  String get editRestoreBody => 'У цьому файлі є незбережені зміни.';
+
+  @override
+  String get editSignedWarning =>
+      'Цей файл має цифровий підпис. Змінена копія вже не буде підписана.';
+
+  @override
+  String get editUnavailable => 'Цей файл не можна редагувати тут.';
+
+  @override
+  String get editUnavailableTooLarge =>
+      'Цей файл завеликий, щоб редагувати його тут.';
+
+  @override
+  String get editUnavailableProtected =>
+      'Файли з паролем не можна редагувати тут.';
+
+  @override
+  String get editPartLocked => 'Цю частину не можна редагувати тут.';
+
+  @override
+  String get editSaveFailed =>
+      'Не вдалося зберегти копію. Ваші зміни досі тут.';
+
+  @override
+  String get editSwitchedToUtf8 =>
+      'Збережено в UTF-8, щоб не втратити жодного символу.';
+
+  @override
+  String get editCellStale =>
+      'Оновиться, коли ви відкриєте копію в Excel або Google Таблицях.';
+
+  @override
+  String get editAddRow => 'Додати рядок';
+
+  @override
+  String get editDeleteRow => 'Видалити рядок';
+
+  @override
+  String get editClearRow => 'Очистити рядок';
+
+  @override
+  String get faqQuestion11 => 'Чи можна редагувати файли?';
+
+  @override
+  String get faqAnswer11 =>
+      'Так. Відкрийте файл Word, Excel, PowerPoint, CSV або текстовий файл і торкніться «Редагувати». Зміни зберігаються як нова копія, а оригінал залишається без змін. Зображення, діаграми й оформлення сторінок тут змінити не можна.\n\nДля PDF кнопка «Редагувати» пропонує: «Додати текст», «Підпис» і «Керувати сторінками».';
 }

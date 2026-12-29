@@ -3766,6 +3766,77 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get categoryImage => 'Imagem';
+
+  @override
+  String get editAction => 'Editar';
+
+  @override
+  String get editHint => 'Toque no que você quer mudar.';
+
+  @override
+  String editSavedAs(String name) {
+    return 'Salvo como $name';
+  }
+
+  @override
+  String get editLeaveTitle => 'Salvar suas alterações?';
+
+  @override
+  String get editLeaveBody =>
+      'Suas alterações são salvas como uma nova cópia. O original fica como está.';
+
+  @override
+  String get editRestoreTitle => 'Continuar suas últimas alterações?';
+
+  @override
+  String get editRestoreBody =>
+      'Você tem alterações neste arquivo que não foram salvas.';
+
+  @override
+  String get editSignedWarning =>
+      'Este arquivo tem uma assinatura digital. A cópia editada não estará mais assinada.';
+
+  @override
+  String get editUnavailable => 'Este arquivo não pode ser editado aqui.';
+
+  @override
+  String get editUnavailableTooLarge =>
+      'Este arquivo é grande demais para ser editado aqui.';
+
+  @override
+  String get editUnavailableProtected =>
+      'Arquivos com senha não podem ser editados aqui.';
+
+  @override
+  String get editPartLocked => 'Esta parte não pode ser editada aqui.';
+
+  @override
+  String get editSaveFailed =>
+      'Não foi possível salvar a cópia. Suas alterações ainda estão aqui.';
+
+  @override
+  String get editSwitchedToUtf8 =>
+      'Salvo como UTF-8 para manter todos os caracteres.';
+
+  @override
+  String get editCellStale =>
+      'Atualiza quando você abrir a cópia no Excel ou no Planilhas Google.';
+
+  @override
+  String get editAddRow => 'Adicionar linha';
+
+  @override
+  String get editDeleteRow => 'Excluir linha';
+
+  @override
+  String get editClearRow => 'Limpar linha';
+
+  @override
+  String get faqQuestion11 => 'Posso editar meus arquivos?';
+
+  @override
+  String get faqAnswer11 =>
+      'Sim. Abra um arquivo do Word, Excel, PowerPoint, CSV ou de texto e toque em “Editar”. Suas alterações são salvas como uma nova cópia e o original fica como está. Imagens, gráficos e o design da página não podem ser alterados aqui.\n\nEm um PDF, “Editar” oferece Adicionar texto, Assinar e Gerenciar páginas.';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -7530,4 +7601,75 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get categoryImage => 'Imagem';
+
+  @override
+  String get editAction => 'Editar';
+
+  @override
+  String get editHint => 'Toque no que você quer mudar.';
+
+  @override
+  String editSavedAs(String name) {
+    return 'Salvo como $name';
+  }
+
+  @override
+  String get editLeaveTitle => 'Salvar suas alterações?';
+
+  @override
+  String get editLeaveBody =>
+      'Suas alterações são salvas como uma nova cópia. O original fica como está.';
+
+  @override
+  String get editRestoreTitle => 'Continuar suas últimas alterações?';
+
+  @override
+  String get editRestoreBody =>
+      'Você tem alterações neste arquivo que não foram salvas.';
+
+  @override
+  String get editSignedWarning =>
+      'Este arquivo tem uma assinatura digital. A cópia editada não estará mais assinada.';
+
+  @override
+  String get editUnavailable => 'Este arquivo não pode ser editado aqui.';
+
+  @override
+  String get editUnavailableTooLarge =>
+      'Este arquivo é grande demais para ser editado aqui.';
+
+  @override
+  String get editUnavailableProtected =>
+      'Arquivos com senha não podem ser editados aqui.';
+
+  @override
+  String get editPartLocked => 'Esta parte não pode ser editada aqui.';
+
+  @override
+  String get editSaveFailed =>
+      'Não foi possível salvar a cópia. Suas alterações ainda estão aqui.';
+
+  @override
+  String get editSwitchedToUtf8 =>
+      'Salvo como UTF-8 para manter todos os caracteres.';
+
+  @override
+  String get editCellStale =>
+      'Atualiza quando você abrir a cópia no Excel ou no Planilhas Google.';
+
+  @override
+  String get editAddRow => 'Adicionar linha';
+
+  @override
+  String get editDeleteRow => 'Excluir linha';
+
+  @override
+  String get editClearRow => 'Limpar linha';
+
+  @override
+  String get faqQuestion11 => 'Posso editar meus arquivos?';
+
+  @override
+  String get faqAnswer11 =>
+      'Sim. Abra um arquivo do Word, Excel, PowerPoint, CSV ou de texto e toque em “Editar”. Suas alterações são salvas como uma nova cópia e o original fica como está. Imagens, gráficos e o design da página não podem ser alterados aqui.\n\nEm um PDF, “Editar” oferece Adicionar texto, Assinar e Gerenciar páginas.';
 }

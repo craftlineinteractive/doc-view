@@ -3745,4 +3745,75 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get categoryImage => 'Gambar';
+
+  @override
+  String get editAction => 'Edit';
+
+  @override
+  String get editHint => 'Ketuk bagian yang ingin Anda ubah.';
+
+  @override
+  String editSavedAs(String name) {
+    return 'Disimpan sebagai $name';
+  }
+
+  @override
+  String get editLeaveTitle => 'Simpan perubahan Anda?';
+
+  @override
+  String get editLeaveBody =>
+      'Perubahan Anda disimpan sebagai salinan baru. File asli tetap seperti semula.';
+
+  @override
+  String get editRestoreTitle => 'Lanjutkan perubahan terakhir Anda?';
+
+  @override
+  String get editRestoreBody =>
+      'Ada perubahan pada file ini yang belum disimpan.';
+
+  @override
+  String get editSignedWarning =>
+      'File ini memiliki tanda tangan digital. Salinan yang diedit tidak lagi bertanda tangan.';
+
+  @override
+  String get editUnavailable => 'File ini tidak dapat diedit di sini.';
+
+  @override
+  String get editUnavailableTooLarge =>
+      'File ini terlalu besar untuk diedit di sini.';
+
+  @override
+  String get editUnavailableProtected =>
+      'File dengan kata sandi tidak dapat diedit di sini.';
+
+  @override
+  String get editPartLocked => 'Bagian ini tidak dapat diedit di sini.';
+
+  @override
+  String get editSaveFailed =>
+      'Salinan tidak dapat disimpan. Perubahan Anda masih ada di sini.';
+
+  @override
+  String get editSwitchedToUtf8 =>
+      'Disimpan sebagai UTF-8 agar semua karakter tetap ada.';
+
+  @override
+  String get editCellStale =>
+      'Diperbarui saat Anda membuka salinan di Excel atau Google Sheets.';
+
+  @override
+  String get editAddRow => 'Tambah baris';
+
+  @override
+  String get editDeleteRow => 'Hapus baris';
+
+  @override
+  String get editClearRow => 'Kosongkan baris';
+
+  @override
+  String get faqQuestion11 => 'Bisakah saya mengedit file saya?';
+
+  @override
+  String get faqAnswer11 =>
+      'Ya. Buka file Word, Excel, PowerPoint, CSV, atau teks, lalu ketuk “Edit”. Perubahan Anda disimpan sebagai salinan baru dan file asli tetap seperti semula. Gambar, grafik, dan desain halaman tidak dapat diubah di sini.\n\nUntuk PDF, “Edit” menawarkan Tambah Teks, Tanda tangani, dan Kelola Halaman.';
 }

@@ -3711,4 +3711,74 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get categoryImage => 'इमेज';
+
+  @override
+  String get editAction => 'संपादित करा';
+
+  @override
+  String get editHint => 'जे बदलायचे आहे त्यावर टॅप करा.';
+
+  @override
+  String editSavedAs(String name) {
+    return '$name नावाने सेव्ह केले';
+  }
+
+  @override
+  String get editLeaveTitle => 'तुमचे बदल सेव्ह करायचे?';
+
+  @override
+  String get editLeaveBody =>
+      'तुमचे बदल नवीन प्रत म्हणून सेव्ह होतात. मूळ फाइल आहे तशीच राहते.';
+
+  @override
+  String get editRestoreTitle => 'तुमचे शेवटचे बदल पुढे सुरू ठेवायचे?';
+
+  @override
+  String get editRestoreBody => 'या फाइलमधील तुमचे काही बदल सेव्ह झाले नव्हते.';
+
+  @override
+  String get editSignedWarning =>
+      'या फाइलवर डिजिटल सही आहे. संपादित केलेल्या प्रतीवर ती सही राहणार नाही.';
+
+  @override
+  String get editUnavailable => 'ही फाइल येथे संपादित करता येत नाही.';
+
+  @override
+  String get editUnavailableTooLarge =>
+      'ही फाइल येथे संपादित करण्यासाठी खूप मोठी आहे.';
+
+  @override
+  String get editUnavailableProtected =>
+      'पासवर्ड असलेल्या फाइल येथे संपादित करता येत नाहीत.';
+
+  @override
+  String get editPartLocked => 'हा भाग येथे संपादित करता येत नाही.';
+
+  @override
+  String get editSaveFailed =>
+      'प्रत सेव्ह करता आली नाही. तुमचे बदल अजूनही येथेच आहेत.';
+
+  @override
+  String get editSwitchedToUtf8 =>
+      'सर्व अक्षरे टिकून राहावीत म्हणून UTF-8 मध्ये सेव्ह केले.';
+
+  @override
+  String get editCellStale =>
+      'प्रत Excel किंवा Google Sheets मध्ये उघडल्यावर हे अपडेट होईल.';
+
+  @override
+  String get editAddRow => 'ओळ जोडा';
+
+  @override
+  String get editDeleteRow => 'ओळ हटवा';
+
+  @override
+  String get editClearRow => 'ओळ रिकामी करा';
+
+  @override
+  String get faqQuestion11 => 'मी माझ्या फाइल संपादित करू शकतो/शकते का?';
+
+  @override
+  String get faqAnswer11 =>
+      'हो. Word, Excel, PowerPoint, CSV किंवा मजकूर फाइल उघडा आणि “संपादित करा” वर टॅप करा. तुमचे बदल नवीन प्रत म्हणून सेव्ह होतात आणि मूळ फाइल आहे तशीच राहते. चित्रे, चार्ट आणि पेजची रचना येथे बदलता येत नाही.\n\nPDF साठी “संपादित करा” मध्ये मजकूर जोडा, सही आणि पेज व्यवस्थापित करा मिळतात.';
 }

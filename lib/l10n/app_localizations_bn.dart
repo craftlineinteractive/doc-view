@@ -3709,4 +3709,75 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get categoryImage => 'ছবি';
+
+  @override
+  String get editAction => 'এডিট';
+
+  @override
+  String get editHint => 'যা বদলাতে চান সেখানে ট্যাপ করুন।';
+
+  @override
+  String editSavedAs(String name) {
+    return '$name নামে সেভ হয়েছে';
+  }
+
+  @override
+  String get editLeaveTitle => 'আপনার পরিবর্তনগুলো সেভ করবেন?';
+
+  @override
+  String get editLeaveBody =>
+      'আপনার পরিবর্তনগুলো একটি নতুন কপি হিসেবে সেভ হয়। আসল ফাইল যেমন ছিল তেমনই থাকে।';
+
+  @override
+  String get editRestoreTitle => 'আপনার শেষ পরিবর্তনগুলো চালিয়ে যাবেন?';
+
+  @override
+  String get editRestoreBody =>
+      'এই ফাইলে আপনার কিছু পরিবর্তন আছে যা সেভ করা হয়নি।';
+
+  @override
+  String get editSignedWarning =>
+      'এই ফাইলে ডিজিটাল স্বাক্ষর আছে। এডিট করা কপিতে সেই স্বাক্ষর আর থাকবে না।';
+
+  @override
+  String get editUnavailable => 'এই ফাইলটি এখানে এডিট করা যায় না।';
+
+  @override
+  String get editUnavailableTooLarge =>
+      'এই ফাইলটি এখানে এডিট করার জন্য খুব বড়।';
+
+  @override
+  String get editUnavailableProtected =>
+      'পাসওয়ার্ড দেওয়া ফাইল এখানে এডিট করা যায় না।';
+
+  @override
+  String get editPartLocked => 'এই অংশটি এখানে এডিট করা যায় না।';
+
+  @override
+  String get editSaveFailed =>
+      'কপিটি সেভ করা যায়নি। আপনার পরিবর্তনগুলো এখনও এখানেই আছে।';
+
+  @override
+  String get editSwitchedToUtf8 =>
+      'সব অক্ষর ঠিক রাখতে UTF-8 হিসেবে সেভ করা হয়েছে।';
+
+  @override
+  String get editCellStale =>
+      'Excel বা Google Sheets-এ কপিটি খুললে এটি আপডেট হবে।';
+
+  @override
+  String get editAddRow => 'সারি যোগ করুন';
+
+  @override
+  String get editDeleteRow => 'সারি মুছুন';
+
+  @override
+  String get editClearRow => 'সারি খালি করুন';
+
+  @override
+  String get faqQuestion11 => 'আমি কি আমার ফাইল এডিট করতে পারি?';
+
+  @override
+  String get faqAnswer11 =>
+      'হ্যাঁ। একটি Word, Excel, PowerPoint, CSV বা টেক্সট ফাইল খুলে “এডিট”-এ ট্যাপ করুন। আপনার পরিবর্তনগুলো একটি নতুন কপি হিসেবে সেভ হয়, আসল ফাইল যেমন ছিল তেমনই থাকে। ছবি, চার্ট ও পৃষ্ঠার ডিজাইন এখানে বদলানো যায় না।\n\nPDF-এর ক্ষেত্রে “এডিট”-এ পাবেন লেখা যোগ করুন, সই এবং পৃষ্ঠা পরিচালনা।';
 }

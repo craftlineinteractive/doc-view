@@ -26,7 +26,7 @@ class FaqItem {
 }
 
 /// Frequently Asked Questions screen matching mockups 07_settings/03_faq.
-/// Features a "6 Topics" header chip, 16pt radius accordion cards with single-expand
+/// Features a header chip with the number of topics, 16pt radius accordion cards with single-expand
 /// behavior (second question expanded by default), and a tonal "Send feedback" button.
 class FaqScreen extends StatefulWidget {
   const FaqScreen({
@@ -59,6 +59,10 @@ class FaqScreen extends StatefulWidget {
         FaqItem(
           question: context.l10n.faqQuestion4,
           answer: context.l10n.faqAnswer4,
+        ),
+        FaqItem(
+          question: context.l10n.faqQuestion11,
+          answer: context.l10n.faqAnswer11,
         ),
         FaqItem(
           question: context.l10n.faqQuestion5,

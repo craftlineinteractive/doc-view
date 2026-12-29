@@ -3773,4 +3773,75 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get categoryImage => 'Larawan';
+
+  @override
+  String get editAction => 'I-edit';
+
+  @override
+  String get editHint => 'I-tap ang gusto mong baguhin.';
+
+  @override
+  String editSavedAs(String name) {
+    return 'Na-save bilang $name';
+  }
+
+  @override
+  String get editLeaveTitle => 'I-save ang mga pagbabago mo?';
+
+  @override
+  String get editLeaveBody =>
+      'Sine-save ang mga pagbabago mo bilang bagong kopya. Mananatiling pareho ang orihinal.';
+
+  @override
+  String get editRestoreTitle => 'Ituloy ang huli mong mga pagbabago?';
+
+  @override
+  String get editRestoreBody =>
+      'May mga pagbabago ka sa file na ito na hindi na-save.';
+
+  @override
+  String get editSignedWarning =>
+      'May digital signature ang file na ito. Hindi na magiging signed ang na-edit na kopya.';
+
+  @override
+  String get editUnavailable => 'Hindi mae-edit dito ang file na ito.';
+
+  @override
+  String get editUnavailableTooLarge =>
+      'Masyadong malaki ang file na ito para i-edit dito.';
+
+  @override
+  String get editUnavailableProtected =>
+      'Hindi mae-edit dito ang mga file na may password.';
+
+  @override
+  String get editPartLocked => 'Hindi mae-edit dito ang bahaging ito.';
+
+  @override
+  String get editSaveFailed =>
+      'Hindi na-save ang kopya. Narito pa rin ang mga pagbabago mo.';
+
+  @override
+  String get editSwitchedToUtf8 =>
+      'Na-save bilang UTF-8 para manatili ang lahat ng character.';
+
+  @override
+  String get editCellStale =>
+      'Mag-a-update kapag binuksan mo ang kopya sa Excel o Google Sheets.';
+
+  @override
+  String get editAddRow => 'Magdagdag ng row';
+
+  @override
+  String get editDeleteRow => 'I-delete ang row';
+
+  @override
+  String get editClearRow => 'I-clear ang row';
+
+  @override
+  String get faqQuestion11 => 'Puwede ko bang i-edit ang mga file ko?';
+
+  @override
+  String get faqAnswer11 =>
+      'Oo. Magbukas ng Word, Excel, PowerPoint, CSV o text file at i-tap ang “I-edit”. Sine-save ang mga pagbabago mo bilang bagong kopya, at mananatiling pareho ang orihinal. Hindi mababago rito ang mga larawan, chart at disenyo ng page.\n\nPara sa PDF, nag-aalok ang “I-edit” ng Magdagdag ng text, Pumirma at Pamahalaan ang mga pahina.';
 }

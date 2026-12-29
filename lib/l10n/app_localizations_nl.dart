@@ -3756,4 +3756,75 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get categoryImage => 'Afbeelding';
+
+  @override
+  String get editAction => 'Bewerken';
+
+  @override
+  String get editHint => 'Tik op wat je wilt wijzigen.';
+
+  @override
+  String editSavedAs(String name) {
+    return 'Opgeslagen als $name';
+  }
+
+  @override
+  String get editLeaveTitle => 'Je wijzigingen opslaan?';
+
+  @override
+  String get editLeaveBody =>
+      'Je wijzigingen worden opgeslagen als een nieuwe kopie. Het origineel blijft zoals het is.';
+
+  @override
+  String get editRestoreTitle => 'Verdergaan met je laatste wijzigingen?';
+
+  @override
+  String get editRestoreBody =>
+      'Je hebt wijzigingen in dit bestand die niet zijn opgeslagen.';
+
+  @override
+  String get editSignedWarning =>
+      'Dit bestand heeft een digitale handtekening. De bewerkte kopie is niet meer ondertekend.';
+
+  @override
+  String get editUnavailable => 'Dit bestand kan hier niet worden bewerkt.';
+
+  @override
+  String get editUnavailableTooLarge =>
+      'Dit bestand is te groot om hier te bewerken.';
+
+  @override
+  String get editUnavailableProtected =>
+      'Bestanden met een wachtwoord kunnen hier niet worden bewerkt.';
+
+  @override
+  String get editPartLocked => 'Dit deel kan hier niet worden bewerkt.';
+
+  @override
+  String get editSaveFailed =>
+      'De kopie kon niet worden opgeslagen. Je wijzigingen zijn er nog.';
+
+  @override
+  String get editSwitchedToUtf8 =>
+      'Opgeslagen als UTF-8 zodat alle tekens behouden blijven.';
+
+  @override
+  String get editCellStale =>
+      'Wordt bijgewerkt als je de kopie opent in Excel of Google Spreadsheets.';
+
+  @override
+  String get editAddRow => 'Rij toevoegen';
+
+  @override
+  String get editDeleteRow => 'Rij verwijderen';
+
+  @override
+  String get editClearRow => 'Rij leegmaken';
+
+  @override
+  String get faqQuestion11 => 'Kan ik mijn bestanden bewerken?';
+
+  @override
+  String get faqAnswer11 =>
+      'Ja. Open een Word-, Excel-, PowerPoint-, CSV- of tekstbestand en tik op ‘Bewerken’. Je wijzigingen worden opgeslagen als een nieuwe kopie en het origineel blijft zoals het is. Afbeeldingen, grafieken en de pagina-indeling kunnen hier niet worden gewijzigd.\n\nVoor een pdf biedt ‘Bewerken’ Tekst toevoegen, Ondertekenen en Pagina\'s beheren.';
 }

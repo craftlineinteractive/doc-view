@@ -3731,4 +3731,74 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get categoryImage => 'Billede';
+
+  @override
+  String get editAction => 'Rediger';
+
+  @override
+  String get editHint => 'Tryk på det, du vil ændre.';
+
+  @override
+  String editSavedAs(String name) {
+    return 'Gemt som $name';
+  }
+
+  @override
+  String get editLeaveTitle => 'Vil du gemme dine ændringer?';
+
+  @override
+  String get editLeaveBody =>
+      'Dine ændringer gemmes som en ny kopi. Originalen forbliver, som den er.';
+
+  @override
+  String get editRestoreTitle => 'Vil du fortsætte med dine seneste ændringer?';
+
+  @override
+  String get editRestoreBody =>
+      'Du har ændringer i denne fil, som ikke blev gemt.';
+
+  @override
+  String get editSignedWarning =>
+      'Denne fil har en digital signatur. Den redigerede kopi vil ikke længere være signeret.';
+
+  @override
+  String get editUnavailable => 'Denne fil kan ikke redigeres her.';
+
+  @override
+  String get editUnavailableTooLarge =>
+      'Denne fil er for stor til at redigere her.';
+
+  @override
+  String get editUnavailableProtected =>
+      'Filer med adgangskode kan ikke redigeres her.';
+
+  @override
+  String get editPartLocked => 'Denne del kan ikke redigeres her.';
+
+  @override
+  String get editSaveFailed =>
+      'Kopien kunne ikke gemmes. Dine ændringer er her stadig.';
+
+  @override
+  String get editSwitchedToUtf8 => 'Gemt som UTF-8, så alle tegn bevares.';
+
+  @override
+  String get editCellStale =>
+      'Opdateres, når du åbner kopien i Excel eller Google Sheets.';
+
+  @override
+  String get editAddRow => 'Tilføj række';
+
+  @override
+  String get editDeleteRow => 'Slet række';
+
+  @override
+  String get editClearRow => 'Ryd række';
+
+  @override
+  String get faqQuestion11 => 'Kan jeg redigere mine filer?';
+
+  @override
+  String get faqAnswer11 =>
+      'Ja. Åbn en Word-, Excel-, PowerPoint-, CSV- eller tekstfil, og tryk på “Rediger”. Dine ændringer gemmes som en ny kopi, og originalen forbliver, som den er. Billeder, diagrammer og sidelayout kan ikke ændres her.\n\nFor en PDF tilbyder “Rediger” Tilføj tekst, Underskriv og Administrer sider.';
 }

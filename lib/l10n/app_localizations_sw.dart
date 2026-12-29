@@ -3750,4 +3750,75 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get categoryImage => 'Picha';
+
+  @override
+  String get editAction => 'Hariri';
+
+  @override
+  String get editHint => 'Gusa unachotaka kubadilisha.';
+
+  @override
+  String editSavedAs(String name) {
+    return 'Imehifadhiwa kama $name';
+  }
+
+  @override
+  String get editLeaveTitle => 'Uhifadhi mabadiliko yako?';
+
+  @override
+  String get editLeaveBody =>
+      'Mabadiliko yako huhifadhiwa kama nakala mpya. Faili asili inabaki kama ilivyo.';
+
+  @override
+  String get editRestoreTitle => 'Uendelee na mabadiliko yako ya mwisho?';
+
+  @override
+  String get editRestoreBody =>
+      'Una mabadiliko kwenye faili hii ambayo hayakuhifadhiwa.';
+
+  @override
+  String get editSignedWarning =>
+      'Faili hii ina saini ya kidijitali. Nakala iliyohaririwa haitakuwa na saini tena.';
+
+  @override
+  String get editUnavailable => 'Faili hii haiwezi kuhaririwa hapa.';
+
+  @override
+  String get editUnavailableTooLarge =>
+      'Faili hii ni kubwa mno kuhaririwa hapa.';
+
+  @override
+  String get editUnavailableProtected =>
+      'Faili zenye nenosiri haziwezi kuhaririwa hapa.';
+
+  @override
+  String get editPartLocked => 'Sehemu hii haiwezi kuhaririwa hapa.';
+
+  @override
+  String get editSaveFailed =>
+      'Nakala haikuweza kuhifadhiwa. Mabadiliko yako bado yapo hapa.';
+
+  @override
+  String get editSwitchedToUtf8 =>
+      'Imehifadhiwa kama UTF-8 ili herufi zote zibaki.';
+
+  @override
+  String get editCellStale =>
+      'Itasasishwa ukifungua nakala katika Excel au Majedwali ya Google.';
+
+  @override
+  String get editAddRow => 'Ongeza safu mlalo';
+
+  @override
+  String get editDeleteRow => 'Futa safu mlalo';
+
+  @override
+  String get editClearRow => 'Ondoa yaliyomo';
+
+  @override
+  String get faqQuestion11 => 'Je, ninaweza kuhariri faili zangu?';
+
+  @override
+  String get faqAnswer11 =>
+      'Ndiyo. Fungua faili ya Word, Excel, PowerPoint, CSV au maandishi kisha uguse “Hariri”. Mabadiliko yako huhifadhiwa kama nakala mpya, na faili asili inabaki kama ilivyo. Picha, chati na muundo wa ukurasa haziwezi kubadilishwa hapa.\n\nKwa PDF, “Hariri” inatoa Ongeza maandishi, Tia saini na Dhibiti kurasa.';
 }

@@ -3820,4 +3820,75 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get categoryImage => 'Obraz';
+
+  @override
+  String get editAction => 'Edytuj';
+
+  @override
+  String get editHint => 'Dotknij tego, co chcesz zmienić.';
+
+  @override
+  String editSavedAs(String name) {
+    return 'Zapisano jako $name';
+  }
+
+  @override
+  String get editLeaveTitle => 'Zapisać zmiany?';
+
+  @override
+  String get editLeaveBody =>
+      'Zmiany zostaną zapisane jako nowa kopia. Oryginał pozostanie bez zmian.';
+
+  @override
+  String get editRestoreTitle => 'Kontynuować ostatnie zmiany?';
+
+  @override
+  String get editRestoreBody =>
+      'W tym pliku masz zmiany, które nie zostały zapisane.';
+
+  @override
+  String get editSignedWarning =>
+      'Ten plik ma podpis cyfrowy. Edytowana kopia nie będzie już podpisana.';
+
+  @override
+  String get editUnavailable => 'Tego pliku nie można tutaj edytować.';
+
+  @override
+  String get editUnavailableTooLarge =>
+      'Ten plik jest za duży, aby go tutaj edytować.';
+
+  @override
+  String get editUnavailableProtected =>
+      'Plików z hasłem nie można tutaj edytować.';
+
+  @override
+  String get editPartLocked => 'Tej części nie można tutaj edytować.';
+
+  @override
+  String get editSaveFailed =>
+      'Nie udało się zapisać kopii. Twoje zmiany nadal tu są.';
+
+  @override
+  String get editSwitchedToUtf8 =>
+      'Zapisano w UTF-8, aby zachować wszystkie znaki.';
+
+  @override
+  String get editCellStale =>
+      'Zaktualizuje się po otwarciu kopii w Excelu lub Arkuszach Google.';
+
+  @override
+  String get editAddRow => 'Dodaj wiersz';
+
+  @override
+  String get editDeleteRow => 'Usuń wiersz';
+
+  @override
+  String get editClearRow => 'Wyczyść wiersz';
+
+  @override
+  String get faqQuestion11 => 'Czy mogę edytować swoje pliki?';
+
+  @override
+  String get faqAnswer11 =>
+      'Tak. Otwórz plik Word, Excel, PowerPoint, CSV lub tekstowy i dotknij „Edytuj”. Zmiany zostaną zapisane jako nowa kopia, a oryginał pozostanie bez zmian. Obrazów, wykresów i układu strony nie można tutaj zmieniać.\n\nW przypadku pliku PDF „Edytuj” oferuje: Dodaj tekst, Podpisz i Zarządzaj stronami.';
 }

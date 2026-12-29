@@ -3728,4 +3728,74 @@ class AppLocalizationsGu extends AppLocalizations {
 
   @override
   String get categoryImage => 'ઇમેજ';
+
+  @override
+  String get editAction => 'ફેરફાર કરો';
+
+  @override
+  String get editHint => 'જે બદલવું હોય તેના પર ટૅપ કરો.';
+
+  @override
+  String editSavedAs(String name) {
+    return '$name નામે સેવ થયું';
+  }
+
+  @override
+  String get editLeaveTitle => 'તમારા ફેરફારો સેવ કરવા છે?';
+
+  @override
+  String get editLeaveBody =>
+      'તમારા ફેરફારો નવી નકલ તરીકે સેવ થાય છે. મૂળ ફાઇલ જેમ છે તેમ રહે છે.';
+
+  @override
+  String get editRestoreTitle => 'તમારા છેલ્લા ફેરફારો ચાલુ રાખવા છે?';
+
+  @override
+  String get editRestoreBody => 'આ ફાઇલમાં તમારા કેટલાક ફેરફારો સેવ થયા નથી.';
+
+  @override
+  String get editSignedWarning =>
+      'આ ફાઇલમાં ડિજિટલ સહી છે. ફેરફાર કરેલી નકલમાં એ સહી રહેશે નહીં.';
+
+  @override
+  String get editUnavailable => 'આ ફાઇલમાં અહીં ફેરફાર કરી શકાતો નથી.';
+
+  @override
+  String get editUnavailableTooLarge =>
+      'આ ફાઇલ અહીં ફેરફાર કરવા માટે ઘણી મોટી છે.';
+
+  @override
+  String get editUnavailableProtected =>
+      'પાસવર્ડવાળી ફાઇલોમાં અહીં ફેરફાર કરી શકાતો નથી.';
+
+  @override
+  String get editPartLocked => 'આ ભાગમાં અહીં ફેરફાર કરી શકાતો નથી.';
+
+  @override
+  String get editSaveFailed =>
+      'નકલ સેવ થઈ શકી નહીં. તમારા ફેરફારો હજી અહીં જ છે.';
+
+  @override
+  String get editSwitchedToUtf8 =>
+      'બધા અક્ષરો સચવાય તે માટે UTF-8 તરીકે સેવ કર્યું.';
+
+  @override
+  String get editCellStale =>
+      'તમે નકલને Excel અથવા Google Sheetsમાં ખોલશો ત્યારે અપડેટ થશે.';
+
+  @override
+  String get editAddRow => 'હરોળ ઉમેરો';
+
+  @override
+  String get editDeleteRow => 'હરોળ કાઢી નાખો';
+
+  @override
+  String get editClearRow => 'હરોળ ખાલી કરો';
+
+  @override
+  String get faqQuestion11 => 'શું હું મારી ફાઇલોમાં ફેરફાર કરી શકું?';
+
+  @override
+  String get faqAnswer11 =>
+      'હા. Word, Excel, PowerPoint, CSV અથવા ટેક્સ્ટ ફાઇલ ખોલો અને “ફેરફાર કરો” પર ટૅપ કરો. તમારા ફેરફારો નવી નકલ તરીકે સેવ થાય છે અને મૂળ ફાઇલ જેમ છે તેમ રહે છે. ચિત્રો, ચાર્ટ અને પેજની ડિઝાઇન અહીં બદલી શકાતી નથી.\n\nPDF માટે “ફેરફાર કરો”માં ટેક્સ્ટ ઉમેરો, સહી કરો અને પેજ મેનેજ કરો મળે છે.';
 }

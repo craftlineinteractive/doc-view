@@ -3732,4 +3732,74 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get categoryImage => 'ಚಿತ್ರ';
+
+  @override
+  String get editAction => 'ಎಡಿಟ್ ಮಾಡಿ';
+
+  @override
+  String get editHint => 'ನೀವು ಬದಲಾಯಿಸಲು ಬಯಸುವುದರ ಮೇಲೆ ಟ್ಯಾಪ್ ಮಾಡಿ.';
+
+  @override
+  String editSavedAs(String name) {
+    return '$name ಹೆಸರಿನಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ';
+  }
+
+  @override
+  String get editLeaveTitle => 'ನಿಮ್ಮ ಬದಲಾವಣೆಗಳನ್ನು ಉಳಿಸಬೇಕೆ?';
+
+  @override
+  String get editLeaveBody =>
+      'ನಿಮ್ಮ ಬದಲಾವಣೆಗಳು ಹೊಸ ಪ್ರತಿಯಾಗಿ ಉಳಿಯುತ್ತವೆ. ಮೂಲ ಫೈಲ್ ಹಾಗೆಯೇ ಇರುತ್ತದೆ.';
+
+  @override
+  String get editRestoreTitle => 'ನಿಮ್ಮ ಕೊನೆಯ ಬದಲಾವಣೆಗಳನ್ನು ಮುಂದುವರಿಸಬೇಕೆ?';
+
+  @override
+  String get editRestoreBody => 'ಈ ಫೈಲ್‌ನಲ್ಲಿ ಉಳಿಸದ ಬದಲಾವಣೆಗಳಿವೆ.';
+
+  @override
+  String get editSignedWarning =>
+      'ಈ ಫೈಲ್‌ನಲ್ಲಿ ಡಿಜಿಟಲ್ ಸಹಿ ಇದೆ. ಎಡಿಟ್ ಮಾಡಿದ ಪ್ರತಿಯಲ್ಲಿ ಆ ಸಹಿ ಇರುವುದಿಲ್ಲ.';
+
+  @override
+  String get editUnavailable => 'ಈ ಫೈಲ್ ಅನ್ನು ಇಲ್ಲಿ ಎಡಿಟ್ ಮಾಡಲು ಆಗುವುದಿಲ್ಲ.';
+
+  @override
+  String get editUnavailableTooLarge =>
+      'ಇಲ್ಲಿ ಎಡಿಟ್ ಮಾಡಲು ಈ ಫೈಲ್ ತುಂಬಾ ದೊಡ್ಡದಾಗಿದೆ.';
+
+  @override
+  String get editUnavailableProtected =>
+      'ಪಾಸ್‌ವರ್ಡ್ ಇರುವ ಫೈಲ್‌ಗಳನ್ನು ಇಲ್ಲಿ ಎಡಿಟ್ ಮಾಡಲು ಆಗುವುದಿಲ್ಲ.';
+
+  @override
+  String get editPartLocked => 'ಈ ಭಾಗವನ್ನು ಇಲ್ಲಿ ಎಡಿಟ್ ಮಾಡಲು ಆಗುವುದಿಲ್ಲ.';
+
+  @override
+  String get editSaveFailed =>
+      'ಪ್ರತಿಯನ್ನು ಉಳಿಸಲು ಆಗಲಿಲ್ಲ. ನಿಮ್ಮ ಬದಲಾವಣೆಗಳು ಇನ್ನೂ ಇಲ್ಲೇ ಇವೆ.';
+
+  @override
+  String get editSwitchedToUtf8 =>
+      'ಎಲ್ಲಾ ಅಕ್ಷರಗಳು ಉಳಿಯಲು UTF-8 ಆಗಿ ಉಳಿಸಲಾಗಿದೆ.';
+
+  @override
+  String get editCellStale =>
+      'ನೀವು ಪ್ರತಿಯನ್ನು Excel ಅಥವಾ Google Sheets ನಲ್ಲಿ ತೆರೆದಾಗ ಅಪ್‌ಡೇಟ್ ಆಗುತ್ತದೆ.';
+
+  @override
+  String get editAddRow => 'ಸಾಲು ಸೇರಿಸಿ';
+
+  @override
+  String get editDeleteRow => 'ಸಾಲು ಅಳಿಸಿ';
+
+  @override
+  String get editClearRow => 'ಸಾಲು ಖಾಲಿ ಮಾಡಿ';
+
+  @override
+  String get faqQuestion11 => 'ನನ್ನ ಫೈಲ್‌ಗಳನ್ನು ಎಡಿಟ್ ಮಾಡಬಹುದೇ?';
+
+  @override
+  String get faqAnswer11 =>
+      'ಹೌದು. Word, Excel, PowerPoint, CSV ಅಥವಾ ಪಠ್ಯ ಫೈಲ್ ತೆರೆದು “ಎಡಿಟ್ ಮಾಡಿ” ಟ್ಯಾಪ್ ಮಾಡಿ. ನಿಮ್ಮ ಬದಲಾವಣೆಗಳು ಹೊಸ ಪ್ರತಿಯಾಗಿ ಉಳಿಯುತ್ತವೆ, ಮೂಲ ಫೈಲ್ ಹಾಗೆಯೇ ಇರುತ್ತದೆ. ಚಿತ್ರಗಳು, ಚಾರ್ಟ್‌ಗಳು ಮತ್ತು ಪುಟದ ವಿನ್ಯಾಸವನ್ನು ಇಲ್ಲಿ ಬದಲಾಯಿಸಲು ಆಗುವುದಿಲ್ಲ.\n\nPDF ಗೆ “ಎಡಿಟ್ ಮಾಡಿ” ನಲ್ಲಿ ಪಠ್ಯ ಸೇರಿಸಿ, ಸಹಿ ಮಾಡಿ ಮತ್ತು ಪುಟಗಳನ್ನು ನಿರ್ವಹಿಸಿ ಇವೆ.';
 }

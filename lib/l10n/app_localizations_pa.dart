@@ -3715,4 +3715,74 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String get categoryImage => 'ਤਸਵੀਰ';
+
+  @override
+  String get editAction => 'ਸੋਧੋ';
+
+  @override
+  String get editHint => 'ਜੋ ਬਦਲਣਾ ਹੈ ਉਸ \'ਤੇ ਟੈਪ ਕਰੋ।';
+
+  @override
+  String editSavedAs(String name) {
+    return '$name ਨਾਂ ਨਾਲ ਸੇਵ ਕੀਤਾ ਗਿਆ';
+  }
+
+  @override
+  String get editLeaveTitle => 'ਕੀ ਆਪਣੀਆਂ ਤਬਦੀਲੀਆਂ ਸੇਵ ਕਰਨੀਆਂ ਹਨ?';
+
+  @override
+  String get editLeaveBody =>
+      'ਤੁਹਾਡੀਆਂ ਤਬਦੀਲੀਆਂ ਇੱਕ ਨਵੀਂ ਕਾਪੀ ਵਜੋਂ ਸੇਵ ਹੁੰਦੀਆਂ ਹਨ। ਅਸਲ ਫਾਈਲ ਜਿਵੇਂ ਹੈ ਉਵੇਂ ਹੀ ਰਹਿੰਦੀ ਹੈ।';
+
+  @override
+  String get editRestoreTitle => 'ਕੀ ਆਪਣੀਆਂ ਪਿਛਲੀਆਂ ਤਬਦੀਲੀਆਂ ਜਾਰੀ ਰੱਖਣੀਆਂ ਹਨ?';
+
+  @override
+  String get editRestoreBody =>
+      'ਇਸ ਫਾਈਲ ਵਿੱਚ ਤੁਹਾਡੀਆਂ ਕੁਝ ਤਬਦੀਲੀਆਂ ਸੇਵ ਨਹੀਂ ਹੋਈਆਂ ਸਨ।';
+
+  @override
+  String get editSignedWarning =>
+      'ਇਸ ਫਾਈਲ ਵਿੱਚ ਡਿਜੀਟਲ ਦਸਤਖਤ ਹਨ। ਸੋਧੀ ਹੋਈ ਕਾਪੀ ਵਿੱਚ ਇਹ ਦਸਤਖਤ ਨਹੀਂ ਰਹਿਣਗੇ।';
+
+  @override
+  String get editUnavailable => 'ਇਹ ਫਾਈਲ ਇੱਥੇ ਸੋਧੀ ਨਹੀਂ ਜਾ ਸਕਦੀ।';
+
+  @override
+  String get editUnavailableTooLarge => 'ਇਹ ਫਾਈਲ ਇੱਥੇ ਸੋਧਣ ਲਈ ਬਹੁਤ ਵੱਡੀ ਹੈ।';
+
+  @override
+  String get editUnavailableProtected =>
+      'ਪਾਸਵਰਡ ਵਾਲੀਆਂ ਫਾਈਲਾਂ ਇੱਥੇ ਸੋਧੀਆਂ ਨਹੀਂ ਜਾ ਸਕਦੀਆਂ।';
+
+  @override
+  String get editPartLocked => 'ਇਹ ਹਿੱਸਾ ਇੱਥੇ ਸੋਧਿਆ ਨਹੀਂ ਜਾ ਸਕਦਾ।';
+
+  @override
+  String get editSaveFailed =>
+      'ਕਾਪੀ ਸੇਵ ਨਹੀਂ ਹੋ ਸਕੀ। ਤੁਹਾਡੀਆਂ ਤਬਦੀਲੀਆਂ ਹਾਲੇ ਵੀ ਇੱਥੇ ਹਨ।';
+
+  @override
+  String get editSwitchedToUtf8 =>
+      'ਸਾਰੇ ਅੱਖਰ ਕਾਇਮ ਰੱਖਣ ਲਈ UTF-8 ਵਜੋਂ ਸੇਵ ਕੀਤਾ ਗਿਆ।';
+
+  @override
+  String get editCellStale =>
+      'ਜਦੋਂ ਤੁਸੀਂ ਕਾਪੀ ਨੂੰ Excel ਜਾਂ Google Sheets ਵਿੱਚ ਖੋਲ੍ਹੋਗੇ ਤਾਂ ਇਹ ਅੱਪਡੇਟ ਹੋਵੇਗਾ।';
+
+  @override
+  String get editAddRow => 'ਕਤਾਰ ਜੋੜੋ';
+
+  @override
+  String get editDeleteRow => 'ਕਤਾਰ ਮਿਟਾਓ';
+
+  @override
+  String get editClearRow => 'ਕਤਾਰ ਖਾਲੀ ਕਰੋ';
+
+  @override
+  String get faqQuestion11 => 'ਕੀ ਮੈਂ ਆਪਣੀਆਂ ਫਾਈਲਾਂ ਸੋਧ ਸਕਦਾ/ਸਕਦੀ ਹਾਂ?';
+
+  @override
+  String get faqAnswer11 =>
+      'ਹਾਂ। Word, Excel, PowerPoint, CSV ਜਾਂ ਟੈਕਸਟ ਫਾਈਲ ਖੋਲ੍ਹੋ ਅਤੇ “ਸੋਧੋ” \'ਤੇ ਟੈਪ ਕਰੋ। ਤੁਹਾਡੀਆਂ ਤਬਦੀਲੀਆਂ ਇੱਕ ਨਵੀਂ ਕਾਪੀ ਵਜੋਂ ਸੇਵ ਹੁੰਦੀਆਂ ਹਨ ਅਤੇ ਅਸਲ ਫਾਈਲ ਜਿਵੇਂ ਹੈ ਉਵੇਂ ਹੀ ਰਹਿੰਦੀ ਹੈ। ਤਸਵੀਰਾਂ, ਚਾਰਟ ਅਤੇ ਪੰਨੇ ਦਾ ਡਿਜ਼ਾਈਨ ਇੱਥੇ ਬਦਲਿਆ ਨਹੀਂ ਜਾ ਸਕਦਾ।\n\nPDF ਲਈ “ਸੋਧੋ” ਵਿੱਚ ਟੈਕਸਟ ਜੋੜੋ, ਦਸਤਖਤ ਕਰੋ ਅਤੇ ਪੰਨੇ ਸੰਭਾਲੋ ਮਿਲਦੇ ਹਨ।';
 }

@@ -3723,4 +3723,75 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get categoryImage => 'Bilde';
+
+  @override
+  String get editAction => 'Rediger';
+
+  @override
+  String get editHint => 'Trykk på det du vil endre.';
+
+  @override
+  String editSavedAs(String name) {
+    return 'Lagret som $name';
+  }
+
+  @override
+  String get editLeaveTitle => 'Vil du lagre endringene?';
+
+  @override
+  String get editLeaveBody =>
+      'Endringene lagres som en ny kopi. Originalen forblir som den er.';
+
+  @override
+  String get editRestoreTitle => 'Vil du fortsette med de siste endringene?';
+
+  @override
+  String get editRestoreBody =>
+      'Du har endringer i denne filen som ikke ble lagret.';
+
+  @override
+  String get editSignedWarning =>
+      'Denne filen har en digital signatur. Den redigerte kopien vil ikke lenger være signert.';
+
+  @override
+  String get editUnavailable => 'Denne filen kan ikke redigeres her.';
+
+  @override
+  String get editUnavailableTooLarge =>
+      'Denne filen er for stor til å redigeres her.';
+
+  @override
+  String get editUnavailableProtected =>
+      'Filer med passord kan ikke redigeres her.';
+
+  @override
+  String get editPartLocked => 'Denne delen kan ikke redigeres her.';
+
+  @override
+  String get editSaveFailed =>
+      'Kopien kunne ikke lagres. Endringene dine er fortsatt her.';
+
+  @override
+  String get editSwitchedToUtf8 =>
+      'Lagret som UTF-8 slik at alle tegn beholdes.';
+
+  @override
+  String get editCellStale =>
+      'Oppdateres når du åpner kopien i Excel eller Google Regneark.';
+
+  @override
+  String get editAddRow => 'Legg til rad';
+
+  @override
+  String get editDeleteRow => 'Slett rad';
+
+  @override
+  String get editClearRow => 'Tøm rad';
+
+  @override
+  String get faqQuestion11 => 'Kan jeg redigere filene mine?';
+
+  @override
+  String get faqAnswer11 =>
+      'Ja. Åpne en Word-, Excel-, PowerPoint-, CSV- eller tekstfil og trykk på «Rediger». Endringene lagres som en ny kopi, og originalen forblir som den er. Bilder, diagrammer og sideutforming kan ikke endres her.\n\nFor en PDF tilbyr «Rediger» Legg til tekst, Signer og Administrer sider.';
 }
