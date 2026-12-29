@@ -15,20 +15,22 @@ class AppTheme {
   static const Color darkScaffoldBackground = DocViewColors.backgroundDark;
   static const Color darkSurface = DocViewColors.surfaceDark;
 
-  /// Configure Android edge-to-edge system UI styling.
-  static void configureSystemUI(Brightness brightness) {
+  /// System bars for a page of this [brightness]: dark icons on a light page.
+  static SystemUiOverlayStyle systemBars(Brightness brightness) {
     final isDark = brightness == Brightness.dark;
-    SystemChrome.setSystemUIOverlayStyle(
-      SystemUiOverlayStyle(
-        statusBarColor: Colors.transparent,
-        statusBarIconBrightness: isDark ? Brightness.light : Brightness.dark,
-        statusBarBrightness: isDark ? Brightness.dark : Brightness.light,
-        systemNavigationBarColor: Colors.transparent,
-        systemNavigationBarIconBrightness: isDark ? Brightness.light : Brightness.dark,
-        systemNavigationBarDividerColor: Colors.transparent,
-      ),
+    return SystemUiOverlayStyle(
+      statusBarColor: Colors.transparent,
+      statusBarIconBrightness: isDark ? Brightness.light : Brightness.dark,
+      statusBarBrightness: isDark ? Brightness.dark : Brightness.light,
+      systemNavigationBarColor: Colors.transparent,
+      systemNavigationBarIconBrightness: isDark ? Brightness.light : Brightness.dark,
+      systemNavigationBarDividerColor: Colors.transparent,
     );
   }
+
+  /// Configure Android edge-to-edge system UI styling.
+  static void configureSystemUI(Brightness brightness) =>
+      SystemChrome.setSystemUIOverlayStyle(systemBars(brightness));
 
   /// Pages slide in from the side and can be swiped back from the edge.
   static const PageTransitionsTheme _pageTransitions = PageTransitionsTheme(

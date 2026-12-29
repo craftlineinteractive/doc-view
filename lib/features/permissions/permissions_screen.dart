@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -7,6 +8,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../core/utils/external_activity_guard.dart';
 import '../../core/constants/app_constants.dart';
 import '../../core/extensions/l10n_extension.dart';
+import '../../core/theme/app_theme.dart';
 import '../../core/theme/doc_view_colors.dart';
 import '../../core/theme/doc_view_tokens.dart';
 import '../../core/theme/doc_view_typography.dart';
@@ -114,7 +116,7 @@ class _PermissionsScreenState extends ConsumerState<PermissionsScreen> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final isIOS = Platform.isIOS;
 
-    return Scaffold(
+    final page = Scaffold(
       backgroundColor: isDark
           ? DocViewColors.backgroundDark
           : DocViewColors.backgroundLight,
@@ -144,6 +146,13 @@ class _PermissionsScreenState extends ConsumerState<PermissionsScreen> {
             ),
         },
       ),
+    );
+
+    // The page has no app bar that would set the colour of the status bar, and
+    // the page before it asks for white icons.
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: AppTheme.systemBars(Theme.of(context).brightness),
+      child: page,
     );
   }
 }

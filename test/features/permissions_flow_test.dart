@@ -8,6 +8,7 @@ import 'package:docview/features/providers/providers.dart';
 import 'package:docview/l10n/app_localizations.dart';
 import 'package:docview/l10n/app_localizations_en.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -30,14 +31,31 @@ class _Android extends PermissionService {
 }
 
 void main() {
-  Future<void> pumpSetup(WidgetTester tester, _Android permissions) async {
+  Future<void> pumpSetup(
+    WidgetTester tester,
+    _Android permissions, {
+    ThemeData? theme,
+    SystemUiOverlayStyle? introduction,
+  }) async {
     SharedPreferences.setMockInitialValues({});
     tester.view.physicalSize = const Size(780, 1688);
     tester.view.devicePixelRatio = 2;
     addTearDown(tester.view.reset);
     final router = GoRouter(
-      initialLocation: '/permissions',
+      initialLocation: introduction == null ? '/permissions' : '/introduction',
       routes: [
+        GoRoute(
+          path: '/introduction',
+          builder: (context, _) => AnnotatedRegion<SystemUiOverlayStyle>(
+            value: introduction!,
+            child: Center(
+              child: GestureDetector(
+                onTap: () => context.go('/permissions'),
+                child: const Text('INTRODUCTION'),
+              ),
+            ),
+          ),
+        ),
         GoRoute(path: '/permissions', builder: (_, _) => const PermissionsScreen()),
         GoRoute(path: '/start-pro', builder: (_, _) => const Text('START PRO')),
         GoRoute(path: '/home', builder: (_, _) => const Text('HOME')),
@@ -53,6 +71,7 @@ void main() {
         ],
         child: MaterialApp.router(
           routerConfig: router,
+          theme: theme,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
         ),
@@ -65,6 +84,25 @@ void main() {
     await tester.ensureVisible(finder);
     await tester.tap(finder);
     await tester.pumpAndSettle();
+  }
+
+  for (final dark in [false, true]) {
+    testWidgets('the status bar can be read, dark: $dark', (tester) async {
+      final before = dark ? SystemUiOverlayStyle.dark : SystemUiOverlayStyle.light;
+      final icons = dark ? Brightness.light : Brightness.dark;
+      await pumpSetup(
+        tester,
+        _Android(notificationsAllowed: false),
+        theme: dark ? ThemeData.dark() : ThemeData.light(),
+        introduction: before,
+      );
+      expect(SystemChrome.latestStyle?.statusBarIconBrightness, isNot(icons));
+
+      await tapVisible(tester, find.text('INTRODUCTION'));
+      expect(SystemChrome.latestStyle?.statusBarIconBrightness, icons);
+      await tapVisible(tester, find.text(AppLocalizationsEn().actionImportFilesInstead));
+      expect(SystemChrome.latestStyle?.statusBarIconBrightness, icons);
+    });
   }
 
   testWidgets('files, notifications, ads, then Start like a pro', (tester) async {
