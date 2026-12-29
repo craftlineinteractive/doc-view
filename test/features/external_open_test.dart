@@ -117,6 +117,11 @@ void main() {
         const MethodChannel('com.craftlineinteractive.docview/open_with'),
         (call) async => call.method == 'takeExtraFiles' ? <String>[] : null,
       );
+      // The splash asks whether a widget started the app and waits for the answer.
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        const MethodChannel('home_widget'),
+        (call) async => null,
+      );
       final service = OpenWithService()..setInitialFileForTesting(initialFile);
       await tester.pumpWidget(
         ProviderScope(

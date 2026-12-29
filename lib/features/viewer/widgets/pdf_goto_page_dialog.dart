@@ -41,7 +41,14 @@ class _PdfGoToPageDialogState extends State<PdfGoToPageDialog> {
   @override
   void initState() {
     super.initState();
-    _controller = TextEditingController(text: widget.currentPage.toString());
+    final page = widget.currentPage.toString();
+    // Selected, so that typing a number replaces the current page.
+    _controller = TextEditingController.fromValue(
+      TextEditingValue(
+        text: page,
+        selection: TextSelection(baseOffset: 0, extentOffset: page.length),
+      ),
+    );
   }
 
   @override
