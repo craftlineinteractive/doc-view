@@ -170,18 +170,10 @@ void main() {
 
       await tester.pumpAndSettle();
 
-      // Find the Padding widget wrapping the FAB
-      final fabFinder = find.byType(FloatingActionButton);
-      expect(fabFinder, findsOneWidget);
-
-      final paddingAncestor = find.ancestor(
-        of: fabFinder,
-        matching: find.byType(Padding),
-      );
-      expect(paddingAncestor, findsWidgets);
-
-      final paddingWidget = tester.widget<Padding>(paddingAncestor.first);
-      expect((paddingWidget.padding as EdgeInsets).bottom, equals(16.0));
+      final button = tester.getRect(find.byType(FloatingActionButton).hitTestable());
+      final banner = tester.getRect(find.byType(AdBannerSlot));
+      expect(banner.height, greaterThan(0));
+      expect(banner.top - button.bottom, greaterThanOrEqualTo(16));
     });
 
     test('PREMIUM USERS NEVER INITIALIZE THE ADS SDK: AdService aborts early without calling MobileAds initialize', () async {
