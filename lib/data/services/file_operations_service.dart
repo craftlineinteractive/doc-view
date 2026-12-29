@@ -6,6 +6,7 @@ import 'package:share_plus/share_plus.dart';
 
 import '../../core/utils/external_activity_guard.dart';
 import '../../core/errors/app_errors.dart';
+import '../../core/utils/app_log.dart';
 import '../../core/utils/file_name_utils.dart';
 import '../models/doc_file.dart';
 import '../repositories/file_repository.dart';
@@ -64,9 +65,15 @@ class DeleteResult {
 
 /// Service performing safe physical and database file operations.
 class FileOperationsService {
-  FileOperationsService({required this.repository});
+  FileOperationsService({
+    required this.repository,
+    this.publicCopyDir = '/storage/emulated/0/Documents/DocView',
+  });
 
   final FileRepository repository;
+
+  /// Folder that holds the public copies of files created by the tools.
+  final String publicCopyDir;
 
   /// Renames [file] on disk and in SQLite with [newBaseName] (without extension).
   ///
@@ -113,6 +120,7 @@ class FileOperationsService {
       }
 
       final newName = p.basename(newPath);
+      await _renamePublicCopy(file.path, newPath);
       if (file.id != null) {
         await repository.updatePath(file.id!, newPath, newName);
       }
@@ -129,6 +137,23 @@ class FileOperationsService {
         reason: RenameFailureReason.ioError,
         details: e.toString(),
       );
+    }
+  }
+
+  /// Gives the public copy of a created file the same new name. The scanner
+  /// hides a copy only while its name and size match the file in the app, so an
+  /// unrenamed copy would show up as a second document under the old name.
+  Future<void> _renamePublicCopy(String oldPath, String newPath) async {
+    if (p.basename(p.dirname(oldPath)) != 'created') return;
+    try {
+      final copy = File(p.join(publicCopyDir, p.basename(oldPath)));
+      final target = File(p.join(publicCopyDir, p.basename(newPath)));
+      if (!await copy.exists() || await target.exists()) return;
+      if (await copy.length() != await File(newPath).length()) return;
+      await copy.rename(target.path);
+    } catch (e, st) {
+      // The rename in the app has worked; the copy is best effort.
+      AppLog.e('FileOps', 'public_copy_rename_failed', e, st);
     }
   }
 
