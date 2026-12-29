@@ -73,6 +73,9 @@
   function sendEditTap(target) {
     const tapped = target.closest && target.closest('[data-p]');
     if (!tapped) {
+      if (showsSomething(target)) {
+        toDart('editTap', { id: '', text: '' });
+      }
       return;
     }
     editedId = tapped.getAttribute('data-p');
@@ -80,6 +83,16 @@
       return element.textContent;
     }).join('');
     toDart('editTap', { id: editedId, text: text });
+  }
+
+  /** True for a header, picture or chart, false for an empty place. */
+  function showsSomething(target) {
+    if (target.closest && target.closest('img, svg, canvas')) {
+      return true;
+    }
+    return Array.prototype.some.call(target.childNodes, function (node) {
+      return node.nodeType === 3 && node.nodeValue.trim() !== '';
+    });
   }
 
   /** Marks the paragraph that is being changed, and returns its elements. */

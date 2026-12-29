@@ -355,6 +355,23 @@ void main() {
       });
     }
 
+    testWidgets('says that a header, picture or chart can not be edited',
+        (tester) async {
+      final (id, text) = paragraphOf(letter, ParagraphDialect.word);
+      final page = await open(tester, environment.addFile('a.docx', letter));
+      await startEditing(tester);
+      page.pageSends('editTap', {'id': '', 'text': ''});
+      await tester.pump();
+      expect(find.text("This part can't be edited here."), findsOneWidget);
+
+      // It does not close a text that is being changed.
+      page.pageSends('editTap', {'id': id, 'text': text});
+      await tester.pumpUntilFound(find.byType(ParagraphPanel));
+      page.pageSends('editTap', {'id': '', 'text': ''});
+      await tester.pump();
+      expect(find.byType(ParagraphPanel), findsOneWidget);
+    });
+
     testWidgets('takes the text when another paragraph is tapped',
         (tester) async {
       final (id, text) = paragraphOf(letter, ParagraphDialect.word);

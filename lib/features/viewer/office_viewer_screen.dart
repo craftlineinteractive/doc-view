@@ -203,6 +203,10 @@ class _OfficeViewerScreenState extends ConsumerState<OfficeViewerScreen> {
   Future<void> _onEditTap(String id, String shownText) async {
     final session = _session;
     if (session == null || _open?.paragraph.id == id) return;
+    if (id.isEmpty) {
+      if (_open == null) showEditMessage(context, context.l10n.editPartLocked);
+      return;
+    }
     // An older version of the text may be on the screen.
     final isOld = _isDrawing || session.isBusy;
     await _takeInput();

@@ -94,6 +94,8 @@ class DocumentView extends StatefulWidget {
   /// number among all paragraphs of the text, from 0. On a slide it is the part
   /// of the slide and the number there: `ppt/slides/slide2.xml#0`. `shownText`
   /// is the text that the page shows, with the number or bullet of a list.
+  /// Both are empty after a tap on a header, picture or chart, which have no
+  /// paragraph to edit.
   final void Function(String id, String shownText)? onEditTap;
 
   /// Height that a floating toolbar covers at the bottom of the view. The
